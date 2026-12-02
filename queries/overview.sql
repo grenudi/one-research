@@ -38,6 +38,10 @@ latest AS (
     SELECT l.place, l.day, l.count AS logic, t.count AS total, round(100.0 * l.count / t.count) AS pct
       FROM measures l JOIN measures t ON t.place = l.place AND t.day = l.day AND t.kind = 'shell-total' AND t.count > 0
      WHERE l.kind = 'logic-shell' AND l.day = (SELECT max(day) FROM measures m WHERE m.place = l.place AND m.kind = 'logic-shell')),
+-- the questions and the natures, in the order they are told
+qs AS (SELECT n.*, o.pos, o.short FROM notions n JOIN (VALUES ('q-which', 1, 'which one'), ('q-what', 2, 'what'), ('q-where', 3, 'where'), ('q-whose', 4, 'who answers'), ('q-ask', 5, 'how to ask'), ('q-whence', 6, 'where from'), ('q-why', 7, 'why'), ('q-touch', 8, 'touches'), ('q-until', 9, 'still true'), ('q-may', 10, 'who may'), ('q-proof', 11, 'how known')) o(id, pos, short) ON o.id = n.id),
+nats AS (SELECT n.*, o.pos FROM notions n JOIN (VALUES ('thing-at-rest', 1), ('thing-that-runs', 2), ('thing-that-arrives', 3), ('actor', 4), ('place', 5), ('intent', 6), ('evidence', 7)) o(id, pos) ON o.id = n.id),
+forms AS (SELECT form, count(*) AS n FROM answers GROUP BY form),
 blocks AS (
 -- 0: the opening, a plain page on its own
 SELECT 0 AS ord, '# Toward one' || chr(10) || chr(10)
@@ -47,7 +51,7 @@ SELECT 0 AS ord, '# Toward one' || chr(10) || chr(10)
 UNION ALL SELECT 1, '---' || chr(10) || chr(10) || '*How to read this. Every part opens in plain words, with the world''s experience first and ours as the live example. '
     || 'The evidence follows, folded under a line you can open: ' || totals.pains || ' troubles of our own, ' || totals.candidates || ' systems of the world, ' || totals.sources
     || ' sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, ' || CAST(current_date AS VARCHAR) || ').*' || chr(10) || chr(10)
-    || '[1 The problems](#1-the-problems) - [2 The ideal](#2-the-ideal-one) - [3 What the world already has](#3-what-the-world-already-has) - [4 What we already have](#4-what-we-already-have) - [5 The direction](#5-the-direction-and-the-next-steps) - [6 Not now](#6-what-we-will-not-do-now) - [7 Still open](#7-what-is-still-open)' || chr(10) FROM totals
+    || '[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 What the world already has](#4-what-the-world-already-has) - [5 What we already have](#5-what-we-already-have) - [6 The direction](#6-the-direction-and-the-next-steps) - [7 Not now](#7-what-we-will-not-do-now) - [8 Still open](#8-what-is-still-open)' || chr(10) FROM totals
 
 -- 1: the problems, the world's phenomenon first, ours as the example, the pains folded
 UNION ALL SELECT 100, '## 1. The problems' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'retrospective-pains-2026-11-10-to-12-02' AND aspect = 'plainly') || chr(10)
@@ -71,8 +75,44 @@ UNION ALL SELECT 111 + r.pos * 2, '<details><summary>The ' || count(p.id) || ' c
 UNION ALL SELECT 190, '<details><summary>The whole finding: does one nature lie behind them? Evidence for and against</summary>' || chr(10) || chr(10)
     || (SELECT found FROM research WHERE id = 'retrospective-pains-2026-11-10-to-12-02') || chr(10) || chr(10) || '</details>' || chr(10)
 
--- 2: the ideal
-UNION ALL SELECT 200, '## 2. The ideal: one' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'plainly') || chr(10)
+-- 2: what every thing needs: the natures of things, the questions each must answer, how Linux answers today
+UNION ALL SELECT 191, '## 2. What every thing needs' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'natures-of-things-and-their-questions' AND aspect = 'plainly') || chr(10)
+UNION ALL SELECT 192, '### The kinds of thing' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'natures-of-things-and-their-questions' AND aspect = 'kinds') || chr(10) || chr(10)
+    || string_agg('**' || name || '.** ' || coalesce(world, what) || ' *In a machine: ' || lower(left(what, 1)) || substr(what, 2) || '*' || chr(10) || chr(10)
+                  || coalesce((SELECT md FROM ex WHERE ex.about = nats.id), ''), '' ORDER BY pos) FROM nats
+UNION ALL SELECT 193, '### The questions' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'natures-of-things-and-their-questions' AND aspect = 'questions') || chr(10) || chr(10)
+    || string_agg(pos || '. **' || name || '** ' || coalesce(world, what) || coalesce(' *(' || also_called || ')*', ''), chr(10) ORDER BY pos) || chr(10) FROM qs
+UNION ALL SELECT 194, '### How they come together' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'natures-of-things-and-their-questions' AND aspect = 'map') || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10) || '    t(["any thing"])' || chr(10)
+    || string_agg('    t -->|"' || replace(q.name, ',', '') || '"| n_' || replace(n.id, '-', '_') || '["' || n.name || '"]', chr(10) ORDER BY q.pos) || chr(10) || '```' || chr(10) || chr(10)
+    || '*What to see: seven of the eleven questions are answered by pointing at another thing, which can be asked in turn. The other four - which one, what, how to ask, still true - the thing answers about itself.*' || chr(10)
+    FROM qs q JOIN notions n ON n.id = q.answer_is
+UNION ALL SELECT 195, '### How Linux answers today' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'natures-of-things-and-their-questions' AND aspect = 'grid') || chr(10) || chr(10)
+    || '| | ' || (SELECT string_agg(pos || ' ' || short, ' | ' ORDER BY pos) FROM qs) || ' |' || chr(10)
+    || '|---|' || (SELECT string_agg(':-:', '|' ORDER BY pos) FROM qs) || '|' || chr(10)
+    || (SELECT string_agg('| **' || n.name || '** | ' || (SELECT string_agg(CASE a.form WHEN 'asked' THEN '●' WHEN 'text' THEN '◐' WHEN 'scattered' THEN '◔' ELSE '○' END, ' | ' ORDER BY q.pos)
+                                                           FROM qs q JOIN answers a ON a.question = q.id AND a.nature = n.id) || ' |', chr(10) ORDER BY n.pos) FROM nats n) || chr(10) || chr(10)
+    || '● can be asked, and answers as data (' || (SELECT n FROM forms WHERE form = 'asked') || ') - ◐ only as text for people (' || (SELECT n FROM forms WHERE form = 'text')
+    || ') - ◔ in pieces, each asked differently (' || (SELECT n FROM forms WHERE form = 'scattered') || ') - ○ nobody holds it (' || (SELECT n FROM forms WHERE form = 'nobody') || ')' || chr(10) || chr(10)
+    || '*What to see: read down the columns, not along the rows. A full dot is rare, and some questions have none under them, whatever the kind of thing.*' || chr(10)
+UNION ALL SELECT 196, '```mermaid' || chr(10) || 'xychart-beta horizontal' || chr(10) || '    title "Of seven kinds of thing, how many can answer each question as data"' || chr(10)
+    || '    x-axis [' || string_agg('"' || q.pos || ' ' || q.short || '"', ', ' ORDER BY q.pos) || ']' || chr(10) || '    y-axis "kinds of thing" 0 --> 7' || chr(10)
+    || '    bar [' || string_agg(CAST((SELECT count(*) FROM answers a WHERE a.question = q.id AND a.form = 'asked') AS VARCHAR), ', ' ORDER BY q.pos) || ']' || chr(10) || '```' || chr(10) || chr(10)
+    || '*What to see: no question is answered as data for every kind of thing, and several are answered for none.*' || chr(10) FROM qs q
+UNION ALL SELECT 197 + n.pos / 100.0, '<details><summary>' || n.name || ': each question, what it comes to, and who answers today</summary>' || chr(10) || chr(10)
+    || '| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |' || chr(10) || '|---|---|---|---|---|' || chr(10)
+    || string_agg('| ' || q.name || ' | ' || replace(a.means, '|', '/') || ' | ' || replace(a.today, '|', '/') || ' | ' || a.form || ' | ' || a.checked || ' |', chr(10) ORDER BY q.pos) || chr(10) || chr(10)
+    || 'Checked: run = tried on our lab machine on ' || CAST(max(a.day) AS VARCHAR) || '; standard = the tool''s documented use, not run. Ask: `tad q answers --nature ' || n.id || '`' || chr(10) || chr(10) || '</details>' || chr(10)
+    FROM nats n JOIN answers a ON a.nature = n.id JOIN qs q ON q.id = a.question GROUP BY n.pos, n.name, n.id
+UNION ALL SELECT 198, '### The troubles, read again' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'natures-of-things-and-their-questions' AND aspect = 'roots') || chr(10) || chr(10)
+    || '| The trouble | The question that went unanswered |' || chr(10) || '|---|---|' || chr(10)
+    || string_agg('| ' || r.name || ' | **' || q.name || '** |', chr(10) ORDER BY q.pos, r.id) || chr(10) FROM notions r JOIN qs q ON q.id = r.lacks WHERE r.kind = 'root'
+UNION ALL SELECT 199, '<details><summary>The whole finding, with its sources and its limits</summary>' || chr(10) || chr(10)
+    || (SELECT found FROM research WHERE id = 'natures-of-things-and-their-questions') || chr(10) || chr(10)
+    || 'Read for it: ' || (SELECT string_agg('[' || s.title || '](' || s.url || ')', '; ' ORDER BY s.id) FROM sources s WHERE s.id IN ('w3c-prov-dm', 'w3c-prov-overview', 'wikipedia-zachman', 'wikipedia-dmtf-cim', 'opentelemetry-resources')) || '.' || chr(10) || chr(10) || '</details>' || chr(10)
+
+-- 3: the ideal
+UNION ALL SELECT 200, '## 3. The ideal: one' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'plainly') || chr(10)
 UNION ALL SELECT 201, string_agg('**' || name || '.** ' || coalesce(world, what) || coalesce(' *Elsewhere this is called ' || also_called || '.*', '') || chr(10) || chr(10)
     || coalesce((SELECT md FROM ex WHERE ex.about = props.id), ''), '' ORDER BY pos) FROM props
 UNION ALL SELECT 202, '<details><summary>The author''s words that started this, and each property in detail</summary>' || chr(10) || chr(10)
@@ -83,7 +123,7 @@ UNION ALL SELECT 202, '<details><summary>The author''s words that started this, 
     || 'Ask: `tad q notions --kind property`' || chr(10) || chr(10) || '</details>' || chr(10)
 
 -- 3: the world
-UNION ALL SELECT 300, '## 3. What the world already has' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'plainly') || chr(10)
+UNION ALL SELECT 300, '## 4. What the world already has' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'plainly') || chr(10)
 UNION ALL SELECT 301, '### The building blocks' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'mechanisms') || chr(10) || chr(10)
     || '| The idea | What it is, and who shows it |' || chr(10) || '|---|---|' || chr(10)
     || string_agg('| **' || name || '** | ' || replace(what, '|', '/') || ' |', chr(10) ORDER BY id) || chr(10) FROM notions WHERE kind = 'mechanism'
@@ -117,7 +157,7 @@ UNION ALL SELECT 390, '### What went wrong for others' || chr(10) || chr(10) || 
     || string_agg('| **' || name || '** | ' || replace(what, '|', '/') || ' |', chr(10) ORDER BY id) || chr(10) FROM notions WHERE kind = 'risk'
 
 -- 4: ours
-UNION ALL SELECT 400, '## 4. What we already have' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'our-own-thinking-toward-one' AND aspect = 'plainly') || chr(10) || chr(10)
+UNION ALL SELECT 400, '## 5. What we already have' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'our-own-thinking-toward-one' AND aspect = 'plainly') || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || (SELECT string_agg('    o_' || replace(o.id, '-', '_') || '["' || o.name || '"] -->|carries| p_' || replace(n.id, '-', '_') || '(["' || n.name || '"])', chr(10) ORDER BY n.id, o.id) FROM ours o JOIN notions n ON n.id = o.carries) || chr(10)
     || coalesce((SELECT string_agg('    p_' || replace(n.id, '-', '_') || '(["' || n.name || '"]):::bare', chr(10) ORDER BY n.id) FROM notions n WHERE n.kind = 'property' AND n.id <> 'one' AND n.id NOT IN (SELECT carries FROM ours)) || chr(10), '')
@@ -129,7 +169,7 @@ UNION ALL SELECT 401, '<details><summary>Each of our tools: what it keeps in che
     || (SELECT found FROM research WHERE id = 'our-own-thinking-toward-one') || chr(10) || chr(10) || '</details>' || chr(10) FROM ours
 
 -- 5: the direction
-UNION ALL SELECT 500, '## 5. The direction, and the next steps' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'plainly') || chr(10) || chr(10)
+UNION ALL SELECT 500, '## 6. The direction, and the next steps' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'plainly') || chr(10) || chr(10)
     || 'The steps, in order:' || chr(10) || chr(10)
     || (SELECT string_agg(pos || '. ' || coalesce(plainly, title), chr(10) ORDER BY pos) FROM steps) || chr(10) FROM direction
 UNION ALL SELECT 501, '```mermaid' || chr(10) || 'flowchart TD' || chr(10)
@@ -154,11 +194,11 @@ UNION ALL SELECT 511, '<details><summary>The counts, and how each was counted</s
     FROM measures WHERE kind <> 'shell-total'
 
 -- 6: not now
-UNION ALL SELECT 600, '## 6. What we will not do now' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'not-now') || chr(10) || chr(10)
+UNION ALL SELECT 600, '## 7. What we will not do now' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'not-now') || chr(10) || chr(10)
     || '<details><summary>Each road not taken, with its reason and what would reopen it</summary>' || chr(10) || chr(10) || rejected || chr(10) || chr(10) || '</details>' || chr(10) FROM direction
 
 -- 7: open
-UNION ALL SELECT 700, '## 7. What is still open' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'open') || chr(10) || chr(10)
+UNION ALL SELECT 700, '## 8. What is still open' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'open') || chr(10) || chr(10)
     || string_agg('- ' || q.question || coalesce(' *(about: ' || (SELECT lower(name) FROM notions n WHERE n.id = q.about) || ')*', ''), chr(10) ORDER BY q.asked, q.id) || chr(10) || chr(10)
     || 'Ask: `tad q questions`' || chr(10)
     FROM questions q WHERE q.status = 'open'

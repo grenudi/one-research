@@ -202,3 +202,37 @@ Found
 
 About
 : one
+
+
+<a id="natures-of-things-and-their-questions"></a>
+### natures-of-things-and-their-questions
+
+Date
+: 2026-12-02
+
+Brief
+: A machine holds seven natures of thing; each must answer the same eleven questions; the answers are other things. Linux today: 16 of 77 answers can be asked; origin, purpose and reach nobody holds
+
+Question
+: Beyond the natures of our hurdles: what are the basic natures of the things a system holds - information, processes, inputs - what does every one of them need, and how do they come together?
+
+Found
+: The author's notion (turn 2026-12-02-the-natures-of-things-and-what-all-need): every thing needs to say where it is, to have a source of truth, a transparent way to ask it and an intelligible answer; a process its id, its executable, what it touches, who brought it up and why; a file what produced it, why and how; an input where to get it and what it means. Worked through against everything read in this research, that notion is two lists and one rule.
+
+Seven natures of thing (notions of kind nature). A thing at rest (a file, a package, an image, a setting's value). A thing that runs (a process, a service, a job, a build). A thing that arrives (a key press, a packet, a sensor reading, a message - and what leaves the same way). Someone who acts (a person, an account, a service's identity, an agent). A place (a device, a disk, a folder, an address). A wish written down (a configuration, a declaration, a rule, a decision). Something observed (a test result, a measurement, a log entry). The first, second and fourth are exactly the three kinds of the W3C provenance model - entity, activity, agent; the last is what telemetry standards describe; place, arrival and intent are what operating systems add. Nothing we met in 47 pains or 106 systems fell outside the seven.
+
+Eleven questions every one of them must be able to answer (notions of kind question). Which one are you (identity). What are you (kind, shape, units). Where are you (place). Who answers for you (the source of truth). How do I ask you (a plain way to ask, an answer that can be understood). Where did you come from (what produced it, from what, who started that). Why are you here (the wish it serves). What do you touch and what touches you (reach). Are you still true and who ends you (state and lifetime). Who may use or change you (authority). How do we know (evidence, or that nobody has looked). The author's four - where, source of truth, way to ask, intelligible answer - are the third, fourth and fifth; his examples supplied the sixth, seventh and eighth. Zachman's old grid asks six of them (what, how, where, who, when, why); provenance standards answer the sixth; the DMTF's Common Information Model tried the eighth for every managed element.
+
+The rule that joins them: the answer to a question is another thing. Asked where it came from, a file names a thing that ran; asked why, a running service names a wish written down; asked who answers for it, anything names an actor; asked how we know, it names something observed; asked where, a place. So the seven natures are the kinds of node and the eleven questions the kinds of link, and "the machine as one typed system of related data" is nothing more exotic than this: every thing can be asked the same questions, and its answers lead to other things that can be asked in turn. A program is a walk along those links.
+
+How Linux answers today (table answers: 7 natures by 11 questions, 77 cells, each with who answers and in what form; the cells marked run were tried on the lab machine on 2026-12-02, the rest are the tools' documented use). 16 can be asked for and come back typed; 9 exist only as text laid out for people; 35 are scattered - in pieces, each asked a different way; 17 are held by nobody. What is well answered is place (disks, mounts, addresses, devices: lsblk, findmnt, ip, udev all speak JSON) and who wrote a log entry (the journal's trusted fields). What nobody holds is origin, purpose and reach: nothing records which program wrote a file, why a setting is set, which program reads which file, or what version a test result was observed on. A file made at run time - /etc/hostname - answered with an owner, a time and a size, and no more.
+
+This re-reads the retrospective. Each of the seven roots of our pains is one question left unanswered (notions.lacks): copies - who answers for you; a model that cannot be asked - how do I ask you; a place assumed - where are you; state as text - are you still true; written once per variant - where did you come from (the two files had no common origin); limits nobody owns - who ends you; the nearer instruction wins - why are you here (the rule was not carried with the thing). The two roots first set aside as a second nature that types do not cure are questions of this same list - lifetime and purpose. They are not cured by typing alone, but they belong to the one picture: a thing with no answer to "who ends you" is a leak waiting, and one with no answer to "why" will be copied without understanding. That corrects the earlier finding's "second nature" from outside the picture to inside it.
+
+Limits of this finding. The seven and the eleven are a reading, checked against what we collected, not a proof that no eighth nature exists; time and change are treated as part of origin and lifetime rather than as a nature of their own, which may prove wrong. The grid describes one ordinary systemd-based Linux (the lab machine, CachyOS, systemd 262); an OpenRC or Android system answers fewer cells. Cells marked standard were not run.
+
+Sources
+: w3c-prov-dm, w3c-prov-overview, wikipedia-zachman, wikipedia-dmtf-cim, opentelemetry-resources
+
+About
+: one

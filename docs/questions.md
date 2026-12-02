@@ -128,3 +128,19 @@ About
 
 Asked
 : 2026-12-02
+
+
+<a id="an-eighth-nature-or-a-twelfth-question"></a>
+### an-eighth-nature-or-a-twelfth-question
+
+Question
+: Is the list complete? Time and change are folded into origin and lifetime, and money, energy and attention into places and limits. Does any system or pain show a thing that is none of the seven natures, or a need that is none of the eleven questions?
+
+Status
+: open
+
+About
+: one
+
+Asked
+: 2026-12-02

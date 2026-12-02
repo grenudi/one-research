@@ -92,3 +92,22 @@ About
 
 After
 : 2026-12-02-the-overview-in-plain-words-world-first
+
+
+<a id="2026-12-02-the-natures-of-things-and-what-all-need"></a>
+### 2026-12-02-the-natures-of-things-and-what-all-need
+
+At
+: 2026-12-02T20:16:01+01:00
+
+By
+: author
+
+Text
+: to this research directly, after reading the overview: "good research. now that you have all that vast notion. you have summorised natures of hurdles. but what about information and processes is their natures have summaries ? i mean looking at all those system, and flows, and setups, programms, views, working with files, daemons and so on and so on, all that, what are the basic natures, i mean what all of them need, i have a small notion like all of them need where a thing is, and a source of truth to get it and a transparent way to ask the source of truth and intelligable answer from it, for processes in one system it is its id, executable location, what the process touches, who bringed that up, why and so on, for a file, what produced it, why and how, for some inputs like key presses, incoming internet connection, a sensor or whatever where to get them, what they are producing in intelligable information and so on. these are just my small notions to show you the gest, do you see it ? and can you enchance the research further where you see the full picture, all natures of it all , not just these small notions of mine, and how they come together ?"
+
+About
+: 2026-12-02-every-thing-answers-the-same-questions
+
+After
+: 2026-12-02-small-examples-with-snippets-folded

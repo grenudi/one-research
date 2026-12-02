@@ -42,6 +42,9 @@ Outside
 World sources
 : hyrums-law, wikipedia-unix-philosophy, wiktionary-stringly-typed, libxo-intro, bootc-status-gov
 
+Lacks
+: q-ask
+
 
 <a id="fact-kept-as-copies"></a>
 ### One fact kept as several copies
@@ -69,6 +72,9 @@ Outside
 
 World sources
 : wikipedia-dry, wikipedia-single-source-of-truth
+
+Lacks
+: q-whose
 
 
 <a id="place-assumed"></a>
@@ -98,6 +104,9 @@ Outside
 World sources
 : wikipedia-hard-coding
 
+Lacks
+: q-where
+
 
 <a id="state-as-text"></a>
 ### State kept as free text, where it could be a record or read off
@@ -125,6 +134,9 @@ Outside
 
 World sources
 : fowler-snowflake-server
+
+Lacks
+: q-until
 
 
 <a id="once-per-variant"></a>
@@ -154,6 +166,9 @@ Outside
 World sources
 : langserver-org, pmaports-systemd-services, debian-policy-9-3
 
+Lacks
+: q-whence
+
 
 <a id="limits-nobody-owns"></a>
 ### Limits and lifetimes nobody owns
@@ -171,7 +186,7 @@ Explained
 : Finished build jobs left their output behind until the machine's in-memory disk was completely full and new work failed. Ninety-one gigabytes of old build output sit in a folder nothing ever empties. Our work lanes stood idle about a third of the time, waiting for a timer that fires once an hour. A typed, connected system would show each of these as a thing with an owner and an age; it would not, by itself, clean any of them up.
 
 World
-: Something limited - memory, disk space, a lock, people's attention - is taken and never given back, because nothing is responsible for ending what was started. Each case is small; together they fill the disk or stall the work. It keeps happening because starting a thing is somebody's job and cleaning up after it is nobody's. This one is not about how knowledge is kept; it is a second kind of trouble.
+: Something limited - memory, disk space, a lock, people's attention - is taken and never given back, because nothing is responsible for ending what was started. Each case is small; together they fill the disk or stall the work. It keeps happening because starting a thing is somebody's job and cleaning up after it is nobody's. At first sight this is not about how knowledge is kept - yet it, too, is a question the thing could not answer: who ends you?
 
 Also called
 : resource leaks; orphaned processes and files; things with no owner and no end
@@ -181,6 +196,9 @@ Outside
 
 World sources
 : wikipedia-resource-leak
+
+Lacks
+: q-until
 
 
 <a id="nearest-instruction-wins"></a>
@@ -199,7 +217,7 @@ Explained
 : We have a rule that logic belongs in real programs, not in shell scripts. One repository still holds some two hundred shell scripts, so every new piece of work copied their style, rule or no rule. A note mentioned an old way of starting jobs; for fifteen hours sessions kept following it after it had stopped working. This is why the cure above cannot only be correct - asking the tool has to be easier than copying the script next door.
 
 World
-: People, and now AI agents, do what the nearest example does, not what the rule says. If a code base is full of the old way, the old way gets copied, however clearly the new way is written down somewhere else. It keeps happening because imitating is cheap and looking up the rule is not. This too is a second kind of trouble - and it explains why a well-designed answer is not enough unless it is also the easiest thing to reach.
+: People, and now AI agents, do what the nearest example does, not what the rule says. If a code base is full of the old way, the old way gets copied, however clearly the new way is written down somewhere else. It keeps happening because imitating is cheap and looking up the rule is not. At first sight a different kind of trouble - yet it is the question why are you here, left unanswered. And it explains why a well-designed answer is not enough unless it is also the easiest thing to reach.
 
 Also called
 : cargo cult programming; copy-and-paste programming; conventions that live only in examples
@@ -209,6 +227,9 @@ Outside
 
 World sources
 : wikipedia-cargo-cult-programming
+
+Lacks
+: q-why
 
 
 <a id="one-owner-per-fact"></a>
@@ -526,3 +547,405 @@ Kind
 
 Noted
 : 2026-12-02
+
+
+<a id="thing-at-rest"></a>
+### A thing at rest
+
+What
+: Something that is kept: a file, a package, a system image, a setting's value, a row, a device description.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: Something that sits somewhere and stays as it is until something changes it: a document, a photo, an installed program, a saved setting.
+
+Also called
+: an entity (provenance); an artifact; a resource
+
+World sources
+: w3c-prov-dm
+
+
+<a id="thing-that-runs"></a>
+### A thing that runs
+
+What
+: Something that happens over time and does work: a process, a service, a job, a build, a test run, a session.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: Something that is going on: a program that is running, a download in progress, a backup job, a login session. It starts, does things to other things, and ends.
+
+Also called
+: an activity (provenance); a process; a job
+
+World sources
+: w3c-prov-dm
+
+
+<a id="thing-that-arrives"></a>
+### A thing that arrives
+
+What
+: Something that crosses the machine's edge at a moment: a key press, a network packet, a sensor reading, a message, a log line - and what the machine sends out the same way.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: Something that comes in from outside, or goes out, at one moment: a key you press, a message that arrives, the temperature a sensor just read, a tap on a screen.
+
+Also called
+: an event; a signal; input and output
+
+
+<a id="actor"></a>
+### Someone who acts
+
+What
+: Whoever or whatever is responsible for doing something: a person, an account, a service's identity, an AI agent, a vendor.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: A person, or something acting on a person's behalf: you, the administrator, the company that shipped the program, an automated assistant.
+
+Also called
+: an agent (provenance); a principal; a user
+
+World sources
+: w3c-prov-dm
+
+
+<a id="place"></a>
+### A place
+
+What
+: Where things are and what contains what: a device, a disk, a folder, a namespace, a network address, a port, a repository.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: Somewhere a thing can be: this phone, that disk, a folder, an address on the network.
+
+Also called
+: a location; a container; a namespace; an address
+
+
+<a id="intent"></a>
+### A wish written down
+
+What
+: What should be so, as distinct from what is: a configuration, a declaration, a recipe, a rule, a schedule, a decision.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: A statement of how things ought to be: 'start this at boot', 'keep thirty days of backups', 'this folder is private'. It may or may not be what is actually the case.
+
+Also called
+: configuration; a declaration; desired state; policy
+
+
+<a id="evidence"></a>
+### Something observed
+
+What
+: A record that something was seen to be so, with when and under what conditions: a test result, a measurement, a log entry, a health report, a signature.
+
+Kind
+: nature
+
+Noted
+: 2026-12-02
+
+World
+: A note that something was checked and found to be so: a receipt, a test that passed, a meter reading with its date.
+
+Also called
+: an observation; a measurement; telemetry; a log; an attestation
+
+World sources
+: opentelemetry-resources
+
+
+<a id="q-which"></a>
+### Which one are you?
+
+What
+: Identity: a way to tell this thing from every other, that stays the same when it moves or is renamed.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Being able to say 'this one, not that one' - and still mean the same one tomorrow.
+
+Also called
+: identity; an id; a key
+
+
+<a id="q-what"></a>
+### What are you?
+
+What
+: Kind and shape: what sort of thing it is, and what its answers mean - their form and their units.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Knowing what sort of thing you are looking at, and how to read what it tells you: is that number seconds or bytes?
+
+Also called
+: type; schema; format; unit
+
+World sources
+: wikipedia-zachman
+
+
+<a id="q-where"></a>
+### Where are you?
+
+What
+: Place: where it is and how to reach it.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Where to find it.
+
+Also called
+: location; address; path
+
+World sources
+: wikipedia-zachman
+
+Answer is
+: place
+
+
+<a id="q-whose"></a>
+### Who answers for you?
+
+What
+: The source of truth: the one place or party that holds this thing's facts and is responsible for them.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Whom to ask, and whose word counts when two accounts differ.
+
+Also called
+: owner; source of truth; authority; maintainer
+
+World sources
+: wikipedia-single-source-of-truth
+
+Answer is
+: actor
+
+
+<a id="q-ask"></a>
+### How do I ask you?
+
+What
+: A plain way to put the questions and an answer that can be understood without guessing.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: A way to ask that anyone can find, and an answer in a form a person and a program can both read.
+
+Also called
+: interface; API; query; introspection
+
+World sources
+: hyrums-law
+
+
+<a id="q-whence"></a>
+### Where did you come from?
+
+What
+: Origin: what produced it, from what, who started that, and when.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: What made it, out of what, and who set that going.
+
+Also called
+: provenance; lineage; origin; history
+
+World sources
+: w3c-prov-dm, w3c-prov-overview
+
+Answer is
+: thing-that-runs
+
+
+<a id="q-why"></a>
+### Why are you here?
+
+What
+: Purpose: which wish, decision or need it serves.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: What it is for - who wanted it, and what would be missing without it.
+
+Also called
+: purpose; rationale; intent; requirement
+
+World sources
+: wikipedia-zachman
+
+Answer is
+: intent
+
+
+<a id="q-touch"></a>
+### What do you touch, and what touches you?
+
+What
+: Relations: what it uses, reads, changes and depends on, and what depends on it.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: What it needs, what it changes, and what would break if it went away.
+
+Also called
+: dependencies; relationships; reach; blast radius
+
+World sources
+: wikipedia-dmtf-cim
+
+Answer is
+: thing-at-rest
+
+
+<a id="q-until"></a>
+### Are you still true, and who ends you?
+
+What
+: State and lifetime: whether it is current, alive or stale, when it began, when it should end, and who ends it.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Is it still going, still valid, still needed - and whose job is it to clear it away?
+
+Also called
+: state; lifetime; freshness; garbage collection
+
+World sources
+: wikipedia-resource-leak
+
+
+<a id="q-may"></a>
+### Who may use or change you?
+
+What
+: Authority: who is allowed to see it, use it and change it.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Who is allowed.
+
+Also called
+: permissions; access control; capabilities
+
+Answer is
+: actor
+
+
+<a id="q-proof"></a>
+### How do we know?
+
+What
+: Evidence: what was observed that makes its claims believable, when, and under which conditions - or that nobody has looked yet.
+
+Kind
+: question
+
+Noted
+: 2026-12-02
+
+World
+: Has anyone checked - when, how, and on what?
+
+Also called
+: evidence; verification; attestation; test result
+
+World sources
+: w3c-prov-overview, opentelemetry-resources
+
+Answer is
+: evidence

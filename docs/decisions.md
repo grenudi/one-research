@@ -155,3 +155,37 @@ Amends
 
 Scope
 : one-research; whoever renews OVERVIEW.md
+
+
+<a id="2026-12-02-every-thing-answers-the-same-questions"></a>
+### 2026-12-02-every-thing-answers-the-same-questions
+
+Date
+: 2026-12-02
+
+Brief
+: One, stated from the things themselves: seven natures of thing, each able to answer the same eleven questions through its owner, each answer a reference to another thing
+
+Decision
+: The direction stands; this says what the join carries. A machine holds seven natures of thing - at rest, running, arriving, an actor, a place, a wish written down, something observed - and one is the system in which every such thing can answer the same eleven questions through its owner: which one, what, where, who answers for you, how do I ask, where from, why, what do you touch, are you still true and who ends you, who may change you, how do we know. The answer to a question is a reference to another thing, never a string to be parsed; that is what 'typed data with real relations' means here. An owner's declared answer therefore has a known set of fields - the eleven, wherever they apply - and a cell nobody can answer is shown as not known yet. The two roots of our pains first called a second nature (limits and lifetimes nobody owns; the nearer instruction wins) are inside this picture: they are the questions 'who ends you' and 'why are you here' left unanswered. The steps keep their order; the first three now have a measure of completeness beyond counting shell: how many cells of our own grid can be asked.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-the-natures-of-things-and-what-all-need): what are the basic natures, what do all of them need, and how do they come together - with his own notion of where a thing is, a source of truth, a transparent way to ask and an intelligible answer. The research: the seven natures cover every pain and every system collected; three of them are the W3C provenance model's own; on a plain Linux machine 16 of 77 answers can be asked and origin, purpose and reach are held by nobody; each root of our pains is one question unanswered.
+
+Rejected
+: Treating lifetimes and imitation as outside the direction, as the first finding did: they are two of the eleven questions. A fixed universal schema every tool must fill in at once: that is the general substrate first; the eleven are a checklist for each owner's answer as it becomes askable, a cell at a time. Adopting an existing model whole (W3C PROV, the DMTF's CIM): PROV covers three natures and one question well and is a vocabulary to borrow; CIM modelled every managed element in one schema and is the kind of whole we decided not to start from. Time as an eighth nature: held open as a question.
+
+About
+: one
+
+Research
+: natures-of-things-and-their-questions
+
+Amends
+: 2026-12-02-one-is-the-join-among-owners
+
+Scope
+: one-research; the lanes that take steps 1 to 3 (lab-tools, tad-engine, docs)
+
+Tracked by
+: owners-say-which-questions-they-answer

@@ -8,13 +8,14 @@ they emerge, the systems of the world that hold a piece, the open questions, the
 |---|---|
 | where the probing stands | `tad q about --subject one` |
 | our pains, by root cause | `tad q pains` (`--root R`) |
-| the notions so far | `tad q notions` (`--kind root\|property\|mechanism\|risk`) |
+| the notions so far | `tad q notions` (`--kind root\|property\|mechanism\|risk\|nature\|question`) |
+| how each question is answered on Linux today, per nature of thing | `tad q answers` (`--nature N`, `--form asked\|text\|scattered\|nobody`) |
 | the systems looked at, and our stance on each | `tad q candidates` (`--family F`, `--stance S`) |
 | what is still open | `tad q questions` |
 | whether string joins and copies shrink, place by place | `tad q shrinking` |
 | the whole as one document for people | [OVERVIEW.md](OVERVIEW.md), the answer of `tad q overview` written down (decision `2026-12-02-the-overview-is-a-query`) |
 
-Record a notion, pain, candidate or question with `ikb notion|notion-explained|notion-in-the-world|example|pain|candidate|question|measure|ours|plain`; a finding is `ikb research`,
+Record a notion, pain, candidate or question with `ikb notion|notion-explained|notion-in-the-world|notion-links|answer|example|pain|candidate|question|measure|ours|plain`; a finding is `ikb research`,
 a page read is `ikb source` (its `--takes` says what it said and the day it was read). Nothing here is built
 yet: no code, only what was found and decided.
 

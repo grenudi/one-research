@@ -224,3 +224,34 @@ Proof
 
 Rank
 : 8
+
+
+<a id="owners-say-which-questions-they-answer"></a>
+### The catalogue of owners says, for each of our tools, which natures of thing it holds and which of the eleven questions it answers - our own grid
+
+Status
+: open
+
+Note
+: From research natures-of-things-and-their-questions. The grid in answers describes a plain Linux machine. The same grid for our own tools would say what the direction is building toward in countable terms: osfact holds things at rest and wishes written down and answers what, where and (since 0.31.0) how do we know; tad and ikb hold observations and wishes and answer whose and why; git-rhizoid holds where things came from between repositories; nothing of ours answers who ends you. It also gives the declared shape of an owner's answer (step osfact-answers-in-a-declared-shape) its fields: wherever one of the eleven applies, the answer carries it, as a reference to the thing that is the answer.
+
+Waits
+: the Top Coordinator passes it to orchestration (docs base), with step tools-table-is-the-catalogue-of-owners
+
+Blocked by
+: tools-table-is-the-catalogue-of-owners
+
+About
+: q-ask
+
+Opened
+: 2026-12-02
+
+Needs
+: research
+
+Proof
+: a query over the tools table prints our grid - nature by question, which tool answers, in what form - and every empty cell is a named gap, not a surprise
+
+Rank
+: 9

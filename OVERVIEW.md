@@ -8,13 +8,13 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 213 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-02).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 218 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-02).*
 
-[1 The problems](#1-the-problems) - [2 The ideal](#2-the-ideal-one) - [3 What the world already has](#3-what-the-world-already-has) - [4 What we already have](#4-what-we-already-have) - [5 The direction](#5-the-direction-and-the-next-steps) - [6 Not now](#6-what-we-will-not-do-now) - [7 Still open](#7-what-is-still-open)
+[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 What the world already has](#4-what-the-world-already-has) - [5 What we already have](#5-what-we-already-have) - [6 The direction](#6-the-direction-and-the-next-steps) - [7 Not now](#7-what-we-will-not-do-now) - [8 Still open](#8-what-is-still-open)
 
 ## 1. The problems
 
-We read back three weeks of our own records and collected every place where work stalled, went wrong or needed a workaround. They are not that many different problems. Sorted by cause they fall into seven kinds, and every one of the seven is known across the software world under a name of its own - none is peculiar to us, though a few single cases are local in their details. Five of the seven are one thing seen from different sides: knowledge that existed but could not be asked for, so somebody copied it or guessed it from text. The other two are of a different kind - resources nobody is responsible for, and people or agents imitating whatever is nearest. Each kind is described below first as the world knows it, then as it hit us.
+We read back three weeks of our own records and collected every place where work stalled, went wrong or needed a workaround. They are not that many different problems. Sorted by cause they fall into seven kinds, and every one of the seven is known across the software world under a name of its own - none is peculiar to us, though a few single cases are local in their details. Five of the seven are one thing seen from different sides: knowledge that existed but could not be asked for, so somebody copied it or guessed it from text. The other two looked at first like a different kind of trouble - resources nobody is responsible for, and people or agents imitating whatever is nearest; the next part shows where they belong. Each kind is described below first as the world knows it, then as it hit us.
 
 ```mermaid
 pie showData title Our 47 troubles, by kind
@@ -199,7 +199,7 @@ Ask: `tad q pains --root state-as-text`
 
 ### Limits and lifetimes nobody owns
 
-**In the world.** Something limited - memory, disk space, a lock, people's attention - is taken and never given back, because nothing is responsible for ending what was started. Each case is small; together they fill the disk or stall the work. It keeps happening because starting a thing is somebody's job and cleaning up after it is nobody's. This one is not about how knowledge is kept; it is a second kind of trouble.
+**In the world.** Something limited - memory, disk space, a lock, people's attention - is taken and never given back, because nothing is responsible for ending what was started. Each case is small; together they fill the disk or stall the work. It keeps happening because starting a thing is somebody's job and cleaning up after it is nobody's. At first sight this is not about how knowledge is kept - yet it, too, is a question the thing could not answer: who ends you?
 
 *For example.* A script makes itself a scratch folder, does its work and ends. The folder stays. Run it every hour for a year and the disk is full of nine thousand scratch folders nobody remembers creating - each one harmless, none of them anybody\'s.
 
@@ -297,7 +297,7 @@ Ask: `tad q pains --root place-assumed`
 
 ### The nearer instruction wins
 
-**In the world.** People, and now AI agents, do what the nearest example does, not what the rule says. If a code base is full of the old way, the old way gets copied, however clearly the new way is written down somewhere else. It keeps happening because imitating is cheap and looking up the rule is not. This too is a second kind of trouble - and it explains why a well-designed answer is not enough unless it is also the easiest thing to reach.
+**In the world.** People, and now AI agents, do what the nearest example does, not what the rule says. If a code base is full of the old way, the old way gets copied, however clearly the new way is written down somewhere else. It keeps happening because imitating is cheap and looking up the rule is not. At first sight a different kind of trouble - yet it is the question why are you here, left unanswered. And it explains why a well-designed answer is not enough unless it is also the easiest thing to reach.
 
 *For example.* A team decides that scripts must stop on the first error, and writes it in the guidelines. The repository holds two hundred older scripts that do not. A newcomer writing script two hundred and one opens the nearest one as a template - and copies its habits, not the guideline nobody has open.
 
@@ -415,7 +415,339 @@ The measure we have: ideal-agent shell-logic counts .sh files whose commands ope
 
 </details>
 
-## 2. The ideal: one
+## 2. What every thing needs
+
+The troubles above all come from things that could not answer a simple question about themselves. So what should any thing in a computer be able to tell you? Looked at closely, a machine holds only a few basic kinds of thing - seven, by our count - and every one of them, whatever its kind, needs to be able to answer the same short list of questions: which one are you, what are you, where are you, who answers for you, how do I ask, where did you come from, why are you here, what do you touch, are you still true, who may change you, and how do we know. A running program, a file on disk and a key press are very different things. They owe the same answers.
+
+### The kinds of thing
+
+Seven kinds of thing. Everything we met - in our own troubles and in a hundred other systems - is one of these.
+
+**A thing at rest.** Something that sits somewhere and stays as it is until something changes it: a document, a photo, an installed program, a saved setting. *In a machine: something that is kept: a file, a package, a system image, a setting's value, a row, a device description.*
+
+*For example.* You find a file in a system folder and wonder what put it there and whether you may delete it. The machine can tell you who owns it and when it last changed. It cannot tell you what program wrote it, or why - unless the file came out of a package, in which case one tool does know.
+
+<details><summary>example</summary>
+
+*A file made while the system ran: three facts, no origin:*
+
+```sh
+stat -c '%U %y %s' /etc/hostname
+# root 2026-10-04 00:31:19 +0200 5
+# ...owner, time, size. What wrote it? For what? Nothing says.
+```
+
+*A file a package shipped: its owner can be asked:*
+
+```sh
+pacman -Qo /usr/bin/git      # /usr/bin/git is owned by git 2.56.1-1.1
+pacman -Qkk git              # git: 757 total files, 0 altered files
+# (Debian: dpkg -S and dpkg -V; Alpine: apk info --who-owns)
+```
+
+</details>
+
+**A thing that runs.** Something that is going on: a program that is running, a download in progress, a backup job, a login session. It starts, does things to other things, and ends. *In a machine: something that happens over time and does work: a process, a service, a job, a build, a test run, a session.*
+
+*For example.* Something on your computer is running and you want to know what it is, who started it, and why. You can find out - by collecting the answers one at a time, from different corners of the system. And the last one, why, usually is not there at all.
+
+<details><summary>example</summary>
+
+*Five answers, from five places, in five forms:*
+
+```sh
+ps -o pid,ppid,lstart,user -p 857     # which, when, as whom
+readlink /proc/857/exe                 # what program
+cat /proc/857/cgroup                   # whose: a path that hints at a service
+ss -tnp | grep pid=857                 # what it touches on the network
+# why it runs: no command
+```
+
+*One owner answers in one go - but only for what the service manager itself started:*
+
+```sh
+systemctl show dbus-broker.service \
+  -p Id,Description,FragmentPath,TriggeredBy,ExecMainStartTimestamp,InvocationID
+# Id=dbus-broker.service
+# TriggeredBy=dbus.socket
+# Description=D-Bus System Message Bus
+# FragmentPath=/usr/lib/systemd/system/dbus-broker.service
+```
+
+</details>
+
+**A thing that arrives.** Something that comes in from outside, or goes out, at one moment: a key you press, a message that arrives, the temperature a sensor just read, a tap on a screen. *In a machine: something that crosses the machine's edge at a moment: a key press, a network packet, a sensor reading, a message, a log line - and what the machine sends out the same way.*
+
+*For example.* A program wants key presses. A machine has a dozen input devices - a power button, a lid switch, a mouse, a keyboard. Which one is the keyboard, and where does one listen for it? The system knows; it can say so in a page of text, or as data.
+
+<details><summary>example</summary>
+
+*A page of text to read through:*
+
+```sh
+cat /proc/bus/input/devices
+# I: Bus=0019 Vendor=0000 Product=0001 Version=0000
+# N: Name="Power Button"
+# H: Handlers=kbd event0
+# ...a dozen such blocks; pick the right one by eye
+```
+
+*The device describes itself:*
+
+```sh
+udevadm info --json=short /dev/input/event0 | jq '{DEVNAME, ID_INPUT_KEY, DEVPATH}'
+# {"DEVNAME":"/dev/input/event0","ID_INPUT_KEY":"1",
+#  "DEVPATH":"/devices/platform/PNP0C0C:00/input/input0/event0"}
+```
+
+</details>
+
+**Someone who acts.** A person, or something acting on a person's behalf: you, the administrator, the company that shipped the program, an automated assistant. *In a machine: whoever or whatever is responsible for doing something: a person, an account, a service's identity, an AI agent, a vendor.*
+
+**A place.** Somewhere a thing can be: this phone, that disk, a folder, an address on the network. *In a machine: where things are and what contains what: a device, a disk, a folder, a namespace, a network address, a port, a repository.*
+
+**A wish written down.** A statement of how things ought to be: 'start this at boot', 'keep thirty days of backups', 'this folder is private'. It may or may not be what is actually the case. *In a machine: what should be so, as distinct from what is: a configuration, a declaration, a recipe, a rule, a schedule, a decision.*
+
+**Something observed.** A note that something was checked and found to be so: a receipt, a test that passed, a meter reading with its date. *In a machine: a record that something was seen to be so, with when and under what conditions: a test result, a measurement, a log entry, a health report, a signature.*
+
+
+### The questions
+
+Eleven questions. None is technical; you would ask the same of a parcel left at your door.
+
+1. **Which one are you?** Being able to say 'this one, not that one' - and still mean the same one tomorrow. *(identity; an id; a key)*
+2. **What are you?** Knowing what sort of thing you are looking at, and how to read what it tells you: is that number seconds or bytes? *(type; schema; format; unit)*
+3. **Where are you?** Where to find it. *(location; address; path)*
+4. **Who answers for you?** Whom to ask, and whose word counts when two accounts differ. *(owner; source of truth; authority; maintainer)*
+5. **How do I ask you?** A way to ask that anyone can find, and an answer in a form a person and a program can both read. *(interface; API; query; introspection)*
+6. **Where did you come from?** What made it, out of what, and who set that going. *(provenance; lineage; origin; history)*
+7. **Why are you here?** What it is for - who wanted it, and what would be missing without it. *(purpose; rationale; intent; requirement)*
+8. **What do you touch, and what touches you?** What it needs, what it changes, and what would break if it went away. *(dependencies; relationships; reach; blast radius)*
+9. **Are you still true, and who ends you?** Is it still going, still valid, still needed - and whose job is it to clear it away? *(state; lifetime; freshness; garbage collection)*
+10. **Who may use or change you?** Who is allowed. *(permissions; access control; capabilities)*
+11. **How do we know?** Has anyone checked - when, how, and on what? *(evidence; verification; attestation; test result)*
+
+### How they come together
+
+And this is how they come together: the answer to a question is another thing. Ask a file where it came from, and the answer is a program that ran. Ask that program why it ran, and the answer is a wish somebody wrote down. Ask who answers for the wish, and the answer is a person. Each answer can be asked the same questions in turn. A machine understood this way is one connected body of knowledge, and a program is simply a walk through it.
+
+```mermaid
+flowchart LR
+    t(["any thing"])
+    t -->|"Where are you?"| n_place["A place"]
+    t -->|"Who answers for you?"| n_actor["Someone who acts"]
+    t -->|"Where did you come from?"| n_thing_that_runs["A thing that runs"]
+    t -->|"Why are you here?"| n_intent["A wish written down"]
+    t -->|"What do you touch and what touches you?"| n_thing_at_rest["A thing at rest"]
+    t -->|"Who may use or change you?"| n_actor["Someone who acts"]
+    t -->|"How do we know?"| n_evidence["Something observed"]
+```
+
+*What to see: seven of the eleven questions are answered by pointing at another thing, which can be asked in turn. The other four - which one, what, how to ask, still true - the thing answers about itself.*
+
+### How Linux answers today
+
+How well does an ordinary Linux machine answer today? We asked it - seven kinds of thing, eleven questions each. Where things are, it answers well. Where a thing came from, what it is for and what depends on it, almost nobody knows: nothing on the machine records which program wrote a file, why a setting has its value, or which program reads which file. Most of the rest is known in pieces, each piece asked for in a different way.
+
+| | 1 which one | 2 what | 3 where | 4 who answers | 5 how to ask | 6 where from | 7 why | 8 touches | 9 still true | 10 who may | 11 how known |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **A thing at rest** | ◔ | ○ | ● | ◔ | ◔ | ○ | ○ | ○ | ◔ | ● | ◔ |
+| **A thing that runs** | ◔ | ● | ◔ | ◔ | ◔ | ◔ | ◐ | ◐ | ◔ | ◐ | ◐ |
+| **A thing that arrives** | ◔ | ◔ | ● | ◔ | ◔ | ● | ○ | ◔ | ◔ | ◔ | ○ |
+| **Someone who acts** | ◔ | ◔ | ● | ○ | ◔ | ○ | ○ | ◐ | ◔ | ◐ | ◐ |
+| **A place** | ● | ● | ● | ◔ | ● | ○ | ○ | ◐ | ◔ | ● | ◔ |
+| **A wish written down** | ◐ | ◔ | ◔ | ◔ | ◔ | ○ | ○ | ○ | ◔ | ● | ◔ |
+| **Something observed** | ◔ | ◔ | ◔ | ● | ● | ● | ○ | ○ | ○ | ● | ◔ |
+
+● can be asked, and answers as data (16) - ◐ only as text for people (9) - ◔ in pieces, each asked differently (35) - ○ nobody holds it (17)
+
+*What to see: read down the columns, not along the rows. A full dot is rare, and some questions have none under them, whatever the kind of thing.*
+
+```mermaid
+xychart-beta horizontal
+    title "Of seven kinds of thing, how many can answer each question as data"
+    x-axis ["1 which one", "2 what", "3 where", "4 who answers", "5 how to ask", "6 where from", "7 why", "8 touches", "9 still true", "10 who may", "11 how known"]
+    y-axis "kinds of thing" 0 --> 7
+    bar [1, 2, 4, 1, 2, 2, 0, 0, 0, 4, 0]
+```
+
+*What to see: no question is answered as data for every kind of thing, and several are answered for none.*
+
+<details><summary>A thing at rest: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which file or package this is, even after it moves | A path - a name that changes when it moves; a fingerprint of its contents only inside stores built for that (git, Nix, ostree) | scattered | standard |
+| What are you? | What kind of content it holds, in what format | Guessed from the name's ending or the first bytes (the file command); nothing declares it | nobody | standard |
+| Where are you? | Which folder, which filesystem, which disk | Its path, and findmnt for the filesystem under it, as numbers and JSON | asked | run |
+| Who answers for you? | Which package or program is responsible for it | The package database for files a package shipped (pacman -Qo, dpkg -S, apk info --who-owns); for files made while running - /etc/hostname, caches, state - nobody | scattered | run |
+| How do I ask you? | One way to ask about it and to read it | stat for size, owner and times; its contents are bytes whose form each reader must already know | scattered | run |
+| Where did you come from? | What wrote it, from what, and when | Nothing records which program wrote a file: /etc/hostname gave an owner, a time and a size, no more | nobody | run |
+| Why are you here? | What it is there for | A comment inside it, if its author left one | nobody | standard |
+| What do you touch, and what touches you? | Which programs read it, and what would break without it | Nobody knows who reads a configuration file; who has it open this instant can be listed (lsof) | nobody | standard |
+| Are you still true, and who ends you? | Whether it is current or stale, and who deletes it | A modification time; lifetimes declared for some folders only (tmpfiles.d) | scattered | standard |
+| Who may use or change you? | Who may read or change it | Owner, group and mode bits from stat; access lists | asked | run |
+| How do we know? | Whether it is intact and is what was shipped | The package manager can compare shipped files with their checksums (pacman -Qkk said 757 files, 0 altered); everything else is unchecked | scattered | run |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature thing-at-rest`
+
+</details>
+
+<details><summary>A thing that runs: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which process or service this is, in a way that survives a restart | A process id, reused after the process ends; systemd adds a unit name and an invocation id (systemctl show -p InvocationID) - only for what it started | scattered | run |
+| What are you? | Which program it is and with which arguments | /proc/PID/exe names the program exactly; /proc/PID/cmdline holds the arguments | asked | run |
+| Where are you? | Which machine, container, control group and namespaces it runs in | /proc/PID/cgroup and the ns links, one text file per fact | scattered | run |
+| Who answers for you? | Which service manager or session is responsible for it | On systemd the control group names the unit (systemctl status PID); for anything started by a script, only the parent's process id | scattered | run |
+| How do I ask you? | One way to put all these questions | A folder of text files per process in /proc; typed answers over D-Bus and varlink for systemd's units only | scattered | run |
+| Where did you come from? | Who started it, from what description, on whose behalf | The parent's id; for a unit its file (FragmentPath) and what triggered it; the person behind it (loginuid) was unset on the service tried | scattered | run |
+| Why are you here? | What wanted it running | A unit's one-line Description and what wants it; for a process started by hand or by a script, nothing | text | run |
+| What do you touch, and what touches you? | Which files, sockets and devices it has open; what it started | /proc/PID/fd (needs privilege - an ordinary user saw none), ss -p for sockets, as text | text | run |
+| Are you still true, and who ends you? | Whether it is alive and healthy, and who stops it | ActiveState for units, typed; health only if the service reports it; a process left behind by an ended script has nobody to end it | scattered | run |
+| Who may use or change you? | What it is allowed to do | User id, capability bits as a hexadecimal number in /proc/PID/status, a unit's sandbox settings (systemd-analyze security) | text | standard |
+| How do we know? | Whether it did its job | An exit code and lines of log text | text | standard |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature thing-that-runs`
+
+</details>
+
+<details><summary>A thing that arrives: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which event this is, from which source | An input event carries its device, a time and a code; a network packet its addresses and ports; no common form | scattered | standard |
+| What are you? | What it means and in what unit | Input events have named codes and ranges; sensor channels carry a scale; netlink messages are described by YAML specs; much else is raw bytes | scattered | standard |
+| Where are you? | Where to receive it | A device node such as /dev/input/event0, with stable names by path; the udev database as JSON | asked | run |
+| Who answers for you? | Which driver or service is the source of truth for it | The driver is named in the udev database; which program interprets the events for everyone else is convention | scattered | run |
+| How do I ask you? | One way to subscribe and to read | A different one for each kind: device calls for input, text files for sensors, netlink for the network, sockets for connections | scattered | standard |
+| Where did you come from? | Which piece of hardware, through which driver | The device's path through the hardware tree, in the udev database | asked | run |
+| Why are you here? | Why anything is listening for it | Nothing records it | nobody | standard |
+| What do you touch, and what touches you? | Who receives it | For a connection, ss -p names the process as text; for a device, nobody records who holds it open | scattered | run |
+| Are you still true, and who ends you? | Whether the source is still there and the reading fresh | Add and remove events from udev; a time stamp on each event | scattered | standard |
+| Who may use or change you? | Who may listen or send | Permissions on the device node; seat rules for the person at the screen | scattered | standard |
+| How do we know? | Whether the reading is right | Calibration files for some devices; no record that a reading was checked | nobody | standard |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature thing-that-arrives`
+
+</details>
+
+<details><summary>Someone who acts: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which person or service this is | A user id and name on this machine; systemd's user database answers as JSON (userdbctl); the same person on another machine is another id | scattered | run |
+| What are you? | Whether it is a person, a service or an agent | Implied by the id's range and its shell; nothing says 'this is an AI agent' | scattered | run |
+| Where are you? | Where they are signed in | loginctl list-sessions, as JSON | asked | run |
+| Who answers for you? | Who vouches for them | Nothing on the machine records who created an account or on whose word | nobody | standard |
+| How do I ask you? | One way to ask about them | getent, userdbctl, loginctl - three tools, three forms | scattered | run |
+| Where did you come from? | Who created the account, and when | Not recorded | nobody | standard |
+| Why are you here? | What the account is for | A free-text name field, if filled in | nobody | standard |
+| What do you touch, and what touches you? | What they own and what they are running | Lists of processes and files by owner, as text | text | standard |
+| Are you still true, and who ends you? | Whether the account and the session are still valid | Session state from loginctl; account expiry in a separate database | scattered | standard |
+| Who may use or change you? | What they are allowed to do | Group lists, sudo rules and policy files, each in its own text form | text | standard |
+| How do we know? | How they proved who they are | Lines in the log | text | standard |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature actor`
+
+</details>
+
+<details><summary>A place: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which disk, partition, address or machine this is | Stable identifiers - UUIDs for filesystems, addresses for the network - from lsblk and ip as JSON | asked | run |
+| What are you? | What kind of place it is | Filesystem type and device kind from lsblk and findmnt | asked | run |
+| Where are you? | What contains it | The tree of disks and partitions from lsblk; the hardware path from udev | asked | run |
+| Who answers for you? | Who manages it | A line in fstab, a mount unit, or whatever script mounted it | scattered | standard |
+| How do I ask you? | One way to ask | lsblk, findmnt and ip all answer in JSON | asked | run |
+| Where did you come from? | Who created it and when | At most a creation time inside the filesystem | nobody | standard |
+| Why are you here? | What it is for | A comment in fstab, if any | nobody | standard |
+| What do you touch, and what touches you? | What lives there and who is using it | Listed as text (findmnt, fuser) | text | standard |
+| Are you still true, and who ends you? | How full and how healthy it is | Free space from the filesystem, health from the disk itself (SMART), each asked differently | scattered | standard |
+| Who may use or change you? | Who may enter and write | Mount options and permissions | asked | standard |
+| How do we know? | Whether it is sound | A filesystem check, the disk's self-test, verity hashes where set up | scattered | standard |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature place`
+
+</details>
+
+<details><summary>A wish written down: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which setting or declaration this is | A file path and a key inside it, in that program's own notation | text | standard |
+| What are you? | What values it accepts and what they mean | A manual page; a few programs can check their own configuration (nginx -t, systemd-analyze verify) | scattered | standard |
+| Where are you? | Where the value in force is written | Several folders searched in an order each program defines; systemd can print the merged result (systemd-analyze cat-config) | scattered | standard |
+| Who answers for you? | Who set it: the package, the administrator, a tool | Not recorded; guessed from which folder the file is in | scattered | standard |
+| How do I ask you? | One way to ask what is in force | systemctl show for units, typed; every other program its own way or none | scattered | run |
+| Where did you come from? | Who changed it, when, from what | Not recorded, unless the folder happens to be kept in git | nobody | standard |
+| Why are you here? | Why it is set so | A comment, if any | nobody | standard |
+| What do you touch, and what touches you? | Which program reads it | Nobody knows which program reads which setting | nobody | standard |
+| Are you still true, and who ends you? | Whether it is in force yet or waits for a restart | systemd says whether a reload is needed (NeedDaemonReload); elsewhere unknown | scattered | run |
+| Who may use or change you? | Who may change it | File permissions | asked | standard |
+| How do we know? | Whether it was applied and is valid | Each program's own check, where it has one | scattered | standard |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature intent`
+
+</details>
+
+<details><summary>Something observed: each question, what it comes to, and who answers today</summary>
+
+| Question | For this kind of thing it means | Who answers today, and how | Form | Checked |
+|---|---|---|---|---|
+| Which one are you? | Which observation this is | The journal gives every entry a cursor; test results get whatever name their script chose | scattered | run |
+| What are you? | What was observed, in what terms | The journal's fields are named and typed, but the message itself is a free sentence | scattered | run |
+| Where are you? | Where it is kept | The journal, files under /var/log, a build server - each its own | scattered | standard |
+| Who answers for you? | Which process and service reported it | The journal attaches trusted fields it fills in itself: process, unit, user, boot | asked | run |
+| How do I ask you? | One way to ask | journalctl -o json, for what went into the journal | asked | run |
+| Where did you come from? | What produced it, in which run of the machine | The same trusted fields, including the boot it happened in | asked | run |
+| Why are you here? | What question it was meant to settle | Not recorded | nobody | standard |
+| What do you touch, and what touches you? | What exactly it is evidence about - which version, which configuration | The boot is recorded; the version of the program and the settings in force are not | nobody | standard |
+| Are you still true, and who ends you? | Whether it still holds for what is installed now | Nothing ties a result to the version it was observed on | nobody | standard |
+| Who may use or change you? | Who may read it | Group membership for the journal | asked | standard |
+| How do we know? | Whether the record itself can be trusted | The journal can seal its entries; test results are plain files | scattered | standard |
+
+Checked: run = tried on our lab machine on 2026-12-02; standard = the tool's documented use, not run. Ask: `tad q answers --nature evidence`
+
+</details>
+
+### The troubles, read again
+
+Read back with this list in hand, each kind of trouble in part 1 is one of the questions left unanswered - including the two we had first set aside as a different kind of trouble. Things nobody cleans up are things that cannot say who ends them; rules that lose to the nearest example are things that do not carry their own reason.
+
+| The trouble | The question that went unanswered |
+|---|---|
+| Where a thing lives is assumed, not declared | **Where are you?** |
+| One fact kept as several copies | **Who answers for you?** |
+| A model exists but cannot be asked | **How do I ask you?** |
+| Written once per variant | **Where did you come from?** |
+| The nearer instruction wins | **Why are you here?** |
+| Limits and lifetimes nobody owns | **Are you still true, and who ends you?** |
+| State kept as free text, where it could be a record or read off | **Are you still true, and who ends you?** |
+
+<details><summary>The whole finding, with its sources and its limits</summary>
+
+The author's notion (turn 2026-12-02-the-natures-of-things-and-what-all-need): every thing needs to say where it is, to have a source of truth, a transparent way to ask it and an intelligible answer; a process its id, its executable, what it touches, who brought it up and why; a file what produced it, why and how; an input where to get it and what it means. Worked through against everything read in this research, that notion is two lists and one rule.
+
+Seven natures of thing (notions of kind nature). A thing at rest (a file, a package, an image, a setting's value). A thing that runs (a process, a service, a job, a build). A thing that arrives (a key press, a packet, a sensor reading, a message - and what leaves the same way). Someone who acts (a person, an account, a service's identity, an agent). A place (a device, a disk, a folder, an address). A wish written down (a configuration, a declaration, a rule, a decision). Something observed (a test result, a measurement, a log entry). The first, second and fourth are exactly the three kinds of the W3C provenance model - entity, activity, agent; the last is what telemetry standards describe; place, arrival and intent are what operating systems add. Nothing we met in 47 pains or 106 systems fell outside the seven.
+
+Eleven questions every one of them must be able to answer (notions of kind question). Which one are you (identity). What are you (kind, shape, units). Where are you (place). Who answers for you (the source of truth). How do I ask you (a plain way to ask, an answer that can be understood). Where did you come from (what produced it, from what, who started that). Why are you here (the wish it serves). What do you touch and what touches you (reach). Are you still true and who ends you (state and lifetime). Who may use or change you (authority). How do we know (evidence, or that nobody has looked). The author's four - where, source of truth, way to ask, intelligible answer - are the third, fourth and fifth; his examples supplied the sixth, seventh and eighth. Zachman's old grid asks six of them (what, how, where, who, when, why); provenance standards answer the sixth; the DMTF's Common Information Model tried the eighth for every managed element.
+
+The rule that joins them: the answer to a question is another thing. Asked where it came from, a file names a thing that ran; asked why, a running service names a wish written down; asked who answers for it, anything names an actor; asked how we know, it names something observed; asked where, a place. So the seven natures are the kinds of node and the eleven questions the kinds of link, and "the machine as one typed system of related data" is nothing more exotic than this: every thing can be asked the same questions, and its answers lead to other things that can be asked in turn. A program is a walk along those links.
+
+How Linux answers today (table answers: 7 natures by 11 questions, 77 cells, each with who answers and in what form; the cells marked run were tried on the lab machine on 2026-12-02, the rest are the tools' documented use). 16 can be asked for and come back typed; 9 exist only as text laid out for people; 35 are scattered - in pieces, each asked a different way; 17 are held by nobody. What is well answered is place (disks, mounts, addresses, devices: lsblk, findmnt, ip, udev all speak JSON) and who wrote a log entry (the journal's trusted fields). What nobody holds is origin, purpose and reach: nothing records which program wrote a file, why a setting is set, which program reads which file, or what version a test result was observed on. A file made at run time - /etc/hostname - answered with an owner, a time and a size, and no more.
+
+This re-reads the retrospective. Each of the seven roots of our pains is one question left unanswered (notions.lacks): copies - who answers for you; a model that cannot be asked - how do I ask you; a place assumed - where are you; state as text - are you still true; written once per variant - where did you come from (the two files had no common origin); limits nobody owns - who ends you; the nearer instruction wins - why are you here (the rule was not carried with the thing). The two roots first set aside as a second nature that types do not cure are questions of this same list - lifetime and purpose. They are not cured by typing alone, but they belong to the one picture: a thing with no answer to "who ends you" is a leak waiting, and one with no answer to "why" will be copied without understanding. That corrects the earlier finding's "second nature" from outside the picture to inside it.
+
+Limits of this finding. The seven and the eleven are a reading, checked against what we collected, not a proof that no eighth nature exists; time and change are treated as part of origin and lifetime rather than as a nature of their own, which may prove wrong. The grid describes one ordinary systemd-based Linux (the lab machine, CachyOS, systemd 262); an OpenRC or Android system answers fewer cells. Cells marked standard were not run.
+
+Read for it: [OpenTelemetry: Resources](https://opentelemetry.io/docs/concepts/resources/); [PROV-DM: The PROV Data Model (W3C Recommendation)](https://www.w3.org/TR/prov-dm/); [PROV-Overview (W3C)](https://www.w3.org/TR/prov-overview/); [Common Information Model (Wikipedia, secondary source)](https://en.wikipedia.org/wiki/Common_Information_Model_(computing)); [Zachman Framework (Wikipedia, secondary source)](https://en.wikipedia.org/wiki/Zachman_Framework).
+
+</details>
+
+## 3. The ideal: one
 
 Imagine a machine that could answer questions about itself as reliably as a well-typed program answers its compiler: what is installed and why, which service needs which file, what was tested on which build, who is responsible for this setting. Nothing on that list is exotic - each answer exists somewhere on every machine today. What is missing is that the answers are connected and can be asked for. One is the name for a system built that way. It has the seven properties below. Each is an old and well-known idea; what is new is wanting all of them at once, across a whole machine.
 
@@ -583,7 +915,7 @@ Ask: `tad q notions --kind property`
 
 </details>
 
-## 3. What the world already has
+## 4. What the world already has
 
 We are not the first to want this, and nearly every piece of it already exists somewhere. We read about a hundred systems from their own documentation: operating systems, Linux tooling, databases, programming environments. The finding is simple and a little surprising. Each of them solved the problem inside its own walls, and each falls back to plain text exactly where it meets the next one. The connecting piece - letting one tool rely on another tool's knowledge without copying it or re-reading its files - is missing everywhere. That is the very place where our own troubles sit. The world's gap and ours are the same gap.
 
@@ -947,7 +1279,7 @@ Several earlier attempts at the grand version of this idea failed, and they fail
 | **The general substrate first** | WinFS, NEPOMUK, OpenDoc, Eve and Subtext each asked every program and user onto one new general substrate before any one of them was better off, and each fell with its patron or its performance bar. Rhizome named the same risk. |
 | **Typed inside, strings at the edge** | Every system read is typed within its own boundary and falls back to strings where it meets another: Nix's bash builders and activation script, systemd Exec lines, deviceinfo sourced by shell, 9P's bytes. The join between owners is absent everywhere - it is the piece nobody has. |
 
-## 4. What we already have
+## 5. What we already have
 
 Our own tools already do the right thing inside their walls, like everyone else's. One keeps knowledge as checked tables. One knows exactly what goes into a system image. One tracks which of our changes ride on which outside project. One lists which tool knows what. And, like everyone else's, they still talk to each other through names and copied text. So we are a small, honest specimen of the world's problem - which makes us a good place to try the cure. An earlier design of ours, rhizome, already imagined the far end of this road for program code.
 
@@ -988,7 +1320,7 @@ What we have toward the cure, and where each still meets the others by strings (
 
 </details>
 
-## 5. The direction, and the next steps
+## 6. The direction, and the next steps
 
 The decision: do not build a new foundation; connect what exists. Give every tool a way to answer for what it knows, in a fixed and checked form. Let tools point at each other's facts instead of copying them. Treat tests, reports and checks as questions put to that connected knowledge. Keep Linux underneath. Every step has to pay for itself on the day it lands.
 
@@ -1002,6 +1334,7 @@ The steps, in order:
 6. Later: keep what a phone knows about its own hardware as rows that tools can ask for, instead of facts buried in scripts.
 7. Let the database write a document like this one by itself. Today a small helper command stands between the data and the page.
 8. Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.
+9. Draw the same grid for our own tools: which kinds of thing each one holds, and which of the eleven questions it can answer - so that every gap has a name before it bites.
 
 ```mermaid
 flowchart TD
@@ -1013,7 +1346,9 @@ flowchart TD
     s_device_facts_as_rows["step 6: device-facts-as-rows"] -->|answers| n_facts_as_tables(["System state as facts you can ask"])
     s_tad_renders_a_document_from_a_query["step 7: tad-renders-a-document-from-a-query"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
     s_idealkb_summary_over_a_bases_own_rows["step 8: idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
+    s_owners_say_which_questions_they_answer["step 9: owners-say-which-questions-they-answer"] -->|answers| n_q_ask(["How do I ask you?"])
     s_tad_joins_another_owners_answer -.->|must come before| s_device_facts_as_rows
+    s_tools_table_is_the_catalogue_of_owners -.->|must come before| s_owners_say_which_questions_they_answer
 ```
 
 *What to see: every step answers one of the problems or carries one property of the ideal; the dotted arrow is the only ordering that is forced.*
@@ -1030,6 +1365,7 @@ flowchart TD
 | 6 | **A device's hardware facts as rows the tools ask: devicetree, the udev export, what was measured on the device (later)** (`device-facts-as-rows`) | a query answers 'what is the panel's size on walleye' and 'which driver bound which node' from rows read on the device, not from a script |  Blocked by: tad-joins-another-owners-answer |
 | 7 | **tad-engine: a document rendered from a named query - text out as it is, so no jq stands between the data and the page** (`tad-renders-a-document-from-a-query`) | in tad-engine's suite: a named query whose rows are Markdown blocks is written to a file by tad alone, byte for byte what the rows hold | the Top Coordinator passes it to the tad-engine builder |
 | 8 | **ideal-knowledge-base: a summary of a subject whose knowledge is the base's own rows, and a summary in ordered parts** (`idealkb-summary-over-a-bases-own-rows`) | in idealkb's suite: ikb summary on a subject known only through a base's own table (here a root notion, known through its pains) is kept, and names those rows in condenses | the Top Coordinator passes it to the ikb lane |
+| 9 | **The catalogue of owners says, for each of our tools, which natures of thing it holds and which of the eleven questions it answers - our own grid** (`owners-say-which-questions-they-answer`) | a query over the tools table prints our grid - nature by question, which tool answers, in what form - and every empty cell is a named gap, not a surprise | the Top Coordinator passes it to orchestration (docs base), with step tools-table-is-the-catalogue-of-owners Blocked by: tools-table-is-the-catalogue-of-owners |
 
 Ask: `tad q next`
 
@@ -1087,7 +1423,7 @@ A kind with no row has not been counted: not known yet, never zero. Ask: `tad q 
 
 </details>
 
-## 6. What we will not do now
+## 7. What we will not do now
 
 Just as deliberate is what we leave alone for now. No new operating system kernel: none of the promising ones runs on our phones' chips, and each would need all its hardware support written again. No move to a fully declarative distribution such as NixOS or Guix: neither supports our devices. No single great database for everything: that is exactly how the famous earlier attempts died. And no new programming language, editor or synchronisation machinery until a measured need shows up. Nothing is sent to outside projects without the author's word.
 
@@ -1107,11 +1443,12 @@ Also not now, each waiting on evidence: a new language or configuration language
 
 </details>
 
-## 7. What is still open
+## 8. What is still open
 
 What we do not know yet. These questions are where the next round of research starts; some of them need the author's word rather than more reading.
 
 - On the running phone, what answers typed? On systemd images varlink (io.systemd.*) and udevadm's JSON export exist; on OpenRC images nothing does. Is a small resident answerer (Talos's resources, osquery's tables) wanted, or is asking at composition enough? *(about: system state as facts you can ask)*
+- Is the list complete? Time and change are folded into origin and lifetime, and money, energy and attention into places and limits. Does any system or pain show a thing that is none of the seven natures, or a need that is none of the eleven questions? *(about: one)*
 - 8 of 47 pains are limits and lifetimes nobody owns and the nearer instruction winning - not a matter of types. Does one make them visible enough (every run, lease and leftover a row with an owner), or do they need their own direction? *(about: limits and lifetimes nobody owns)*
 - Does the author want our device facts and a typed export offered to Nura's (formerly postmarketOS) deviceinfo_schema.toml? It is the smallest shared vocabulary found; nothing goes upstream without his word. *(about: a schema laid over what already exists)*
 - Oberon/A2, Genera, IBM i (from IBM's own documentation) and 9front were not read from a primary source on 2026-12-02. What do they add to the picture, if anything beyond the mechanisms already named? *(about: one)*
