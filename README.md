@@ -1,2 +1,27 @@
 # one-research
-Probing toward one: researching systems that treat a machine as one typed, related whole rather than files and strings
+
+Probing toward **one**: a machine treated as what it is - one machine, one typed system of related data, with
+programs as views, states and functions over it - instead of a pile of programs and files joined by strings.
+
+Nothing of the one system is built here. This is where the probing itself is kept, as a
+[tad](https://github.com/creation-guidelines/tad-engine) knowledge base following
+[ideal-knowledge-base](https://github.com/grenudi/ideal-knowledge-base): the pains of our own work that ask
+for it, the notions as they emerge, the systems of the world that already hold a piece of it, the questions
+still open, the decisions, and the author's words that started it.
+
+## Map
+
+| Here | What it is |
+|---|---|
+| `tables.toml` | the tables, declared: notions, pains, candidates, questions, and the standing ones (research, sources, decisions, backlog, turns, ...) |
+| `data/` | the rows (never read to answer: ask a query) |
+| `queries/`, `records/` | the named questions and the named ways to write |
+| `docs/` | the pages rendered from the data, for people: start at [docs/index.md](docs/index.md) |
+| `research/` | each research row's own material, by subject and date |
+| `AGENTS.md` | how to ask and record |
+
+Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q candidates`, `tad q questions`.
+
+## Licence
+
+0BSD: [LICENSE](LICENSE).
