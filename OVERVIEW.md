@@ -465,14 +465,14 @@ The failing test. The proofs named on steps 1 and 2 are the tests the direction 
 
 ```mermaid
 flowchart TD
-    s_osfact_answers_in_a_declared_shape["1. osfact-answers-in-a-declared-shape"] -->|answers| n_model_not_askable(["A model exists but cannot be asked"])
-    s_tad_joins_another_owners_answer["2. tad-joins-another-owners-answer"] -->|answers| n_reference_by_identity(["Owners refer to each other by identity"])
-    s_tools_table_is_the_catalogue_of_owners["3. tools-table-is-the-catalogue-of-owners"] -->|answers| n_one_owner_per_fact(["One owner per fact"])
-    s_one_service_declared_once["4. one-service-declared-once"] -->|answers| n_once_per_variant(["Written once per variant"])
-    s_one_joins_shrink["5. one-joins-shrink"] -->|answers| n_one(["one"])
-    s_device_facts_as_rows["6. device-facts-as-rows"] -->|answers| n_facts_as_tables(["System state as facts you can ask"])
-    s_tad_renders_a_document_from_a_query["7. tad-renders-a-document-from-a-query"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
-    s_idealkb_summary_over_a_bases_own_rows["8. idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
+    s_osfact_answers_in_a_declared_shape["step 1: osfact-answers-in-a-declared-shape"] -->|answers| n_model_not_askable(["A model exists but cannot be asked"])
+    s_tad_joins_another_owners_answer["step 2: tad-joins-another-owners-answer"] -->|answers| n_reference_by_identity(["Owners refer to each other by identity"])
+    s_tools_table_is_the_catalogue_of_owners["step 3: tools-table-is-the-catalogue-of-owners"] -->|answers| n_one_owner_per_fact(["One owner per fact"])
+    s_one_service_declared_once["step 4: one-service-declared-once"] -->|answers| n_once_per_variant(["Written once per variant"])
+    s_one_joins_shrink["step 5: one-joins-shrink"] -->|answers| n_one(["one"])
+    s_device_facts_as_rows["step 6: device-facts-as-rows"] -->|answers| n_facts_as_tables(["System state as facts you can ask"])
+    s_tad_renders_a_document_from_a_query["step 7: tad-renders-a-document-from-a-query"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
+    s_idealkb_summary_over_a_bases_own_rows["step 8: idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
     s_tad_joins_another_owners_answer -.->|must come before| s_device_facts_as_rows
 ```
 
@@ -492,7 +492,7 @@ flowchart TD
 Logic that lives in shell, as a share of all shell files, place by place - the one kind counted so far. A kind with no row is not known yet, never zero.
 
 ```mermaid
-xychart-beta
+xychart-beta horizontal
     title "Shell files that carry logic, percent (2026-12-02)"
     x-axis ["google-walleye-lab", "docs", "surya-lab", "lab-tools", "ideal-knowledge-base", "device-template", "rhizoid", "tad-engine", "ideal-agent", "rust-ide-one"]
     y-axis "percent of .sh files" 0 --> 100

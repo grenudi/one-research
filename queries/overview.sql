@@ -88,7 +88,7 @@ UNION ALL SELECT 401, '| Ours | Lives in | What it types and relates today | Whe
 -- 5: the direction
 UNION ALL SELECT 500, '## 5. The direction, and the next steps' || chr(10) || chr(10) || '**' || brief || '** (decision `' || id || '`, ' || CAST(date AS VARCHAR) || ')' || chr(10) || chr(10) || decision || chr(10) FROM direction
 UNION ALL SELECT 501, '### The steps (`tad q next`)' || chr(10) || chr(10) || '```mermaid' || chr(10) || 'flowchart TD' || chr(10)
-    || (SELECT string_agg('    s_' || replace(b.id, '-', '_') || '["' || coalesce(CAST(b.rank AS VARCHAR) || '. ', '') || b.id || '"] -->|answers| n_' || replace(n.id, '-', '_') || '(["' || n.name || '"])', chr(10) ORDER BY b.rank, b.id) FROM backlog b JOIN notions n ON n.id = b.about WHERE b.status IN ('open', 'in-progress')) || chr(10)
+    || (SELECT string_agg('    s_' || replace(b.id, '-', '_') || '["' || coalesce('step ' || CAST(b.rank AS VARCHAR) || ': ', '') || b.id || '"] -->|answers| n_' || replace(n.id, '-', '_') || '(["' || n.name || '"])', chr(10) ORDER BY b.rank, b.id) FROM backlog b JOIN notions n ON n.id = b.about WHERE b.status IN ('open', 'in-progress')) || chr(10)
     || coalesce((SELECT string_agg('    s_' || replace(trim(w.dep), '-', '_') || ' -.->|must come before| s_' || replace(w.id, '-', '_'), chr(10) ORDER BY w.id) FROM (SELECT id, unnest(string_split(blocked_by, ',')) AS dep FROM backlog WHERE blocked_by IS NOT NULL) w) || chr(10), '')
     || '```' || chr(10)
 UNION ALL SELECT 502, '| Rank | Step | Its proof | Waits on |' || chr(10) || '|---|---|---|---|' || chr(10)
@@ -96,7 +96,7 @@ UNION ALL SELECT 502, '| Rank | Step | Its proof | Waits on |' || chr(10) || '|-
     FROM backlog WHERE status IN ('open', 'in-progress')
 UNION ALL SELECT 510, '### The measure: do string joins and copies shrink? (`tad q shrinking`)' || chr(10) || chr(10)
     || 'Logic that lives in shell, as a share of all shell files, place by place - the one kind counted so far. A kind with no row is not known yet, never zero.' || chr(10) || chr(10)
-    || '```mermaid' || chr(10) || 'xychart-beta' || chr(10) || '    title "Shell files that carry logic, percent (' || CAST(max(day) AS VARCHAR) || ')"' || chr(10)
+    || '```mermaid' || chr(10) || 'xychart-beta horizontal' || chr(10) || '    title "Shell files that carry logic, percent (' || CAST(max(day) AS VARCHAR) || ')"' || chr(10)
     || '    x-axis [' || string_agg('"' || place || '"', ', ' ORDER BY logic DESC, place) || ']' || chr(10) || '    y-axis "percent of .sh files" 0 --> 100' || chr(10)
     || '    bar [' || string_agg(CAST(CAST(pct AS INTEGER) AS VARCHAR), ', ' ORDER BY logic DESC, place) || ']' || chr(10) || '```' || chr(10) FROM latest
 UNION ALL SELECT 511, '| Place | Kind | Day | Count | How it was counted |' || chr(10) || '|---|---|---|---|---|' || chr(10)
