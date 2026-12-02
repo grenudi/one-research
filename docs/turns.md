@@ -31,7 +31,64 @@ Text
 : to the Top Coordinator, asking for this research (relayed in its brief; the moment is when the brief was written); he said, in order: "basically the solution is to stop treating os as a bunch of programms and files and start treating it for what it is - one machine - one program runs on it - and it can produce files but it doesnt run on files, its cohesive typed data with real relations like it is in a proper strong programming language like rust ; it can have different "programms" but they are just different views, different states, and functions that relate in the same one os program." / "can we spawn another retrospective research that will research all this, and more, and in light of all the hurdles and pains we had to deal with and bound to deal with with current state of things ?" / "yes, so not only this but a proper scrape of the internet to find any other." / "it can place findings into a new ikb repo for now under myname something like one-research, where we dont yet have anything for the true one, but only probing researching, discovering notions, and ikb is the only simple tool we have at hand to organize the process of notioning and searching and researching itself." / "also it is related to rhizome, and its prior art, to unison programming language and so on, and again there maybe much more that we dont know about, like bits and pieces for it are scattered here and there in the world, hence the research and hard think of making sense of it all". Earlier the same day, naming rust-ide-one (kept whole in grenudi/rust-ide-one, turn 2026-12-02-rust-ide-one-fork-and-user-build): "everything that we are working on slowly crawling into one system, hence, when its time it all will become part of "one""
 
 About
-: one
+: 2026-12-02-one-is-the-join-among-owners
 
 After
 : 2026-12-02-exploration-questions
+
+
+<a id="2026-12-02-a-summary-rendered-from-the-data"></a>
+### 2026-12-02-a-summary-rendered-from-the-data
+
+At
+: 2026-12-02T18:18:21+01:00
+
+By
+: author
+
+Text
+: an addition for the end of this research (relayed by the Top Coordinator; the moment is when it reached this session): "can it write, or spawn a worker (or do it himself to not miss any intelligence) that will compose a summary from all the data, in a structured way ? we have summary record for it ? and make a simple render of it into .md with diagrams and info from real data of the ikb/tad rendered into .md one on the labmachine (no need for ci for this). with problems and hurdles summariesed and explained at the begining, ideal notioned and stated after it and so on (again, it can think of the best way how to present it, i just introduce my notions)"
+
+About
+: 2026-12-02-the-overview-is-a-query
+
+After
+: 2026-12-02-research-toward-one
+
+
+<a id="2026-12-02-the-overview-in-plain-words-world-first"></a>
+### 2026-12-02-the-overview-in-plain-words-world-first
+
+At
+: 2026-12-02T18:58:49+01:00
+
+By
+: author
+
+Text
+: on OVERVIEW.md, after reading it (relayed by the Top Coordinator; the moment is when it reached this session); he said, in order: "can the overview (the one-research) be enchanced with a more general explanation of what it means, in each section, where our projects only the live real examples, but the symtom is clearly of broader world origin, and each element should acnowledge and clearly convey that so that anyone who has no knowledge of our project could relate to it and understand it." / "currently it reads very boaring and technical even for me, because it hits you with unasked details, i dont mind the details its good that we have them but when they follow in support of what was said, summarised before in plain words, simpler, with broad view"
+
+About
+: 2026-12-02-the-overview-leads-in-plain-words-world-first
+
+After
+: 2026-12-02-a-summary-rendered-from-the-data
+
+
+<a id="2026-12-02-small-examples-with-snippets-folded"></a>
+### 2026-12-02-small-examples-with-snippets-folded
+
+At
+: 2026-12-02T19:21:13+01:00
+
+By
+: author
+
+Text
+: on OVERVIEW.md, quoting its "In the world." paragraph on a program that knows something precisely and offers no way to ask it (relayed by the Top Coordinator; the moment is when it reached this session): "small examples, in prose and with code/shell snippets foldable away as example, in all small place like above would be fitting so a person could have some analogy, context instead of remembering their own and from that analogy/example it will easier for them to then remember their own. can it be added ?"
+
+About
+: 2026-12-02-every-general-statement-has-an-everyday-example
+
+After
+: 2026-12-02-the-overview-in-plain-words-world-first

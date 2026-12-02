@@ -13,3 +13,516 @@ Kind
 
 Noted
 : 2026-12-02
+
+
+<a id="model-not-askable"></a>
+### A model exists but cannot be asked
+
+What
+: A tool holds the facts and relations typed, but the next tool or agent cannot ask it, so the relations are re-derived from its text with grep, sed and copies of its logic.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: This was our costliest trouble. We have a tool that knows exactly what goes into a phone's system image - every package, service and file. It had no way to be asked. So fifteen of our tests read its input files with text-cutting commands and rebuilt, each in its own way, what the tool already knew; and a sixty-line script found a mistake the tool's own check had passed. The same with code: our AI agents rename things in programs by text search - twenty hits where four were real - while a proper language service that knows the code's structure sits one call away, unused.
+
+World
+: A program knows something precisely - and offers no way to ask it. So everyone who needs that knowledge reads the program's files, or cuts up the text it prints, and rebuilds for themselves what the program already had. The rebuilt copy is always a little wrong, and it breaks whenever the original changes how it writes things. It keeps happening because printing text for people is easy, every tool was written on its own, and the Unix habit of feeding one program's output to the next made plain text the common tongue.
+
+Also called
+: screen scraping; parsing command output; stringly typed interfaces; glue code; relying on behaviour nobody promised (Hyrum's law)
+
+Outside
+: Every shell script that cuts up the output of another command; monitoring that reads log lines. Hyrum's law says what follows: with enough users, every observable behaviour of a system is depended on by somebody. Projects that noticed give their tools a structured answer beside the human one - FreeBSD's libxo, systemd's JSON output, bootc's warning never to parse its human-readable form.
+
+World sources
+: hyrums-law, wikipedia-unix-philosophy, wiktionary-stringly-typed, libxo-intro, bootc-status-gov
+
+
+<a id="fact-kept-as-copies"></a>
+### One fact kept as several copies
+
+What
+: A version, pin, list, patch or sentence lives in more than one place with nothing deriving one from the other, so one moves and the others go stale.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: This was our most frequent trouble. Two tests had the exact version of one of our tools written into them, so the program whose job is to move that tool to its next version could not pass them. A list we had made that very day to stop people copying details already held a stale version number within hours. A build script carried its own copy of a list of parts, missed two of them, and that cost a full test run on the phone. In none of these cases was the fact in doubt - only which of its copies to believe.
+
+World
+: The same piece of information is written down in more than one place: a version number in a build file, a test and a README; an address in two configuration files; a list kept by two teams. Nothing connects the copies, so the day one changes the others quietly become wrong, and from then on nobody can say which is true. It keeps happening because copying is the fastest thing to do in the moment and costs nothing until later.
+
+Also called
+: a duplicated source of truth; breaking 'don't repeat yourself' (DRY); no single source of truth; configuration drift
+
+Outside
+: The best-known rule of programming exists because of it - Hunt and Thomas: every piece of knowledge must have a single, unambiguous, authoritative representation. Master-data management in companies and the single patient record in health care are whole disciplines built to fight it.
+
+World sources
+: wikipedia-dry, wikipedia-single-source-of-truth
+
+
+<a id="place-assumed"></a>
+### Where a thing lives is assumed, not declared
+
+What
+: A tool or a person assumes a path, a home or a checkout instead of asking the thing that knows where it is.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: Five of our tools each assumed that a project's knowledge base sits in the top folder of its repository; the day one project put it in a subfolder, all five had to change. Nine of thirteen shared working copies of our repositories were out of date and were read as if they were current. One set of patches meant for an outside project lived in three different folders, and the author could not find it.
+
+World
+: A program or a person assumes where something is - a folder, a file name, a machine - instead of asking. It works until the thing moves, and then every assumption breaks at once. It keeps happening because the place is obvious on the day the code is written.
+
+Also called
+: hard-coded paths; hard coding; 'works on my machine'
+
+Outside
+: The standard description of hard coding lists exactly this as its classic failure: fixed installation paths and folder locations that do not exist on another system.
+
+World sources
+: wikipedia-hard-coding
+
+
+<a id="state-as-text"></a>
+### State kept as free text, where it could be a record or read off
+
+What
+: A status, a go, an expectation or a result is typed by hand into prose or a script, instead of being a typed record or read from what happened.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: An approval from the project's author to run a risky step was kept as a sentence in a note; when someone re-saved the note, the approval vanished and a planned session at the phone was lost. A coordinator reported a job as done when it had only been started. A review counted over two thousand branches where there were sixty-eight, because it typed a number instead of reading one. A test run picked up an old build because 'the current build' was a file lying in a folder, not a recorded fact.
+
+World
+: What state something is in - approved or not, finished or not, which build is the current one - is written by a person into free text: a note, a comment, a status message. It is true when written and silently false soon after, and no program can check it. It keeps happening because a sentence is quicker to write than a form.
+
+Also called
+: status kept in comments; hand-maintained state; the snowflake server
+
+Outside
+: Martin Fowler's snowflake server: a machine changed by hand until nobody can reproduce it or say what state it is in. The answer found there - describe the state as checked, versioned data and let tools apply it - is what a whole generation of infrastructure tools was built for.
+
+World sources
+: fowler-snowflake-server
+
+
+<a id="once-per-variant"></a>
+### Written once per variant
+
+What
+: A service, package or step is written for one init system, package format or device, with no neutral form the variants derive from.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: A small service that keeps the phone awake during tests existed only in the form one service manager (systemd) understands. Our phone image used the other (OpenRC), so two test runs failed for that reason alone. Three of our packages existed only in the format of one Linux distribution on the day we decided to support a second.
+
+World
+: The same thing has to be written again for every kind of system it must fit: a service once for each service manager, a package once for each package format, an editor feature once for each language. The work grows as kinds times things, and the copies drift apart. It keeps happening because each ecosystem defines its own format and nobody owns the space between them.
+
+Also called
+: the M-times-N problem; per-platform duplication
+
+Outside
+: Code editors had it with programming languages - every editor needed its own support for every language - until the Language Server Protocol let one server per language serve every editor. Linux distributions still have it with background services: Alpine and Nura (formerly postmarketOS) hand-write two files per service, one for each service manager, and Debian requires one form and merely allows the other.
+
+World sources
+: langserver-org, pmaports-systemd-services, debian-policy-9-3
+
+
+<a id="limits-nobody-owns"></a>
+### Limits and lifetimes nobody owns
+
+What
+: RAM disk, tokens, leftovers of ended runs, idle waits: a resource or a lifetime with no owner that ends or frees it. A second nature, not a matter of types.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: Finished build jobs left their output behind until the machine's in-memory disk was completely full and new work failed. Ninety-one gigabytes of old build output sit in a folder nothing ever empties. Our work lanes stood idle about a third of the time, waiting for a timer that fires once an hour. A typed, connected system would show each of these as a thing with an owner and an age; it would not, by itself, clean any of them up.
+
+World
+: Something limited - memory, disk space, a lock, people's attention - is taken and never given back, because nothing is responsible for ending what was started. Each case is small; together they fill the disk or stall the work. It keeps happening because starting a thing is somebody's job and cleaning up after it is nobody's. This one is not about how knowledge is kept; it is a second kind of trouble.
+
+Also called
+: resource leaks; orphaned processes and files; things with no owner and no end
+
+Outside
+: Memory and file-handle leaks in long-running programs are the textbook case: harmless under light load, fatal under heavy load.
+
+World sources
+: wikipedia-resource-leak
+
+
+<a id="nearest-instruction-wins"></a>
+### The nearer instruction wins
+
+What
+: What an agent imitates is what is nearest - the existing files, a retired route in an item, a stored prompt - not the rule; a model no nearer than grep is routed around.
+
+Kind
+: root
+
+Noted
+: 2026-12-02
+
+Explained
+: We have a rule that logic belongs in real programs, not in shell scripts. One repository still holds some two hundred shell scripts, so every new piece of work copied their style, rule or no rule. A note mentioned an old way of starting jobs; for fifteen hours sessions kept following it after it had stopped working. This is why the cure above cannot only be correct - asking the tool has to be easier than copying the script next door.
+
+World
+: People, and now AI agents, do what the nearest example does, not what the rule says. If a code base is full of the old way, the old way gets copied, however clearly the new way is written down somewhere else. It keeps happening because imitating is cheap and looking up the rule is not. This too is a second kind of trouble - and it explains why a well-designed answer is not enough unless it is also the easiest thing to reach.
+
+Also called
+: cargo cult programming; copy-and-paste programming; conventions that live only in examples
+
+Outside
+: Cargo cult programming - reproducing code from one place in another without understanding its purpose - is the long-known human form of it. With AI agents writing code it becomes sharper: an agent imitates what it sees most.
+
+World sources
+: wikipedia-cargo-cult-programming
+
+
+<a id="one-owner-per-fact"></a>
+### One owner per fact
+
+What
+: Every fact has exactly one place that holds it and answers for it; everywhere else it is asked for or derived, never written again. One whole does not mean one store.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: Every fact is written down in exactly one place, by whoever is responsible for it. Everyone else looks it up there.
+
+Also called
+: a single source of truth
+
+World sources
+: wikipedia-single-source-of-truth, wikipedia-dry
+
+
+<a id="asking-nearer-than-deriving"></a>
+### Asking is nearer than re-deriving
+
+What
+: The owner's answer is the easiest thing to reach and to imitate - one command, typed output - so that nobody greps its files. A model that is harder to ask than to parse is routed around.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: Asking the part that knows must be easier than guessing from its files. If guessing is easier, people will guess.
+
+Also called
+: make the right thing the easy thing
+
+World sources
+: hyrums-law
+
+
+<a id="reference-by-identity"></a>
+### Owners refer to each other by identity
+
+What
+: A fact in one owner points at a fact in another through a checked reference - an id that must exist there, or a fingerprint of the thing - not through a name, a path or a version typed as text.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: One part points at another part's fact the way a row in a database points at another row: by a key that has to exist. A broken link is refused at once instead of being discovered months later.
+
+Also called
+: foreign keys; referential integrity
+
+
+<a id="text-is-a-rendering"></a>
+### Text is a rendering
+
+What
+: Unit files, images, pages, patches and command output are produced from the typed whole, from the same code path as its data form; nothing reads them back to learn what the system is.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: What people read - a configuration file, a report, the output of a command - is printed from the knowledge. It is never the place the knowledge lives, and nothing reads it back to find out what is true.
+
+Also called
+: generated, not hand-edited; structured output
+
+World sources
+: libxo-intro
+
+
+<a id="programs-are-views"></a>
+### Programs are views
+
+What
+: A test, a report, a check, a build step is a question asked of the whole and kept true as it changes - the author's 'different views, different states, and functions that relate in the same one'.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: A test, a report or a dashboard is a question put to the system's knowledge, and its answer stays true when the knowledge changes.
+
+Also called
+: views, as in a database; derived data
+
+
+<a id="whole-known-before-it-runs"></a>
+### The whole is known before it runs
+
+What
+: What is in the system - parts, services, who reads what, what was proven - is declared and checked in one place before anything boots, so that a gap is refused at composition, not found on the device.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: What the system consists of is written down and checked before it starts, so a mistake is refused at the desk instead of being found in the field.
+
+Also called
+: declarative configuration; infrastructure as code; parse, don't validate
+
+World sources
+: parse-dont-validate, fowler-snowflake-server
+
+
+<a id="pays-on-day-one"></a>
+### Each step pays on day one
+
+What
+: Every step toward one must leave its first user better off at once, alone - rhizome's bar. No step asks everything to move first.
+
+Kind
+: property
+
+Noted
+: 2026-12-02
+
+World
+: Each step has to make somebody's work easier on the day it lands, without anything else having to change first. The grand attempts that skipped this are the ones that died.
+
+Also called
+: incremental adoption
+
+World sources
+: winfs-update-to-update, nepomuk-4-13-list
+
+
+<a id="identity-by-content"></a>
+### Identity by content
+
+What
+: A thing is named by a hash of what it is and what it rests on; names are labels. Unison definitions, the Nix and Guix stores, git objects, IPLD, Prolly trees, ostree, rhizome's fingerprint.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="schema-over-what-exists"></a>
+### A schema laid over what already exists
+
+What
+: The data stays where it is; a declared schema checks it. dt-schema over devicetree, YAML netlink specs, BTF, Android VINTF, apk v3's ADB, Nura's deviceinfo_schema.toml, recutils, tad's tables.toml.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="typed-interface-askable"></a>
+### A typed interface that can be introspected
+
+What
+: Programs talk through declared, discoverable interfaces: systemd varlink (io.systemd.*), Fuchsia FIDL, WIT and the component model, Cap'n Proto, Midori's async interfaces, Limbo channels, Nushell's plugin protocol.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="facts-as-tables"></a>
+### System state as facts you can ask
+
+What
+: The running or composed system as tables or facts with a query language: osquery, Barrelfish's System Knowledge Base, DBOS's claim, Talos resources, Datomic's datoms, ROSI.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="adapters-not-import"></a>
+### Adapters, not import
+
+What
+: One question spans sources that stay where they are, each behind a small adapter: Trustfall's four-method Adapter, osquery extensions, Steampipe, Glean indexers. The federation that lets each fact keep one owner.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="views-kept-true"></a>
+### Views kept true
+
+What
+: The system tracks what an answer read and recomputes only that when facts change: salsa's red-green in rust-analyzer, differential dataflow, DBSP/Feldera, Talos controllers.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="translate-on-read"></a>
+### Translation on read
+
+What
+: Old and new shapes of data live together and are converted when read, not migrated in one stroke: Cambria's lenses, Unison's update and upgrade, Baseline's operation-based evolution.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="same-path-text-and-data"></a>
+### One code path for text and data
+
+What
+: A tool's human output and its typed output come from the same emit calls, so they cannot disagree: FreeBSD's libxo, bootc status ('never parse the human form'), systemd's --json verbs.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="provided-and-required"></a>
+### Provided and required, paired and checked
+
+What
+: Each part says what it provides and what it needs, and the pairing is checked before running: Android VINTF manifest and matrix, Guix service extensions, Fuchsia use/offer/expose, Genode session routing, Hubris app.toml.
+
+Kind
+: mechanism
+
+Noted
+: 2026-12-02
+
+
+<a id="substrate-first"></a>
+### The general substrate first
+
+What
+: WinFS, NEPOMUK, OpenDoc, Eve and Subtext each asked every program and user onto one new general substrate before any one of them was better off, and each fell with its patron or its performance bar. Rhizome named the same risk.
+
+Kind
+: risk
+
+Noted
+: 2026-12-02
+
+
+<a id="own-kernel-cost"></a>
+### A kernel of one's own
+
+What
+: Every component or language OS (Genode, seL4, Fuchsia, Redox, Theseus, Hubris) needs its own drivers per SoC; none was found on a Qualcomm phone, and only Genode reached telephony on any phone (PinePhone), by reusing Linux drivers.
+
+Kind
+: risk
+
+Noted
+: 2026-12-02
+
+
+<a id="typed-inside-strings-at-the-edge"></a>
+### Typed inside, strings at the edge
+
+What
+: Every system read is typed within its own boundary and falls back to strings where it meets another: Nix's bash builders and activation script, systemd Exec lines, deviceinfo sourced by shell, 9P's bytes. The join between owners is absent everywhere - it is the piece nobody has.
+
+Kind
+: risk
+
+Noted
+: 2026-12-02
+
+
+<a id="schema-change-of-live-data"></a>
+### Changing the shape of living data
+
+What
+: Typed, long-lived state must change shape without a stop-the-world migration; local-first research calls it open, and tad's checked rows in git have no answer yet beyond editing every row.
+
+Kind
+: risk
+
+Noted
+: 2026-12-02

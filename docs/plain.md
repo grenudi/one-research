@@ -1,0 +1,254 @@
+<!-- Generated from data/ by tad. Do not edit by hand. -->
+
+# Plain
+
+### Row 1
+
+About
+: one
+
+Aspect
+: problem
+
+Says
+: Every working computer system is built from parts that are each well made inside - a package manager, a service manager, a build tool, a database - and that talk to each other in plain text: file names, version numbers, lines of output that the next program cuts apart again. Each part knows things precisely; between the parts that knowledge is flattened into strings and rebuilt by guesswork. Most of the daily friction of running software comes from those seams, not from the parts: a script that breaks when some output changes its wording, a version updated in one place and forgotten in three, a setting nobody can trace to its origin. Anyone who has kept a server, a build or a phone alive has met it.
+
+
+### Row 2
+
+About
+: one
+
+Aspect
+: idea
+
+Says
+: The idea we call one is to treat a machine as what it is: one system. Its facts - what is installed, what runs, what depends on what, what was tested and by whom - are kept as checked, connected data that can simply be asked, the way a program written in a strict language knows its own structure. Programs then become different views of that one body of knowledge. Files become something the system prints, not something it runs on.
+
+
+### Row 3
+
+About
+: one
+
+Aspect
+: next
+
+Says
+: We do not begin by building a new operating system. We begin at the seams. Make each tool we already have able to answer for what it knows, in a fixed and checked form. Let one tool point at another's facts instead of copying them. And count, round after round, whether the string glue shrinks. Our own project - bringing mainline Linux to phones - is the test bed, and its troubles of the last three weeks are the evidence in this document.
+
+
+### Row 4
+
+About
+: retrospective-pains-2026-11-10-to-12-02
+
+Aspect
+: plainly
+
+Says
+: We read back three weeks of our own records and collected every place where work stalled, went wrong or needed a workaround. They are not that many different problems. Sorted by cause they fall into seven kinds, and every one of the seven is known across the software world under a name of its own - none is peculiar to us, though a few single cases are local in their details. Five of the seven are one thing seen from different sides: knowledge that existed but could not be asked for, so somebody copied it or guessed it from text. The other two are of a different kind - resources nobody is responsible for, and people or agents imitating whatever is nearest. Each kind is described below first as the world knows it, then as it hit us.
+
+
+### Row 5
+
+About
+: one
+
+Aspect
+: plainly
+
+Says
+: Imagine a machine that could answer questions about itself as reliably as a well-typed program answers its compiler: what is installed and why, which service needs which file, what was tested on which build, who is responsible for this setting. Nothing on that list is exotic - each answer exists somewhere on every machine today. What is missing is that the answers are connected and can be asked for. One is the name for a system built that way. It has the seven properties below. Each is an old and well-known idea; what is new is wanting all of them at once, across a whole machine.
+
+
+### Row 6
+
+About
+: how-the-pieces-fit
+
+Aspect
+: plainly
+
+Says
+: We are not the first to want this, and nearly every piece of it already exists somewhere. We read about a hundred systems from their own documentation: operating systems, Linux tooling, databases, programming environments. The finding is simple and a little surprising. Each of them solved the problem inside its own walls, and each falls back to plain text exactly where it meets the next one. The connecting piece - letting one tool rely on another tool's knowledge without copying it or re-reading its files - is missing everywhere. That is the very place where our own troubles sit. The world's gap and ours are the same gap.
+
+
+### Row 7
+
+About
+: how-the-pieces-fit
+
+Aspect
+: mechanisms
+
+Says
+: Nine ideas come up again and again, invented separately by people who never worked together. They are the building blocks anyone attempting this would reach for.
+
+
+### Row 8
+
+About
+: how-the-pieces-fit
+
+Aspect
+: map
+
+Says
+: For every system we looked at: what kind of knowledge it keeps in checked form, whether it could run on phones like ours, and whether we would use it, help it, learn from it or pass. Most are there to learn from. A handful are already on our machines and only need to be asked.
+
+
+### Row 9
+
+About
+: how-the-pieces-fit
+
+Aspect
+: risks
+
+Says
+: Several earlier attempts at the grand version of this idea failed, and they failed alike: they asked everyone to move onto a new foundation before anyone was better off. That, and the cost of writing a whole operating system's hardware support again, are the main things to stay clear of.
+
+
+### Row 10
+
+About
+: our-own-thinking-toward-one
+
+Aspect
+: plainly
+
+Says
+: Our own tools already do the right thing inside their walls, like everyone else's. One keeps knowledge as checked tables. One knows exactly what goes into a system image. One tracks which of our changes ride on which outside project. One lists which tool knows what. And, like everyone else's, they still talk to each other through names and copied text. So we are a small, honest specimen of the world's problem - which makes us a good place to try the cure. An earlier design of ours, rhizome, already imagined the far end of this road for program code.
+
+
+### Row 11
+
+About
+: 2026-12-02-one-is-the-join-among-owners
+
+Aspect
+: plainly
+
+Says
+: The decision: do not build a new foundation; connect what exists. Give every tool a way to answer for what it knows, in a fixed and checked form. Let tools point at each other's facts instead of copying them. Treat tests, reports and checks as questions put to that connected knowledge. Keep Linux underneath. Every step has to pay for itself on the day it lands.
+
+
+### Row 12
+
+About
+: 2026-12-02-one-is-the-join-among-owners
+
+Aspect
+: not-now
+
+Says
+: Just as deliberate is what we leave alone for now. No new operating system kernel: none of the promising ones runs on our phones' chips, and each would need all its hardware support written again. No move to a fully declarative distribution such as NixOS or Guix: neither supports our devices. No single great database for everything: that is exactly how the famous earlier attempts died. And no new programming language, editor or synchronisation machinery until a measured need shows up. Nothing is sent to outside projects without the author's word.
+
+
+### Row 13
+
+About
+: one
+
+Aspect
+: open
+
+Says
+: What we do not know yet. These questions are where the next round of research starts; some of them need the author's word rather than more reading.
+
+
+### Row 14
+
+About
+: osfact-answers-in-a-declared-shape
+
+Aspect
+: plainly
+
+Says
+: Teach the tool that composes our system images to answer questions about an image in a fixed form, so that tests ask it instead of picking its files apart. This is the first tool made able to answer for itself.
+
+
+### Row 15
+
+About
+: tad-joins-another-owners-answer
+
+Aspect
+: plainly
+
+Says
+: Let our database treat another tool's answer as one of its tables, and let a row in one knowledge base point at a row in another. This is the connecting piece itself - the one nobody has.
+
+
+### Row 16
+
+About
+: tools-table-is-the-catalogue-of-owners
+
+Aspect
+: plainly
+
+Says
+: Turn our list of which tool knows what into something a machine checks: each entry names the question to ask, the check really asks it, and no entry repeats a version number that will go stale.
+
+
+### Row 17
+
+About
+: one-service-declared-once
+
+Aspect
+: plainly
+
+Says
+: Describe a background service once, and let the tool write out the two forms that the two service managers need - instead of writing both by hand and forgetting one.
+
+
+### Row 18
+
+About
+: one-joins-shrink
+
+Aspect
+: plainly
+
+Says
+: Count, on a schedule, how much string glue and how many copies each project still has, so that progress is a number and not a feeling.
+
+
+### Row 19
+
+About
+: device-facts-as-rows
+
+Aspect
+: plainly
+
+Says
+: Later: keep what a phone knows about its own hardware as rows that tools can ask for, instead of facts buried in scripts.
+
+
+### Row 20
+
+About
+: tad-renders-a-document-from-a-query
+
+Aspect
+: plainly
+
+Says
+: Let the database write a document like this one by itself. Today a small helper command stands between the data and the page.
+
+
+### Row 21
+
+About
+: idealkb-summary-over-a-bases-own-rows
+
+Aspect
+: plainly
+
+Says
+: Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.

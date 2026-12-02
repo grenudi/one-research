@@ -37,6 +37,36 @@ name = "noted"
 type = "date"
 required = true
 
+# the notion explained plainly, for a reader who was not there: what happens, what it cost, what cures it.
+# idealkb's summary condenses the standing records about a subject; a root's knowledge is its pains, which are
+# rows of this base's own table, so its explanation is kept here, on the notion.
+[[tables.notions.fields]]
+name = "explained"
+type = "string"
+pattern = "^(?s).{1,1500}$"
+
+# the notion as the world at large knows it, in plain words, for a reader who has never heard of our projects:
+# what it is, who meets it, why it keeps happening (world); the names it commonly goes by (also_called); where it
+# is seen outside us (outside), with the sources read for that (world_sources: ids of sources). explained is then
+# our own live case of it. A notion that cannot be stated this way may be a local quirk, and says so.
+[[tables.notions.fields]]
+name = "world"
+type = "string"
+pattern = "^(?s).{1,1500}$"
+
+[[tables.notions.fields]]
+name = "also_called"
+type = "string"
+
+[[tables.notions.fields]]
+name = "outside"
+type = "string"
+
+[[tables.notions.fields]]
+name = "world_sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
 # A pain: a gap, sign, drift or workaround we met in our own work, read off our records (where: the pull
 # requests, decisions or rows that show it, in which base), with the root it grows from (a notion of kind root).
 [tables.pains]
@@ -183,6 +213,172 @@ type = "string"
 name = "asked"
 type = "date"
 required = true
+
+# A measure: one count in one place on one day, of the string joins and copies "one" is meant to shrink. What is
+# counted is the kind; how it was counted is how (the command, so it can be counted again). A kind nobody has
+# counted in a place has no row: not known yet, never zero. The trend, place by place, is tad q shrinking.
+[tables.measures]
+key = ["place", "day", "kind"]
+
+[[tables.measures.fields]]
+name = "place"
+type = "string"
+required = true
+
+[[tables.measures.fields]]
+name = "day"
+type = "date"
+required = true
+
+# logic-shell: .sh files whose commands open with for, while, until, a function, sed, awk or jq (ideal-agent shell-logic)
+# shell-total: all .sh files - the base logic-shell is read against
+# model-rederived: tests that parse another tool's files instead of asking it
+# version-copies: a release's version written outside the one place its pin lives
+# name-joins: fields that hold another base's or tool's id as free text, with no reference rule
+[[tables.measures.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["logic-shell", "shell-total", "model-rederived", "version-copies", "name-joins"]
+
+[[tables.measures.fields]]
+name = "count"
+type = "integer"
+required = true
+minimum = 0
+
+[[tables.measures.fields]]
+name = "how"
+type = "string"
+required = true
+
+# Ours: a part of "one" that already exists among our own tools - what it types and relates today, where it
+# still meets the others by strings, and which property of the one system it carries (a notion of kind property).
+[tables.ours]
+key = ["id"]
+
+[[tables.ours.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.ours.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "home"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "types"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "strings"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "carries"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+# Plain words: what a record says, in a few sentences a reader with no knowledge of our projects can follow - no
+# ids, no counts beyond the essential. One row per thing and aspect: plainly (what it says and why it matters), or
+# a named part of the whole (the opening's problem, idea and next; a lead for the mechanisms, the map, the risks;
+# what is not done now; what is open). The overview leads every part with these; the records they speak for follow.
+[tables.plain]
+key = ["about", "aspect"]
+
+[[tables.plain.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.plain.fields]]
+name = "aspect"
+type = "string"
+required = true
+enum = ["plainly", "problem", "idea", "next", "mechanisms", "map", "risks", "not-now", "open"]
+
+[[tables.plain.fields]]
+name = "says"
+type = "string"
+required = true
+pattern = "^(?s).{1,1500}$"
+
+# An example: a small everyday case of a notion that any reader has met, from widely used tools rather than ours,
+# so that the plain statement has something to hold on to. A sentence or two of prose (says), then - folded in the
+# overview - the same task twice, a few lines each: the way that guesses, copies or assumes (before, under
+# before_label) and the way that asks the thing that knows (after, under after_label). Every command shown was run
+# or read from its tool's documentation on the day tried names; a sketch that is no real format says so in its label.
+[tables.examples]
+key = ["about"]
+
+[[tables.examples.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.examples.fields]]
+name = "says"
+type = "string"
+required = true
+pattern = "^(?s).{1,700}$"
+
+[[tables.examples.fields]]
+name = "before_label"
+type = "string"
+
+[[tables.examples.fields]]
+name = "before"
+type = "string"
+
+[[tables.examples.fields]]
+name = "after_label"
+type = "string"
+
+[[tables.examples.fields]]
+name = "after"
+type = "string"
+
+[[tables.examples.fields]]
+name = "lang"
+type = "string"
+enum = ["sh", "sql", "ini", "toml", "rust", "text"]
+
+# the second snippet's language, where it differs from the first
+[[tables.examples.fields]]
+name = "after_lang"
+type = "string"
+enum = ["sh", "sql", "ini", "toml", "rust", "text"]
+
+[[tables.examples.fields]]
+name = "tried"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "examples.about"
+to = ["notions"]
+
+[[rules.references]]
+field = "plain.about"
+to = ["notions", "backlog", "decisions", "research"]
+
+[[rules.references]]
+field = "ours.carries"
+to = ["notions"]
 
 [[rules.references]]
 field = "pains.root"

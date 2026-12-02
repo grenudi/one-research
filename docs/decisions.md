@@ -25,3 +25,133 @@ About
 
 Scope
 : one-research; every session that records here
+
+
+<a id="2026-12-02-one-is-the-join-among-owners"></a>
+### 2026-12-02-one-is-the-join-among-owners
+
+Date
+: 2026-12-02
+
+Brief
+: One is the typed join among owners of facts over mainline Linux - one owner per fact, asked in a declared shape, referred to by identity, programs as views - not a new kernel, store or language
+
+Decision
+: What the one system is. One is the machine's facts and relations as one typed whole that can be asked: every fact has one owner that answers for it in a declared shape; owners refer to each other by identity, never by a name, a path or a version typed as text; a program - a test, a check, a report, a build step, an agent's question - is a view over the union of owners, kept true as facts change; and files (unit files, images, pages, patches, a command's text) are renderings produced from it, never read back to learn what the system is. One whole, not one store: the union is made by joins between owners left where they are. The kernel under it stays mainline Linux, whose own typed data (devicetree bindings, BTF, netlink specs) is one more owner. This is the author's sentence - one machine, one program, cohesive typed data with real relations, programs as views - reached from where we stand rather than from an empty disk.
+
+Which of its parts already exist among ours. tad and ikb: typed rows, keys, references and named queries inside a base - the store and the asking. osfact: the composed system typed - parts, composition, the init adapter, package formats, which run proved a part. git-rhizoid: the edges between repositories and each pin's one mover. The tools table (docs): the catalogue of owners - who holds which facts and how to ask. rust-ide-one: Rust's own typed graph as the way agents and the author work on code. rhizome: identity by structure for code, imagined whole - the far end of the same road. ideal-agent's shell-logic and the patrol's drift round: the beginning of the measure. What none of them has, and no system read in the world has either: the join - an owner's answer in a declared shape that another owner can check and refer into.
+
+The next steps, few, each paying on its first use (backlog, by rank; each is its lane's to take, passed by the Top Coordinator): 1 osfact-answers-in-a-declared-shape (lab-tools: the lane's own open items ranked first, the answer's shape declared - the first owner made askable); 2 tad-joins-another-owners-answer (tad-engine: a table that is another owner's answer, a reference into another base - the join itself); 3 tools-table-is-the-catalogue-of-owners (docs: ask becomes a checked command, no version written in a row); 4 one-service-declared-once (lab-tools: one declaration rendered per init); 5 one-joins-shrink (ideal-agent: the measure, recorded each drift round). Later, blocked on 2: device-facts-as-rows.
+
+The measure. measures holds one count per place, day and kind; tad q shrinking gives first, latest and change per lane. Kinds: logic-shell and shell-total (ideal-agent shell-logic; baseline 2026-12-02: google-walleye-lab 202 of 223, docs 35 of 37, surya-lab 28 of 33, lab-tools 24 of 30, ideal-knowledge-base 20 of 24), model-rederived (walleye 15, from a recorded reading), version-copies and name-joins (no counter yet: not known yet, never zero). The direction works if these fall lane by lane while the lanes' own proofs keep passing; a falling count beside a failing lane is not progress.
+
+The failing test. The proofs named on steps 1 and 2 are the tests the direction needs; both fail today (no host test can ask osfact; tad refuses nothing about another base). They belong in the suites of lab-tools and tad-engine, which this research may not write: each row carries its proof for its lane to put in its suite first.
+
+Why
+: Our own records: 39 of 47 pains of three weeks are a fact that existed and could not be asked, so a string or a copy stood in, and the strongest sit at a join between two tools each typed inside (research retrospective-pains-2026-11-10-to-12-02). The world: 106 systems read from their sources hold every mechanism of one, each inside its own boundary, strings at the edge; the join is the piece nobody has (research how-the-pieces-fit, world-operating-systems, world-on-linux, world-code-and-data). Our own earlier thinking: rhizome's one move - replace a guess with a calculation - and its bar, the first user ahead on day one (research our-own-thinking-toward-one). The canon: derive, don't verify; parse, don't validate. The author, 2026-12-02: one machine, one program, cohesive typed data with real relations, programs as views (turn 2026-12-02-research-toward-one); everything we work on is slowly crawling into one system.
+
+Rejected
+: Five vectors were weighed; the join among owners over mainline Linux was chosen (certain progress from the first step, no new kernel, nothing asked to move first).
+
+A component or language operating system as the base (Genode/Sculpt, seL4 with Microkit, Fuchsia, Redox, Theseus, Hubris): not now. None was found on a Qualcomm SoC; each needs its own drivers per SoC, which is the work our lanes already do on mainline, twice; Genode alone reached telephony on a phone, by reusing Linux drivers. We take their ideas - the whole declared before it runs, provided-and-required routing as data - not their kernels. Reopen if mainline bring-up on our devices is complete and a kernel with typed isolation serves a need Linux cannot.
+
+Nix or Guix as the base under osfact: not now. Neither covers msm8998 or sm7150 (Mobile NixOS: sdm845, sc7180, a broken msm8953; Guix: no phone work, and a libre-kernel policy that excludes our firmware); either would replace Alpine and Debian a day after the Debian decision; and both are still strings at their edge (bash builders, a bash activation script). We learn NixOS's modular services and Guix's extension graph for osfact's adapter.
+
+Building rhizome's Hypha first (identity for Rust definitions, then everything on it): not now. It cures none of the 47 pains directly - they are system facts, not code definitions - and its own bar (the first user ahead on day one) is not met by a store with nothing joined to it. It stays the far end; question rust-definition-fingerprint asks whether rust-ide-one's graph is where its first step lands.
+
+One general store for everything (one database, an RDF graph, a single image): rejected. WinFS and NEPOMUK died of exactly this - one substrate everything must move onto, performing as well as each thing it replaces; our own evidence chose a copy or a separate home on purpose twice in one day. One owner per fact, joined, not one store.
+
+Also not now, each waiting on evidence: a new language or configuration language (Nickel, CUE - TOML plus Rust types still suffice; rhizome already decided no new language); a Datalog or incremental engine (salsa, DBSP, ascent - until DuckDB recomputing is measured too slow); Trustfall as the query surface (question trustfall-as-the-query-surface); CRDTs and local-first sync (git with one writer per base already answers many writers); a structure editor (rust-ide-one is the editor); a resident fact daemon on the phone such as osquery (question a-running-phone-asked-typed); typed IPC between our tools beyond JSON in a declared shape (varlink, Cap'n Proto, WIT - when two of our tools talk at run time, not before). Nothing goes upstream (Nura's deviceinfo schema, a Trustfall adapter) without the author's word.
+
+About
+: one
+
+Research
+: how-the-pieces-fit
+
+Scope
+: one-research; passed by the Top Coordinator to lab-tools, tad-engine, docs and orchestration, ideal-agent and the patrol; rhizome and rust-ide-one for the far end
+
+Tracked by
+: one-joins-shrink
+
+
+<a id="2026-12-02-the-overview-is-a-query"></a>
+### 2026-12-02-the-overview-is-a-query
+
+Date
+: 2026-12-02
+
+Brief
+: The overview document is one named query over the rows (tables and mermaid built in SQL), written to OVERVIEW.md by one command; the summary's parts are data: summaries, notions.explained, ours
+
+Decision
+: The summary of the probing is data: the whole in summaries (about one), each root explained plainly on its notion (notions.explained), our own parts as rows of ours (what each types, where it still meets by strings, the property it carries), beside the pains, notions, candidates, backlog, measures, questions and the decision already there. The document is their rendering: queries/overview.sql returns the Markdown blocks in order - the problems by root, the ideal, the world with the candidates as a map, what we have, the direction and steps, what we will not do, what is open - with every table and diagram (pie, mindmap, flowcharts, bar chart) composed in SQL from the rows. OVERVIEW.md at the repository root is that answer written down: tad q overview --format json | jq -r '.[].md' > OVERVIEW.md, run on the lab machine after the data changes; no CI keeps it fresh, on the author's word.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-a-summary-rendered-from-the-data): a summary composed from all the data in a structured way, rendered simply into one .md with diagrams and info from the real data, problems first, the ideal after, no CI needed. Practices 21 and 46: logic belongs where the model is - SQL over the rows - not in a shell renderer. It is also the direction in small: the page is a view, the text a rendering.
+
+Rejected
+: A shell or Rust renderer walking the tables: logic beside the model, the very thing the direction removes; tad lacks only a way to write a query's text out (backlog tad-renders-a-document-from-a-query). A hand-written document: stale at the next row, and a second copy of every fact in it. The summaries table for every part: its record condenses standing records about a subject and was refused for roots, whose knowledge is their pains (backlog idealkb-summary-over-a-bases-own-rows). A sections table holding the prose of each part: the prose would be a copy of what the rows already say. The page under docs/: that folder is tad render's, one page per table, checked by CI; this page is not.
+
+About
+: one
+
+Scope
+: one-research; tad-engine and ideal-knowledge-base for the two gaps
+
+
+<a id="2026-12-02-the-overview-leads-in-plain-words-world-first"></a>
+### 2026-12-02-the-overview-leads-in-plain-words-world-first
+
+Date
+: 2026-12-02
+
+Brief
+: Every part of the overview leads in plain words - the world's phenomenon first, us as the live example - and the details follow folded; the plain words are rows too (plain, notions.world)
+
+Decision
+: The overview opens with a plain page of its own - the problem, the idea, what we do next - and every part after it leads with a few plain sentences, free of our identifiers, that a reader who has never heard of our projects can follow. Each root of our pains is stated first as the world at large knows it (what it is, who meets it, why it keeps happening), with the names it commonly goes by and where it is seen outside us, each read from a cited source; our own cases follow as one live example. Details - counts, ids, tables, the records whole, the queries to ask - come after the claim they support, folded under a line that opens. Every diagram has a one-line caption saying what to see. All of it is data: notions.world, also_called, outside and world_sources for the world-level statement; notions.explained for our case; the table plain for the lead of each part and each step. The document is still the answer of the one query. A notion that cannot be stated in general terms is printed as such - possibly a local quirk, not part of the nature we claim; on 2026-12-02 all seven roots could be.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-the-overview-in-plain-words-world-first): the symptom is of broader world origin and each element should convey that, so anyone with no knowledge of our project can relate; and it read boring and technical because it hit the reader with unasked details - details are good when they follow in support of what was said before in plain words, with a broad view.
+
+Rejected
+: Plain sentences written into the query: prose that claims something is a row, so it can be asked, corrected and cited; the query keeps only headings, captions and the order. Dropping the details: the author wants them, after the claim. World-level statements from memory: each rests on a source read that day (eleven added, Wikipedia marked as secondary), or names none. A second, popular document beside the technical one: two copies of one account.
+
+About
+: one
+
+Amends
+: 2026-12-02-the-overview-is-a-query
+
+Scope
+: one-research; whoever renews OVERVIEW.md
+
+
+<a id="2026-12-02-every-general-statement-has-an-everyday-example"></a>
+### 2026-12-02-every-general-statement-has-an-everyday-example
+
+Date
+: 2026-12-02
+
+Brief
+: Each general statement in the overview is followed by a small everyday example from widely used tools - prose first, the two ways side by side folded - kept as rows of examples
+
+Decision
+: After each plain 'In the world' passage, and after each property of the ideal, the overview gives one small case any reader has met: a sentence or two of prose, then, folded under 'example', the same task twice in a few lines - the way that guesses, copies or assumes, and the way that asks the thing that knows. The cases come from widely used tools (ip, df, findmnt, systemctl, git, cargo, nginx, sshd, SQL), not from ours; ours stay where they are, as the live example after. The examples are rows (table examples, record ikb example), rendered by the overview query; every command shown was run on the lab machine or is its tool's documented use, and a snippet that is a sketch and no real format says so in its label.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-small-examples-with-snippets-folded): small examples in prose with code or shell snippets foldable away would give a person an analogy and context, from which their own cases come to mind more easily.
+
+Rejected
+: Examples taken from our own tools: the reader this is for does not know them. A long example per notion: each is one case, a few lines a side. Snippets written into the query: they are content, so rows. An invented neutral service format shown as if it existed: labelled a sketch.
+
+About
+: one
+
+Amends
+: 2026-12-02-the-overview-leads-in-plain-words-world-first
+
+Scope
+: one-research; whoever renews OVERVIEW.md

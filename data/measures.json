@@ -1,0 +1,21 @@
+{"place":"google-walleye-lab","day":"2026-12-02","kind":"logic-shell","count":202,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"google-walleye-lab","day":"2026-12-02","kind":"shell-total","count":223,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"docs","day":"2026-12-02","kind":"logic-shell","count":35,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"docs","day":"2026-12-02","kind":"shell-total","count":37,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"surya-lab","day":"2026-12-02","kind":"logic-shell","count":28,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"surya-lab","day":"2026-12-02","kind":"shell-total","count":33,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"lab-tools","day":"2026-12-02","kind":"logic-shell","count":24,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"lab-tools","day":"2026-12-02","kind":"shell-total","count":30,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"ideal-knowledge-base","day":"2026-12-02","kind":"logic-shell","count":20,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"ideal-knowledge-base","day":"2026-12-02","kind":"shell-total","count":24,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"device-template","day":"2026-12-02","kind":"logic-shell","count":3,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"device-template","day":"2026-12-02","kind":"shell-total","count":5,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"tad-engine","day":"2026-12-02","kind":"logic-shell","count":2,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"tad-engine","day":"2026-12-02","kind":"shell-total","count":4,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"rhizoid","day":"2026-12-02","kind":"logic-shell","count":2,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"rhizoid","day":"2026-12-02","kind":"shell-total","count":4,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"ideal-agent","day":"2026-12-02","kind":"logic-shell","count":1,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"ideal-agent","day":"2026-12-02","kind":"shell-total","count":3,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"rust-ide-one","day":"2026-12-02","kind":"logic-shell","count":1,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"rust-ide-one","day":"2026-12-02","kind":"shell-total","count":3,"how":"ideal-agent shell-logic (plugin 0.3.82) on the whole tree at origin/main; a reader's run, not a recorded drift round"}
+{"place":"google-walleye-lab","day":"2026-12-02","kind":"model-rederived","count":15,"how":"taken from ideal-agent research agents-route-around-the-model (ideal-agent #136, docs #1200): host tests that parse osfact parts' TOML; counted there by reading, no command yet"}

@@ -11,8 +11,10 @@ they emerge, the systems of the world that hold a piece, the open questions, the
 | the notions so far | `tad q notions` (`--kind root\|property\|mechanism\|risk`) |
 | the systems looked at, and our stance on each | `tad q candidates` (`--family F`, `--stance S`) |
 | what is still open | `tad q questions` |
+| whether string joins and copies shrink, place by place | `tad q shrinking` |
+| the whole as one document for people | [OVERVIEW.md](OVERVIEW.md), the answer of `tad q overview` written down (decision `2026-12-02-the-overview-is-a-query`) |
 
-Record a notion, pain, candidate or question with `ikb notion|pain|candidate|question`; a finding is `ikb research`,
+Record a notion, pain, candidate or question with `ikb notion|notion-explained|notion-in-the-world|example|pain|candidate|question|measure|ours|plain`; a finding is `ikb research`,
 a page read is `ikb source` (its `--takes` says what it said and the day it was read). Nothing here is built
 yet: no code, only what was found and decided.
 

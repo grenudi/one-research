@@ -1,3 +1,81 @@
 <!-- Generated from data/ by tad. Do not edit by hand. -->
 
 # Session Log
+
+<a id="2026-12-02-first-probe-toward-one"></a>
+### The first probe toward one: base, retrospective, world search, direction
+
+Entry date
+: 2026-12-02
+
+Done
+: Set the base up (root, idealkb 0.31.1, 0BSD; tables notions, pains, candidates, questions, measures; one-research #1). Recorded the author's words of 2026-12-02 as two turns. Retrospective: 47 pains read off eight bases by a read-only researcher, grouped under 7 roots; three of its claims checked on main by hand (the tools row's stale version, docs' idealkb pin, the system-relations decision). Our own thinking: rhizome, the canon, and each tool's typed piece, read from origin/main. World: three read-only researchers in turn, never two at once (operating systems; on and around Linux; code and data), 106 candidates and 202 sources, every claim from a page fetched that day; the surprising one (postmarketOS renamed Nura) checked again by hand. Direction: decision 2026-12-02-one-is-the-join-among-owners, six backlog rows, eight questions, the measure's baseline.
+
+Considered
+: Reading everything myself instead of through researchers: three clusters of 30 to 45 systems would not fit one context; the readers' reports are kept whole as material. Filing the steps in the lanes' own bases: the brief makes this research read-only outside one-research, so the rows are here, each naming its lane and the lane's existing items, for the Top to pass. A candidates row per system typed by hand: the readers returned rows in a fixed shape, entered through ikb candidate by a one-off script kept out of the repository.
+
+Rejected
+: Writing the failing tests into lab-tools and tad-engine: not this research's to write; each step's proof names the test for its lane. Sub-agents in parallel: the author's rule is one agent at a time.
+
+About
+: one
+
+---
+
+
+<a id="2026-12-02-the-summary-as-data-and-its-document"></a>
+### The summary as data, and OVERVIEW.md rendered from it
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's added word: each root explained plainly on its notion (notions.explained), our own parts as rows (table ours), and queries/overview.sql, one query that returns the whole document - tables and five mermaid diagrams built in SQL from the rows - written to OVERVIEW.md by one command. Two gaps recorded for their owners: tad cannot write a query's text out as a page (tad-renders-a-document-from-a-query), and idealkb's summary cannot condense a subject known through a base's own rows (idealkb-summary-over-a-bases-own-rows). The notion record now renews a notion without losing its explanation.
+
+Considered
+: ikb summary for every part: refused for the roots (nothing about them to condense). A Makefile target for the one command: one line in the README says it; a target would be a second place.
+
+Rejected
+: A renderer in shell: practice 21.
+
+About
+: one
+
+---
+
+
+<a id="2026-12-02-the-overview-rewritten-plain-words-first"></a>
+### The overview rewritten: plain words and the world first, details folded
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's word after reading it. Added to notions the world-level statement of each root and property (world, also_called, outside, world_sources) from eleven sources read that day; a table plain for the lead of each part and each step; our own cases rewritten for a reader who does not know our tools. queries/overview.sql now prints an opening page, leads every part from those rows, folds 32 detail blocks under lines that open, and captions each diagram.
+
+Considered
+: Whether any root is only a local quirk: none; single cases are local in detail and the lead says so.
+
+Rejected
+: Citing 'stringly typed' with a definition: the page read gave the name only, and the source row says so.
+
+About
+: one
+
+---
+
+
+<a id="2026-12-02-everyday-examples-in-the-overview"></a>
+### Everyday examples in the overview
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's word: table examples and record ikb example; fourteen rows, one for each root and each property, from widely used tools, the commands tried on the lab machine (ip -j, findmnt, systemctl show and is-enabled, command -v, git rev-parse and branch --show-current, getent, cargo metadata) or standard use (nginx -t, sshd -t, systemd-analyze verify, a unit file and an OpenRC script, SQL). The overview prints each after its general statement, the snippets folded.
+
+Rejected
+: A snippet for 'each step pays on day one': it is a matter of adoption, not of commands; it has prose only.
+
+About
+: one
