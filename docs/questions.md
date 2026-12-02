@@ -137,7 +137,13 @@ Question
 : Is the list complete? Time and change are folded into origin and lifetime, and money, energy and attention into places and limits. Does any system or pain show a thing that is none of the seven natures, or a need that is none of the eleven questions?
 
 Status
-: open
+: answered
+
+Answer
+: Yes to both. Several independent standards have kinds we lack - a time-span, the name as its own thing, carrier as distinct from content, a past happening, quantity with unit - and ask questions we do not: when (in two senses), how much, out of what, what is it called, in what condition, who holds it now. The lists are not yet changed; see question which-kinds-and-questions-to-add.
+
+Answered by
+: who-grasps-each-notion-best
 
 About
 : one
@@ -205,6 +211,38 @@ Status
 
 About
 : the-model-is-a-raft
+
+Asked
+: 2026-12-02
+
+
+<a id="which-kinds-and-questions-to-add"></a>
+### which-kinds-and-questions-to-add
+
+Question
+: The completeness test found kinds and questions that archives, libraries, museums, trade standards and the old lists have and ours lack. Which belong in ours? Strongest candidates: a time-span and a name as kinds of thing; when (and when learned), how much in what unit, and what is it called as questions.
+
+Status
+: open
+
+About
+: every-thing-answers-for-itself
+
+Asked
+: 2026-12-02
+
+
+<a id="identity-needs-an-anchor"></a>
+### identity-needs-an-anchor
+
+Question
+: The counter-positions say a thing cannot be only its relations: something must anchor it. The practices anchor it in its origin - a birth record, a specimen, a registration. Should 'which one are you' be answered by origin held fast, with names as labels, for every kind of thing we model?
+
+Status
+: open
+
+About
+: relations-make-the-thing
 
 Asked
 : 2026-12-02

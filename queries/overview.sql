@@ -44,9 +44,12 @@ nats AS (SELECT n.*, o.pos FROM notions n JOIN (VALUES ('thing-at-rest', 1), ('t
 forms AS (SELECT form, count(*) AS n FROM answers GROUP BY form),
 -- the insights of the wider view, in the order they are told, and each teaching's sources as links
 ins AS (SELECT n.*, o.pos, o.grp FROM notions n JOIN (VALUES ('relations-make-the-thing', 1, 1), ('the-ground-shows-in-the-thing', 2, 1), ('breakdown-reveals', 3, 1), ('process-before-thing', 4, 1),
-        ('kind-variant-and-this-one', 5, 2), ('a-hidden-relation-is-a-claim-until-tested', 6, 2), ('causes-loop-and-undoing-is-not-reversing', 7, 2),
-        ('enough-of-a-little-is-something-else', 8, 3), ('the-gap-between-wish-and-what-is', 9, 3), ('the-model-is-a-raft', 10, 3)) o(id, pos, grp) ON o.id = n.id),
-trad AS (SELECT * FROM (VALUES ('hegel', 1, 'Hegel'), ('heidegger', 2, 'Heidegger'), ('buddhism', 3, 'the Buddhist texts'), ('zen', 4, 'Zen'), ('ecology', 5, 'the wolves research'), ('neighbour', 6, 'neighbours')) t(id, pos, label)),
+        ('every-thing-answers-for-itself', 5, 1), ('answers-are-thrown-away-at-each-handover', 6, 1),
+        ('kind-variant-and-this-one', 7, 2), ('the-name-is-not-the-thing', 8, 2), ('there-is-no-up', 9, 2), ('what-is-known-has-an-age-and-a-width', 10, 2),
+        ('a-hidden-relation-is-a-claim-until-tested', 11, 2), ('causes-loop-and-undoing-is-not-reversing', 12, 2),
+        ('enough-of-a-little-is-something-else', 13, 3), ('the-gap-between-wish-and-what-is', 14, 3), ('the-model-is-a-raft', 15, 3)) o(id, pos, grp) ON o.id = n.id),
+-- the kinds of grasp, in plain words
+dom AS (SELECT * FROM (VALUES ('practice', 'a working practice'), ('standard', 'a standard'), ('science', 'a science'), ('mathematics', 'mathematics'), ('philosophy', 'philosophy'), ('tradition', 'a tradition')) d(id, label)),
 tcited AS (
     SELECT t.id, string_agg('[' || s.title || '](' || s.url || ')', '; ' ORDER BY s.id) AS links
       FROM (SELECT id, trim(unnest(string_split(sources, ','))) AS sid FROM teachings) t JOIN sources s ON s.id = t.sid GROUP BY t.id),
@@ -130,35 +133,41 @@ UNION ALL SELECT 202, '<details><summary>The author''s words that started this, 
                           || ' | ' || coalesce((SELECT links FROM cited c WHERE c.id = n.id), '') || ' |', chr(10) ORDER BY n.pos) FROM props n) || chr(10) || chr(10)
     || 'Ask: `tad q notions --kind property`' || chr(10) || chr(10) || '</details>' || chr(10)
 
--- 4: a wider view: what philosophy and one piece of field science give the picture
-UNION ALL SELECT 250, '## 4. A wider view: not only computers' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'plainly') || chr(10)
-UNION ALL SELECT 251, '### The wolves and the rivers' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'story') || chr(10) || chr(10)
-    || '<details><summary>What the studies measured, what is disputed, and where it was read</summary>' || chr(10) || chr(10)
-    || '| | What it says | How it is known | Read from |' || chr(10) || '|---|---|---|---|' || chr(10)
-    || string_agg('| **' || t.name || '** | ' || replace(t.says, '|', '/') || ' | ' || replace(coalesce(t.relates, ''), '|', '/') || ' | ' || coalesce((SELECT links FROM tcited c WHERE c.id = t.id), '') || ' |', chr(10) ORDER BY t.id) || chr(10) || chr(10) || '</details>' || chr(10)
-    FROM teachings t WHERE t.tradition = 'ecology'
-UNION ALL SELECT 252, '### What the reading gave' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'map') || chr(10) || chr(10)
-    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
-    || string_agg('    t_' || e.tradition || '["' || e.label || '"] --> i_' || replace(e.feeds, '-', '_') || '(["' || e.name || '"])', chr(10) ORDER BY e.tpos, e.ipos) || chr(10) || '```' || chr(10) || chr(10)
-    || '*What to see: no insight rests on one tradition alone where it matters most - that a thing is where its relations meet is said by nearly all of them.*' || chr(10)
-    FROM (SELECT DISTINCT t.tradition, tr.label, tr.pos AS tpos, t.feeds, i.name, i.pos AS ipos FROM teachings t JOIN trad tr ON tr.id = t.tradition JOIN ins i ON i.id = t.feeds) e
+-- 4: a wider view: who in the world grasps each notion best - practice, science, mathematics, traditions
+UNION ALL SELECT 250, '## 4. A wider view: not only computers' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'who-grasps-each-notion-best' AND aspect = 'plainly') || chr(10)
+UNION ALL SELECT 251, '### Who grasps it best' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'who-grasps-each-notion-best' AND aspect = 'map') || chr(10) || chr(10)
+    || '| The notion | Grasped best by | Then by |' || chr(10) || '|---|---|---|' || chr(10)
+    || string_agg('| ' || i.name || ' | **' || coalesce((SELECT t.name || '** (' || d.label || ')' FROM teachings t JOIN dom d ON d.id = t.domain WHERE t.feeds = i.id AND t.rank = 1), '-**')
+                  || ' | ' || coalesce((SELECT string_agg(t.name, '; ' ORDER BY t.rank) FROM teachings t WHERE t.feeds = i.id AND t.rank IN (2, 3)), '') || ' |', chr(10) ORDER BY i.pos) || chr(10) || chr(10)
+    || '*What to see: the first column is ours; the second is almost never a philosopher. It is a trade, a law, a measurement rule or a proof - something that had to work.*' || chr(10)
+    FROM ins i
+UNION ALL SELECT 252, '```mermaid' || chr(10) || 'pie showData title What kind of thing grasps a notion best (the top three of each)' || chr(10)
+    || string_agg('    "' || label || '" : ' || n, chr(10) ORDER BY n DESC) || chr(10) || '```' || chr(10) || chr(10)
+    || '*What to see: of the top three graspers of every notion, most are practices, standards and sciences; philosophy and the old traditions state the notions early and well, but rarely hold them best.*' || chr(10)
+    FROM (SELECT d.label, count(*) AS n FROM teachings t JOIN dom d ON d.id = t.domain WHERE t.rank <= 3 GROUP BY d.label)
 UNION ALL SELECT 253 + i.pos / 100.0,
-       CASE WHEN i.pos = 1 THEN '#### What confirms the picture' || chr(10) || chr(10) WHEN i.pos = 5 THEN '#### What changes it' || chr(10) || chr(10) WHEN i.pos = 8 THEN '#### What cautions' || chr(10) || chr(10) ELSE '' END
+       CASE WHEN i.pos = 1 THEN '### The notions, one by one' || chr(10) || chr(10) || '#### What the world confirms' || chr(10) || chr(10)
+            WHEN i.pos = 7 THEN '#### What the world adds' || chr(10) || chr(10) WHEN i.pos = 13 THEN '#### What the world cautions' || chr(10) || chr(10) ELSE '' END
     || '**' || i.name || '.** ' || coalesce(i.world, i.what) || chr(10) || chr(10)
-    || '*Said by:* ' || (SELECT string_agg(g.label || ' (' || g.names || ')', '; ' ORDER BY g.pos)
-                           FROM (SELECT tr.label, tr.pos, string_agg(t.name, ', ' ORDER BY t.id) AS names
-                                   FROM teachings t JOIN trad tr ON tr.id = t.tradition WHERE t.feeds = i.id GROUP BY tr.label, tr.pos) g) || '.' || chr(10) || chr(10)
+    || coalesce((SELECT string_agg('- *' || t.name || '.* ' || t.says || coalesce(' *(' || t.standing || ')*', ''), chr(10) ORDER BY t.rank) FROM teachings t WHERE t.feeds = i.id AND t.rank <= 3) || chr(10) || chr(10), '')
+    || coalesce('*Where it may be wrong:* ' || (SELECT string_agg(t.name || ' - ' || lower(left(substr(t.says, 10), 1)) || substr(t.says, 11), ' ' ORDER BY t.id) FROM teachings t WHERE t.feeds = i.id AND t.says LIKE 'AGAINST: %') || chr(10) || chr(10), '')
     || '**For us.** ' || coalesce(i.explained, '') || chr(10) || chr(10)
-    || '<details><summary>What each of them says, in its own terms, and where it was read</summary>' || chr(10) || chr(10)
-    || '| From | The notion | What it says | How it stands to its neighbours | Read from |' || chr(10) || '|---|---|---|---|---|' || chr(10)
-    || (SELECT string_agg('| ' || tr.label || ' | **' || t.name || '** | ' || replace(t.says, '|', '/') || ' | ' || replace(coalesce(t.relates, ''), '|', '/') || ' | ' || coalesce((SELECT links FROM tcited c WHERE c.id = t.id), '') || ' |', chr(10) ORDER BY tr.pos, t.id)
-          FROM teachings t JOIN trad tr ON tr.id = t.tradition WHERE t.feeds = i.id) || chr(10) || chr(10)
+    || '<details><summary>Everyone found who grasps this, ranked where we judged, with why and where it was read (' || (SELECT count(*) FROM teachings t WHERE t.feeds = i.id) || ')</summary>' || chr(10) || chr(10)
+    || '| Rank | Who | Field | How it holds it | What it does or says | Since when, how widely | Its limit | Why ranked there | Read from |' || chr(10) || '|---|---|---|---|---|---|---|---|---|' || chr(10)
+    || (SELECT string_agg('| ' || coalesce(CAST(t.rank AS VARCHAR), '') || ' | **' || replace(t.name, '|', '/') || '** | ' || t.tradition || ' | ' || coalesce(t.mode, '') || ' | ' || replace(t.says, '|', '/')
+                          || ' | ' || replace(coalesce(t.standing, ''), '|', '/') || ' | ' || replace(coalesce(t.limits, t.relates, ''), '|', '/') || ' | ' || replace(coalesce(t.why, ''), '|', '/')
+                          || ' | ' || coalesce((SELECT links FROM tcited c WHERE c.id = t.id), '') || ' |', chr(10) ORDER BY coalesce(t.rank, 99), t.tradition, t.id)
+          FROM teachings t WHERE t.feeds = i.id) || chr(10) || chr(10)
     || 'Ask: `tad q teachings --feeds ' || i.id || '`' || chr(10) || chr(10) || '</details>' || chr(10)
     FROM ins i
-UNION ALL SELECT 258, '### What we take from it' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'caution') || chr(10)
-UNION ALL SELECT 259, '<details><summary>The whole finding, how it was approached, and what could not be read</summary>' || chr(10) || chr(10)
+UNION ALL SELECT 256, '### One example at length: the wolves and the rivers' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'story') || chr(10)
+UNION ALL SELECT 257, '### Are our own lists complete?' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'who-grasps-each-notion-best' AND aspect = 'questions') || chr(10)
+UNION ALL SELECT 258, '### What we take from it' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'who-grasps-each-notion-best' AND aspect = 'caution') || chr(10)
+UNION ALL SELECT 259, '<details><summary>The whole finding: how it was searched, the claims checked, the counter-positions, the completeness test, the limits</summary>' || chr(10) || chr(10)
+    || (SELECT found FROM research WHERE id = 'who-grasps-each-notion-best') || chr(10) || chr(10)
+    || '**The first reading, of the three traditions named** (' || (SELECT brief FROM research WHERE id = 'a-wider-view-things-relations-processes') || '):' || chr(10) || chr(10)
     || (SELECT found FROM research WHERE id = 'a-wider-view-things-relations-processes') || chr(10) || chr(10)
-    || 'The reading itself - the whole outline of Hegel''s Science of Logic, each notion with its neighbours, the texts not reached: [research/one/2026-12-02/wider-view-philosophy-and-wolves.md](research/one/2026-12-02/wider-view-philosophy-and-wolves.md).' || chr(10) || chr(10) || '</details>' || chr(10)
+    || 'The readings themselves, whole: [working practices and standards](research/one/2026-12-02/who-grasps-it-best-practices.md); [sciences, mathematics and traditions](research/one/2026-12-02/who-grasps-it-best-sciences-and-traditions.md); [Hegel, Heidegger, the Buddhist texts and the wolves](research/one/2026-12-02/wider-view-philosophy-and-wolves.md); [the two texts the author pasted](research/one/2026-12-02/author-pasted-2026-12-02-existential-questions-and-deep-space.md).' || chr(10) || chr(10) || '</details>' || chr(10)
 
 -- 5: the world
 UNION ALL SELECT 300, '## 5. What the world already has' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'plainly') || chr(10)

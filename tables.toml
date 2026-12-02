@@ -424,7 +424,8 @@ name = "day"
 type = "date"
 required = true
 
-# A teaching: one notion of a tradition outside our field - a philosophy, another science - as its own text has it:
+# A teaching: one way some field of the world grasps a notion of ours - a working practice, a standard, a science, a
+# piece of mathematics, a philosophy, a tradition - as its own text or rule has it (tradition: the field, in a word):
 # what it says in plain words (says), how it stands to its neighbouring notions there (relates), the sources it was
 # read from (sources: ids of sources; a paraphrase, never the text reproduced), and the insight of ours it feeds
 # (feeds: a notion of kind insight). A teaching read only through a secondary source says so in its sources' titles.
@@ -441,7 +442,6 @@ pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
 name = "tradition"
 type = "string"
 required = true
-enum = ["hegel", "heidegger", "buddhism", "zen", "ecology", "neighbour"]
 
 [[tables.teachings.fields]]
 name = "name"
@@ -470,6 +470,38 @@ required = true
 name = "read_on"
 type = "date"
 required = true
+
+# what sort of grasp it is: a working practice, a standard, a science, mathematics, a philosophy, a tradition
+[[tables.teachings.fields]]
+name = "domain"
+type = "string"
+enum = ["practice", "standard", "science", "mathematics", "philosophy", "tradition"]
+
+# how it holds the notion: practised (people do it daily), standardised (written down and required), tested (shown
+# by experiment or proof), stated (said, argued)
+[[tables.teachings.fields]]
+name = "mode"
+type = "string"
+enum = ["practised", "standardised", "tested", "stated"]
+
+# since when, how widely, how enforced
+[[tables.teachings.fields]]
+name = "standing"
+type = "string"
+
+[[tables.teachings.fields]]
+name = "limits"
+type = "string"
+
+# where it stands among all that grasp the same notion (1 = grasps it best), by our judgment, with the reason
+[[tables.teachings.fields]]
+name = "rank"
+type = "integer"
+minimum = 1
+
+[[tables.teachings.fields]]
+name = "why"
+type = "string"
 
 [[rules.references]]
 field = "teachings.feeds"

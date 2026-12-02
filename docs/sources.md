@@ -3889,3 +3889,1835 @@ Author
 
 Takes
 : read 2026-12-02: von Bertalanffy's 1968 General System Theory; a system as interdependent components that can be more than the sum of its parts; principles holding for systems in general.
+
+
+<a id="nasa-basics-ch13"></a>
+### Basics of Space Flight, Chapter 13: Navigation
+
+Url
+: https://science.nasa.gov/learn/basics-of-space-flight/chapter13-1/
+
+Author
+: NASA
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: Range comes from a timed ranging pulse, radial velocity from Doppler, angle from delta-DOR against a quasar, and opnav images show the target against stars. Orbit determination is a batch filter that adjusts the trajectory model to minimise residuals.
+
+
+<a id="nasa-voyager-spacecraft"></a>
+### Voyager - Spacecraft
+
+Url
+: https://science.nasa.gov/mission/voyager/spacecraft/
+
+Author
+: NASA
+
+Takes
+: read 2026-12-02: Describes the attitude and articulation control subsystem as celestial or gyro referenced, keeping the antenna on Earth with thrusters. It does not name the Sun sensor or Canopus.
+
+
+<a id="descanso-monograph-1"></a>
+### Radiometric Tracking Techniques for Deep-Space Navigation (DESCANSO Monograph 1, JPL Publication 00-11)
+
+Url
+: https://descanso.jpl.nasa.gov/monograph/series1/Descanso1_all.pdf
+
+Author
+: Catherine L. Thornton and James S. Border
+
+Year
+: 2000
+
+Takes
+: read 2026-12-02: Orbit determination iterates weighted least squares on residuals; weighting by inverse error covariance gives a minimum-variance estimate. Covers range, Doppler, round-trip light time (over 8 hours for Voyager 2 at Neptune) and spacecraft-quasar delta-DOR.
+
+
+<a id="ntrs-voyager-saturn-aacs"></a>
+### Voyager Saturn encounter attitude and articulation control experience (abstract, AAS 81-042)
+
+Url
+: https://ntrs.nasa.gov/citations/19820032801
+
+Author
+: G. Carlisle and M. Hill, JPL
+
+Year
+: 1981
+
+Takes
+: read 2026-12-02: The abstract names a biasable sun sensor and Canopus Star Tracker for celestial control and a dry inertial reference unit of three gyros for inertial control. It reports a tracker failure that forced a new star-reference strategy.
+
+
+<a id="nasa-voyager-maintenance-2002"></a>
+### Voyager Maintenance from 7 Billion Miles Away
+
+Url
+: https://science.nasa.gov/missions/voyager-program/voyager-maintenance-from-7-billion-miles-away
+
+Author
+: NASA
+
+Year
+: 2002
+
+Takes
+: read 2026-12-02: Voyager 1 was switched to its backup Sun sensor and star tracker, holding steady on gyroscopes during the change. Signals took nearly 12 hours each way; the star is not named.
+
+
+<a id="cfr-14-43-10"></a>
+### 14 CFR 43.10 Disposition of life-limited aircraft parts
+
+Url
+: https://www.law.cornell.edu/cfr/text/14/43.10
+
+Author
+: US Federal Aviation Administration (via Cornell LII)
+
+Year
+: 2002
+
+Takes
+: read 2026-12-02: Life status is accumulated hours, cycles or another mandatory limit. A removed part must be controlled by record, tag, marking, segregation or mutilation, and the record must go with the part on transfer.
+
+
+<a id="cfr-14-39-5"></a>
+### 14 CFR 39.5 When does FAA issue airworthiness directives?
+
+Url
+: https://www.law.cornell.edu/cfr/text/14/39.5
+
+Author
+: US Federal Aviation Administration (via Cornell LII)
+
+Takes
+: read 2026-12-02: A directive is issued when an unsafe condition exists in a product and is likely to exist or develop in others of the same type design.
+
+
+<a id="cfr-14-39-7"></a>
+### 14 CFR 39.7 Legal effect of failing to comply with an airworthiness directive
+
+Url
+: https://www.law.cornell.edu/cfr/text/14/39.7
+
+Author
+: US Federal Aviation Administration (via Cornell LII)
+
+Takes
+: read 2026-12-02: Operating a product that does not meet an applicable directive is itself a violation.
+
+
+<a id="vim-2-41"></a>
+### International Vocabulary of Metrology (JCGM 200), entry 2.41 metrological traceability
+
+Url
+: https://jcgm.bipm.org/vim/en/2.41.html
+
+Author
+: Joint Committee for Guides in Metrology
+
+Year
+: 2012
+
+Takes
+: read 2026-12-02: Traceability is a property of a result linked to a reference by a documented unbroken chain of calibrations, each adding uncertainty. Notes say it does not guarantee adequacy and list calibration intervals among the elements ILAC requires.
+
+
+<a id="bipm-si-defining-constants"></a>
+### SI defining constants
+
+Url
+: https://www.bipm.org/en/measurement-units/si-defining-constants
+
+Author
+: BIPM
+
+Takes
+: read 2026-12-02: Lists seven constants with exact values; each unit is defined by fixing the numerical value of a constant. The page ties this to the 2018 revision by the 26th CGPM.
+
+
+<a id="bipm-jcgm-publications"></a>
+### JCGM publications: Guides in Metrology
+
+Url
+: https://www.bipm.org/en/committees/jc/jcgm/publications
+
+Author
+: BIPM / JCGM
+
+Takes
+: read 2026-12-02: Lists the GUM as JCGM 100:2008 with an Amendment 1 dated 2026 and the VIM as JCGM 200:2012. The joint committee maintains both.
+
+
+<a id="jcgm-100-gum"></a>
+### Evaluation of measurement data - Guide to the expression of uncertainty in measurement (JCGM 100:2008)
+
+Url
+: https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf
+
+Author
+: Joint Committee for Guides in Metrology
+
+Year
+: 2008
+
+Takes
+: read 2026-12-02: A reported result must carry a quantitative indication of its quality or results cannot be compared. A result is only an estimate and is complete only with its uncertainty.
+
+
+<a id="icrf3-charlot-2020"></a>
+### The third realization of the International Celestial Reference Frame by very long baseline interferometry (arXiv abstract)
+
+Url
+: https://arxiv.org/abs/2010.13625
+
+Author
+: P. Charlot et al.
+
+Year
+: 2020
+
+Takes
+: read 2026-12-02: ICRF3 holds 4588 sources, 303 of them defining the axes, with positions at epoch 2015.0 and a modelled galactic-acceleration drift. The IAU adopted it in 2018 and it replaced ICRF2 on 1 January 2019.
+
+
+<a id="wikipedia-itrf"></a>
+### International Terrestrial Reference System and Frame (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/International_Terrestrial_Reference_System_and_Frame
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Each realisation gives station positions at a reference epoch with velocities, later adding seasonal and post-seismic terms; eleven realisations run from ITRF91 to ITRF2020. GPS's WGS 84 is re-aligned to the current ITRF.
+
+
+<a id="wikipedia-kalman-filter"></a>
+### Kalman filter (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Kalman_filter
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: The filter keeps an estimate and its covariance; prediction grows uncertainty and the update blends prediction and measurement by relative uncertainty. It dates from about 1960, went into Apollo navigation, and corrects dead-reckoning drift.
+
+
+<a id="muller-wehner-1988"></a>
+### Path integration in desert ants, Cataglyphis fortis
+
+Url
+: https://pmc.ncbi.nlm.nih.gov/articles/PMC281735
+
+Author
+: Martin Mueller and Ruediger Wehner
+
+Year
+: 1988
+
+Takes
+: read 2026-12-02: Ants keep a running home vector from a winding outbound path and return nearly straight. They use a simple approximation that leaves small systematic errors.
+
+
+<a id="wikipedia-polynesian-navigation"></a>
+### Polynesian navigation (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Polynesian_navigation
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Navigators tracked speed, heading and time and sailed down a latitude; the methods are said to have served for thousands of years. The part read did not mention etak or dead reckoning by name.
+
+
+<a id="ica-ric-cm-1-0"></a>
+### Records in Contexts - Conceptual Model, Version 1.0
+
+Url
+: https://www.ica.org/app/uploads/2024/01/ric-cm-1.0_0.pdf
+
+Author
+: International Council on Archives, Expert Group on Archival Description
+
+Year
+: 2023
+
+Takes
+: read 2026-12-02: Defines 19 entities from Thing through Record Resource, Instantiation, Agent, Event, Rule, Date and Place, and relations numbered up to R086 under 'is related to'. It restates provenance as respect des fonds plus original order.
+
+
+<a id="ifla-lrm-2017"></a>
+### IFLA Library Reference Model: A Conceptual Model for Bibliographic Information
+
+Url
+: https://www.ifla.org/files/assets/cataloguing/frbr-lrm/ifla-lrm-august-2017_rev201712.pdf
+
+Author
+: Pat Riva, Patrick Le Boeuf and Maja Zumer
+
+Year
+: 2017
+
+Takes
+: read 2026-12-02: Eleven entities (Res, Work, Expression, Manifestation, Item, Agent, Person, Collective Agent, Nomen, Place, Time-span) and 36 relationships. Nomen is defined as "an association between an entity and a designation that refers to it".
+
+
+<a id="ifla-frbr-2009"></a>
+### Functional Requirements for Bibliographic Records, Final Report (as amended 2009)
+
+Url
+: https://www.ifla.org/files/assets/cataloguing/frbr/frbr_2008.pdf
+
+Author
+: IFLA Study Group on the Functional Requirements for Bibliographic Records
+
+Year
+: 2009
+
+Takes
+: read 2026-12-02: Group 1 is work, expression, manifestation and item, the first two being content and the last two physical form. A further group holds concept, object, event and place as subjects.
+
+
+<a id="cidoc-crm-home"></a>
+### CIDOC CRM home page
+
+Url
+: https://cidoc-crm.org/
+
+Author
+: CIDOC CRM Special Interest Group
+
+Takes
+: read 2026-12-02: The model is a tool for integrating cultural heritage information, an ISO standard since December 2006, now ISO 21127:2023.
+
+
+<a id="cidoc-crm-v7-1-3"></a>
+### CIDOC CRM version 7.1.3 class and property definitions
+
+Url
+: https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html
+
+Author
+: CIDOC CRM Special Interest Group
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: 81 classes and 160 properties; under E1 sit Temporal Entity, Time-Span, Place, Dimension, Primitive Value, Persistent Item and Spacetime Volume. Event is a subclass of Period and Actor of Persistent Item.
+
+
+<a id="gs1-epcis-2-0"></a>
+### EPCIS Standard, Release 2.0
+
+Url
+: https://ref.gs1.org/standards/epcis/
+
+Author
+: GS1
+
+Year
+: 2022
+
+Takes
+: read 2026-12-02: Every event type carries five dimensions - what, when, where, why (business context) and how (condition from sensor data). Where and why each have a retrospective and a prospective field.
+
+
+<a id="govuk-hallmarking"></a>
+### Hallmarking is the law: guidance summary
+
+Url
+: https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary
+
+Author
+: UK Government
+
+Takes
+: read 2026-12-02: A full hallmark has three compulsory marks (sponsor, fineness, assay office) with an optional date letter. It is required above weight thresholds and applied by four assay offices under the Hallmarking Act 1973.
+
+
+<a id="birmingham-assay-office"></a>
+### The Assay Office Birmingham: What is a hallmark
+
+Url
+: https://www.theassayoffice.co.uk/help-with-hallmarks/what-is-a-hallmark
+
+Author
+: Assay Office Birmingham
+
+Takes
+: read 2026-12-02: The office is one of four with legal duties under UK law, founded in 1773, and keeps a date letter archive.
+
+
+<a id="nist-chain-of-custody"></a>
+### NIST Glossary: chain of custody
+
+Url
+: https://csrc.nist.gov/glossary/term/chain_of_custody
+
+Author
+: NIST
+
+Takes
+: read 2026-12-02: A process that tracks evidence through collection, safeguarding and analysis by logging each handler, the time of each transfer and its purpose.
+
+
+<a id="fre-1002"></a>
+### Federal Rules of Evidence, Rule 1002 Requirement of the Original
+
+Url
+: https://www.law.cornell.edu/rules/fre/rule_1002
+
+Author
+: US Courts (via Cornell LII)
+
+Takes
+: read 2026-12-02: The original is required to prove the content of a writing, recording or photograph. The rule bites only when content itself is at issue.
+
+
+<a id="fre-801"></a>
+### Federal Rules of Evidence, Rule 801 Definitions (hearsay)
+
+Url
+: https://www.law.cornell.edu/rules/fre/rule_801
+
+Author
+: US Courts (via Cornell LII)
+
+Takes
+: read 2026-12-02: Hearsay is a statement not made while testifying at the hearing and offered to prove what it asserts. The notes treat cross-examination as the stronger safeguard than the oath.
+
+
+<a id="wikipedia-torrens"></a>
+### Torrens title (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Torrens_title
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: The state register is conclusive evidence of title under mirror, curtain and indemnity principles, first in South Australia in 1858. Exceptions such as fraud vary by jurisdiction.
+
+
+<a id="wikipedia-double-entry"></a>
+### Double-entry bookkeeping (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Double-entry_bookkeeping
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Each transaction is an equal debit and credit in at least two accounts, checked by a trial balance. The earliest known ledger is from 1211 and Pacioli printed the first detailed description in 1494.
+
+
+<a id="wikipedia-rea"></a>
+### Resources, Events, Agents (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Resources,_Events,_Agents
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: McCarthy's 1982 model records resources, events and agents, pairs give and take events by duality, and derives ledgers from source records. Later versions add commitments and policies.
+
+
+<a id="idta-aas-specs"></a>
+### Asset Administration Shell specifications
+
+Url
+: https://industrialdigitaltwin.org/en/content-hub/aasspecifications
+
+Author
+: Industrial Digital Twin Association
+
+Year
+: 2026
+
+Takes
+: read 2026-12-02: The specifications define the shell's structure, interfaces and semantics as the basis of a standard digital twin. Parts cover metamodel, API, data specifications, security and package file format.
+
+
+<a id="idta-submodels"></a>
+### AAS Submodel Templates
+
+Url
+: https://industrialdigitaltwin.org/en/content-hub/submodels
+
+Author
+: Industrial Digital Twin Association
+
+Takes
+: read 2026-12-02: Submodels are the content of a shell, each describing one aspect of the asset. Published templates include digital nameplate, technical data, handover documentation and carbon footprint.
+
+
+<a id="w3c-sosa-ssn"></a>
+### Semantic Sensor Network Ontology (SOSA/SSN)
+
+Url
+: https://www.w3.org/TR/vocab-ssn/
+
+Author
+: W3C and OGC
+
+Year
+: 2017
+
+Takes
+: read 2026-12-02: Core classes are Sensor, Observation, ObservableProperty, FeatureOfInterest, Result, Procedure, Platform, Sample, Actuator, Actuation, Sampling and Sampler. It separates the time a result applies to from the time the act completed.
+
+
+<a id="ucum"></a>
+### The Unified Code for Units of Measure
+
+Url
+: https://ucum.org/ucum
+
+Author
+: Gunther Schadow and Clement J. McDonald
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: A code system meant to cover all units in science, engineering and business for unambiguous machine exchange of quantities. Version 2.2.
+
+
+<a id="gofair-principles"></a>
+### FAIR Principles
+
+Url
+: https://www.gofair.foundation/fair-principles/
+
+Author
+: GO FAIR Foundation (after Wilkinson et al.)
+
+Year
+: 2016
+
+Takes
+: read 2026-12-02: Lists the 15 principles under Findable, Accessible, Interoperable and Reusable. Metadata must outlive the data, and provenance and licence are required.
+
+
+<a id="dcmi-dces"></a>
+### Dublin Core Metadata Element Set, Version 1.1
+
+Url
+: https://www.dublincore.org/specifications/dublin-core/dces/
+
+Author
+: Dublin Core Metadata Initiative
+
+Year
+: 2012
+
+Takes
+: read 2026-12-02: Fifteen elements from Contributor to Type, standardised as ISO 15836. DCMI now points to its fuller Metadata Terms.
+
+
+<a id="toyota-tps"></a>
+### Toyota Production System
+
+Url
+: https://global.toyota/en/company/vision-and-philosophy/production-system/
+
+Author
+: Toyota Motor Corporation
+
+Takes
+: read 2026-12-02: Jidoka lets machine or operator stop on an abnormality and andon makes the stop visible; just-in-time makes only what is needed. The idea goes back to the 1896 and 1924 looms.
+
+
+<a id="wikipedia-kanban"></a>
+### Kanban (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Kanban
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Cards attached to bins travel with them and carry part and quantity; Toyota applied it in its machine shop in 1953. Six rules include that each request stays attached to its item.
+
+
+<a id="pmc-hill-1965"></a>
+### The Environment and Disease: Association or Causation? (PMC record)
+
+Url
+: https://pmc.ncbi.nlm.nih.gov/articles/PMC1898525/
+
+Author
+: Austin Bradford Hill
+
+Year
+: 1965
+
+Takes
+: read 2026-12-02: Only bibliographic metadata was readable: Proceedings of the Royal Society of Medicine 58(5), 295-300. The article text did not open.
+
+
+<a id="wikipedia-bradford-hill"></a>
+### Bradford Hill criteria (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Bradford_Hill_criteria
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Lists the nine viewpoints from strength to analogy. Hill held that none is required and none is conclusive.
+
+
+<a id="pearl-r481"></a>
+### The Seven Tools of Causal Inference with Reflections on Machine Learning (UCLA Technical Report R-481)
+
+Url
+: https://ftp.cs.ucla.edu/pub/stat_ser/r481.pdf
+
+Author
+: Judea Pearl
+
+Year
+: 2018
+
+Takes
+: read 2026-12-02: Sets out a three-level hierarchy of association, intervention and counterfactual. Questions at a level can be answered only with information from that level or above.
+
+
+<a id="grade-wg"></a>
+### GRADE Working Group home page
+
+Url
+: https://www.gradeworkinggroup.org/
+
+Author
+: GRADE Working Group
+
+Takes
+: read 2026-12-02: An approach begun in 2000 for rating certainty of evidence as high, moderate, low or very low. More than 120 organisations in over 20 countries use it.
+
+
+<a id="wikipedia-keystone"></a>
+### Keystone species (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Keystone_species
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Paine removed Pisaster sea stars from an intertidal area at Makah Bay; species fell from 15 to 8 in three years and mussels came to dominate. Cites Paine 1966, American Naturalist 100:65-75.
+
+
+<a id="wikipedia-good-regulator"></a>
+### Good regulator theorem (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Good_regulator_theorem
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Conant and Ashby (1970) argue a good regulator must be a model of the system it regulates. The mapping can lose information and critics dispute how far the proof supports the title.
+
+
+<a id="wikipedia-variety"></a>
+### Variety (cybernetics) (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Variety_(cybernetics)
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Ashby's law (1956) says a regulator can limit outcome variety only with comparable variety of its own. Enough variety is necessary but not sufficient.
+
+
+<a id="wikipedia-observability"></a>
+### Observability (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Observability
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Observability is how well inner states can be inferred from outputs, introduced by Kalman for linear systems. It is dual to controllability and tested by a rank condition.
+
+
+<a id="un-crvs"></a>
+### UN Statistics Division: Civil Registration and Vital Statistics
+
+Url
+: https://unstats.un.org/unsd/demographic-social/crvs/
+
+Author
+: United Nations Statistics Division
+
+Year
+: 2023
+
+Takes
+: read 2026-12-02: Legal identity is conferred by registration and a certificate after birth and ends with the death certificate. Only 73% of countries register at least 90% of births and 68% at least 90% of deaths.
+
+
+<a id="doi-handbook"></a>
+### DOI Handbook landing page
+
+Url
+: https://www.doi.org/the-identifier/resources/handbook/
+
+Author
+: DOI Foundation
+
+Takes
+: read 2026-12-02: The handbook is the main description of the DOI System, run through registration agencies under ISO 26324:2022. The page itself does not define a DOI.
+
+
+<a id="bic-container-number"></a>
+### BIC: container identification number
+
+Url
+: https://www.bic-code.org/identification-number/
+
+Author
+: Bureau International des Containers
+
+Takes
+: read 2026-12-02: A container number is a three-letter owner prefix, a category letter, a six-digit serial and a check digit that validates transcription.
+
+
+<a id="wikipedia-type-biology"></a>
+### Type (biology) (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Type_(biology)
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: A scientific name is permanently attached to a type specimen that fixes the name but not the taxon's boundaries. Lectotypes and neotypes repair missing or lost types, and some types have been destroyed.
+
+
+<a id="bipm-time-metrology"></a>
+### BIPM Time Metrology
+
+Url
+: https://www.bipm.org/en/time-metrology
+
+Author
+: BIPM
+
+Takes
+: read 2026-12-02: Laboratories keep local realisations UTC(k) and send clock data; BIPM publishes each offset from UTC at five-day spacing in a monthly circular and a weekly rapid version. Leap seconds follow IERS advice.
+
+
+<a id="cfr-21-211-188"></a>
+### 21 CFR 211.188 Batch production and control records
+
+Url
+: https://www.law.cornell.edu/cfr/text/21/211.188
+
+Author
+: US Food and Drug Administration (via Cornell LII)
+
+Takes
+: read 2026-12-02: Each drug batch needs a record with a signed copy of the master record, every significant step with date, equipment and component lots, yields, and who performed and who checked.
+
+
+<a id="ics-gssp"></a>
+### Global Boundary Stratotype Section and Points
+
+Url
+: https://stratigraphy.org/gssps/
+
+Author
+: International Commission on Stratigraphy
+
+Takes
+: read 2026-12-02: A stage boundary is defined by a point in one rock section, ratified by subcommission, commission and IUGS votes. About 80 are marked ratified by the reader's tally.
+
+
+<a id="w3c-prov-o"></a>
+### PROV-O: The PROV Ontology
+
+Url
+: https://www.w3.org/TR/prov-o/
+
+Author
+: W3C Provenance Working Group
+
+Year
+: 2013
+
+Takes
+: read 2026-12-02: Starting classes are Entity, Activity and Agent with properties such as wasGeneratedBy, wasDerivedFrom and wasAttributedTo. Expanded classes add Plan, Collection, Bundle, Location, Person, Organization and SoftwareAgent.
+
+
+<a id="wikipedia-five-ws"></a>
+### Five Ws (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Five_Ws
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Seven circumstances (who, what, when, where, why, in what way, by what means) from Aristotle and Hermagoras through Cicero, Boethius, Aquinas; confessors' lists add how often, with whom, how much, condition; Kipling 1902 has six.
+
+
+<a id="wikipedia-vaisheshika"></a>
+### Vaisheshika (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Vaisheshika
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Six categories - substance (nine), quality, action, generality, particularity, inherence (only inferable); later authors added non-existence; the school accepts perception and inference only.
+
+
+<a id="sep-epistemology-india"></a>
+### Epistemology in Classical Indian Philosophy (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/epistemology-india/
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: Nyaya accepts four knowledge sources (perception, inference, analogy, testimony), Mimamsa six including presumption and non-perception, Carvaka one; claims stand unless challenged, defeaters undo them, suppositional reasoning restores them.
+
+
+<a id="iep-jain"></a>
+### Jain Philosophy (Internet Encyclopedia of Philosophy, secondary)
+
+Url
+: https://iep.utm.edu/jain/
+
+Author
+: Mark Owen Webb
+
+Takes
+: read 2026-12-02: Reality is many-sided, every judgement holds from a standpoint, seven forms of qualified predication; criticised as inconsistent, self-refuting and ending in relativism.
+
+
+<a id="sep-abhidharma"></a>
+### Abhidharma (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/abhidharma/
+
+Author
+: Noa Ronkin
+
+Year
+: 2026
+
+Takes
+: read 2026-12-02: Experience analysed into momentary events, 82 kinds in Theravada and 75 in Sarvastivada, with 24 kinds of conditional relation in the Patthana.
+
+
+<a id="sep-zhuangzi"></a>
+### Zhuangzi (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/zhuangzi/
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: This/not-that judgements are indexical to the speaker's position and prior commitments, names are signposts fixed by practice, no single cosmic standpoint is licensed; read as epistemic modesty rather than all views being equal.
+
+
+<a id="iep-hunhu-ubuntu"></a>
+### Hunhu/Ubuntu in the Traditional Thought of Southern Africa (Internet Encyclopedia of Philosophy, secondary)
+
+Url
+: https://iep.utm.edu/hunhu-ubuntu-southern-african-thought/
+
+Author
+: Fainos Mangena
+
+Takes
+: read 2026-12-02: The maxim says a person becomes a person through other persons; cites Mbiti, Ramose, Tutu, Samkange; notes criticism of romanticising and political use, and the dispute over whether community is prior.
+
+
+<a id="wikipedia-micronesian-navigation"></a>
+### Micronesian navigation (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Micronesian_navigation
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Describes Mau Piailug's star compass and steering by rising and setting stars; does not describe etak.
+
+
+<a id="hutchins-micronav"></a>
+### Micronesian Navigation (research page, UC San Diego)
+
+Url
+: https://pages.ucsd.edu/~ehutchins/MicroNav.html
+
+Author
+: Edwin Hutchins
+
+Takes
+: read 2026-12-02: Out of sight of land the navigators imagine the canoe stationary while islands move past; Hutchins argues this simplifies the problem and admits he did not sail with them so cannot be sure.
+
+
+<a id="wikipedia-etak"></a>
+### Etak (navigation) (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Etak_(navigation)
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: A reference island, usually beyond the horizon, is tracked by its bearing under star points while the boat is treated as still; documented by Sarfert, Gladwin, Lewis, Gunn; a thin article.
+
+
+<a id="wikipedia-songline"></a>
+### Songline (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Songline
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Routes of ancestral beings are held in song cycles whose verses name landmarks in order so that singing navigates; lines cross language groups; several claims are tagged citation-needed.
+
+
+<a id="wikipedia-course-general-linguistics"></a>
+### Course in General Linguistics (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Course_in_General_Linguistics
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Saussure's 1916 course holds that a sign's value is fixed by all other signs in the system (sheep versus mouton and mutton), the sign is arbitrary, and chess illustrates state versus history.
+
+
+<a id="wals-78-evidentiality"></a>
+### Coding of Evidentiality (World Atlas of Language Structures, chapter 78)
+
+Url
+: https://wals.info/chapter/78
+
+Author
+: Ferdinand de Haan
+
+Takes
+: read 2026-12-02: Of 418 sampled languages 181 have no grammatical evidentials and 237 mark information source by affix, particle, tense or modal; examples include Turkish -mis for indirect evidence.
+
+
+<a id="wikipedia-evidentiality"></a>
+### Evidentiality (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Evidentiality
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: About a quarter of languages mark evidence source grammatically (Aikhenvald 2004); Tuyuca has visual, nonvisual, inferential, reportative and assumed; source of evidence is distinct from confidence.
+
+
+<a id="wikipedia-thematic-relation"></a>
+### Thematic relation (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Thematic_relation
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Lists sixteen participant roles (agent, experiencer, stimulus, theme, patient, instrument, force, location, goal, recipient, source, time, beneficiary, manner, purpose, cause), from Gruber and Fillmore in the 1960s; boundaries are unclear.
+
+
+<a id="wikipedia-karaka-disambig"></a>
+### Karaka (Wikipedia disambiguation, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/K%C4%81raka
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Only one line - a concept in Panini's grammar roughly like a thematic role; no list given.
+
+
+<a id="wikipedia-map-territory"></a>
+### Map-territory relation (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Korzybski 1931/1933 - a map is not the territory but a correct one shares its structure; Bateson adds that the territory never gets in; Carroll and Borges show the uselessness of a 1:1 map.
+
+
+<a id="sep-peirce-semiotics"></a>
+### Peirce's Theory of Signs (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/peirce-semiotics/
+
+Author
+: Albert Atkin
+
+Year
+: 2022
+
+Takes
+: read 2026-12-02: A sign is a three-place relation of sign-vehicle, object and interpretant; icon, index and symbol signify by likeness, connection and convention; the late classification was left incomplete.
+
+
+<a id="wikipedia-sense-reference"></a>
+### Sense and reference (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Sense_and_reference
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Frege 1892 separates what a name picks out from the way it presents it; Kripke objects that names are rigid and not equivalent to descriptions.
+
+
+<a id="wikipedia-machs-principle"></a>
+### Mach's principle (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Mach%27s_principle
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Mach held motion meaningful only relative to other bodies and inertia due to distant matter; Einstein used it as a guide, but general relativity is not fully Machian (a 1993 poll, 22 to 3).
+
+
+<a id="sep-spacetime-classical"></a>
+### Absolute and Relational Space and Motion: Classical Theories (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/spacetime-theories-classical/
+
+Author
+: Hoefer, Huggett and Read
+
+Year
+: 2021
+
+Takes
+: read 2026-12-02: Newton's bucket shows true rotation is not mere relative motion to surroundings; the two-spheres case, same relations with different rotation, is the stronger abductive argument against relationism, with several relationist replies.
+
+
+<a id="einstein-1905-fourmilab"></a>
+### On the Electrodynamics of Moving Bodies (1923 translation by Perrett and Jeffery, web edition)
+
+Url
+: https://www.fourmilab.ch/etexts/einstein/specrel/www/
+
+Author
+: Albert Einstein
+
+Year
+: 1905
+
+Takes
+: read 2026-12-02: No phenomenon corresponds to absolute rest, the ether is superfluous, distant clock synchrony is fixed by a definition using light, and simultaneity differs between frames.
+
+
+<a id="rovelli-rqm-arxiv"></a>
+### Relational Quantum Mechanics (arXiv abstract quant-ph/9609002)
+
+Url
+: https://arxiv.org/abs/quant-ph/9609002
+
+Author
+: Carlo Rovelli
+
+Year
+: 1996
+
+Takes
+: read 2026-12-02: Argues the notion of an observer-independent state is the incorrect one, by analogy with observer-independent time before relativity; the theory describes only information systems have about each other.
+
+
+<a id="sep-qm-relational"></a>
+### Relational Quantum Mechanics (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/qm-relational/
+
+Takes
+: read 2026-12-02: Variables take values only at interactions and only relative to the other system; any system can be observer; Nagarjuna and structural realism appear in the discussion; lists objections on cross-perspective consistency, no-go theorems and intersubjectivity.
+
+
+<a id="wikipedia-helgoland-book"></a>
+### Helgoland (book) (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Helgoland_(book)
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: The article names only Bogdanov in a chapter credit and says nothing about Nagarjuna or criticism.
+
+
+<a id="wikipedia-gauge-theory"></a>
+### Gauge theory (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Gauge_theory
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: One physical situation has many equivalent mathematical descriptions; the zero of potential and local phase are free choices; Weyl 1918 and 1929.
+
+
+<a id="wikipedia-bayes-theorem"></a>
+### Bayes' theorem (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Bayes%27_theorem
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: A prior is updated by the likelihood of the evidence to a posterior (Bayes 1763, Laplace); with 0.3 percent prevalence and a 99 percent test only about 23 percent of positives are true.
+
+
+<a id="wikipedia-inverse-variance"></a>
+### Inverse-variance weighting (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Inverse-variance_weighting
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Weighting independent unbiased measurements by one over their variance gives the least-variance average, with variance smaller than any single input; assumes independence and known variances.
+
+
+<a id="wikipedia-lln"></a>
+### Law of large numbers (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Law_of_large_numbers
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Sample averages converge to the mean (Bernoulli 1713, Kolmogorov 1930); fails for Cauchy-type tails and under dependence, and more data does not remove selection bias.
+
+
+<a id="wikipedia-propagation-uncertainty"></a>
+### Propagation of uncertainty (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Propagation_of_uncertainty
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Output variance is built from input variances and covariances weighted by sensitivities; linearisation biases the result for nonlinear functions.
+
+
+<a id="nlab-sheaf"></a>
+### sheaf (nLab)
+
+Url
+: https://ncatlab.org/nlab/show/sheaf
+
+Author
+: nLab authors
+
+Takes
+: read 2026-12-02: A sheaf's value on an object is determined by compatible values on any cover: local sections agreeing on overlaps glue to exactly one global section.
+
+
+<a id="robinson-sheaves-arxiv"></a>
+### Sheaves are the canonical data structure for sensor integration (arXiv abstract 1603.01446)
+
+Url
+: https://arxiv.org/abs/1603.01446
+
+Author
+: Michael Robinson
+
+Year
+: 2016
+
+Takes
+: read 2026-12-02: Claims a sensor integration framework must represent all sources and summarise faithfully, and that sheaves meet both needs.
+
+
+<a id="codd-1970"></a>
+### A Relational Model of Data for Large Shared Data Banks (Communications of the ACM 13(6))
+
+Url
+: https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf
+
+Author
+: E. F. Codd
+
+Year
+: 1970
+
+Takes
+: read 2026-12-02: Users must be protected from the internal organisation of data; ordering, indexing and access-path dependence are to be removed; row order is immaterial; redundancy is defined by derivability and consistency as a checkable state.
+
+
+<a id="wikipedia-curry-howard"></a>
+### Curry-Howard correspondence (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Propositions correspond to types and proofs to programs (Curry 1934 and 1958, Howard 1969).
+
+
+<a id="wikipedia-konigsberg"></a>
+### Seven Bridges of Konigsberg (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Euler 1736 reduced the town to which land is joined by which bridge and proved no walk exists because four lands have odd bridge counts; counted as the first theorem of graph theory.
+
+
+<a id="wikipedia-hysteresis"></a>
+### Hysteresis (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Hysteresis
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: State depends on history (Ewing 1881); in bistable systems the on-threshold exceeds the off-threshold, e.g. cyclin B 32-40 nM to enter mitosis and 16-24 nM to exit.
+
+
+<a id="wikipedia-catastrophe-theory"></a>
+### Catastrophe theory (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Catastrophe_theory
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Smooth parameter change can remove an equilibrium and force a jump (fold) or give a hysteresis loop (cusp); Thom 1960s, Zeeman 1970s; applications criticised as overstated in 1977.
+
+
+<a id="wikipedia-alternative-stable-state"></a>
+### Alternative stable state (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Alternative_stable_state
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Ecosystems can sit in more than one stable state with thresholds and different paths out and back (lakes, reefs); of 21 valid experiments reviewed, 14 supported the idea.
+
+
+<a id="wikipedia-dissipative-system"></a>
+### Dissipative system (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Dissipative_system
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: An open system far from equilibrium, exchanging energy and matter, can form ordered steady structures past a threshold (Benard cells, BZ reaction, hurricanes, organisms); Prigogine, Nobel 1977.
+
+
+<a id="shannon-1948"></a>
+### A Mathematical Theory of Communication (reprint of Bell System Technical Journal 27)
+
+Url
+: https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf
+
+Author
+: C. E. Shannon
+
+Year
+: 1948
+
+Takes
+: read 2026-12-02: Meaning is irrelevant to the engineering problem; what counts is that the message is one chosen from a set of possible messages, measured by the logarithm of the number of possibilities.
+
+
+<a id="darwin-origin-gutenberg"></a>
+### On the Origin of Species (Project Gutenberg text 1228), chapter 3 and conclusion
+
+Url
+: https://gutenberg.pglaf.org/1/2/2/1228/1228-0.txt
+
+Author
+: Charles Darwin
+
+Takes
+: read 2026-12-02: Cats, mice, humble-bees and clover form a chain so that cats may set the frequency of a flower; beings far apart are bound by a web of relations; we marvel at extinctions because we do not see their causes.
+
+
+<a id="wikipedia-humboldt"></a>
+### Alexander von Humboldt (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Alexander_von_Humboldt
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Humboldt treated nature as one interacting whole, drew the 1807 Naturgemaelde relating plants to altitude and climate, measured with the best instruments, and linked a lake's fall to deforestation.
+
+
+<a id="wikipedia-autopoiesis"></a>
+### Autopoiesis (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Autopoiesis
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Maturana and Varela 1972 define a living system as a network of production processes whose components regenerate the network; criticised as not operational and little used in mainstream biology.
+
+
+<a id="wikipedia-rosen"></a>
+### Robert Rosen (biologist) (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Robert_Rosen_(biologist)
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Rosen held that an organism is its organisation of relations, modelled as metabolism-repair systems closed to efficient cause; his mathematics and non-computability claim are disputed.
+
+
+<a id="wikipedia-french-flag"></a>
+### French flag model (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/French_flag_model
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Wolpert 1969 - cells read their position in a morphogen gradient through thresholds and take identity from it; supported by Bicoid and Dpp; seven criticisms of gradient reading are listed.
+
+
+<a id="wikipedia-c-elegans"></a>
+### Caenorhabditis elegans (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Caenorhabditis_elegans
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Every one of the 959 somatic cells of the hermaphrodite has a mapped, largely invariant lineage with 131 programmed deaths; mammals depend more on cues from the embryo.
+
+
+<a id="wikipedia-dendrochronology"></a>
+### Dendrochronology (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Dendrochronology
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Ring patterns cross-matched between samples date wood to the year and build chronologies of over 12,000 years; patterns also show where timber grew; trimmed wood yields only an earliest date.
+
+
+<a id="wikipedia-isotope-analysis"></a>
+### Isotope analysis (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Isotope_analysis
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Isotope ratios in hair, bone and metal record place, diet and movement; limits are diagenesis, mixing, overlap and thin reference data.
+
+
+<a id="wikipedia-ice-core"></a>
+### Ice core (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Ice_core
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Ice holds trapped air, isotopes and volcanic layers back about 800,000 years; layer counting worsens with depth and gas is younger than the ice around it, with an uncertainty that can exceed 1,000 years.
+
+
+<a id="wikipedia-stigmergy"></a>
+### Stigmergy (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Stigmergy
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Grasse 1959 - a trace left by one action prompts the next, giving coordination without plan, centre or direct communication; human cases are analogies.
+
+
+<a id="wikipedia-allostasis"></a>
+### Allostasis (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Allostasis
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Homeostasis (Cannon 1926) corrects departures from a set point; allostasis (Sterling and Eyer 1988) shifts set points in anticipation; chronic strain is allostatic load.
+
+
+<a id="wikipedia-contact-tracing"></a>
+### Contact tracing (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Contact_tracing
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Forward tracing finds those a case may have infected, backward tracing finds the source and clusters; in the US two of three cases were not reached or named no contacts.
+
+
+<a id="wikipedia-tobler"></a>
+### Tobler's first law of geography (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Tobler%27s_first_law_of_geography
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Tobler 1970 - all things are related but near ones more; the basis of spatial autocorrelation and interpolation; its status as a law is disputed.
+
+
+<a id="wikipedia-geodetic-datum"></a>
+### Geodetic datum (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Geodetic_datum
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Plates move 50-100 mm a year so coordinates in a global frame change yearly; plate-fixed frames keep them stable within a plate; datum shifts reach hundreds of metres.
+
+
+<a id="eve-notes-star-1999"></a>
+### Notes on Susan Leigh Star's 'The Ethnography of Infrastructure' (secondary notes)
+
+Url
+: https://eve.gd/2020/04/19/notes-on-susan-leigh-stars-the-ethnography-of-infrastructure
+
+Author
+: Martin Paul Eve
+
+Year
+: 2020
+
+Takes
+: read 2026-12-02: Star's nine properties of infrastructure include transparency in use, an installed base and visibility upon breakdown; infrastructure is relational to the actor; sustaining work is invisible.
+
+
+<a id="wikipedia-boundary-object"></a>
+### Boundary object (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Boundary_object
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Star and Griesemer 1989 - objects weakly structured in common use and strongly structured at each site let different communities cooperate; criticised as too mechanical and not neutral.
+
+
+<a id="wikipedia-seeing-like-a-state"></a>
+### Seeing Like a State (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Seeing_Like_a_State
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Scott 1998 - states standardise names, measures and land to make society legible and can do great harm by ignoring local knowledge; reviewers question the evidence and point to incentives instead.
+
+
+<a id="hayek-1945-econlib"></a>
+### The Use of Knowledge in Society (Econlib edition)
+
+Url
+: https://www.econlib.org/library/Essays/hykKnw.html
+
+Author
+: F. A. Hayek
+
+Year
+: 1945
+
+Takes
+: read 2026-12-02: The knowledge a society needs exists only dispersed among individuals, much of it of particular time and place; prices pass on just what each needs, as in the tin example.
+
+
+<a id="wikipedia-tacit-knowledge"></a>
+### Tacit knowledge (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Tacit_knowledge
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Polanyi 1958 and 1966 - people know more than they can say; such knowledge passes by apprenticeship; the tacit/explicit line is not sharp.
+
+
+<a id="wikipedia-nature-of-order"></a>
+### The Nature of Order (Wikipedia, secondary; flagged as fan-written)
+
+Url
+: https://en.wikipedia.org/wiki/The_Nature_of_Order
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Alexander 2002-2004 - a center gains strength from neighbouring and component centers; good form unfolds through structure-preserving steps.
+
+
+<a id="wikipedia-pattern-language"></a>
+### A Pattern Language (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/A_Pattern_Language
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Alexander and colleagues 1977 - 253 patterns, each a problem with a solution and a hypothesis, linked to larger and smaller patterns, meant for ordinary people to use.
+
+
+<a id="wikipedia-bateson"></a>
+### Gregory Bateson (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Gregory_Bateson
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Information is a difference that makes a difference; the unit of survival is organism plus environment; feedback circuits span individuals, societies and ecosystems.
+
+
+<a id="simon-1962"></a>
+### The Architecture of Complexity (Proceedings of the American Philosophical Society 106(6))
+
+Url
+: https://www2.econ.iastate.edu/tesfatsi/ArchitectureOfComplexity.HSimon1962.pdf
+
+Author
+: Herbert A. Simon
+
+Year
+: 1962
+
+Takes
+: read 2026-12-02: Hierarchies of stable sub-assemblies evolve faster (Hora and Tempus); in nearly decomposable systems parts are nearly independent in the short run and coupled only in aggregate in the long run; state versus process descriptions.
+
+
+<a id="meadows-leverage-points"></a>
+### Leverage Points: Places to Intervene in a System
+
+Url
+: https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/
+
+Author
+: Donella Meadows
+
+Takes
+: read 2026-12-02: Twelve leverage points from numbers up through delays, feedback, information flows, rules, goals and paradigms to transcending paradigms; a meter placed in the hall cut electricity use by about 30 percent.
+
+
+<a id="wikipedia-ostrom"></a>
+### Elinor Ostrom (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Elinor_Ostrom
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Eight design principles for lasting commons, polycentric governance close to the actors, no panacea; based on field studies and experiments.
+
+
+<a id="wikipedia-kinship-terminology"></a>
+### Kinship terminology (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Kinship_terminology
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Kin terms are defined relative to an ego; Morgan's descriptive versus classificatory terms; Murdock's six patterns (1949).
+
+
+<a id="wikipedia-ooo"></a>
+### Object-oriented ontology (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Object-oriented_ontology
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Harman holds that objects withdraw from all relations and cannot be reduced downward to parts or upward to effects; critics call it nihilist or still correlationist.
+
+
+<a id="sep-structural-realism"></a>
+### Structural Realism (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/structural-realism/
+
+Takes
+: read 2026-12-02: Ontic structural realism takes relations as basic and objects as derivative, motivated by quantum identity, entanglement and spacetime; main objection is that relations need relata.
+
+
+<a id="sep-intrinsic-extrinsic"></a>
+### Intrinsic vs. Extrinsic Properties (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/intrinsic-extrinsic/
+
+Takes
+: read 2026-12-02: Lewis - a thing has intrinsic properties by how it alone is, shared by all duplicates; mass is the stock example; some doubt that fundamental properties are intrinsic.
+
+
+<a id="wikipedia-pct"></a>
+### Perceptual control theory (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Perceptual_control_theory
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Powers - behaviour controls a perception toward an internal reference by reducing the error, in a hierarchy of loops; individual models fit tracking closely; not accepted in mainstream psychology.
+
+
+<a id="wikipedia-faceted-classification"></a>
+### Faceted classification (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Faceted_classification
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Ranganathan's Colon Classification (1933) analyses any subject by Personality, Matter, Energy, Space and Time; placement can be arbitrary and notation complex.
+
+
+<a id="wikipedia-whakapapa"></a>
+### Whakapapa (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Whakapapa
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Maori layered genealogy states a person's identity and ties them to land and tribe; all living things, rocks and mountains are held to have it.
+
+
+<a id="wikipedia-danger-model"></a>
+### Danger model (Wikipedia, secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Danger_model
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: Burnet's 1949 self/non-self model is set against Matzinger's 1994 view that immunity responds to damage signals from tissue rather than to foreignness.
+
+
+<a id="sep-structuralism-mathematics"></a>
+### Structuralism in the Philosophy of Mathematics (Stanford Encyclopedia of Philosophy, secondary)
+
+Url
+: https://plato.stanford.edu/entries/structuralism-mathematics/
+
+Takes
+: read 2026-12-02: Mathematical objects are positions in structures with no further nature (Dedekind, Benacerraf, Resnik, Shapiro); the identity problem arises for indiscernible positions such as i and -i.
+
+
+<a id="aristotle-categories-mit"></a>
+### Categories (trans. E. M. Edghill), MIT Internet Classics Archive
+
+Url
+: https://classics.mit.edu/Aristotle/categories.1.1.html
+
+Author
+: Aristotle
+
+Takes
+: read 2026-12-02: Lists ten categories with examples; the individual is primary substance, underlying all else and staying one while taking contrary qualities; species and genus are secondary substance. (fetched over http; the address is recorded with https)
+
+
+<a id="aristotle-physics-ii-mit"></a>
+### Physics, Book II (MIT Internet Classics Archive)
+
+Url
+: https://classics.mit.edu/Aristotle/physics.2.ii.html
+
+Author
+: Aristotle
+
+Takes
+: read 2026-12-02: Four senses of cause - out of what, the form, the source of change, the end; natural things hold their own principle of change and rest, artefacts as such do not. (fetched over http; the address is recorded with https)
+
+
+<a id="analects-13-mit"></a>
+### The Analects, Book 13 (MIT Internet Classics Archive; translator not named on page)
+
+Url
+: https://classics.mit.edu/Confucius/analects.3.3.html
+
+Author
+: Confucius
+
+Takes
+: read 2026-12-02: Asked what comes first in government, Confucius says to rectify names; if names are wrong speech fails, work is not completed, ritual and music decline, punishments miss, people do not know how to act. (fetched over http; the address is recorded with https)
+
+
+<a id="daodejing-legge-mit"></a>
+### Tao Te Ching (trans. James Legge), MIT Internet Classics Archive
+
+Url
+: https://classics.mit.edu/Lao/taote.1.1.html
+
+Author
+: Lao-tzu
+
+Takes
+: read 2026-12-02: Ch. 1 - the way that can be told and the name that can be named are not the lasting ones; ch. 11 - wheel, vessel and room are useful through their empty part. (fetched over http; the address is recorded with https)
+
+
+<a id="marcus-meditations-6-mit"></a>
+### Meditations, Book 6 (trans. George Long), MIT Internet Classics Archive
+
+Url
+: https://classics.mit.edu/Antoninus/meditations.6.six.html
+
+Author
+: Marcus Aurelius
+
+Takes
+: read 2026-12-02: Urges frequent reflection on the connexion of all things, which are implicated with one another and form one whole with a common end. (fetched over http; the address is recorded with https)
