@@ -42,6 +42,14 @@ latest AS (
 qs AS (SELECT n.*, o.pos, o.short FROM notions n JOIN (VALUES ('q-which', 1, 'which one'), ('q-what', 2, 'what'), ('q-where', 3, 'where'), ('q-whose', 4, 'who answers'), ('q-ask', 5, 'how to ask'), ('q-whence', 6, 'where from'), ('q-why', 7, 'why'), ('q-touch', 8, 'touches'), ('q-until', 9, 'still true'), ('q-may', 10, 'who may'), ('q-proof', 11, 'how known')) o(id, pos, short) ON o.id = n.id),
 nats AS (SELECT n.*, o.pos FROM notions n JOIN (VALUES ('thing-at-rest', 1), ('thing-that-runs', 2), ('thing-that-arrives', 3), ('actor', 4), ('place', 5), ('intent', 6), ('evidence', 7)) o(id, pos) ON o.id = n.id),
 forms AS (SELECT form, count(*) AS n FROM answers GROUP BY form),
+-- the insights of the wider view, in the order they are told, and each teaching's sources as links
+ins AS (SELECT n.*, o.pos, o.grp FROM notions n JOIN (VALUES ('relations-make-the-thing', 1, 1), ('the-ground-shows-in-the-thing', 2, 1), ('breakdown-reveals', 3, 1), ('process-before-thing', 4, 1),
+        ('kind-variant-and-this-one', 5, 2), ('a-hidden-relation-is-a-claim-until-tested', 6, 2), ('causes-loop-and-undoing-is-not-reversing', 7, 2),
+        ('enough-of-a-little-is-something-else', 8, 3), ('the-gap-between-wish-and-what-is', 9, 3), ('the-model-is-a-raft', 10, 3)) o(id, pos, grp) ON o.id = n.id),
+trad AS (SELECT * FROM (VALUES ('hegel', 1, 'Hegel'), ('heidegger', 2, 'Heidegger'), ('buddhism', 3, 'the Buddhist texts'), ('zen', 4, 'Zen'), ('ecology', 5, 'the wolves research'), ('neighbour', 6, 'neighbours')) t(id, pos, label)),
+tcited AS (
+    SELECT t.id, string_agg('[' || s.title || '](' || s.url || ')', '; ' ORDER BY s.id) AS links
+      FROM (SELECT id, trim(unnest(string_split(sources, ','))) AS sid FROM teachings) t JOIN sources s ON s.id = t.sid GROUP BY t.id),
 blocks AS (
 -- 0: the opening, a plain page on its own
 SELECT 0 AS ord, '# Toward one' || chr(10) || chr(10)
@@ -51,7 +59,7 @@ SELECT 0 AS ord, '# Toward one' || chr(10) || chr(10)
 UNION ALL SELECT 1, '---' || chr(10) || chr(10) || '*How to read this. Every part opens in plain words, with the world''s experience first and ours as the live example. '
     || 'The evidence follows, folded under a line you can open: ' || totals.pains || ' troubles of our own, ' || totals.candidates || ' systems of the world, ' || totals.sources
     || ' sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, ' || CAST(current_date AS VARCHAR) || ').*' || chr(10) || chr(10)
-    || '[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 What the world already has](#4-what-the-world-already-has) - [5 What we already have](#5-what-we-already-have) - [6 The direction](#6-the-direction-and-the-next-steps) - [7 Not now](#7-what-we-will-not-do-now) - [8 Still open](#8-what-is-still-open)' || chr(10) FROM totals
+    || '[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)' || chr(10) FROM totals
 
 -- 1: the problems, the world's phenomenon first, ours as the example, the pains folded
 UNION ALL SELECT 100, '## 1. The problems' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'retrospective-pains-2026-11-10-to-12-02' AND aspect = 'plainly') || chr(10)
@@ -122,8 +130,38 @@ UNION ALL SELECT 202, '<details><summary>The author''s words that started this, 
                           || ' | ' || coalesce((SELECT links FROM cited c WHERE c.id = n.id), '') || ' |', chr(10) ORDER BY n.pos) FROM props n) || chr(10) || chr(10)
     || 'Ask: `tad q notions --kind property`' || chr(10) || chr(10) || '</details>' || chr(10)
 
--- 3: the world
-UNION ALL SELECT 300, '## 4. What the world already has' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'plainly') || chr(10)
+-- 4: a wider view: what philosophy and one piece of field science give the picture
+UNION ALL SELECT 250, '## 4. A wider view: not only computers' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'plainly') || chr(10)
+UNION ALL SELECT 251, '### The wolves and the rivers' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'story') || chr(10) || chr(10)
+    || '<details><summary>What the studies measured, what is disputed, and where it was read</summary>' || chr(10) || chr(10)
+    || '| | What it says | How it is known | Read from |' || chr(10) || '|---|---|---|---|' || chr(10)
+    || string_agg('| **' || t.name || '** | ' || replace(t.says, '|', '/') || ' | ' || replace(coalesce(t.relates, ''), '|', '/') || ' | ' || coalesce((SELECT links FROM tcited c WHERE c.id = t.id), '') || ' |', chr(10) ORDER BY t.id) || chr(10) || chr(10) || '</details>' || chr(10)
+    FROM teachings t WHERE t.tradition = 'ecology'
+UNION ALL SELECT 252, '### What the reading gave' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'map') || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
+    || string_agg('    t_' || e.tradition || '["' || e.label || '"] --> i_' || replace(e.feeds, '-', '_') || '(["' || e.name || '"])', chr(10) ORDER BY e.tpos, e.ipos) || chr(10) || '```' || chr(10) || chr(10)
+    || '*What to see: no insight rests on one tradition alone where it matters most - that a thing is where its relations meet is said by nearly all of them.*' || chr(10)
+    FROM (SELECT DISTINCT t.tradition, tr.label, tr.pos AS tpos, t.feeds, i.name, i.pos AS ipos FROM teachings t JOIN trad tr ON tr.id = t.tradition JOIN ins i ON i.id = t.feeds) e
+UNION ALL SELECT 253 + i.pos / 100.0,
+       CASE WHEN i.pos = 1 THEN '#### What confirms the picture' || chr(10) || chr(10) WHEN i.pos = 5 THEN '#### What changes it' || chr(10) || chr(10) WHEN i.pos = 8 THEN '#### What cautions' || chr(10) || chr(10) ELSE '' END
+    || '**' || i.name || '.** ' || coalesce(i.world, i.what) || chr(10) || chr(10)
+    || '*Said by:* ' || (SELECT string_agg(g.label || ' (' || g.names || ')', '; ' ORDER BY g.pos)
+                           FROM (SELECT tr.label, tr.pos, string_agg(t.name, ', ' ORDER BY t.id) AS names
+                                   FROM teachings t JOIN trad tr ON tr.id = t.tradition WHERE t.feeds = i.id GROUP BY tr.label, tr.pos) g) || '.' || chr(10) || chr(10)
+    || '**For us.** ' || coalesce(i.explained, '') || chr(10) || chr(10)
+    || '<details><summary>What each of them says, in its own terms, and where it was read</summary>' || chr(10) || chr(10)
+    || '| From | The notion | What it says | How it stands to its neighbours | Read from |' || chr(10) || '|---|---|---|---|---|' || chr(10)
+    || (SELECT string_agg('| ' || tr.label || ' | **' || t.name || '** | ' || replace(t.says, '|', '/') || ' | ' || replace(coalesce(t.relates, ''), '|', '/') || ' | ' || coalesce((SELECT links FROM tcited c WHERE c.id = t.id), '') || ' |', chr(10) ORDER BY tr.pos, t.id)
+          FROM teachings t JOIN trad tr ON tr.id = t.tradition WHERE t.feeds = i.id) || chr(10) || chr(10)
+    || 'Ask: `tad q teachings --feeds ' || i.id || '`' || chr(10) || chr(10) || '</details>' || chr(10)
+    FROM ins i
+UNION ALL SELECT 258, '### What we take from it' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'a-wider-view-things-relations-processes' AND aspect = 'caution') || chr(10)
+UNION ALL SELECT 259, '<details><summary>The whole finding, how it was approached, and what could not be read</summary>' || chr(10) || chr(10)
+    || (SELECT found FROM research WHERE id = 'a-wider-view-things-relations-processes') || chr(10) || chr(10)
+    || 'The reading itself - the whole outline of Hegel''s Science of Logic, each notion with its neighbours, the texts not reached: [research/one/2026-12-02/wider-view-philosophy-and-wolves.md](research/one/2026-12-02/wider-view-philosophy-and-wolves.md).' || chr(10) || chr(10) || '</details>' || chr(10)
+
+-- 5: the world
+UNION ALL SELECT 300, '## 5. What the world already has' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'plainly') || chr(10)
 UNION ALL SELECT 301, '### The building blocks' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'how-the-pieces-fit' AND aspect = 'mechanisms') || chr(10) || chr(10)
     || '| The idea | What it is, and who shows it |' || chr(10) || '|---|---|' || chr(10)
     || string_agg('| **' || name || '** | ' || replace(what, '|', '/') || ' |', chr(10) ORDER BY id) || chr(10) FROM notions WHERE kind = 'mechanism'
@@ -157,7 +195,7 @@ UNION ALL SELECT 390, '### What went wrong for others' || chr(10) || chr(10) || 
     || string_agg('| **' || name || '** | ' || replace(what, '|', '/') || ' |', chr(10) ORDER BY id) || chr(10) FROM notions WHERE kind = 'risk'
 
 -- 4: ours
-UNION ALL SELECT 400, '## 5. What we already have' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'our-own-thinking-toward-one' AND aspect = 'plainly') || chr(10) || chr(10)
+UNION ALL SELECT 400, '## 6. What we already have' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'our-own-thinking-toward-one' AND aspect = 'plainly') || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || (SELECT string_agg('    o_' || replace(o.id, '-', '_') || '["' || o.name || '"] -->|carries| p_' || replace(n.id, '-', '_') || '(["' || n.name || '"])', chr(10) ORDER BY n.id, o.id) FROM ours o JOIN notions n ON n.id = o.carries) || chr(10)
     || coalesce((SELECT string_agg('    p_' || replace(n.id, '-', '_') || '(["' || n.name || '"]):::bare', chr(10) ORDER BY n.id) FROM notions n WHERE n.kind = 'property' AND n.id <> 'one' AND n.id NOT IN (SELECT carries FROM ours)) || chr(10), '')
@@ -169,7 +207,7 @@ UNION ALL SELECT 401, '<details><summary>Each of our tools: what it keeps in che
     || (SELECT found FROM research WHERE id = 'our-own-thinking-toward-one') || chr(10) || chr(10) || '</details>' || chr(10) FROM ours
 
 -- 5: the direction
-UNION ALL SELECT 500, '## 6. The direction, and the next steps' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'plainly') || chr(10) || chr(10)
+UNION ALL SELECT 500, '## 7. The direction, and the next steps' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'plainly') || chr(10) || chr(10)
     || 'The steps, in order:' || chr(10) || chr(10)
     || (SELECT string_agg(pos || '. ' || coalesce(plainly, title), chr(10) ORDER BY pos) FROM steps) || chr(10) FROM direction
 UNION ALL SELECT 501, '```mermaid' || chr(10) || 'flowchart TD' || chr(10)
@@ -194,11 +232,11 @@ UNION ALL SELECT 511, '<details><summary>The counts, and how each was counted</s
     FROM measures WHERE kind <> 'shell-total'
 
 -- 6: not now
-UNION ALL SELECT 600, '## 7. What we will not do now' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'not-now') || chr(10) || chr(10)
+UNION ALL SELECT 600, '## 8. What we will not do now' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = direction.id AND aspect = 'not-now') || chr(10) || chr(10)
     || '<details><summary>Each road not taken, with its reason and what would reopen it</summary>' || chr(10) || chr(10) || rejected || chr(10) || chr(10) || '</details>' || chr(10) FROM direction
 
 -- 7: open
-UNION ALL SELECT 700, '## 8. What is still open' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'open') || chr(10) || chr(10)
+UNION ALL SELECT 700, '## 9. What is still open' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'open') || chr(10) || chr(10)
     || string_agg('- ' || q.question || coalesce(' *(about: ' || (SELECT lower(name) FROM notions n WHERE n.id = q.about) || ')*', ''), chr(10) ORDER BY q.asked, q.id) || chr(10) || chr(10)
     || 'Ask: `tad q questions`' || chr(10)
     FROM questions q WHERE q.status = 'open'

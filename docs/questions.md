@@ -144,3 +144,67 @@ About
 
 Asked
 : 2026-12-02
+
+
+<a id="a-level-for-every-thing"></a>
+### a-level-for-every-thing
+
+Question
+: Should the picture get its third side - the kind, the variant, this one - so that every answer says which level it speaks of? It would name two of our troubles exactly (variants without their kind; a fact about this one stated of the kind) and it is what osfact already half does with a part, its form per init, and the installed file.
+
+Status
+: open
+
+About
+: kind-variant-and-this-one
+
+Asked
+: 2026-12-02
+
+
+<a id="how-each-relation-is-known"></a>
+### how-each-relation-is-known
+
+Question
+: Should every connection between things carry how it is known - declared, observed or tested, and under what conditions? Most dependencies in our tools are only declared; a device run that proved a part is the one tested kind we already record.
+
+Status
+: open
+
+About
+: a-hidden-relation-is-a-claim-until-tested
+
+Asked
+: 2026-12-02
+
+
+<a id="undoing-as-its-own-event"></a>
+### undoing-as-its-own-event
+
+Question
+: Where in our work is removing or rolling back treated as installing played backwards - package removal, a pin moved back, a schema change undone - and what did the ground already change in between?
+
+Status
+: open
+
+About
+: causes-loop-and-undoing-is-not-reversing
+
+Asked
+: 2026-12-02
+
+
+<a id="general-systems-and-bateson-unread"></a>
+### general-systems-and-bateson-unread
+
+Question
+: General systems theory claims laws that hold for systems of any kind, and Bateson wrote of the pattern which connects; neither was read from its own text. Do they state the seven kinds or the eleven questions already, or contradict them?
+
+Status
+: open
+
+About
+: the-model-is-a-raft
+
+Asked
+: 2026-12-02

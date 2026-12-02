@@ -26,12 +26,13 @@ type = "string"
 required = true
 
 # what it is: a root cause of pains, a property of the one system, a mechanism seen elsewhere, a risk, a nature (a kind of
-# thing a machine holds), a question (what every thing must be able to answer)
+# thing a machine holds), a question (what every thing must be able to answer), an insight (what a wider view -
+# philosophy, another science - gives our picture: a sharpening, a correction or a caution)
 [[tables.notions.fields]]
 name = "kind"
 type = "string"
 required = true
-enum = ["root", "property", "mechanism", "risk", "nature", "question"]
+enum = ["root", "property", "mechanism", "risk", "nature", "question", "insight"]
 
 [[tables.notions.fields]]
 name = "noted"
@@ -320,7 +321,7 @@ required = true
 name = "aspect"
 type = "string"
 required = true
-enum = ["plainly", "problem", "idea", "next", "mechanisms", "map", "risks", "not-now", "open", "kinds", "questions", "grid", "roots"]
+enum = ["plainly", "problem", "idea", "next", "mechanisms", "map", "risks", "not-now", "open", "kinds", "questions", "grid", "roots", "story", "caution"]
 
 [[tables.plain.fields]]
 name = "says"
@@ -422,6 +423,57 @@ enum = ["run", "standard"]
 name = "day"
 type = "date"
 required = true
+
+# A teaching: one notion of a tradition outside our field - a philosophy, another science - as its own text has it:
+# what it says in plain words (says), how it stands to its neighbouring notions there (relates), the sources it was
+# read from (sources: ids of sources; a paraphrase, never the text reproduced), and the insight of ours it feeds
+# (feeds: a notion of kind insight). A teaching read only through a secondary source says so in its sources' titles.
+[tables.teachings]
+key = ["id"]
+
+[[tables.teachings.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.teachings.fields]]
+name = "tradition"
+type = "string"
+required = true
+enum = ["hegel", "heidegger", "buddhism", "zen", "ecology", "neighbour"]
+
+[[tables.teachings.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.teachings.fields]]
+name = "says"
+type = "string"
+required = true
+
+[[tables.teachings.fields]]
+name = "relates"
+type = "string"
+
+[[tables.teachings.fields]]
+name = "feeds"
+type = "string"
+
+[[tables.teachings.fields]]
+name = "sources"
+type = "string"
+required = true
+
+[[tables.teachings.fields]]
+name = "read_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "teachings.feeds"
+to = ["notions"]
 
 [[rules.references]]
 field = "answers.nature"

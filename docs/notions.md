@@ -949,3 +949,193 @@ World sources
 
 Answer is
 : evidence
+
+
+<a id="relations-make-the-thing"></a>
+### A thing is where its relations meet
+
+What
+: What a thing is cannot be told apart from what it stands in relation to; identity is not a label that comes first.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Our first question - which one are you - is not separate from the others. A name is a label people agreed on; what makes a thing this thing is what it is made of and what it rests on. That is the idea our earlier design, rhizome, had for program code: identify a thing by a fingerprint of itself and everything beneath it. It should hold for every kind of thing, not only code.
+
+World
+: We speak as if things came first and then happened to be connected. Look closely and it is the other way round: take away everything a thing depends on, borders on and is used for, and nothing is left to point at. A rafter is a rafter only in a building; a hammer is a hammer only among nails, boards and somebody building.
+
+
+<a id="the-ground-shows-in-the-thing"></a>
+### What holds a thing up does not show by itself - and yet it is nowhere else
+
+What
+: The relations a thing rests on are not visible in the thing; but they are not behind it either - they show in what it does.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Two consequences. Hidden relations are the normal case, so the questions where from, why and what do you touch will never answer themselves - something has to bring them out. And the surest answer is what a thing was seen to do, not what its description claims: which files a program actually opened says more than its manual.
+
+World
+: A river's shape does not announce the wolves; a file does not announce the program that wrote it. What holds a thing up is hidden in plain sight. Yet it is not locked away in some inner room: it shows in what the thing does, to anyone who watches long enough. A person is the sum of what they do, not of what they say they intend.
+
+
+<a id="breakdown-reveals"></a>
+### We see the web only where it tears
+
+What
+: A tool in smooth use is invisible together with everything it depends on; when it fails, the dependencies come into view.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: This is why reading back our own troubles was the right way to begin: each one showed a connection that had been carrying weight unseen. It also says what a cure must feel like. A model you have to stop and consult is already a broken tool; asking must be part of the smooth doing, or people and agents will keep working around it.
+
+World
+: While a tool works you look through it at the job. The moment it breaks you see the tool - and, behind it, everything it silently depended on. A flat tyre shows you the whole business of roads, spares and garages. Breakdowns are how hidden connections introduce themselves.
+
+
+<a id="process-before-thing"></a>
+### Things are slow processes
+
+What
+: Nothing simply is; everything is coming to be, holding for a while and passing; a thing is a process seen at rest.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: A file is what a program left behind; an installed system is a build that stopped. So when it began, what keeps it and when it ends belong to every thing, as much as its name does. Our 'thing at rest' and 'thing that runs' are one thing seen at two speeds, and a stale thing is one that kept its name after what held it up had gone.
+
+World
+: A mountain is a very slow event. Whatever looks fixed is something still happening, or the trace of something that happened. Whatever begins also ends - its end is part of what it is, not an accident that befalls it later.
+
+
+<a id="enough-of-a-little-is-something-else"></a>
+### Enough of a little becomes something else
+
+What
+: Change in amount, continued, becomes change in kind, at a point, as a leap; gradualness is only the outside of change.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: A disk fills quietly for months and then, in one moment, the system no longer works. Ten copied values are a nuisance; ten thousand are a different kind of system. So 'are you still true' needs more than a yes or no: it needs the amounts that are creeping and the points at which they tip.
+
+World
+: Water gets warmer and warmer and then, at one point, is no longer water but steam. Grain by grain there is suddenly a heap. Slow change in how much turns, at some point, into a change in what - and the turn is a jump, not a slope.
+
+
+<a id="causes-loop-and-undoing-is-not-reversing"></a>
+### Causes run in circles, and undoing is not doing backwards
+
+What
+: Cause and effect act on each other; and removing a cause and restoring it are not mirror images, because the first change alters the ground the second would need.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Our picture of where things come from cannot be a tidy family tree; services, settings and data shape each other in circles. And removing something is its own event with its own consequences, not the installation played backwards - anyone who has rolled back an update and found the data already changed has met this.
+
+World
+: We like chains: this caused that. In living systems the effect acts back on its cause, and both are better understood as two sides of something third. And what was undone by taking a thing away is not redone by putting it back: in between, the ground itself has changed.
+
+
+<a id="kind-variant-and-this-one"></a>
+### The kind, the variant, and this one
+
+What
+: Every thing exists at three levels at once - the universal, its particular forms, the individual - and each is understood only through the other two.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: This is a third side to our picture, beside the kinds of thing and the questions. A service as such, its form for one service manager, and the copy running on this phone are three levels of one thing. Two of our troubles are level mistakes: writing the service twice is having the variants without the kind; copying a version into a test is stating a fact about this one as if it were about the kind.
+
+World
+: There is the song, there is a recording of it, and there is this one playing now. Ask a question about one level and answer it at another, and you get nonsense: 'the song is scratched'. Each level needs the other two to mean anything, and the kind is not just what the instances happen to have in common - it is what produces them.
+
+
+<a id="the-gap-between-wish-and-what-is"></a>
+### The gap between what should be and what is does the work
+
+What
+: A purpose realises itself through means and is preserved in its result; the difference between ought and is drives the movement; an ought that is never checked stays an ought for ever.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Three of our kinds of thing are exactly this sequence: a wish written down, a thing that runs, a thing at rest. A healthy system is one that keeps comparing wishes with what is observed and acting on the difference. And a wish with no check - a rule in a document, a status in a note - is what several of our troubles were made of.
+
+World
+: Somebody wants something; something is used to get it; something results. The result is then the means to the next wish. What keeps the whole moving is the difference between how things should be and how they are. A wish nobody ever compares with reality just stays a wish.
+
+
+<a id="a-hidden-relation-is-a-claim-until-tested"></a>
+### A hidden relation is a claim until it is tested
+
+What
+: A connection between things is asserted from pattern, tested by intervening and by comparison, and holds under stated conditions; a measure derived from another adds no evidence of its own.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Every connection in our picture should carry how it is known: declared by someone, observed happening, or tested. Most of what we call dependencies are only declared. And our own counts deserve the same suspicion: a number worked out from another number is not a second piece of evidence.
+
+World
+: That one thing shapes another is easy to believe and hard to know. It is suggested by things changing together, tested by changing one on purpose and by comparing with a place left alone - and even then it is true here, under these conditions. A striking picture shows that something can happen, not how often or how strongly.
+
+
+<a id="the-model-is-a-raft"></a>
+### The model is a raft
+
+What
+: Any scheme of kinds and questions is a convention for getting across, not the thing itself; held too tightly it conceals as much as it shows, and turns whatever it lists - people included - into stock on call.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Our seven kinds and eleven questions are such a finger. They must stay easy to change, say 'not known' wherever nothing is known, and never be read back as if they were the system. One more caution belongs here: a machine in which everything can be asked is also a machine in which everything, and everyone, can be inventoried. The whole has no centre that owns it - each part reflects the rest from where it stands - and it should stay that way.
+
+World
+: A map is for finding the way; nobody carries it on their head once they have arrived, and nobody mistakes it for the land. Every way of making things visible leaves other things out and tends to forget that it does. A finger pointing at the moon is useful exactly as long as you do not stare at the finger.

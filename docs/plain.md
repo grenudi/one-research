@@ -336,3 +336,51 @@ Aspect
 
 Says
 : We read back three weeks of our own records and collected every place where work stalled, went wrong or needed a workaround. They are not that many different problems. Sorted by cause they fall into seven kinds, and every one of the seven is known across the software world under a name of its own - none is peculiar to us, though a few single cases are local in their details. Five of the seven are one thing seen from different sides: knowledge that existed but could not be asked for, so somebody copied it or guessed it from text. The other two looked at first like a different kind of trouble - resources nobody is responsible for, and people or agents imitating whatever is nearest; the next part shows where they belong. Each kind is described below first as the world knows it, then as it hit us.
+
+
+### Row 29
+
+About
+: a-wider-view-things-relations-processes
+
+Aspect
+: plainly
+
+Says
+: Nothing in the last two parts is really about computers. A thing that cannot say where it came from or what depends on it is as familiar in a valley, a company or a family as in a machine. People have thought hard about this for a very long time - about things that are what they are only through other things, about connections that stay hidden until something breaks. So we went to read some of them: a philosopher who built a whole logic out of how notions pass into one another, another who asked what a tool is, and a tradition two and a half thousand years old that says nothing has a being of its own. And one piece of field science, about wolves and rivers. We asked of each a single thing: what does it sharpen, correct or warn of in our picture?
+
+
+### Row 30
+
+About
+: a-wider-view-things-relations-processes
+
+Aspect
+: story
+
+Says
+: The wolves first, because the story is famous and the truth is better than the story. In the early 1900s wolves were removed from a mountain valley. With no wolves, elk grazed the streamsides bare. Without willows to slow the floods and hold the banks, the streams cut deeper and wider and lost touch with their floodplains: an animal that never touches the water had been holding the river in shape. That part is measured. The part everyone repeats - that bringing the wolves back in 1995 brought the rivers back - is still argued over by the scientists themselves: in some places the willows returned, in many they did not, because meanwhile the beavers had gone, the streams had cut down and the water had sunk out of reach. Two lessons in one valley: the connection that matters can run through four kinds of thing and be invisible in each; and what was undone by taking something away is not redone by putting it back.
+
+
+### Row 31
+
+About
+: a-wider-view-things-relations-processes
+
+Aspect
+: map
+
+Says
+: Ten things came of the reading. The first four say, from far outside computing, that the picture in part 2 is sound. The next three change it. The last three are cautions.
+
+
+### Row 32
+
+About
+: a-wider-view-things-relations-processes
+
+Aspect
+: caution
+
+Says
+: What we take from this, to consider: three additions to the picture - every thing has a level (the kind, the variant, this one); every connection says how it is known (declared, observed, tested); and removal is an event of its own, not installation played backwards. And one rule for ourselves: the seven kinds and eleven questions are a raft for crossing, to be changed or left behind when they stop helping. None of this is decided; it is offered.

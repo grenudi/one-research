@@ -111,3 +111,22 @@ About
 
 After
 : 2026-12-02-small-examples-with-snippets-folded
+
+
+<a id="2026-12-02-philosophy-and-the-wolves"></a>
+### 2026-12-02-philosophy-and-the-wolves
+
+At
+: 2026-12-02T20:31:01+01:00
+
+By
+: author
+
+Text
+: to this research directly, after the natures of things: "also research some philosophy to get a bit of inspiration from, like hegel and science of logic (the whole thing with actual notions and their relations. its in public domain) , heideger, and something that bursts chains free from it all like buddha or true dzen. where basically what we are dealing with are many forms of things, basically infinite forms and their relations and processes, which are unseparable from things and processes and relations offten lie hidden behind things, like wolves populations shaping rivers (some scientific research that found out that relation) . what i want to say is that we are comming to the stepstone of such phenomena that is relatable not only in IT and digital information . just to consider, again think of the best , how to best approach this and make sense of it"
+
+About
+: a-wider-view-things-relations-processes
+
+After
+: 2026-12-02-the-natures-of-things-and-what-all-need
