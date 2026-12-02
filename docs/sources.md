@@ -3031,3 +3031,146 @@ Year
 
 Takes
 : read 2026-12-02: an operating system interface on the relational model: environment elements as relations, commands as relational statements; preliminary results.
+
+
+<a id="wikipedia-dry"></a>
+### Don't repeat yourself (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: the DRY principle of Hunt and Thomas (The Pragmatic Programmer): every piece of knowledge must have a single, unambiguous, authoritative representation within a system; applied to schemas, test plans, build systems and documentation as well as code.
+
+
+<a id="wikipedia-single-source-of-truth"></a>
+### Single source of truth (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Single_source_of_truth
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: structuring information so that every data element is edited in only one place and referenced elsewhere; named as critical in electronic health records and content management; master data management and event sourcing as implementations.
+
+
+<a id="hyrums-law"></a>
+### Hyrum's Law
+
+Url
+: https://www.hyrumslaw.com/
+
+Author
+: Hyrum Wright
+
+Takes
+: read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change.
+
+
+<a id="wiktionary-stringly-typed"></a>
+### stringly typed (Wiktionary, secondary source)
+
+Url
+: https://en.wiktionary.org/wiki/stringly_typed
+
+Author
+: Wiktionary contributors
+
+Takes
+: read 2026-12-02: the term exists as an adjective, alternative form of stringly-typed; read for the name only, not for a definition.
+
+
+<a id="wikipedia-unix-philosophy"></a>
+### Unix philosophy (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Unix_philosophy
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: programs that do one task well and whose output can serve as the input of other programs; small composable tools since the 1970s.
+
+
+<a id="fowler-snowflake-server"></a>
+### Snowflake Server
+
+Url
+: https://martinfowler.com/bliki/SnowflakeServer.html
+
+Author
+: Martin Fowler
+
+Takes
+: read 2026-12-02: a server changed by hand until it is unique and cannot be reproduced; fragile to modify and debug; the answer is a version-controlled, automated definition of its configuration.
+
+
+<a id="wikipedia-hard-coding"></a>
+### Hard coding (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Hard_coding
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: embedding fixed data in a program; often an anti-pattern; classic failures are fixed installation paths and profile or folder locations that do not exist on another system.
+
+
+<a id="langserver-org"></a>
+### Langserver.org
+
+Url
+: https://langserver.org/
+
+Author
+: Sourcegraph and contributors
+
+Takes
+: read 2026-12-02: the Language Server Protocol centralises language support in one server per language that every editor can use, instead of each editor supporting each language separately.
+
+
+<a id="wikipedia-resource-leak"></a>
+### Resource leak (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Resource_leak
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: a program fails to release what it acquired - memory, file handles, sockets, process ids; minor under light load, severe instability under heavy load; zombie processes from unmanaged children.
+
+
+<a id="wikipedia-cargo-cult-programming"></a>
+### Cargo cult programming (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Cargo_cult_programming
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: ritual inclusion of code or structures without understanding; a cargo cult programmer reproduces code from one context in another without comprehending its purpose.
+
+
+<a id="parse-dont-validate"></a>
+### Parse, don't validate
+
+Url
+: https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/
+
+Author
+: Alexis King
+
+Takes
+: read 2026-12-02: turn input once into a more structured type at the boundary instead of checking it again and again; avoid shotgun parsing, where validation is mixed with processing; use data types that make illegal states unrepresentable.

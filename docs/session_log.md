@@ -40,3 +40,24 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-02-the-overview-rewritten-plain-words-first"></a>
+### The overview rewritten: plain words and the world first, details folded
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's word after reading it. Added to notions the world-level statement of each root and property (world, also_called, outside, world_sources) from eleven sources read that day; a table plain for the lead of each part and each step; our own cases rewritten for a reader who does not know our tools. queries/overview.sql now prints an opening page, leads every part from those rows, folds 32 detail blocks under lines that open, and captions each diagram.
+
+Considered
+: Whether any root is only a local quirk: none; single cases are local in detail and the lead says so.
+
+Rejected
+: Citing 'stringly typed' with a definition: the page read gave the name only, and the source row says so.
+
+About
+: one

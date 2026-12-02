@@ -99,3 +99,31 @@ About
 
 Scope
 : one-research; tad-engine and ideal-knowledge-base for the two gaps
+
+
+<a id="2026-12-02-the-overview-leads-in-plain-words-world-first"></a>
+### 2026-12-02-the-overview-leads-in-plain-words-world-first
+
+Date
+: 2026-12-02
+
+Brief
+: Every part of the overview leads in plain words - the world's phenomenon first, us as the live example - and the details follow folded; the plain words are rows too (plain, notions.world)
+
+Decision
+: The overview opens with a plain page of its own - the problem, the idea, what we do next - and every part after it leads with a few plain sentences, free of our identifiers, that a reader who has never heard of our projects can follow. Each root of our pains is stated first as the world at large knows it (what it is, who meets it, why it keeps happening), with the names it commonly goes by and where it is seen outside us, each read from a cited source; our own cases follow as one live example. Details - counts, ids, tables, the records whole, the queries to ask - come after the claim they support, folded under a line that opens. Every diagram has a one-line caption saying what to see. All of it is data: notions.world, also_called, outside and world_sources for the world-level statement; notions.explained for our case; the table plain for the lead of each part and each step. The document is still the answer of the one query. A notion that cannot be stated in general terms is printed as such - possibly a local quirk, not part of the nature we claim; on 2026-12-02 all seven roots could be.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-the-overview-in-plain-words-world-first): the symptom is of broader world origin and each element should convey that, so anyone with no knowledge of our project can relate; and it read boring and technical because it hit the reader with unasked details - details are good when they follow in support of what was said before in plain words, with a broad view.
+
+Rejected
+: Plain sentences written into the query: prose that claims something is a row, so it can be asked, corrected and cited; the query keeps only headings, captions and the order. Dropping the details: the author wants them, after the claim. World-level statements from memory: each rests on a source read that day (eleven added, Wikipedia marked as secondary), or names none. A second, popular document beside the technical one: two copies of one account.
+
+About
+: one
+
+Amends
+: 2026-12-02-the-overview-is-a-query
+
+Scope
+: one-research; whoever renews OVERVIEW.md

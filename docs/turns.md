@@ -54,3 +54,22 @@ About
 
 After
 : 2026-12-02-research-toward-one
+
+
+<a id="2026-12-02-the-overview-in-plain-words-world-first"></a>
+### 2026-12-02-the-overview-in-plain-words-world-first
+
+At
+: 2026-12-02T18:58:49+01:00
+
+By
+: author
+
+Text
+: on OVERVIEW.md, after reading it (relayed by the Top Coordinator; the moment is when it reached this session); he said, in order: "can the overview (the one-research) be enchanced with a more general explanation of what it means, in each section, where our projects only the live real examples, but the symtom is clearly of broader world origin, and each element should acnowledge and clearly convey that so that anyone who has no knowledge of our project could relate to it and understand it." / "currently it reads very boaring and technical even for me, because it hits you with unasked details, i dont mind the details its good that we have them but when they follow in support of what was said, summarised before in plain words, simpler, with broad view"
+
+About
+: 2026-12-02-the-overview-leads-in-plain-words-world-first
+
+After
+: 2026-12-02-a-summary-rendered-from-the-data
