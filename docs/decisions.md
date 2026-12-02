@@ -74,3 +74,28 @@ Scope
 
 Tracked by
 : one-joins-shrink
+
+
+<a id="2026-12-02-the-overview-is-a-query"></a>
+### 2026-12-02-the-overview-is-a-query
+
+Date
+: 2026-12-02
+
+Brief
+: The overview document is one named query over the rows (tables and mermaid built in SQL), written to OVERVIEW.md by one command; the summary's parts are data: summaries, notions.explained, ours
+
+Decision
+: The summary of the probing is data: the whole in summaries (about one), each root explained plainly on its notion (notions.explained), our own parts as rows of ours (what each types, where it still meets by strings, the property it carries), beside the pains, notions, candidates, backlog, measures, questions and the decision already there. The document is their rendering: queries/overview.sql returns the Markdown blocks in order - the problems by root, the ideal, the world with the candidates as a map, what we have, the direction and steps, what we will not do, what is open - with every table and diagram (pie, mindmap, flowcharts, bar chart) composed in SQL from the rows. OVERVIEW.md at the repository root is that answer written down: tad q overview --format json | jq -r '.[].md' > OVERVIEW.md, run on the lab machine after the data changes; no CI keeps it fresh, on the author's word.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-a-summary-rendered-from-the-data): a summary composed from all the data in a structured way, rendered simply into one .md with diagrams and info from the real data, problems first, the ideal after, no CI needed. Practices 21 and 46: logic belongs where the model is - SQL over the rows - not in a shell renderer. It is also the direction in small: the page is a view, the text a rendering.
+
+Rejected
+: A shell or Rust renderer walking the tables: logic beside the model, the very thing the direction removes; tad lacks only a way to write a query's text out (backlog tad-renders-a-document-from-a-query). A hand-written document: stale at the next row, and a second copy of every fact in it. The summaries table for every part: its record condenses standing records about a subject and was refused for roots, whose knowledge is their pains (backlog idealkb-summary-over-a-bases-own-rows). A sections table holding the prose of each part: the prose would be a copy of what the rows already say. The page under docs/: that folder is tad render's, one page per table, checked by CI; this page is not.
+
+About
+: one
+
+Scope
+: one-research; tad-engine and ideal-knowledge-base for the two gaps

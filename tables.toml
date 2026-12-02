@@ -37,6 +37,14 @@ name = "noted"
 type = "date"
 required = true
 
+# the notion explained plainly, for a reader who was not there: what happens, what it cost, what cures it.
+# idealkb's summary condenses the standing records about a subject; a root's knowledge is its pains, which are
+# rows of this base's own table, so its explanation is kept here, on the notion.
+[[tables.notions.fields]]
+name = "explained"
+type = "string"
+pattern = "^(?s).{1,1500}$"
+
 # A pain: a gap, sign, drift or workaround we met in our own work, read off our records (where: the pull
 # requests, decisions or rows that show it, in which base), with the root it grows from (a notion of kind root).
 [tables.pains]
@@ -221,6 +229,51 @@ minimum = 0
 name = "how"
 type = "string"
 required = true
+
+# Ours: a part of "one" that already exists among our own tools - what it types and relates today, where it
+# still meets the others by strings, and which property of the one system it carries (a notion of kind property).
+[tables.ours]
+key = ["id"]
+
+[[tables.ours.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.ours.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "home"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "types"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "strings"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "carries"
+type = "string"
+required = true
+
+[[tables.ours.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "ours.carries"
+to = ["notions"]
 
 [[rules.references]]
 field = "pains.root"

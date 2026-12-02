@@ -19,6 +19,7 @@ still open, the decisions, and the author's words that started it.
 | `docs/` | the pages rendered from the data, for people: start at [docs/index.md](docs/index.md) |
 | `research/` | each research row's own material, by subject and date |
 | `AGENTS.md` | how to ask and record |
+| [`OVERVIEW.md`](OVERVIEW.md) | the whole probing as one document with diagrams, made from the rows: `tad q overview --format json \| jq -r '.[].md' > OVERVIEW.md` (renew it after the data changes; no CI checks it) |
 
 Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
 

@@ -35,3 +35,22 @@ About
 
 After
 : 2026-12-02-exploration-questions
+
+
+<a id="2026-12-02-a-summary-rendered-from-the-data"></a>
+### 2026-12-02-a-summary-rendered-from-the-data
+
+At
+: 2026-12-02T18:18:21+01:00
+
+By
+: author
+
+Text
+: an addition for the end of this research (relayed by the Top Coordinator; the moment is when it reached this session): "can it write, or spawn a worker (or do it himself to not miss any intelligence) that will compose a summary from all the data, in a structured way ? we have summary record for it ? and make a simple render of it into .md with diagrams and info from real data of the ikb/tad rendered into .md one on the labmachine (no need for ci for this). with problems and hurdles summariesed and explained at the begining, ideal notioned and stated after it and so on (again, it can think of the best way how to present it, i just introduce my notions)"
+
+About
+: 2026-12-02-the-overview-is-a-query
+
+After
+: 2026-12-02-research-toward-one

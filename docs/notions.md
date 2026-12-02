@@ -27,6 +27,9 @@ Kind
 Noted
 : 2026-12-02
 
+Explained
+: The costliest trouble. A tool already holds the facts typed - osfact knows every part, service and file of an image - but there is no way to ask it, so the next tool or agent re-derives the same relations from its text with grep and sed. 15 walleye tests parse osfact's files; a 60-line script found a gap osfact's own check called ok; agents rename Rust by text search (20 hits where 4 were real) with a language server one call away. The model exists and is routed around, because parsing looks nearer than asking. Cure: every owner answers in a declared shape, by one command - and that is the easiest thing to reach.
+
 
 <a id="fact-kept-as-copies"></a>
 ### One fact kept as several copies
@@ -39,6 +42,9 @@ Kind
 
 Noted
 : 2026-12-02
+
+Explained
+: The most frequent trouble. A version, a pin, a list of parts or a sentence is written down in several places, and nothing derives one from the other - so when one moves, the others silently stay behind. Two image tests asserted the osfact pin was exactly 0.26.4 and blocked the tool that moves pins; the tools table, made to end copied specifics, held a stale version within hours; a pack script typed its own parts list, missed two, and cost a run on the phone; labs sat two turns behind a pin moved by hand. The fact itself was never in doubt - only which of its copies to believe. Cure: one owner holds it; everyone else asks or refers to it.
 
 
 <a id="place-assumed"></a>
@@ -53,6 +59,9 @@ Kind
 Noted
 : 2026-12-02
 
+Explained
+: A tool or a person assumes where something lives - a path, a home, a checkout - instead of asking the thing that knows. Five tools each assumed a knowledge base sits at the repository root and all had to change in one day; nine of thirteen shared clones were off main and read as if they were main; one outgoing patch series lived in three homes and the author could not find it. Cure: a place is declared once and asked for.
+
 
 <a id="state-as-text"></a>
 ### State kept as free text, where it could be a record or read off
@@ -65,6 +74,9 @@ Kind
 
 Noted
 : 2026-12-02
+
+Explained
+: A status, a go, an expectation or a result is typed by hand into prose or a script, where it could be a typed record or simply read off what happened. Re-entering a backlog item erased the author's go and cost an attended window; a coordinator reported done when a builder had only started; a review counted 2,138 branches where there were 68; a run took a stale image file. Cure: state is a record with its own shape, or is read from the thing itself - never retyped.
 
 
 <a id="once-per-variant"></a>
@@ -79,6 +91,9 @@ Kind
 Noted
 : 2026-12-02
 
+Explained
+: A service or package is written for one init system or one package format, with no neutral form the others derive from. lpoco-awake existed only as a systemd unit, so walleye's OpenRC root failed both awake checks on two runs; three packages had only Alpine build files when Debian was chosen. No distribution has solved this either - Alpine and Nura hand-write two files per service. Cure: declare the service once; render each form.
+
 
 <a id="limits-nobody-owns"></a>
 ### Limits and lifetimes nobody owns
@@ -92,6 +107,9 @@ Kind
 Noted
 : 2026-12-02
 
+Explained
+: A second nature, not a matter of types. A resource or a lifetime has no owner that ends or frees it: builds filled the 16 GB RAM disk to 100 percent from ended runs; 91 GB of old build output nobody empties; lanes idle 35 percent of the time waiting on an hourly waker; tokens short enough to allow one agent at a time. A typed whole would make each of these visible as a row with an owner; it would not cure them.
+
 
 <a id="nearest-instruction-wins"></a>
 ### The nearer instruction wins
@@ -104,6 +122,9 @@ Kind
 
 Noted
 : 2026-12-02
+
+Explained
+: Also a second nature. An agent imitates what is nearest - the 177 shell files already there, a retired route still named in an item, a stored prompt - not the rule written further away. Keepers followed a dead job route for 15 hours; half of one agent folder restated another. It is also why a typed model alone is not enough: if grep is nearer than the question, grep wins.
 
 
 <a id="one-owner-per-fact"></a>

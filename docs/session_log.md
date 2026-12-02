@@ -19,3 +19,24 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-02-the-summary-as-data-and-its-document"></a>
+### The summary as data, and OVERVIEW.md rendered from it
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's added word: each root explained plainly on its notion (notions.explained), our own parts as rows (table ours), and queries/overview.sql, one query that returns the whole document - tables and five mermaid diagrams built in SQL from the rows - written to OVERVIEW.md by one command. Two gaps recorded for their owners: tad cannot write a query's text out as a page (tad-renders-a-document-from-a-query), and idealkb's summary cannot condense a subject known through a base's own rows (idealkb-summary-over-a-bases-own-rows). The notion record now renews a notion without losing its explanation.
+
+Considered
+: ikb summary for every part: refused for the roots (nothing about them to condense). A Makefile target for the one command: one line in the README says it; a target would be a second place.
+
+Rejected
+: A renderer in shell: practice 21.
+
+About
+: one

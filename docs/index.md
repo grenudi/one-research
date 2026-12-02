@@ -2,18 +2,19 @@
 
 # Index
 
-- [Backlog](backlog.md): 6
+- [Backlog](backlog.md): 8
 - [Candidates](candidates.md): 106
-- [Decisions](decisions.md): 2
+- [Decisions](decisions.md): 3
 - [Hardware](hardware.md): 0
 - [Measures](measures.md): 21
 - [Notions](notions.md): 28
+- [Ours](ours.md): 7
 - [Pains](pains.md): 47
 - [Questions](questions.md): 8
 - [Research](research.md): 7
-- [Session Log](session_log.md): 1
+- [Session Log](session_log.md): 2
 - [Sources](sources.md): 202
 - [Summaries](summaries.md): 1
-- [Turns](turns.md): 2
+- [Turns](turns.md): 3
 - [Upstream Items](upstream_items.md): 0
 - [Upstreams](upstreams.md): 0

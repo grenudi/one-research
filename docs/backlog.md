@@ -168,3 +168,59 @@ Proof
 
 Rank
 : 6
+
+
+<a id="tad-renders-a-document-from-a-query"></a>
+### tad-engine: a document rendered from a named query - text out as it is, so no jq stands between the data and the page
+
+Status
+: open
+
+Note
+: Seen making OVERVIEW.md (the author's turn 2026-12-02-a-summary-rendered-from-the-data). tad render makes one page per table and nothing else; tad query writes box, csv, json, markdown (a table) or line, none of which gives a text column back as text. So the overview is one named query, queries/overview.sql, whose rows are the document's blocks - every table and mermaid diagram built in SQL from the rows - and one pipe turns its JSON into the file: tad q overview --format json | jq -r '.[].md' > OVERVIEW.md. Wanted, either form: a text format for query (each row's one column written as it is), or tad render taking named queries as pages (render --query overview --to OVERVIEW.md) so CI can keep such a page fresh like the table pages. Until then the page is renewed by hand with that one command and no check sees it go stale.
+
+Waits
+: the Top Coordinator passes it to the tad-engine builder
+
+About
+: text-is-a-rendering
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: in tad-engine's suite: a named query whose rows are Markdown blocks is written to a file by tad alone, byte for byte what the rows hold
+
+Rank
+: 7
+
+
+<a id="idealkb-summary-over-a-bases-own-rows"></a>
+### ideal-knowledge-base: a summary of a subject whose knowledge is the base's own rows, and a summary in ordered parts
+
+Status
+: open
+
+Note
+: Seen making the structured summary (the author's turn 2026-12-02-a-summary-rendered-from-the-data: 'we have summary record for it ?'). There is one: ikb summary, one row per subject, at most 1500 characters, condensing the standing records about it (decisions, research, log, turns). It fits the whole ('one' has its summary) and was refused for the parts: a root's knowledge is its pains, rows of this base's own table tied by pains.root, not by about, so the record found nothing to condense ('condenses is required'). The base therefore keeps each root's plain explanation on the notion itself (notions.explained, ikb notion-explained), and the order of the parts lives in the overview query. Wanted: the summary record reading what a base declares as a subject's own rows (a base says which of its tables point at a subject, as it says what about may name); whether a summary needs ordered parts is for idealkb to weigh - this base did without.
+
+Waits
+: the Top Coordinator passes it to the ikb lane
+
+About
+: one
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: in idealkb's suite: ikb summary on a subject known only through a base's own table (here a root notion, known through its pains) is kept, and names those rows in condenses
+
+Rank
+: 8
