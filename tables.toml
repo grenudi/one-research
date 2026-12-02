@@ -184,6 +184,44 @@ name = "asked"
 type = "date"
 required = true
 
+# A measure: one count in one place on one day, of the string joins and copies "one" is meant to shrink. What is
+# counted is the kind; how it was counted is how (the command, so it can be counted again). A kind nobody has
+# counted in a place has no row: not known yet, never zero. The trend, place by place, is tad q shrinking.
+[tables.measures]
+key = ["place", "day", "kind"]
+
+[[tables.measures.fields]]
+name = "place"
+type = "string"
+required = true
+
+[[tables.measures.fields]]
+name = "day"
+type = "date"
+required = true
+
+# logic-shell: .sh files whose commands open with for, while, until, a function, sed, awk or jq (ideal-agent shell-logic)
+# shell-total: all .sh files - the base logic-shell is read against
+# model-rederived: tests that parse another tool's files instead of asking it
+# version-copies: a release's version written outside the one place its pin lives
+# name-joins: fields that hold another base's or tool's id as free text, with no reference rule
+[[tables.measures.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["logic-shell", "shell-total", "model-rederived", "version-copies", "name-joins"]
+
+[[tables.measures.fields]]
+name = "count"
+type = "integer"
+required = true
+minimum = 0
+
+[[tables.measures.fields]]
+name = "how"
+type = "string"
+required = true
+
 [[rules.references]]
 field = "pains.root"
 to = ["notions"]

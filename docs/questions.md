@@ -1,3 +1,130 @@
 <!-- Generated from data/ by tad. Do not edit by hand. -->
 
 # Questions
+
+<a id="nura-deviceinfo-contribution"></a>
+### nura-deviceinfo-contribution
+
+Question
+: Does the author want our device facts and a typed export offered to Nura's (formerly postmarketOS) deviceinfo_schema.toml? It is the smallest shared vocabulary found; nothing goes upstream without his word.
+
+Status
+: open
+
+About
+: schema-over-what-exists
+
+Asked
+: 2026-12-02
+
+
+<a id="trustfall-as-the-query-surface"></a>
+### trustfall-as-the-query-surface
+
+Question
+: Should the join layer be Trustfall (one schema over tad, osfact, cargo metadata, rustdoc, each behind an adapter; a tad adapter could go upstream) rather than DuckDB foreign tables? Open: whether it expresses transitive closure, its cost on 10^5 rows, one main maintainer.
+
+Status
+: open
+
+About
+: adapters-not-import
+
+Asked
+: 2026-12-02
+
+
+<a id="rust-definition-fingerprint"></a>
+### rust-definition-fingerprint
+
+Question
+: No tool was found that fingerprints Rust definitions by structure and dependencies (rhizome's Hypha phase 3). When rust-ide-one runs rust-analyzer for every agent, is its graph the place to compute it - rhizome's first step delivered as rows?
+
+Status
+: open
+
+About
+: identity-by-content
+
+Asked
+: 2026-12-02
+
+
+<a id="schema-change-for-checked-rows"></a>
+### schema-change-for-checked-rows
+
+Question
+: How does a tad table change shape without editing every row and every reader at once? Cambria's translate-on-read lenses and a buf-breaking style check on tables.toml are the two leads; idealkb's followers already feel it at every release.
+
+Status
+: open
+
+About
+: schema-change-of-live-data
+
+Asked
+: 2026-12-02
+
+
+<a id="a-running-phone-asked-typed"></a>
+### a-running-phone-asked-typed
+
+Question
+: On the running phone, what answers typed? On systemd images varlink (io.systemd.*) and udevadm's JSON export exist; on OpenRC images nothing does. Is a small resident answerer (Talos's resources, osquery's tables) wanted, or is asking at composition enough?
+
+Status
+: open
+
+About
+: facts-as-tables
+
+Asked
+: 2026-12-02
+
+
+<a id="limits-and-lifetimes-second-nature"></a>
+### limits-and-lifetimes-second-nature
+
+Question
+: 8 of 47 pains are limits and lifetimes nobody owns and the nearer instruction winning - not a matter of types. Does one make them visible enough (every run, lease and leftover a row with an owner), or do they need their own direction?
+
+Status
+: open
+
+About
+: limits-nobody-owns
+
+Asked
+: 2026-12-02
+
+
+<a id="theseus-graph-of-our-binaries"></a>
+### theseus-graph-of-our-binaries
+
+Question
+: Is a dependency graph read from our own Rust binaries' relocations (Theseus's per-section graph) worth having on Linux, outside a single address space? Cheap to try; value unknown.
+
+Status
+: open
+
+About
+: identity-by-content
+
+Asked
+: 2026-12-02
+
+
+<a id="oberon-ibm-i-genera-unread"></a>
+### oberon-ibm-i-genera-unread
+
+Question
+: Oberon/A2, Genera, IBM i (from IBM's own documentation) and 9front were not read from a primary source on 2026-12-02. What do they add to the picture, if anything beyond the mechanisms already named?
+
+Status
+: open
+
+About
+: one
+
+Asked
+: 2026-12-02

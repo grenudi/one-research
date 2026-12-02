@@ -25,3 +25,52 @@ About
 
 Scope
 : one-research; every session that records here
+
+
+<a id="2026-12-02-one-is-the-join-among-owners"></a>
+### 2026-12-02-one-is-the-join-among-owners
+
+Date
+: 2026-12-02
+
+Brief
+: One is the typed join among owners of facts over mainline Linux - one owner per fact, asked in a declared shape, referred to by identity, programs as views - not a new kernel, store or language
+
+Decision
+: What the one system is. One is the machine's facts and relations as one typed whole that can be asked: every fact has one owner that answers for it in a declared shape; owners refer to each other by identity, never by a name, a path or a version typed as text; a program - a test, a check, a report, a build step, an agent's question - is a view over the union of owners, kept true as facts change; and files (unit files, images, pages, patches, a command's text) are renderings produced from it, never read back to learn what the system is. One whole, not one store: the union is made by joins between owners left where they are. The kernel under it stays mainline Linux, whose own typed data (devicetree bindings, BTF, netlink specs) is one more owner. This is the author's sentence - one machine, one program, cohesive typed data with real relations, programs as views - reached from where we stand rather than from an empty disk.
+
+Which of its parts already exist among ours. tad and ikb: typed rows, keys, references and named queries inside a base - the store and the asking. osfact: the composed system typed - parts, composition, the init adapter, package formats, which run proved a part. git-rhizoid: the edges between repositories and each pin's one mover. The tools table (docs): the catalogue of owners - who holds which facts and how to ask. rust-ide-one: Rust's own typed graph as the way agents and the author work on code. rhizome: identity by structure for code, imagined whole - the far end of the same road. ideal-agent's shell-logic and the patrol's drift round: the beginning of the measure. What none of them has, and no system read in the world has either: the join - an owner's answer in a declared shape that another owner can check and refer into.
+
+The next steps, few, each paying on its first use (backlog, by rank; each is its lane's to take, passed by the Top Coordinator): 1 osfact-answers-in-a-declared-shape (lab-tools: the lane's own open items ranked first, the answer's shape declared - the first owner made askable); 2 tad-joins-another-owners-answer (tad-engine: a table that is another owner's answer, a reference into another base - the join itself); 3 tools-table-is-the-catalogue-of-owners (docs: ask becomes a checked command, no version written in a row); 4 one-service-declared-once (lab-tools: one declaration rendered per init); 5 one-joins-shrink (ideal-agent: the measure, recorded each drift round). Later, blocked on 2: device-facts-as-rows.
+
+The measure. measures holds one count per place, day and kind; tad q shrinking gives first, latest and change per lane. Kinds: logic-shell and shell-total (ideal-agent shell-logic; baseline 2026-12-02: google-walleye-lab 202 of 223, docs 35 of 37, surya-lab 28 of 33, lab-tools 24 of 30, ideal-knowledge-base 20 of 24), model-rederived (walleye 15, from a recorded reading), version-copies and name-joins (no counter yet: not known yet, never zero). The direction works if these fall lane by lane while the lanes' own proofs keep passing; a falling count beside a failing lane is not progress.
+
+The failing test. The proofs named on steps 1 and 2 are the tests the direction needs; both fail today (no host test can ask osfact; tad refuses nothing about another base). They belong in the suites of lab-tools and tad-engine, which this research may not write: each row carries its proof for its lane to put in its suite first.
+
+Why
+: Our own records: 39 of 47 pains of three weeks are a fact that existed and could not be asked, so a string or a copy stood in, and the strongest sit at a join between two tools each typed inside (research retrospective-pains-2026-11-10-to-12-02). The world: 106 systems read from their sources hold every mechanism of one, each inside its own boundary, strings at the edge; the join is the piece nobody has (research how-the-pieces-fit, world-operating-systems, world-on-linux, world-code-and-data). Our own earlier thinking: rhizome's one move - replace a guess with a calculation - and its bar, the first user ahead on day one (research our-own-thinking-toward-one). The canon: derive, don't verify; parse, don't validate. The author, 2026-12-02: one machine, one program, cohesive typed data with real relations, programs as views (turn 2026-12-02-research-toward-one); everything we work on is slowly crawling into one system.
+
+Rejected
+: Five vectors were weighed; the join among owners over mainline Linux was chosen (certain progress from the first step, no new kernel, nothing asked to move first).
+
+A component or language operating system as the base (Genode/Sculpt, seL4 with Microkit, Fuchsia, Redox, Theseus, Hubris): not now. None was found on a Qualcomm SoC; each needs its own drivers per SoC, which is the work our lanes already do on mainline, twice; Genode alone reached telephony on a phone, by reusing Linux drivers. We take their ideas - the whole declared before it runs, provided-and-required routing as data - not their kernels. Reopen if mainline bring-up on our devices is complete and a kernel with typed isolation serves a need Linux cannot.
+
+Nix or Guix as the base under osfact: not now. Neither covers msm8998 or sm7150 (Mobile NixOS: sdm845, sc7180, a broken msm8953; Guix: no phone work, and a libre-kernel policy that excludes our firmware); either would replace Alpine and Debian a day after the Debian decision; and both are still strings at their edge (bash builders, a bash activation script). We learn NixOS's modular services and Guix's extension graph for osfact's adapter.
+
+Building rhizome's Hypha first (identity for Rust definitions, then everything on it): not now. It cures none of the 47 pains directly - they are system facts, not code definitions - and its own bar (the first user ahead on day one) is not met by a store with nothing joined to it. It stays the far end; question rust-definition-fingerprint asks whether rust-ide-one's graph is where its first step lands.
+
+One general store for everything (one database, an RDF graph, a single image): rejected. WinFS and NEPOMUK died of exactly this - one substrate everything must move onto, performing as well as each thing it replaces; our own evidence chose a copy or a separate home on purpose twice in one day. One owner per fact, joined, not one store.
+
+Also not now, each waiting on evidence: a new language or configuration language (Nickel, CUE - TOML plus Rust types still suffice; rhizome already decided no new language); a Datalog or incremental engine (salsa, DBSP, ascent - until DuckDB recomputing is measured too slow); Trustfall as the query surface (question trustfall-as-the-query-surface); CRDTs and local-first sync (git with one writer per base already answers many writers); a structure editor (rust-ide-one is the editor); a resident fact daemon on the phone such as osquery (question a-running-phone-asked-typed); typed IPC between our tools beyond JSON in a declared shape (varlink, Cap'n Proto, WIT - when two of our tools talk at run time, not before). Nothing goes upstream (Nura's deviceinfo schema, a Trustfall adapter) without the author's word.
+
+About
+: one
+
+Research
+: how-the-pieces-fit
+
+Scope
+: one-research; passed by the Top Coordinator to lab-tools, tad-engine, docs and orchestration, ideal-agent and the patrol; rhizome and rust-ide-one for the far end
+
+Tracked by
+: one-joins-shrink

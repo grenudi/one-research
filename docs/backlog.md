@@ -1,3 +1,170 @@
 <!-- Generated from data/ by tad. Do not edit by hand. -->
 
 # Backlog
+
+<a id="osfact-answers-in-a-declared-shape"></a>
+### lab-tools: osfact answers for its model in a declared shape, from the same code path as its text (first owner made askable)
+
+Status
+: open
+
+Note
+: For the lab-tools lane. The lane already holds the items: osfact-model-askable, osfact-composition-as-data (rank 14), osfact-verify-root (rank 15), walleye-profile-tests-ask-osfact (docs base). The direction asks two things of them. Rank them first: of 47 pains this is the root with the most cost per pain (9 pains, the walleye run losses among them). And give the answer a declared shape: the JSON's schema generated from osfact's own types and published with the release, text and JSON from the same emit path (libxo's rule; bootc status: never parse the human form), so that tad or any tool can check what it reads. Prior art read: osbuild's schema file per stage, Talos talosctl get -o json, Hubris app.toml, systemd's varlink style guide. When the lane ranks its rows, this row names them and carries no detail of its own.
+
+Waits
+: the Top Coordinator passes it to the lab-tools lane (docs base); it is that lane's own open items ranked first, not a new one
+
+About
+: model-not-askable
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: walleye's profile tests are one Rust test that asks osfact (docs item walleye-profile-tests-ask-osfact) and no host test parses a part's TOML: measure model-rederived for google-walleye-lab falls from 15 toward 0
+
+Rank
+: 1
+
+
+<a id="tad-joins-another-owners-answer"></a>
+### tad-engine: a table may be another owner's answer, and a reference may point into another base (the join nobody has)
+
+Status
+: open
+
+Note
+: For tad-engine. Today tad types rows and references inside one base; between bases and between tools there are only names (--project, pull-request numbers, versions in prose, ids of another base typed as text). Two additions, each small and each paying on its first use. (a) A declared foreign table: tables.toml names a table whose rows come from a command's typed output (osfact compose --format json, cargo metadata, udevadm info --export-db --json, another base's tad query), with its fields declared and checked like any table; queries join it; nothing is copied into data/. This is adapters, not import (Trustfall, osquery extensions, Steampipe) on what tad already runs (DuckDB reads JSON). (b) A reference rule whose target is a table of another base (to = ["docs:backlog"]), resolved through the base key tad 0.8.0 already reads, so that a row here can point at a row there and tad check refuses a dangling one. Unknowns to settle first, cheaply: how a base finds the other base on a machine and in CI (rhizoid's graph already knows the edges); what a check does when the other owner's command is absent (not known yet, never passed). Not in this step: Trustfall as the query surface, recursion helpers, incremental views - each waits on evidence.
+
+Waits
+: the Top Coordinator passes it to the tad-engine builder; research first (look around: DuckDB read_json and ATTACH, Trustfall's adapter, osquery's table specs)
+
+About
+: reference-by-identity
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: in tad-engine's suite: a query joins a base's rows to a declared command's JSON answer with no file parsed; a reference to an id absent from the other base is refused by tad check
+
+Rank
+: 2
+
+
+<a id="tools-table-is-the-catalogue-of-owners"></a>
+### docs: the tools table becomes the checked catalogue of owners - what each owns, the command that answers, no version written
+
+Status
+: open
+
+Note
+: For docs and orchestration. The tools table (practice 46, docs #1204 and #1207) is already the place that says who owns which facts - the schema of the whole. It has one row, its models and ask fields are prose, and its about already carries a stale copy (osfact-v0.30.2 while the latest tag is osfact-v0.31.1; osfact released four versions on 2026-12-02). Make ask a command with a declared answer that a check runs; take the version out of the row (it is asked of the release, or read through rhizoid's graph); add the other lab-tools tools (lab-tools-tools-records). With tad-joins-another-owners-answer, a tools row is what declares a foreign table - one place, not two.
+
+Waits
+: the Top Coordinator passes it to orchestration (docs base); item lab-tools-tools-records (rank 17) is its second half
+
+About
+: one-owner-per-fact
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: tad check in docs refuses a tools row whose ask command does not run or whose answer does not match its declared shape; no row holds a version (measure version-copies for docs' tools table is 0)
+
+Rank
+: 3
+
+
+<a id="one-service-declared-once"></a>
+### lab-tools: a service is declared once in osfact and rendered for each init - no unit and init script written side by side
+
+Status
+: open
+
+Note
+: For the lab-tools lane. Three pains of the last days come from a service or package written for one init or one format (walleye runs 26 and 27 failed both awake checks on OpenRC). osfact's init adapter already holds how each init switches a neutral service on; the step is that the service itself - what runs, when, what it needs - is declared once and both forms are rendered. Read first: NixOS modular services (a portable core, process.argv, plus one module per service manager; in development since 25.11, the only typed init-neutral core found), finix and sixos rendering one module tree for other inits, s6-rc's compiled and checked service database, Debian's utrans for what survives translation from a unit. No distribution shares such a description: Alpine and Nura write two files per service. If ours works it is worth offering - the author's word first.
+
+Waits
+: the Top Coordinator passes it to the lab-tools lane; it continues decision 2026-12-02-system-relations-are-osfact-s-typed-model and item lpoco-awake-openrc
+
+About
+: once-per-variant
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: osfact check passes lpoco-awake, lpoco-health and console-scale on both an OpenRC and a systemd composition from one declaration each; on systemd the rendered unit passes systemd-analyze verify
+
+Rank
+: 4
+
+
+<a id="one-joins-shrink"></a>
+### ideal-agent: the drift round records, place by place, the string joins and copies - four kinds beside logic in shell - so the trend is a query
+
+Status
+: open
+
+Note
+: For ideal-agent and the patrol. The measure that shows whether the direction works. One kind exists: ideal-agent shell-logic (baseline of 2026-12-02 in measures: google-walleye-lab 202 of 223 .sh files carry logic, docs 35 of 37, surya-lab 28 of 33, lab-tools 24 of 30, ideal-knowledge-base 20 of 24). Three kinds are not counted by anything yet, so they are not known yet: model-rederived (tests that parse another tool's files instead of asking it; a reader counted 15 in walleye by hand), version-copies (a release's version written outside the one place its pin lives; google-walleye-lab #1806 was one), name-joins (fields holding another base's id as free text with no reference rule). Each drift round writes a row per place and kind (ikb measure here, or the same table where the patrol records); tad q shrinking gives first, latest and change. Also wanted: no script carries the phone-side mark yet, so legitimate phone shell and drift are counted together. The measure counts, it does not prove - a falling count with a failing lane is not progress.
+
+Waits
+: the Top Coordinator passes it to ideal-agent (the patrol's drift round, scheduled 05:30 by ideal-agent #138)
+
+About
+: one
+
+Opened
+: 2026-12-02
+
+Needs
+: build
+
+Proof
+: tad q shrinking in one-research shows, for every lane, a second dated row of each kind; phone-side scripts carry their mark so logic-shell counts drift only
+
+Rank
+: 5
+
+
+<a id="device-facts-as-rows"></a>
+### A device's hardware facts as rows the tools ask: devicetree, the udev export, what was measured on the device (later)
+
+Status
+: open
+
+Note
+: Later, after the join exists. The display pain (the panel reports 62x110 mm and no tool held it) is one fact of many a device knows about itself and no owner holds. Precedents: Barrelfish's System Knowledge Base, osquery's table specs, dt-schema, Nura's deviceinfo_schema.toml. Not now because nothing could join such rows to osfact's composition yet. A contribution to Nura's deviceinfo schema would be the shared form - question nura-deviceinfo-contribution, the author's word.
+
+Blocked by
+: tad-joins-another-owners-answer
+
+About
+: facts-as-tables
+
+Opened
+: 2026-12-02
+
+Needs
+: research
+
+Proof
+: a query answers 'what is the panel's size on walleye' and 'which driver bound which node' from rows read on the device, not from a script
+
+Rank
+: 6

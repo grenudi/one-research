@@ -13,14 +13,17 @@ still open, the decisions, and the author's words that started it.
 
 | Here | What it is |
 |---|---|
-| `tables.toml` | the tables, declared: notions, pains, candidates, questions, and the standing ones (research, sources, decisions, backlog, turns, ...) |
+| `tables.toml` | the tables, declared: notions, pains, candidates, questions, measures, and the standing ones (research, sources, decisions, backlog, turns, ...) |
 | `data/` | the rows (never read to answer: ask a query) |
 | `queries/`, `records/` | the named questions and the named ways to write |
 | `docs/` | the pages rendered from the data, for people: start at [docs/index.md](docs/index.md) |
 | `research/` | each research row's own material, by subject and date |
 | `AGENTS.md` | how to ask and record |
 
-Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q candidates`, `tad q questions`.
+Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
+
+Where it stands: the first probe (2026-12-02) ended in a direction - one is the typed join among owners of facts,
+over mainline Linux - recorded as decision `2026-12-02-one-is-the-join-among-owners`.
 
 ## Licence
 
