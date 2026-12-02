@@ -15,6 +15,15 @@ cited AS (
     SELECT n.id, string_agg('[' || s.title || '](' || s.url || ')', '; ' ORDER BY s.id) AS links
       FROM (SELECT id, trim(unnest(string_split(world_sources, ','))) AS sid FROM notions WHERE world_sources IS NOT NULL) n
       JOIN sources s ON s.id = n.sid GROUP BY n.id),
+-- a notion's everyday example: a sentence or two, then the two ways side by side, folded
+ex AS (
+    SELECT about, '*For example.* ' || says || chr(10) || chr(10)
+        || CASE WHEN before IS NOT NULL AND after IS NOT NULL THEN
+               '<details><summary>example</summary>' || chr(10) || chr(10)
+            || '*' || coalesce(before_label, 'Guessing from text') || ':*' || chr(10) || chr(10) || '```' || coalesce(lang, 'sh') || chr(10) || before || chr(10) || '```' || chr(10) || chr(10)
+            || '*' || coalesce(after_label, 'Asking the thing that knows') || ':*' || chr(10) || chr(10) || '```' || coalesce(after_lang, lang, 'sh') || chr(10) || after || chr(10) || '```' || chr(10) || chr(10)
+            || '</details>' || chr(10) || chr(10) ELSE '' END AS md
+      FROM examples),
 totals AS (
     SELECT (SELECT count(*) FROM pains) AS pains, (SELECT count(*) FROM notions WHERE kind = 'root') AS roots,
            (SELECT count(*) FROM candidates) AS candidates, (SELECT count(*) FROM sources) AS sources,
@@ -47,6 +56,7 @@ UNION ALL SELECT 101, '```mermaid' || chr(10) || 'pie showData title Our ' || (S
     || '*What to see: two kinds - copies of one fact, and knowledge that cannot be asked for - make up more than half.*' || chr(10) FROM root_counts
 UNION ALL SELECT 110 + r.pos * 2, '### ' || r.name || chr(10) || chr(10)
     || '**In the world.** ' || coalesce(r.world, 'Not stated in general terms: this may be a quirk of ours, not part of the nature we claim. ' || r.what) || chr(10) || chr(10)
+    || coalesce((SELECT md FROM ex WHERE ex.about = r.id), '')
     || coalesce('*Commonly called:* ' || r.also_called || '.' || chr(10) || chr(10), '')
     || coalesce('*Seen outside us:* ' || r.outside || chr(10) || chr(10), '')
     || '**Among us.** ' || coalesce(r.explained, r.what) || chr(10)
@@ -63,7 +73,8 @@ UNION ALL SELECT 190, '<details><summary>The whole finding: does one nature lie 
 
 -- 2: the ideal
 UNION ALL SELECT 200, '## 2. The ideal: one' || chr(10) || chr(10) || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'plainly') || chr(10)
-UNION ALL SELECT 201, string_agg('- **' || name || '.** ' || coalesce(world, what) || coalesce(' *Elsewhere this is called ' || also_called || '.*', ''), chr(10) ORDER BY pos) || chr(10) FROM props
+UNION ALL SELECT 201, string_agg('**' || name || '.** ' || coalesce(world, what) || coalesce(' *Elsewhere this is called ' || also_called || '.*', '') || chr(10) || chr(10)
+    || coalesce((SELECT md FROM ex WHERE ex.about = props.id), ''), '' ORDER BY pos) FROM props
 UNION ALL SELECT 202, '<details><summary>The author''s words that started this, and each property in detail</summary>' || chr(10) || chr(10)
     || (SELECT 'The author (' || left("at", 10) || '), ' || text FROM turns WHERE id = '2026-12-02-research-toward-one') || chr(10) || chr(10)
     || '| Property | In our terms | Which of our tools carries it today | Read for the wider picture |' || chr(10) || '|---|---|---|---|' || chr(10)

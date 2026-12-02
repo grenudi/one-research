@@ -33,6 +33,31 @@ pie showData title Our 47 troubles, by kind
 
 **In the world.** The same piece of information is written down in more than one place: a version number in a build file, a test and a README; an address in two configuration files; a list kept by two teams. Nothing connects the copies, so the day one changes the others quietly become wrong, and from then on nobody can say which is true. It keeps happening because copying is the fastest thing to do in the moment and costs nothing until later.
 
+*For example.* A project is at version 1.4.2. That number sits in its build file, again in the README\'s install line, and again in a test. On release day someone updates two of the three. The README now tells every new user to install a version that no longer exists - and nothing fails to say so.
+
+<details><summary>example</summary>
+
+*The same version, written three times:*
+
+```sh
+grep -rn '1\.4\.' .
+# Cargo.toml:3:      version = "1.4.2"
+# README.md:12:      cargo install mytool --version 1.4.1
+# tests/cli.rs:8:    assert_eq!(output, "mytool 1.4.2");
+```
+
+*Written once, asked for everywhere else:*
+
+```sh
+# one place holds it: the build file. Everything else asks.
+cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version'
+
+# in the program and its tests (Rust): the compiler hands it over
+#   assert_eq!(output, concat!("mytool ", env!("CARGO_PKG_VERSION")));
+```
+
+</details>
+
 *Commonly called:* a duplicated source of truth; breaking 'don't repeat yourself' (DRY); no single source of truth; configuration drift.
 
 *Seen outside us:* The best-known rule of programming exists because of it - Hunt and Thomas: every piece of knowledge must have a single, unambiguous, authoritative representation. Master-data management in companies and the single patient record in health care are whole disciplines built to fight it.
@@ -70,6 +95,31 @@ Ask: `tad q pains --root fact-kept-as-copies`
 
 **In the world.** A program knows something precisely - and offers no way to ask it. So everyone who needs that knowledge reads the program's files, or cuts up the text it prints, and rebuilds for themselves what the program already had. The rebuilt copy is always a little wrong, and it breaks whenever the original changes how it writes things. It keeps happening because printing text for people is easy, every tool was written on its own, and the Unix habit of feeding one program's output to the next made plain text the common tongue.
 
+*For example.* A script needs this machine's network address, or how much disk space is left. It runs the command a person would run and cuts the answer out of the text with grep and awk. It works for years - until the tool's output gains a column or changes a word, and the script quietly returns nonsense. The kernel knew the number exactly all along.
+
+<details><summary>example</summary>
+
+*Guessing from the text meant for people:*
+
+```sh
+# the address: line 3, second word, minus the part after the slash
+ip addr show wlan0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1
+
+# free space: last line, fourth column - "423G", for a person to read
+df -h / | tail -1 | awk '{print $4}'
+```
+
+*Asking for the fact itself:*
+
+```sh
+# the same two facts, asked for as data
+ip -j addr show wlan0 | jq -r '.[0].addr_info[] | select(.family=="inet") | .local'
+
+findmnt -bno AVAIL /        # free bytes, a plain number
+```
+
+</details>
+
 *Commonly called:* screen scraping; parsing command output; stringly typed interfaces; glue code; relying on behaviour nobody promised (Hyrum's law).
 
 *Seen outside us:* Every shell script that cuts up the output of another command; monitoring that reads log lines. Hyrum's law says what follows: with enough users, every observable behaviour of a system is depended on by somebody. Projects that noticed give their tools a structured answer beside the human one - FreeBSD's libxo, systemd's JSON output, bootc's warning never to parse its human-readable form.
@@ -100,6 +150,30 @@ Ask: `tad q pains --root model-not-askable`
 
 **In the world.** What state something is in - approved or not, finished or not, which build is the current one - is written by a person into free text: a note, a comment, a status message. It is true when written and silently false soon after, and no program can check it. It keeps happening because a sentence is quicker to write than a form.
 
+*For example.* A comment in a configuration file says the nightly backup is switched off until a disk is replaced. The disk was replaced in spring. Is the backup on? The comment cannot know; the person who wrote it has moved on; the machine has known the answer the whole time.
+
+<details><summary>example</summary>
+
+*State as somebody wrote it down:*
+
+```sh
+# /etc/backup.conf
+# NOTE (Jan): nightly backup DISABLED until the disk in bay 2 is replaced
+
+# wiki page "Servers": web-3 - currently on release 2.8 (I think)
+```
+
+*State as the system knows it:*
+
+```sh
+systemctl is-enabled backup.timer      # enabled
+systemctl show -p ActiveState --value backup.timer
+
+git -C /srv/app describe --tags        # the release actually deployed
+```
+
+</details>
+
 *Commonly called:* status kept in comments; hand-maintained state; the snowflake server.
 
 *Seen outside us:* Martin Fowler's snowflake server: a machine changed by hand until nobody can reproduce it or say what state it is in. The answer found there - describe the state as checked, versioned data and let tools apply it - is what a whole generation of infrastructure tools was built for.
@@ -127,6 +201,30 @@ Ask: `tad q pains --root state-as-text`
 
 **In the world.** Something limited - memory, disk space, a lock, people's attention - is taken and never given back, because nothing is responsible for ending what was started. Each case is small; together they fill the disk or stall the work. It keeps happening because starting a thing is somebody's job and cleaning up after it is nobody's. This one is not about how knowledge is kept; it is a second kind of trouble.
 
+*For example.* A script makes itself a scratch folder, does its work and ends. The folder stays. Run it every hour for a year and the disk is full of nine thousand scratch folders nobody remembers creating - each one harmless, none of them anybody\'s.
+
+<details><summary>example</summary>
+
+*Taken, and never given back:*
+
+```sh
+work=$(mktemp -d)
+build-something --out "$work"
+cp "$work/result" .
+# ...and the script ends; $work stays for ever
+```
+
+*Given back by whoever took it:*
+
+```sh
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT      # whoever takes it, ends it
+build-something --out "$work"
+cp "$work/result" .
+```
+
+</details>
+
 *Commonly called:* resource leaks; orphaned processes and files; things with no owner and no end.
 
 *Seen outside us:* Memory and file-handle leaks in long-running programs are the textbook case: harmless under light load, fatal under heavy load.
@@ -152,6 +250,28 @@ Ask: `tad q pains --root limits-nobody-owns`
 ### Where a thing lives is assumed, not declared
 
 **In the world.** A program or a person assumes where something is - a folder, a file name, a machine - instead of asking. It works until the thing moves, and then every assumption breaks at once. It keeps happening because the place is obvious on the day the code is written.
+
+*For example.* A script works on its author\'s laptop and nowhere else, because it says where everything is instead of asking: a program in one fixed folder, the project in the author\'s home directory. On the next machine the folders differ, and the script fails at its first line - or worse, finds an old copy and uses that.
+
+<details><summary>example</summary>
+
+*Assuming where things are:*
+
+```sh
+/usr/local/bin/mytool --check
+cd /home/alice/projects/app && make
+cp report.pdf /home/alice/Downloads/
+```
+
+*Asking where things are:*
+
+```sh
+"$(command -v mytool)" --check          # wherever it is installed
+cd "$(git rev-parse --show-toplevel)" && make   # the project you are in
+cp report.pdf "$(xdg-user-dir DOWNLOAD)"/
+```
+
+</details>
 
 *Commonly called:* hard-coded paths; hard coding; 'works on my machine'.
 
@@ -179,6 +299,31 @@ Ask: `tad q pains --root place-assumed`
 
 **In the world.** People, and now AI agents, do what the nearest example does, not what the rule says. If a code base is full of the old way, the old way gets copied, however clearly the new way is written down somewhere else. It keeps happening because imitating is cheap and looking up the rule is not. This too is a second kind of trouble - and it explains why a well-designed answer is not enough unless it is also the easiest thing to reach.
 
+*For example.* A team decides that scripts must stop on the first error, and writes it in the guidelines. The repository holds two hundred older scripts that do not. A newcomer writing script two hundred and one opens the nearest one as a template - and copies its habits, not the guideline nobody has open.
+
+<details><summary>example</summary>
+
+*The rule lives in a document; the example lives next door:*
+
+```sh
+# CONTRIBUTING.md, page 4:
+#   "Every script starts with: set -eu"
+
+head -2 scripts/deploy.sh        # the neighbour everyone copies
+# #!/bin/sh
+# cd /srv/app
+```
+
+*The rule lives where the work is checked:*
+
+```sh
+# the rule runs on every change, so breaking it is harder than keeping it
+shellcheck scripts/*.sh
+grep -L '^set -eu' scripts/*.sh   # lists the scripts that lack the line
+```
+
+</details>
+
 *Commonly called:* cargo cult programming; copy-and-paste programming; conventions that live only in examples.
 
 *Seen outside us:* Cargo cult programming - reproducing code from one place in another without understanding its purpose - is the long-known human form of it. With AI agents writing code it becomes sharper: an agent imitates what it sees most.
@@ -202,6 +347,39 @@ Ask: `tad q pains --root nearest-instruction-wins`
 ### Written once per variant
 
 **In the world.** The same thing has to be written again for every kind of system it must fit: a service once for each service manager, a package once for each package format, an editor feature once for each language. The work grows as kinds times things, and the copies drift apart. It keeps happening because each ecosystem defines its own format and nobody owns the space between them.
+
+*For example.* One small background program must start at boot. On a Linux that uses systemd it needs a unit file; on one that uses OpenRC it needs an init script. They say the same four things in two dialects, somebody writes both, and the second one is the one that gets forgotten when the first changes.
+
+<details><summary>example</summary>
+
+*The same service, written out twice by hand:*
+
+```ini
+# systemd:  /usr/lib/systemd/system/mytool.service
+[Unit]
+After=network.target
+[Service]
+ExecStart=/usr/bin/mytool --serve
+Restart=on-failure
+
+# OpenRC:   /etc/init.d/mytool
+#!/sbin/openrc-run
+command=/usr/bin/mytool
+command_args="--serve"
+supervisor=supervise-daemon
+depend() { need net; }
+```
+
+*Said once (a sketch, not an existing format); both files printed from it:*
+
+```toml
+[service.mytool]
+run     = ["/usr/bin/mytool", "--serve"]
+needs   = ["network"]
+restart = "on-failure"
+```
+
+</details>
 
 *Commonly called:* the M-times-N problem; per-platform duplication.
 
@@ -241,13 +419,151 @@ The measure we have: ideal-agent shell-logic counts .sh files whose commands ope
 
 Imagine a machine that could answer questions about itself as reliably as a well-typed program answers its compiler: what is installed and why, which service needs which file, what was tested on which build, who is responsible for this setting. Nothing on that list is exotic - each answer exists somewhere on every machine today. What is missing is that the answers are connected and can be asked for. One is the name for a system built that way. It has the seven properties below. Each is an old and well-known idea; what is new is wanting all of them at once, across a whole machine.
 
-- **Asking is nearer than re-deriving.** Asking the part that knows must be easier than guessing from its files. If guessing is easier, people will guess. *Elsewhere this is called make the right thing the easy thing.*
-- **One owner per fact.** Every fact is written down in exactly one place, by whoever is responsible for it. Everyone else looks it up there. *Elsewhere this is called a single source of truth.*
-- **Each step pays on day one.** Each step has to make somebody's work easier on the day it lands, without anything else having to change first. The grand attempts that skipped this are the ones that died. *Elsewhere this is called incremental adoption.*
-- **Programs are views.** A test, a report or a dashboard is a question put to the system's knowledge, and its answer stays true when the knowledge changes. *Elsewhere this is called views, as in a database; derived data.*
-- **Owners refer to each other by identity.** One part points at another part's fact the way a row in a database points at another row: by a key that has to exist. A broken link is refused at once instead of being discovered months later. *Elsewhere this is called foreign keys; referential integrity.*
-- **Text is a rendering.** What people read - a configuration file, a report, the output of a command - is printed from the knowledge. It is never the place the knowledge lives, and nothing reads it back to find out what is true. *Elsewhere this is called generated, not hand-edited; structured output.*
-- **The whole is known before it runs.** What the system consists of is written down and checked before it starts, so a mistake is refused at the desk instead of being found in the field. *Elsewhere this is called declarative configuration; infrastructure as code; parse, don't validate.*
+**Asking is nearer than re-deriving.** Asking the part that knows must be easier than guessing from its files. If guessing is easier, people will guess. *Elsewhere this is called make the right thing the easy thing.*
+
+*For example.* Which branch am I on? Git keeps that in a file anyone can read, and scripts do read it. Git also offers a command that is shorter than reading the file. Where the short command exists, people use it, and nothing breaks when the file's layout changes. The right way wins by being the easy way.
+
+<details><summary>example</summary>
+
+*Possible, undocumented, and everyone does it:*
+
+```sh
+sed 's|ref: refs/heads/||' .git/HEAD
+```
+
+*One short command, so nobody bothers to guess:*
+
+```sh
+git branch --show-current
+```
+
+</details>
+
+**One owner per fact.** Every fact is written down in exactly one place, by whoever is responsible for it. Everyone else looks it up there. *Elsewhere this is called a single source of truth.*
+
+*For example.* The internet\'s name system is the everyday proof that this works. Nobody keeps their own list of which name has which address any more; one owner publishes it and every program looks it up. Where people still keep private copies - a hosts file on each server - they go stale exactly as you would expect.
+
+<details><summary>example</summary>
+
+*A copy on every machine:*
+
+```sh
+# on each of forty servers, by hand:
+grep db /etc/hosts
+# 10.0.3.17   db.internal     <- moved last month; six servers still say this
+```
+
+*One place answers; everyone asks it:*
+
+```sh
+getent hosts db.internal      # asks the one place that owns the answer
+```
+
+</details>
+
+**Each step pays on day one.** Each step has to make somebody's work easier on the day it lands, without anything else having to change first. The grand attempts that skipped this are the ones that died. *Elsewhere this is called incremental adoption.*
+
+*For example.* A code checker that can be switched on for one file today, and finds a real bug in it this afternoon, spreads through a team by itself. A new framework that pays off once the whole code base has been moved onto it usually never gets that far.
+
+**Programs are views.** A test, a report or a dashboard is a question put to the system's knowledge, and its answer stays true when the knowledge changes. *Elsewhere this is called views, as in a database; derived data.*
+
+*For example.* A spreadsheet cell holding a formula is a view: you never retype the total, it follows the numbers. A saved database query is the same. The alternative is the monthly report that was true on the day someone made it.
+
+<details><summary>example</summary>
+
+*A report somebody recomputes and pastes:*
+
+```sql
+-- run once, paste the result into the report, forget
+SELECT customer_id, sum(amount) FROM invoices
+ WHERE paid = false GROUP BY customer_id;
+```
+
+*A view: the question is kept, the answer is always current:*
+
+```sql
+CREATE VIEW unpaid AS
+SELECT customer_id, sum(amount) AS owed FROM invoices
+ WHERE paid = false GROUP BY customer_id;
+
+SELECT * FROM unpaid;      -- true whenever it is asked
+```
+
+</details>
+
+**Owners refer to each other by identity.** One part points at another part's fact the way a row in a database points at another row: by a key that has to exist. A broken link is refused at once instead of being discovered months later. *Elsewhere this is called foreign keys; referential integrity.*
+
+*For example.* An order has to say which customer it belongs to. Write the customer\'s name into the order, and a renamed or misspelt customer leaves orders pointing at nobody - silently. Point at the customer\'s row instead, and the database refuses to store an order for a customer that does not exist.
+
+<details><summary>example</summary>
+
+*Pointing by name: nothing notices a typo or a rename:*
+
+```sql
+CREATE TABLE orders (
+  id       INTEGER PRIMARY KEY,
+  customer TEXT            -- "ACME Ltd", "Acme Ltd.", "ACME" ...
+);
+```
+
+*Pointing by key: the database refuses a link to nothing:*
+
+```sql
+CREATE TABLE orders (
+  id          INTEGER PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers(id)
+);
+```
+
+</details>
+
+**Text is a rendering.** What people read - a configuration file, a report, the output of a command - is printed from the knowledge. It is never the place the knowledge lives, and nothing reads it back to find out what is true. *Elsewhere this is called generated, not hand-edited; structured output.*
+
+*For example.* A service manager can tell you about a service in a paragraph laid out for human eyes, or hand over one exact value. Both come from the same knowledge inside it. Trouble starts only when a program reads the paragraph.
+
+<details><summary>example</summary>
+
+*Text for a person to read:*
+
+```sh
+systemctl status nginx
+# * nginx.service - A high performance web server
+#      Active: active (running) since Tue 2026-12-01 09:14:02 CET; 1 day ago
+```
+
+*The same knowledge, as the value a program needs:*
+
+```sh
+systemctl show -p ActiveState --value nginx      # active
+```
+
+</details>
+
+**The whole is known before it runs.** What the system consists of is written down and checked before it starts, so a mistake is refused at the desk instead of being found in the field. *Elsewhere this is called declarative configuration; infrastructure as code; parse, don't validate.*
+
+*For example.* Edit a web server\'s configuration, restart it, and learn about the typo from the outage. Or let the server read the new configuration first and refuse it at the desk. Compilers do this for programs; the better system tools do it for configuration.
+
+<details><summary>example</summary>
+
+*Find out by starting it:*
+
+```sh
+vi /etc/nginx/nginx.conf
+systemctl restart nginx          # ...and the site is down: unexpected "}"
+```
+
+*Have it checked before anything starts:*
+
+```sh
+vi /etc/nginx/nginx.conf
+nginx -t && systemctl reload nginx    # checked whole; applied only if it holds
+
+sshd -t                          # the same idea for the ssh server
+systemd-analyze verify mytool.service
+```
+
+</details>
+
 
 <details><summary>The author's words that started this, and each property in detail</summary>
 

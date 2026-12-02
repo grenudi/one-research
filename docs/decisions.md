@@ -127,3 +127,31 @@ Amends
 
 Scope
 : one-research; whoever renews OVERVIEW.md
+
+
+<a id="2026-12-02-every-general-statement-has-an-everyday-example"></a>
+### 2026-12-02-every-general-statement-has-an-everyday-example
+
+Date
+: 2026-12-02
+
+Brief
+: Each general statement in the overview is followed by a small everyday example from widely used tools - prose first, the two ways side by side folded - kept as rows of examples
+
+Decision
+: After each plain 'In the world' passage, and after each property of the ideal, the overview gives one small case any reader has met: a sentence or two of prose, then, folded under 'example', the same task twice in a few lines - the way that guesses, copies or assumes, and the way that asks the thing that knows. The cases come from widely used tools (ip, df, findmnt, systemctl, git, cargo, nginx, sshd, SQL), not from ours; ours stay where they are, as the live example after. The examples are rows (table examples, record ikb example), rendered by the overview query; every command shown was run on the lab machine or is its tool's documented use, and a snippet that is a sketch and no real format says so in its label.
+
+Why
+: The author, 2026-12-02 (turn 2026-12-02-small-examples-with-snippets-folded): small examples in prose with code or shell snippets foldable away would give a person an analogy and context, from which their own cases come to mind more easily.
+
+Rejected
+: Examples taken from our own tools: the reader this is for does not know them. A long example per notion: each is one case, a few lines a side. Snippets written into the query: they are content, so rows. An invented neutral service format shown as if it existed: labelled a sketch.
+
+About
+: one
+
+Amends
+: 2026-12-02-the-overview-leads-in-plain-words-world-first
+
+Scope
+: one-research; whoever renews OVERVIEW.md

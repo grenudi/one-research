@@ -73,3 +73,22 @@ About
 
 After
 : 2026-12-02-a-summary-rendered-from-the-data
+
+
+<a id="2026-12-02-small-examples-with-snippets-folded"></a>
+### 2026-12-02-small-examples-with-snippets-folded
+
+At
+: 2026-12-02T19:21:13+01:00
+
+By
+: author
+
+Text
+: on OVERVIEW.md, quoting its "In the world." paragraph on a program that knows something precisely and offers no way to ask it (relayed by the Top Coordinator; the moment is when it reached this session): "small examples, in prose and with code/shell snippets foldable away as example, in all small place like above would be fitting so a person could have some analogy, context instead of remembering their own and from that analogy/example it will easier for them to then remember their own. can it be added ?"
+
+About
+: 2026-12-02-every-general-statement-has-an-everyday-example
+
+After
+: 2026-12-02-the-overview-in-plain-words-world-first

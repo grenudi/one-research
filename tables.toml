@@ -317,6 +317,61 @@ type = "string"
 required = true
 pattern = "^(?s).{1,1500}$"
 
+# An example: a small everyday case of a notion that any reader has met, from widely used tools rather than ours,
+# so that the plain statement has something to hold on to. A sentence or two of prose (says), then - folded in the
+# overview - the same task twice, a few lines each: the way that guesses, copies or assumes (before, under
+# before_label) and the way that asks the thing that knows (after, under after_label). Every command shown was run
+# or read from its tool's documentation on the day tried names; a sketch that is no real format says so in its label.
+[tables.examples]
+key = ["about"]
+
+[[tables.examples.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.examples.fields]]
+name = "says"
+type = "string"
+required = true
+pattern = "^(?s).{1,700}$"
+
+[[tables.examples.fields]]
+name = "before_label"
+type = "string"
+
+[[tables.examples.fields]]
+name = "before"
+type = "string"
+
+[[tables.examples.fields]]
+name = "after_label"
+type = "string"
+
+[[tables.examples.fields]]
+name = "after"
+type = "string"
+
+[[tables.examples.fields]]
+name = "lang"
+type = "string"
+enum = ["sh", "sql", "ini", "toml", "rust", "text"]
+
+# the second snippet's language, where it differs from the first
+[[tables.examples.fields]]
+name = "after_lang"
+type = "string"
+enum = ["sh", "sql", "ini", "toml", "rust", "text"]
+
+[[tables.examples.fields]]
+name = "tried"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "examples.about"
+to = ["notions"]
+
 [[rules.references]]
 field = "plain.about"
 to = ["notions", "backlog", "decisions", "research"]

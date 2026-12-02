@@ -61,3 +61,21 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-02-everyday-examples-in-the-overview"></a>
+### Everyday examples in the overview
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's word: table examples and record ikb example; fourteen rows, one for each root and each property, from widely used tools, the commands tried on the lab machine (ip -j, findmnt, systemctl show and is-enabled, command -v, git rev-parse and branch --show-current, getent, cargo metadata) or standard use (nginx -t, sshd -t, systemd-analyze verify, a unit file and an OpenRC script, SQL). The overview prints each after its general statement, the snippets folded.
+
+Rejected
+: A snippet for 'each step pays on day one': it is a matter of adoption, not of commands; it has prose only.
+
+About
+: one
