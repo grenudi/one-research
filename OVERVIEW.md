@@ -8,9 +8,9 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 218 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-02).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 262 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-02).*
 
-[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 What the world already has](#4-what-the-world-already-has) - [5 What we already have](#5-what-we-already-have) - [6 The direction](#6-the-direction-and-the-next-steps) - [7 Not now](#7-what-we-will-not-do-now) - [8 Still open](#8-what-is-still-open)
+[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
 ## 1. The problems
 
@@ -915,7 +915,272 @@ Ask: `tad q notions --kind property`
 
 </details>
 
-## 4. What the world already has
+## 4. A wider view: not only computers
+
+Nothing in the last two parts is really about computers. A thing that cannot say where it came from or what depends on it is as familiar in a valley, a company or a family as in a machine. People have thought hard about this for a very long time - about things that are what they are only through other things, about connections that stay hidden until something breaks. So we went to read some of them: a philosopher who built a whole logic out of how notions pass into one another, another who asked what a tool is, and a tradition two and a half thousand years old that says nothing has a being of its own. And one piece of field science, about wolves and rivers. We asked of each a single thing: what does it sharpen, correct or warn of in our picture?
+
+### The wolves and the rivers
+
+The wolves first, because the story is famous and the truth is better than the story. In the early 1900s wolves were removed from a mountain valley. With no wolves, elk grazed the streamsides bare. Without willows to slow the floods and hold the banks, the streams cut deeper and wider and lost touch with their floodplains: an animal that never touches the water had been holding the river in shape. That part is measured. The part everyone repeats - that bringing the wolves back in 1995 brought the rivers back - is still argued over by the scientists themselves: in some places the willows returned, in many they did not, because meanwhile the beavers had gone, the streams had cut down and the water had sunk out of reach. Two lessons in one valley: the connection that matters can run through four kinds of thing and be invisible in each; and what was undone by taking something away is not redone by putting it back.
+
+<details><summary>What the studies measured, what is disputed, and where it was read</summary>
+
+| | What it says | How it is known | Read from |
+|---|---|---|---|
+| **A stream that flooded every three years, then every thirty** | In the Gallatin the flow needed to fill the channel returned every 3.1 years in the control reach against 32.4 and 10.6 years in the browsed reaches: gradual loss of streamside plants ended in a channel of a different kind, cut off from its floodplain. | Stems slow the flow and trap sediment; roots hold the banks. | [River channel dynamics following extirpation of wolves in northwestern Yellowstone National Park, USA (Earth Surface Processes and Landforms)](https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/gallatin_river_channels_bescheta_ripple_2006.pdf) |
+| **Removal and restoration are not mirror images** | With predators gone, beaver-willow streamsides turned to grassland; beavers left, streams cut down, the water table fell. That state stabilised and resisted return after the predators were back, because the relation that would carry the effect back no longer stood. | An alternative stable state; hysteresis. | [Apex predators not a quick fix for restoring ecosystems, 20-year CSU study finds (ESA press release on Hobbs et al. 2024, Ecological Monographs; secondary)](https://esa.org/blog/2024/02/07/apex-predators-not-a-quick-fix-for-restoring-ecosystems-20-year-csu-study-finds/); [Flawed analysis invalidates claim of a strong Yellowstone trophic cascade after wolf reintroduction: A comment on Ripple et al. (2025) (Global Ecology and Conservation 63, e03899)](https://www.npshistory.com/publications/yell/gec-v63-2025.pdf); [Trophic cascade (Wikipedia; secondary)](https://en.wikipedia.org/wiki/Trophic_cascade) |
+| **Wolves, elk, willows and river channels: the removal** | After wolves were removed from the upper Gallatin in the early 1900s, elk browsed the streamsides and willow was lost; willow cover was 85 percent above the elk winter range against 26 and 5 percent within it. Channels widened or cut down and lost connection with their floodplains. The authors call it, to their knowledge, the first link from a large carnivore to a floodplain and channel. | A trophic cascade: an indirect effect running down a food web. | [River channel dynamics following extirpation of wolves in northwestern Yellowstone National Park, USA (Earth Surface Processes and Landforms)](https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/gallatin_river_channels_bescheta_ripple_2006.pdf) |
+| **Wolves restored: how strong, how general** | Agreed: since the 1995-96 return woody plants have grown taller in some places and not others. Contested: how strong and general the response is, and how much is due to wolves as against cougars, bears, hunters, bison and water. A twenty-year experiment found a relatively weak cascade; a 2025 claim of a very strong one was answered by a comment calling its measure circular. The famous film gives the chain without caveat. | Correlation over time, then manipulation and controls; chosen photographs show that a thing occurs, not how strong it is. | [Riparian vegetation recovery in Yellowstone: The first two decades after wolf reintroduction (Biological Conservation 198)](https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/Beschta_Ripple2016.pdf); [Apex predators not a quick fix for restoring ecosystems, 20-year CSU study finds (ESA press release on Hobbs et al. 2024, Ecological Monographs; secondary)](https://esa.org/blog/2024/02/07/apex-predators-not-a-quick-fix-for-restoring-ecosystems-20-year-csu-study-finds/); [Flawed analysis invalidates claim of a strong Yellowstone trophic cascade after wolf reintroduction: A comment on Ripple et al. (2025) (Global Ecology and Conservation 63, e03899)](https://www.npshistory.com/publications/yell/gec-v63-2025.pdf); [How Wolves Change Rivers (Sustainable Human; video page with transcript)](https://sustainablehuman.org/stories/how-wolves-change-rivers/) |
+
+</details>
+
+### What the reading gave
+
+Ten things came of the reading. The first four say, from far outside computing, that the picture in part 2 is sound. The next three change it. The last three are cautions.
+
+```mermaid
+flowchart LR
+    t_hegel["Hegel"] --> i_relations_make_the_thing(["A thing is where its relations meet"])
+    t_hegel["Hegel"] --> i_the_ground_shows_in_the_thing(["What holds a thing up does not show by itself - and yet it is nowhere else"])
+    t_hegel["Hegel"] --> i_process_before_thing(["Things are slow processes"])
+    t_hegel["Hegel"] --> i_kind_variant_and_this_one(["The kind, the variant, and this one"])
+    t_hegel["Hegel"] --> i_causes_loop_and_undoing_is_not_reversing(["Causes run in circles, and undoing is not doing backwards"])
+    t_hegel["Hegel"] --> i_enough_of_a_little_is_something_else(["Enough of a little becomes something else"])
+    t_hegel["Hegel"] --> i_the_gap_between_wish_and_what_is(["The gap between what should be and what is does the work"])
+    t_hegel["Hegel"] --> i_the_model_is_a_raft(["The model is a raft"])
+    t_heidegger["Heidegger"] --> i_relations_make_the_thing(["A thing is where its relations meet"])
+    t_heidegger["Heidegger"] --> i_the_ground_shows_in_the_thing(["What holds a thing up does not show by itself - and yet it is nowhere else"])
+    t_heidegger["Heidegger"] --> i_breakdown_reveals(["We see the web only where it tears"])
+    t_heidegger["Heidegger"] --> i_the_model_is_a_raft(["The model is a raft"])
+    t_buddhism["the Buddhist texts"] --> i_relations_make_the_thing(["A thing is where its relations meet"])
+    t_buddhism["the Buddhist texts"] --> i_process_before_thing(["Things are slow processes"])
+    t_buddhism["the Buddhist texts"] --> i_the_model_is_a_raft(["The model is a raft"])
+    t_zen["Zen"] --> i_relations_make_the_thing(["A thing is where its relations meet"])
+    t_zen["Zen"] --> i_the_model_is_a_raft(["The model is a raft"])
+    t_ecology["the wolves research"] --> i_the_ground_shows_in_the_thing(["What holds a thing up does not show by itself - and yet it is nowhere else"])
+    t_ecology["the wolves research"] --> i_a_hidden_relation_is_a_claim_until_tested(["A hidden relation is a claim until it is tested"])
+    t_ecology["the wolves research"] --> i_causes_loop_and_undoing_is_not_reversing(["Causes run in circles, and undoing is not doing backwards"])
+    t_ecology["the wolves research"] --> i_enough_of_a_little_is_something_else(["Enough of a little becomes something else"])
+    t_neighbour["neighbours"] --> i_relations_make_the_thing(["A thing is where its relations meet"])
+    t_neighbour["neighbours"] --> i_breakdown_reveals(["We see the web only where it tears"])
+    t_neighbour["neighbours"] --> i_process_before_thing(["Things are slow processes"])
+    t_neighbour["neighbours"] --> i_the_model_is_a_raft(["The model is a raft"])
+```
+
+*What to see: no insight rests on one tradition alone where it matters most - that a thing is where its relations meet is said by nearly all of them.*
+
+#### What confirms the picture
+
+**A thing is where its relations meet.** We speak as if things came first and then happened to be connected. Look closely and it is the other way round: take away everything a thing depends on, borders on and is used for, and nothing is left to point at. A rafter is a rafter only in a building; a hammer is a hammer only among nails, boards and somebody building.
+
+*Said by:* Hegel (Something and other; limit, The thing and its properties, Whole and parts; force and its expression); Heidegger (Equipment and the whole of involvements); the Buddhist texts (Dependent origination, Emptiness of own-being; the two truths); Zen (Dogen: forgetting the self); neighbours (The Yoneda lemma).
+
+**For us.** Our first question - which one are you - is not separate from the others. A name is a label people agreed on; what makes a thing this thing is what it is made of and what it rests on. That is the idea our earlier design, rhizome, had for program code: identify a thing by a fingerprint of itself and everything beneath it. It should hold for every kind of thing, not only code.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Something and other; limit** | Something and its other are both somethings and both others. A something has its being-in-itself and its being-for-other, each containing the other; an in-itself stripped of all relation is an empty abstraction. The limit is common to both: through it the something is what it is, and there it also ends. | From determinate being; passes into finitude, limitation and the ought. | [Hegel, Encyclopaedia Logic - Doctrine of Being (par. 84-111)](https://www.marxists.org/reference/archive/hegel/works/sl/slbeing.htm); [Hegel, Science of Logic - Determinate Being: Something, Finitude, Limitation and the Ought](https://www.marxists.org/reference/archive/hegel/works/hl/hl109.htm) |
+| Hegel | **The thing and its properties** | A thing has properties; made independent they become matters, and the thing is then only their outward combination. The thing is this contradiction and so is appearance. The model fails for organisms, whose parts subsist only in their union. | From ground and existence, a network of existents each ground and consequence of others; passes into appearance. | [Hegel, Encyclopaedia Logic - Doctrine of Essence, Essence as Ground of Existence (par. 112-130)](https://www.marxists.org/reference/archive/hegel/works/sl/slessenc.htm) |
+| Hegel | **Whole and parts; force and its expression** | Parts are parts only through the whole, and dividing the whole destroys it: limbs are what they are only in the living body. Force explains only by naming what it should explain, and needs something outside to call it forth. | Passes into inner and outer. | [Hegel, Encyclopaedia Logic - Appearance (par. 131-141)](https://www.marxists.org/reference/archive/hegel/works/sl/slappear.htm) |
+| Heidegger | **Equipment and the whole of involvements** | A piece of equipment is defined by its involvements: with what, in what, in order to what, toward what. A hammer is for hammering, for making fast, for shelter. These references form a whole that rests on a for-the-sake-of-which, a way for someone to be. A world is such a whole. (Read through a secondary source.) | Readiness-to-hand is prior; presence-at-hand is derived from it. | [Martin Heidegger (Stanford Encyclopedia of Philosophy, Fall 2020 archive; secondary)](https://plato.stanford.edu/archives/fall2020/entries/heidegger/); [Martin Heidegger (Stanford Encyclopedia of Philosophy, entry first published 2025; secondary)](https://plato.stanford.edu/entries/heidegger/) |
+| the Buddhist texts | **Dependent origination** | The short formula: when this is, that is; from the arising of this, that arises; when this is not, that is not. Twelve links run from ignorance to aging and death, and cessation runs the same chain. | Not-self and impermanence follow from it. | [Bodhi Sutta: Awakening (3) (Ud 1.3)](https://www.accesstoinsight.org/tipitaka/kn/ud/ud.1.03.than.html) |
+| the Buddhist texts | **Emptiness of own-being; the two truths** | What arises dependently is called empty: it lacks own-being, an inherent self-sufficiency caused by nothing else. Emptiness is not non-existence; things with fixed natures could neither change nor relate, so emptiness is what makes arising possible. Names are dependent designations. The ultimate is taught only by relying on convention. (Verses read as cited in secondary sources.) | Emptiness is itself not a thing to hold: a corrective, put down after use. | [Nagarjuna (Internet Encyclopedia of Philosophy; secondary)](https://iep.utm.edu/nagarjun/); [Nagarjuna (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/nagarjuna/); [Mulamadhyamakakarika (Wikipedia; secondary, quoting Garfield 1995)](https://en.wikipedia.org/wiki/M%C5%ABlamadhyamakak%C4%81rik%C4%81) |
+| Zen | **Dogen: forgetting the self** | To study the way is to study oneself; to study oneself is to forget oneself; to forget oneself is to be made real by the myriad things. (One passage read, in translation.) | Practice and realisation are not two. | [Dogen (Wikiquote; Genjokoan excerpt in Paul Jaffe's 1996 translation)](https://en.wikiquote.org/wiki/D%C5%8Dgen) |
+| neighbours | **The Yoneda lemma** | In category theory two objects are the same, up to isomorphism, exactly when their relations to all other objects are the same: an object is told apart by its relations alone. A theorem, not a view. |  | [Yoneda lemma (nLab)](https://ncatlab.org/nlab/show/Yoneda+lemma) |
+
+Ask: `tad q teachings --feeds relations-make-the-thing`
+
+</details>
+
+**What holds a thing up does not show by itself - and yet it is nowhere else.** A river's shape does not announce the wolves; a file does not announce the program that wrote it. What holds a thing up is hidden in plain sight. Yet it is not locked away in some inner room: it shows in what the thing does, to anyone who watches long enough. A person is the sum of what they do, not of what they say they intend.
+
+*Said by:* Hegel (Appearance; inner and outer, Ground; existence as a network of grounds); Heidegger (Truth as unconcealment); the wolves research (Wolves, elk, willows and river channels: the removal).
+
+**For us.** Two consequences. Hidden relations are the normal case, so the questions where from, why and what do you touch will never answer themselves - something has to bring them out. And the surest answer is what a thing was seen to do, not what its description claims: which files a program actually opened says more than its manual.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Appearance; inner and outer** | Essence must appear and is not behind appearance. The outer has the same content as the inner; what is only inner is thereby only outer. A person is the series of their acts, not their professed intentions. | From whole and parts and force and its expression; inner and outer collapse into actuality. | [Hegel, Encyclopaedia Logic - Appearance (par. 131-141)](https://www.marxists.org/reference/archive/hegel/works/sl/slappear.htm) |
+| Hegel | **Ground; existence as a network of grounds** | Ground is the unity of identity and difference; a bare sufficient ground is formal, since grounds can be found for anything. What exists is an indefinite network of existents, each both ground and consequence of others. | From identity, difference and contradiction; passes into the thing. | [Hegel, Encyclopaedia Logic - Doctrine of Essence, Essence as Ground of Existence (par. 112-130)](https://www.marxists.org/reference/archive/hegel/works/sl/slessenc.htm) |
+| Heidegger | **Truth as unconcealment** | Before a statement can be correct, a field must be open in which things show up at all. Every such opening also withholds other possibilities and conceals that it does. Heidegger later conceded that calling this 'truth' misleads. (Read through a secondary source.) | Propositional truth depends on it. | [Martin Heidegger (Stanford Encyclopedia of Philosophy, Fall 2020 archive; secondary)](https://plato.stanford.edu/archives/fall2020/entries/heidegger/); [Martin Heidegger (Stanford Encyclopedia of Philosophy, entry first published 2025; secondary)](https://plato.stanford.edu/entries/heidegger/) |
+| the wolves research | **Wolves, elk, willows and river channels: the removal** | After wolves were removed from the upper Gallatin in the early 1900s, elk browsed the streamsides and willow was lost; willow cover was 85 percent above the elk winter range against 26 and 5 percent within it. Channels widened or cut down and lost connection with their floodplains. The authors call it, to their knowledge, the first link from a large carnivore to a floodplain and channel. | A trophic cascade: an indirect effect running down a food web. | [River channel dynamics following extirpation of wolves in northwestern Yellowstone National Park, USA (Earth Surface Processes and Landforms)](https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/gallatin_river_channels_bescheta_ripple_2006.pdf) |
+
+Ask: `tad q teachings --feeds the-ground-shows-in-the-thing`
+
+</details>
+
+**We see the web only where it tears.** While a tool works you look through it at the job. The moment it breaks you see the tool - and, behind it, everything it silently depended on. A flat tyre shows you the whole business of roads, spares and garages. Breakdowns are how hidden connections introduce themselves.
+
+*Said by:* Heidegger (Breakdown, The they); neighbours (Actor-network theory).
+
+**For us.** This is why reading back our own troubles was the right way to begin: each one showed a connection that had been carrying weight unseen. It also says what a cure must feel like. A model you have to stop and consult is already a broken tool; asking must be part of the smooth doing, or people and agents will keep working around it.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Heidegger | **Breakdown** | In skilled use the tool is transparent. When it breaks, goes missing or is in the way it is noticed - still relative to the interrupted task - and the surrounding involvements, the world, come into view. (Read through a secondary source.) | The passage from ready-to-hand toward present-at-hand. | [Martin Heidegger (Stanford Encyclopedia of Philosophy, Fall 2020 archive; secondary)](https://plato.stanford.edu/archives/fall2020/entries/heidegger/); [Martin Heidegger (Stanford Encyclopedia of Philosophy, entry first published 2025; secondary)](https://plato.stanford.edu/entries/heidegger/) |
+| Heidegger | **The they** | The anonymous norm of what one does is the source of shared intelligibility - and of doing things because that is how they are done. (Read through a secondary source.) | Tied to fallenness: absorption in what everyone does. | [Martin Heidegger (Stanford Encyclopedia of Philosophy, Fall 2020 archive; secondary)](https://plato.stanford.edu/archives/fall2020/entries/heidegger/); [Martin Heidegger (Stanford Encyclopedia of Philosophy, entry first published 2025; secondary)](https://plato.stanford.edu/entries/heidegger/) |
+| neighbours | **Actor-network theory** | Everything exists in shifting networks of relationships, human and non-human alike. A network passes as one thing until it fails - the car and its engine - and relations must keep being performed or they dissolve. (Read through a secondary source.) |  | [Actor-network theory (Wikipedia; secondary)](https://en.wikipedia.org/wiki/Actor%E2%80%93network_theory) |
+
+Ask: `tad q teachings --feeds breakdown-reveals`
+
+</details>
+
+**Things are slow processes.** A mountain is a very slow event. Whatever looks fixed is something still happening, or the trace of something that happened. Whatever begins also ends - its end is part of what it is, not an accident that befalls it later.
+
+*Said by:* Hegel (Becoming; finitude); the Buddhist texts (Not-self and impermanence); neighbours (Whitehead: actual occasions).
+
+**For us.** A file is what a program left behind; an installed system is a build that stopped. So when it began, what keeps it and when it ends belong to every thing, as much as its name does. Our 'thing at rest' and 'thing that runs' are one thing seen at two speeds, and a stale thing is one that kept its name after what held it up had gone.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Becoming; finitude** | Pure being is wholly empty and so is nothing; their truth is becoming, the first concrete thought. Finite things are not merely limited: ceasing to be belongs to their nature, their beginning already contains their end. | Becoming settles into determinate being; finitude passes into the ought and the infinite. | [Hegel, Encyclopaedia Logic - Doctrine of Being (par. 84-111)](https://www.marxists.org/reference/archive/hegel/works/sl/slbeing.htm); [Hegel, Science of Logic - Determinate Being: Something, Finitude, Limitation and the Ought](https://www.marxists.org/reference/archive/hegel/works/hl/hl109.htm) |
+| the Buddhist texts | **Not-self and impermanence** | Each of the five aggregates is declared not self: it cannot be commanded, and what is inconstant is not fit to be regarded as mine. The texts read say 'not self' of each aggregate; they do not assert 'there is no self', and reject the charge of teaching annihilation. | Passes into disenchantment and release through not clinging. | [Alagaddupama Sutta: The Water-Snake Simile (MN 22)](https://www.accesstoinsight.org/tipitaka/mn/mn.022.than.html); [Anatta-lakkhana Sutta: The Discourse on the Not-self Characteristic (SN 22.59)](https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.059.than.html) |
+| neighbours | **Whitehead: actual occasions** | Reality is made of process-like occasions, not enduring substances; each occasion is constituted by how it takes in what came before. To treat a bit of matter as simply located is to mistake an abstraction for the concrete. (Read through a secondary source.) |  | [Alfred North Whitehead (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/whitehead/) |
+
+Ask: `tad q teachings --feeds process-before-thing`
+
+</details>
+
+#### What changes it
+
+**The kind, the variant, and this one.** There is the song, there is a recording of it, and there is this one playing now. Ask a question about one level and answer it at another, and you get nonsense: 'the song is scratched'. Each level needs the other two to mean anything, and the kind is not just what the instances happen to have in common - it is what produces them.
+
+*Said by:* Hegel (Universal, particular, individual; the syllogism).
+
+**For us.** This is a third side to our picture, beside the kinds of thing and the questions. A service as such, its form for one service manager, and the copy running on this phone are three levels of one thing. Two of our troubles are level mistakes: writing the service twice is having the variants without the kind; copying a version into a test is stating a fact about this one as if it were about the kind.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Universal, particular, individual; the syllogism** | The concept is a whole in which each moment is the whole. The true universal is not a common feature but particularises itself; the individual is the return of both. Every judgment says the individual is the universal. In the syllogism each of the three takes the middle in turn, each mediating the other two. | From reciprocity; completed mediation becomes the object. | [Hegel, Encyclopaedia Logic - The Judgment (par. 171-180)](https://www.marxists.org/reference/archive/hegel/works/sl/sljudge.htm); [Hegel, Encyclopaedia Logic - Doctrine of the Notion, Subjective Notion (par. 160-170, 193)](https://www.marxists.org/reference/archive/hegel/works/sl/slsubjec.htm); [Hegel, Encyclopaedia Logic - The Syllogism (par. 181-192)](https://www.marxists.org/reference/archive/hegel/works/sl/slsyllog.htm) |
+
+Ask: `tad q teachings --feeds kind-variant-and-this-one`
+
+</details>
+
+**A hidden relation is a claim until it is tested.** That one thing shapes another is easy to believe and hard to know. It is suggested by things changing together, tested by changing one on purpose and by comparing with a place left alone - and even then it is true here, under these conditions. A striking picture shows that something can happen, not how often or how strongly.
+
+*Said by:* the wolves research (Wolves restored: how strong, how general).
+
+**For us.** Every connection in our picture should carry how it is known: declared by someone, observed happening, or tested. Most of what we call dependencies are only declared. And our own counts deserve the same suspicion: a number worked out from another number is not a second piece of evidence.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| the wolves research | **Wolves restored: how strong, how general** | Agreed: since the 1995-96 return woody plants have grown taller in some places and not others. Contested: how strong and general the response is, and how much is due to wolves as against cougars, bears, hunters, bison and water. A twenty-year experiment found a relatively weak cascade; a 2025 claim of a very strong one was answered by a comment calling its measure circular. The famous film gives the chain without caveat. | Correlation over time, then manipulation and controls; chosen photographs show that a thing occurs, not how strong it is. | [Riparian vegetation recovery in Yellowstone: The first two decades after wolf reintroduction (Biological Conservation 198)](https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/Beschta_Ripple2016.pdf); [Apex predators not a quick fix for restoring ecosystems, 20-year CSU study finds (ESA press release on Hobbs et al. 2024, Ecological Monographs; secondary)](https://esa.org/blog/2024/02/07/apex-predators-not-a-quick-fix-for-restoring-ecosystems-20-year-csu-study-finds/); [Flawed analysis invalidates claim of a strong Yellowstone trophic cascade after wolf reintroduction: A comment on Ripple et al. (2025) (Global Ecology and Conservation 63, e03899)](https://www.npshistory.com/publications/yell/gec-v63-2025.pdf); [How Wolves Change Rivers (Sustainable Human; video page with transcript)](https://sustainablehuman.org/stories/how-wolves-change-rivers/) |
+
+Ask: `tad q teachings --feeds a-hidden-relation-is-a-claim-until-tested`
+
+</details>
+
+**Causes run in circles, and undoing is not doing backwards.** We like chains: this caused that. In living systems the effect acts back on its cause, and both are better understood as two sides of something third. And what was undone by taking a thing away is not redone by putting it back: in between, the ground itself has changed.
+
+*Said by:* Hegel (Causality passing into reciprocity); the wolves research (Removal and restoration are not mirror images).
+
+**For us.** Our picture of where things come from cannot be a tidy family tree; services, settings and data shape each other in circles. And removing something is its own event with its own consequences, not the installation played backwards - anyone who has rolled back an update and found the data already changed has met this.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Causality passing into reciprocity** | The cause is cause only in its effect, and the effect reacts. In reciprocity each side is both, so the distinction empties out. That is not yet enough: to say a people's manners cause its constitution and the constitution its manners explains neither; both must be grasped as moments of a third. | From substance; reciprocity stands on the threshold of the concept. | [Hegel, Encyclopaedia Logic - Actuality (par. 142-159)](https://www.marxists.org/reference/archive/hegel/works/sl/slactual.htm) |
+| the wolves research | **Removal and restoration are not mirror images** | With predators gone, beaver-willow streamsides turned to grassland; beavers left, streams cut down, the water table fell. That state stabilised and resisted return after the predators were back, because the relation that would carry the effect back no longer stood. | An alternative stable state; hysteresis. | [Apex predators not a quick fix for restoring ecosystems, 20-year CSU study finds (ESA press release on Hobbs et al. 2024, Ecological Monographs; secondary)](https://esa.org/blog/2024/02/07/apex-predators-not-a-quick-fix-for-restoring-ecosystems-20-year-csu-study-finds/); [Flawed analysis invalidates claim of a strong Yellowstone trophic cascade after wolf reintroduction: A comment on Ripple et al. (2025) (Global Ecology and Conservation 63, e03899)](https://www.npshistory.com/publications/yell/gec-v63-2025.pdf); [Trophic cascade (Wikipedia; secondary)](https://en.wikipedia.org/wiki/Trophic_cascade) |
+
+Ask: `tad q teachings --feeds causes-loop-and-undoing-is-not-reversing`
+
+</details>
+
+#### What cautions
+
+**Enough of a little becomes something else.** Water gets warmer and warmer and then, at one point, is no longer water but steam. Grain by grain there is suddenly a heap. Slow change in how much turns, at some point, into a change in what - and the turn is a jump, not a slope.
+
+*Said by:* Hegel (Measure; the nodal line); the wolves research (A stream that flooded every three years, then every thirty).
+
+**For us.** A disk fills quietly for months and then, in one moment, the system no longer works. Ten copied values are a nuisance; ten thousand are a different kind of system. So 'are you still true' needs more than a yes or no: it needs the amounts that are creeping and the points at which they tip.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Measure; the nodal line** | A quality depends on a quantity that may change within limits; past the limit the quality changes. The quantitative progress is continuous, the qualitative one interrupted, so the transition is a leap; gradualness is only the outer side of change. Examples: water to steam or ice, grains and the heap. | Unity of quality and quantity; exceeding a measure yields another measure on one substrate; passes into essence. | [Hegel, Encyclopaedia Logic - Doctrine of Being (par. 84-111)](https://www.marxists.org/reference/archive/hegel/works/sl/slbeing.htm); [Hegel, Science of Logic - Real Measure: Nodal Line of Measure Relations; The Measureless](https://www.marxists.org/reference/archive/hegel/works/hl/hl348.htm) |
+| the wolves research | **A stream that flooded every three years, then every thirty** | In the Gallatin the flow needed to fill the channel returned every 3.1 years in the control reach against 32.4 and 10.6 years in the browsed reaches: gradual loss of streamside plants ended in a channel of a different kind, cut off from its floodplain. | Stems slow the flow and trap sediment; roots hold the banks. | [River channel dynamics following extirpation of wolves in northwestern Yellowstone National Park, USA (Earth Surface Processes and Landforms)](https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/gallatin_river_channels_bescheta_ripple_2006.pdf) |
+
+Ask: `tad q teachings --feeds enough-of-a-little-is-something-else`
+
+</details>
+
+**The gap between what should be and what is does the work.** Somebody wants something; something is used to get it; something results. The result is then the means to the next wish. What keeps the whole moving is the difference between how things should be and how they are. A wish nobody ever compares with reality just stays a wish.
+
+*Said by:* Hegel (Identity, difference, contradiction, Limitation and the ought, Teleology: end, means, realised end).
+
+**For us.** Three of our kinds of thing are exactly this sequence: a wish written down, a thing that runs, a thing at rest. A healthy system is one that keeps comparing wishes with what is observed and acting on the difference. And a wish with no check - a rule in a document, a status in a note - is what several of our troubles were made of.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **Identity, difference, contradiction** | Abstract identity, A is A, is a product of the understanding; true identity contains difference. Positive and negative exist only through each other. Hegel calls contradiction the moving principle of the world. | Both sides fall to the ground. | [Hegel, Encyclopaedia Logic - Doctrine of Essence, Essence as Ground of Existence (par. 112-130)](https://www.marxists.org/reference/archive/hegel/works/sl/slessenc.htm) |
+| Hegel | **Limitation and the ought** | A limit becomes a limitation when a thing relates to it as something to be got past; what it is beyond that limit is its ought. Ought and limitation are inseparable. Left alone this gives an endless approach that never arrives. | From finitude; resolved in the true infinite, being with oneself in one's other. | [Hegel, Encyclopaedia Logic - Doctrine of Being (par. 84-111)](https://www.marxists.org/reference/archive/hegel/works/sl/slbeing.htm); [Hegel, Science of Logic - Determinate Being: Something, Finitude, Limitation and the Ought](https://www.marxists.org/reference/archive/hegel/works/hl/hl109.htm) |
+| Hegel | **Teleology: end, means, realised end** | An efficient cause passes into its effect and is lost; an end keeps itself in its effect. Three steps: the subjective end, the means it sets between itself and the rest, the realised end. The end lets things wear each other out and stays out of the wear. In finite design every achieved end is again only means for another. | From mechanism and chemism; in the realised end the one-sidedness of subject and object falls: the idea. | [Hegel, Encyclopaedia Logic - The Object: Mechanism, Chemism, Teleology (par. 194-212)](https://www.marxists.org/reference/archive/hegel/works/sl/slobject.htm) |
+
+Ask: `tad q teachings --feeds the-gap-between-wish-and-what-is`
+
+</details>
+
+**The model is a raft.** A map is for finding the way; nobody carries it on their head once they have arrived, and nobody mistakes it for the land. Every way of making things visible leaves other things out and tends to forget that it does. A finger pointing at the moon is useful exactly as long as you do not stare at the finger.
+
+*Said by:* Hegel (The absolute idea: method); Heidegger (Enframing and standing-reserve); the Buddhist texts (The raft; the wrongly grasped snake, Indra's net; the rafter and the building); Zen (The pointing finger; not relying on words); neighbours (Leibniz and Spinoza).
+
+**For us.** Our seven kinds and eleven questions are such a finger. They must stay easy to change, say 'not known' wherever nothing is known, and never be read back as if they were the system. One more caution belongs here: a machine in which everything can be asked is also a machine in which everything, and everyone, can be inventoried. The whole has no centre that owns it - each part reflects the rest from where it stands - and it should stay that way.
+
+<details><summary>What each of them says, in its own terms, and where it was read</summary>
+
+| From | The notion | What it says | How it stands to its neighbours | Read from |
+|---|---|---|---|---|
+| Hegel | **The absolute idea: method** | The method is not an outside tool but the movement of the content itself: a beginning, a progress that unfolds only what is contained and yet says something new, an end that keeps the earlier stages. Each step forward is also a step back into the ground. | The whole is a circle of circles; the idea taken as immediate is nature. | [Hegel, Encyclopaedia Logic - The Idea: Life, Cognition, Absolute Idea (par. 213-244)](https://www.marxists.org/reference/archive/hegel/works/sl/slidea.htm); [Hegel's Dialectics (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/hegel-dialectics/) |
+| Heidegger | **Enframing and standing-reserve** | Modern technology is a way of revealing that shows everything, people included, as stock: replaceable, on call for further ordering. The danger is that it presents itself as the only way things can show up and hides that it is one way. The response is not to abolish devices but to inhabit them differently. (Read through a secondary source.) | Later work; the danger is said to bring the saving power forward. | [Martin Heidegger (Stanford Encyclopedia of Philosophy, Fall 2020 archive; secondary)](https://plato.stanford.edu/archives/fall2020/entries/heidegger/); [Martin Heidegger (Stanford Encyclopedia of Philosophy, entry first published 2025; secondary)](https://plato.stanford.edu/entries/heidegger/) |
+| the Buddhist texts | **The raft; the wrongly grasped snake** | A man builds a raft to cross a dangerous water; having crossed, carrying it on his head would not be right. The teaching is for crossing over, not for holding on to. A teaching grasped wrongly bites the one who holds it. | One lets go even of teachings. | [Alagaddupama Sutta: The Water-Snake Simile (MN 22)](https://www.accesstoinsight.org/tipitaka/mn/mn.022.than.html) |
+| the Buddhist texts | **Indra's net; the rafter and the building** | A net with a jewel at every knot, each jewel reflecting every other. The rafter is a rafter only by its role in the building, and the building is nothing over its parts, so each is the other: one is all, all is one. (Read through a secondary source.) | Extends emptiness: since each thing's identity depends on the others, particulars interpenetrate without obstruction. | [Huayan Buddhism (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/buddhism-huayan/) |
+| Zen | **The pointing finger; not relying on words** | One who takes the pointing fingertip for the thing pointed at is like one who clings to words as if meaning sat in them. Zen does not reject language; it rejects clinging to words and concepts. Either-or reasoning privileges one part of a whole; 'not two' denies dualism and 'not one' denies settling in unity. | Practice comes first; a philosophy can follow as restatement. | [Lankavatara Sutra (Wikiquote; excerpts from D. T. Suzuki's 1932 translation)](https://en.wikiquote.org/wiki/La%E1%B9%85k%C4%81vat%C4%81ra_S%C5%ABtra); [Japanese Zen Buddhist Philosophy (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/japanese-zen/) |
+| neighbours | **Leibniz and Spinoza** | Leibniz: each simple substance mirrors the whole universe from its own point of view, yet relations are not fundamental for him. Spinoza: particular things are modes of one substance, each determined by other finite things. Two ways of having a whole with no thing outside it. (Read through secondary sources.) |  | [Gottfried Wilhelm Leibniz (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/leibniz/); [Baruch Spinoza (Stanford Encyclopedia of Philosophy; secondary)](https://plato.stanford.edu/entries/spinoza/) |
+
+Ask: `tad q teachings --feeds the-model-is-a-raft`
+
+</details>
+
+### What we take from it
+
+What we take from this, to consider: three additions to the picture - every thing has a level (the kind, the variant, this one); every connection says how it is known (declared, observed, tested); and removal is an event of its own, not installation played backwards. And one rule for ourselves: the seven kinds and eleven questions are a raft for crossing, to be changed or left behind when they stop helping. None of this is decided; it is offered.
+
+<details><summary>The whole finding, how it was approached, and what could not be read</summary>
+
+The author asked (turn 2026-12-02-philosophy-and-the-wolves) for inspiration from philosophy that takes things as inseparable from their relations and processes - Hegel's Science of Logic with its actual notions, Heidegger, the Buddha and Zen - and from the finding that wolves shaped rivers; and for the best way to approach it. The approach taken: read each from its own text (Hegel's two Logics on marxists.org, the suttas in translation; Heidegger only through encyclopedia entries, his books being in copyright), keep each notion as a row with how it stands to its neighbours (table teachings, 33 rows, tad q teachings), and ask of each one thing only: what does it sharpen, correct or warn of in our picture. Decoration was left out. Ten insights came of it (notions of kind insight); three change the picture, the rest confirm or caution.
+
+What confirms. That a thing is where its relations meet is said, independently, by Hegel (something and other share a limit through which each is what it is; the thing dissolves into its properties), by the Buddhist formula of dependent origination and Nagarjuna's emptiness (what arises dependently has no being of its own - which is exactly why it can change and relate), by Huayan's rafter that is a rafter only in the building, by Heidegger's hammer defined by what it is for, and as a theorem by the Yoneda lemma. That is our rule - the answer to a question is another thing - reached from five directions, none of them about computers. That what holds a thing up shows only in what it does (Hegel: essence is not behind appearance; a person is the series of their acts) says where the answers to where from, why and what do you touch must be looked for: in observed behaviour. That we see the web only where it tears (Heidegger's breakdown) says the retrospective of pains was the right first instrument, and that a cure which must be stopped for and consulted is itself a broken tool. That things are slow processes (becoming; finitude; impermanence) says lifetime belongs to every thing as much as its name.
+
+What changes the picture. First, a third side: the kind, the variant and this one (Hegel's universal, particular and individual, each understood only through the other two, the kind not a common feature but what produces its instances). Our grid has kinds of thing and questions; every cell also has a level. Two of our seven troubles are level mistakes - the service written once per variant is variants without their kind; the version copied into a test is a fact about this one stated as if about the kind. Second, every relation is a claim that carries how it is known. The wolves teach this best, because the famous story is disputed: that removing wolves let elk strip the streamsides and that the channels changed is measured (Gallatin: willow cover 85 percent above the elk range, 26 and 5 within; the channel-filling flood every 3.1 years against 32.4 and 10.6); that restoring wolves restored the rivers is contested (a twenty-year experiment found a weak, patchy response; a 2025 claim of a very strong one was answered as circular - a volume computed from height, then regressed on height). So a link in our picture should say declared, observed or tested, and under what conditions. Third, causes loop and undoing is not reversing (Hegel's causality passing into reciprocity, which he says explains nothing until both sides are grasped as moments of a third; the valley that did not return when the wolves did, because beavers were gone, streams had cut down and the water table had fallen). Our picture of origin cannot be a family tree, and removing or rolling back is an event of its own.
+
+What cautions. Enough of a little becomes something else (Hegel's measure and nodal line; the stream that tipped): 'are you still true' needs the creeping amounts and their tipping points, not a yes or no. The gap between wish and what is does the work (limitation and ought; end, means, realised end): three of our seven kinds are this sequence, and a wish never compared with what is observed stays a wish for ever. And the model is a raft: the simile of the raft and of the snake grasped wrongly, the finger that is not what it points at, Nagarjuna's emptiness that is itself not to be held, Heidegger's warning that a way of revealing which shows everything as stock on call presents itself as the only way. Our seven kinds and eleven questions are a convention for getting across. They must stay easy to change, say not-known where nothing is known, never be read back as the system, and never turn people into inventory. Indra's net - every jewel reflecting all the others, no jewel in the middle - is the shape our direction already chose: owners, each reflecting the rest from its place, and no central store.
+
+Beyond computing. The seven kinds and eleven questions were found in machines, but nothing in them is about machines. A valley has things at rest, things that run, things that arrive, actors, places; ecology's questions about it are ours - where from, what does it touch, is it still so, how do we know. That is an analogy that held in every tradition read, not a proven general law; general systems theory claims such laws and was read only through a secondary page.
+
+Limits. Heidegger was read only through the Stanford and Internet encyclopedias. Hegel's shorter Logic was read where the larger one was not reached (the thing's dissolution, reciprocity, teleology, the absolute idea), through a tool that summarises long pages. Nagarjuna's verses were read as cited in secondary sources; of Dogen one passage. Of the wolves, Hobbs's study and Ripple's 2025 paper were read only through a press release and through their critics. Bateson could not be opened. Each teaching row names what it rests on; what could not be read is listed in the material file. The application to our picture is mine and is offered to consider, not decided.
+
+The reading itself - the whole outline of Hegel's Science of Logic, each notion with its neighbours, the texts not reached: [research/one/2026-12-02/wider-view-philosophy-and-wolves.md](research/one/2026-12-02/wider-view-philosophy-and-wolves.md).
+
+</details>
+
+## 5. What the world already has
 
 We are not the first to want this, and nearly every piece of it already exists somewhere. We read about a hundred systems from their own documentation: operating systems, Linux tooling, databases, programming environments. The finding is simple and a little surprising. Each of them solved the problem inside its own walls, and each falls back to plain text exactly where it meets the next one. The connecting piece - letting one tool rely on another tool's knowledge without copying it or re-reading its files - is missing everywhere. That is the very place where our own troubles sit. The world's gap and ours are the same gap.
 
@@ -1279,7 +1544,7 @@ Several earlier attempts at the grand version of this idea failed, and they fail
 | **The general substrate first** | WinFS, NEPOMUK, OpenDoc, Eve and Subtext each asked every program and user onto one new general substrate before any one of them was better off, and each fell with its patron or its performance bar. Rhizome named the same risk. |
 | **Typed inside, strings at the edge** | Every system read is typed within its own boundary and falls back to strings where it meets another: Nix's bash builders and activation script, systemd Exec lines, deviceinfo sourced by shell, 9P's bytes. The join between owners is absent everywhere - it is the piece nobody has. |
 
-## 5. What we already have
+## 6. What we already have
 
 Our own tools already do the right thing inside their walls, like everyone else's. One keeps knowledge as checked tables. One knows exactly what goes into a system image. One tracks which of our changes ride on which outside project. One lists which tool knows what. And, like everyone else's, they still talk to each other through names and copied text. So we are a small, honest specimen of the world's problem - which makes us a good place to try the cure. An earlier design of ours, rhizome, already imagined the far end of this road for program code.
 
@@ -1320,7 +1585,7 @@ What we have toward the cure, and where each still meets the others by strings (
 
 </details>
 
-## 6. The direction, and the next steps
+## 7. The direction, and the next steps
 
 The decision: do not build a new foundation; connect what exists. Give every tool a way to answer for what it knows, in a fixed and checked form. Let tools point at each other's facts instead of copying them. Treat tests, reports and checks as questions put to that connected knowledge. Keep Linux underneath. Every step has to pay for itself on the day it lands.
 
@@ -1423,7 +1688,7 @@ A kind with no row has not been counted: not known yet, never zero. Ask: `tad q 
 
 </details>
 
-## 7. What we will not do now
+## 8. What we will not do now
 
 Just as deliberate is what we leave alone for now. No new operating system kernel: none of the promising ones runs on our phones' chips, and each would need all its hardware support written again. No move to a fully declarative distribution such as NixOS or Guix: neither supports our devices. No single great database for everything: that is exactly how the famous earlier attempts died. And no new programming language, editor or synchronisation machinery until a measured need shows up. Nothing is sent to outside projects without the author's word.
 
@@ -1443,12 +1708,15 @@ Also not now, each waiting on evidence: a new language or configuration language
 
 </details>
 
-## 8. What is still open
+## 9. What is still open
 
 What we do not know yet. These questions are where the next round of research starts; some of them need the author's word rather than more reading.
 
+- Should the picture get its third side - the kind, the variant, this one - so that every answer says which level it speaks of? It would name two of our troubles exactly (variants without their kind; a fact about this one stated of the kind) and it is what osfact already half does with a part, its form per init, and the installed file. *(about: the kind, the variant, and this one)*
 - On the running phone, what answers typed? On systemd images varlink (io.systemd.*) and udevadm's JSON export exist; on OpenRC images nothing does. Is a small resident answerer (Talos's resources, osquery's tables) wanted, or is asking at composition enough? *(about: system state as facts you can ask)*
 - Is the list complete? Time and change are folded into origin and lifetime, and money, energy and attention into places and limits. Does any system or pain show a thing that is none of the seven natures, or a need that is none of the eleven questions? *(about: one)*
+- General systems theory claims laws that hold for systems of any kind, and Bateson wrote of the pattern which connects; neither was read from its own text. Do they state the seven kinds or the eleven questions already, or contradict them? *(about: the model is a raft)*
+- Should every connection between things carry how it is known - declared, observed or tested, and under what conditions? Most dependencies in our tools are only declared; a device run that proved a part is the one tested kind we already record. *(about: a hidden relation is a claim until it is tested)*
 - 8 of 47 pains are limits and lifetimes nobody owns and the nearer instruction winning - not a matter of types. Does one make them visible enough (every run, lease and leftover a row with an owner), or do they need their own direction? *(about: limits and lifetimes nobody owns)*
 - Does the author want our device facts and a typed export offered to Nura's (formerly postmarketOS) deviceinfo_schema.toml? It is the smallest shared vocabulary found; nothing goes upstream without his word. *(about: a schema laid over what already exists)*
 - Oberon/A2, Genera, IBM i (from IBM's own documentation) and 9front were not read from a primary source on 2026-12-02. What do they add to the picture, if anything beyond the mechanisms already named? *(about: one)*
@@ -1456,6 +1724,7 @@ What we do not know yet. These questions are where the next round of research st
 - How does a tad table change shape without editing every row and every reader at once? Cambria's translate-on-read lenses and a buf-breaking style check on tables.toml are the two leads; idealkb's followers already feel it at every release. *(about: changing the shape of living data)*
 - Is a dependency graph read from our own Rust binaries' relocations (Theseus's per-section graph) worth having on Linux, outside a single address space? Cheap to try; value unknown. *(about: identity by content)*
 - Should the join layer be Trustfall (one schema over tad, osfact, cargo metadata, rustdoc, each behind an adapter; a tad adapter could go upstream) rather than DuckDB foreign tables? Open: whether it expresses transitive closure, its cost on 10^5 rows, one main maintainer. *(about: adapters, not import)*
+- Where in our work is removing or rolling back treated as installing played backwards - package removal, a pin moved back, a schema change undone - and what did the ground already change in between? *(about: causes run in circles, and undoing is not doing backwards)*
 
 Ask: `tad q questions`
 

@@ -3239,3 +3239,653 @@ Author
 
 Takes
 : read 2026-12-02: a resource describes the thing that produced a measurement through shared attribute names - a process has a process name, a pod, a namespace, a deployment - so that a reading can be traced to what produced it.
+
+
+<a id="hegel-sol-contents"></a>
+### Hegel, Science of Logic - table of contents (Hegel-by-HyperText)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/hl/hlconten.htm
+
+Author
+: G. W. F. Hegel
+
+Year
+: 1812
+
+Takes
+: read 2026-12-02: full nested contents of the two volumes and three books (Being, Essence, Notion) with every chapter and sub-heading in order; basis of the outline.
+
+
+<a id="hegel-el-contents"></a>
+### Hegel, Encyclopaedia Logic (Shorter Logic) - table of contents
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slconten.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: the shorter Logic's divisions with paragraph ranges: Being 84-111, Essence 112-159, Notion 160-244, and their sub-headings.
+
+
+<a id="sep-hegel-dialectics"></a>
+### Hegel's Dialectics (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/hegel-dialectics/
+
+Author
+: not shown in the text read
+
+Year
+: 2020
+
+Takes
+: read 2026-12-02: three moments of the method, sublation as cancel-and-preserve, determinate negation, and worked transitions such as Being-Nothing-Becoming and Measure; the system as a circle of circles.
+
+
+<a id="hegel-el-being"></a>
+### Hegel, Encyclopaedia Logic - Doctrine of Being (par. 84-111)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slbeing.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: being, nothing, becoming; quality, limit, finitude, bad and true infinity, being-for-self; measure with the water, heap and constitution examples; the nodal line; passage into Essence.
+
+
+<a id="hegel-sol-finitude"></a>
+### Hegel, Science of Logic - Determinate Being: Something, Finitude, Limitation and the Ought
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/hl/hl109.htm
+
+Author
+: G. W. F. Hegel
+
+Year
+: 1812
+
+Takes
+: read 2026-12-02: something and other, being-in-itself and being-for-other, limit as both what a thing is and its non-being, finitude, and the inseparability of limitation and ought.
+
+
+<a id="hegel-sol-measure"></a>
+### Hegel, Science of Logic - Real Measure: Nodal Line of Measure Relations; The Measureless
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/hl/hl348.htm
+
+Author
+: G. W. F. Hegel
+
+Year
+: 1812
+
+Takes
+: read 2026-12-02: continuous quantitative change with an interrupted qualitative side, so the transition is a leap; gradualness is only the outer side; the measureless shows one substrate whose measures are states.
+
+
+<a id="hegel-el-essence"></a>
+### Hegel, Encyclopaedia Logic - Doctrine of Essence, Essence as Ground of Existence (par. 112-130)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slessenc.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: identity, difference, opposition, contradiction, ground, existence as a network of mutual grounds, and the thing breaking up into properties, matters and form until it is appearance.
+
+
+<a id="hegel-el-appearance"></a>
+### Hegel, Encyclopaedia Logic - Appearance (par. 131-141)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slappear.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: essence is not behind appearance; whole and parts as an untrue relation; force and expression and its defect; inner and outer identical, a man being the series of his acts; passage to Actuality.
+
+
+<a id="hegel-el-actuality"></a>
+### Hegel, Encyclopaedia Logic - Actuality (par. 142-159)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slactual.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: condition, fact, activity; substance; cause actual only in its effect; reciprocity as the threshold of the notion with the Sparta example; necessity passing into freedom and the Notion.
+
+
+<a id="hegel-el-notion"></a>
+### Hegel, Encyclopaedia Logic - Doctrine of the Notion, Subjective Notion (par. 160-170, 193)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slsubjec.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: the Notion as a whole whose moments are each the whole; development; universal, particular, individual and the self-particularising universal; judgment as original division; passage to the Object.
+
+
+<a id="hegel-el-judgment"></a>
+### Hegel, Encyclopaedia Logic - The Judgment (par. 171-180)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/sljudge.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: the four kinds of judgment with examples, and how the copula fills with content until judgment becomes syllogism.
+
+
+<a id="hegel-el-syllogism"></a>
+### Hegel, Encyclopaedia Logic - The Syllogism (par. 181-192)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slsyllog.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: everything is a syllogism; the three figures in which each term takes the middle in turn; syllogisms of reflection and necessity; mediation completing itself into the Object.
+
+
+<a id="hegel-el-object"></a>
+### Hegel, Encyclopaedia Logic - The Object: Mechanism, Chemism, Teleology (par. 194-212)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slobject.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: external relation in mechanism and its triad of syllogisms; chemical objects being what they are through their other; subjective end, means, realised end, cunning of reason, endless means in finite design; passage to the Idea.
+
+
+<a id="hegel-el-idea"></a>
+### Hegel, Encyclopaedia Logic - The Idea: Life, Cognition, Absolute Idea (par. 213-244)
+
+Url
+: https://www.marxists.org/reference/archive/hegel/works/sl/slidea.htm
+
+Author
+: G. W. F. Hegel
+
+Takes
+: read 2026-12-02: the Idea as process; life with members existing only in the whole and death of the individual; analytic and synthetic cognition; method as the soul of the content, with beginning, progress and end; the Idea as Nature.
+
+
+<a id="sep-heidegger-2025"></a>
+### Martin Heidegger (Stanford Encyclopedia of Philosophy, entry first published 2025; secondary)
+
+Url
+: https://plato.stanford.edu/entries/heidegger/
+
+Author
+: not shown in the text read
+
+Year
+: 2025
+
+Takes
+: read 2026-12-02 (first 200k characters): availableness and occurrentness, the whole of affordances, the anyone, thrownness, truth as clearing; technology as a mode of revealing with stock and positionality, and several readings of the danger.
+
+
+<a id="sep-heidegger-2020"></a>
+### Martin Heidegger (Stanford Encyclopedia of Philosophy, Fall 2020 archive; secondary)
+
+Url
+: https://plato.stanford.edu/archives/fall2020/entries/heidegger/
+
+Author
+: not shown in the text read
+
+Year
+: 2011
+
+Takes
+: read 2026-12-02 (first 200k characters): readiness-, un-readiness- and presence-at-hand; totality of involvements and for-the-sake-of-which; the they; care as thrownness, projection, fallenness; unconcealing; enframing and standing-reserve with the Rhine example; dwelling and the fourfold.
+
+
+<a id="iep-heidegger"></a>
+### Martin Heidegger (Internet Encyclopedia of Philosophy; secondary)
+
+Url
+: https://iep.utm.edu/heidegge/
+
+Author
+: W. J. Korab-Karpowicz
+
+Takes
+: read 2026-12-02: thrownness as the past dimension of Dasein; aletheia as unconcealment among the Presocratics; modern technology as today's form of metaphysics that masters beings. Uses few of the technical terms asked for.
+
+
+<a id="mn-22"></a>
+### Alagaddupama Sutta: The Water-Snake Simile (MN 22)
+
+Url
+: https://www.accesstoinsight.org/tipitaka/mn/mn.022.than.html
+
+Author
+: trans. Thanissaro Bhikkhu
+
+Year
+: 2004
+
+Takes
+: read 2026-12-02: the raft is for crossing over, not for holding on to; the wrongly grasped snake; the aggregates regarded as not me, not my self; the Buddha denies teaching annihilation.
+
+
+<a id="ud-1-3"></a>
+### Bodhi Sutta: Awakening (3) (Ud 1.3)
+
+Url
+: https://www.accesstoinsight.org/tipitaka/kn/ud/ud.1.03.than.html
+
+Author
+: trans. Thanissaro Bhikkhu
+
+Year
+: 2012
+
+Takes
+: read 2026-12-02: the short formula of dependent co-arising in both directions and the twelve links from ignorance to aging-and-death, with the cessation order.
+
+
+<a id="sn-22-59"></a>
+### Anatta-lakkhana Sutta: The Discourse on the Not-self Characteristic (SN 22.59)
+
+Url
+: https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.059.than.html
+
+Author
+: trans. Thanissaro Bhikkhu
+
+Year
+: 1993
+
+Takes
+: read 2026-12-02: each aggregate is not self by the control argument and by the inconstant-stressful-not-fit-to-be-self sequence; the text says 'not self' of each aggregate, not 'there is no self'.
+
+
+<a id="sep-nagarjuna"></a>
+### Nagarjuna (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/nagarjuna/
+
+Author
+: Jan Christoph Westerhoff
+
+Year
+: 2026
+
+Takes
+: read 2026-12-02: senses of svabhava with substance as the main target; emptiness as a corrective and not a primordial reality; the theory of emptiness not itself ultimately true; knowing versus realising.
+
+
+<a id="sep-madhyamaka"></a>
+### Madhyamaka (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/madhyamaka/
+
+Author
+: Richard Hayes
+
+Year
+: 2023
+
+Takes
+: read 2026-12-02: universal emptiness of inherent natures as the school's hallmark; two truths in general terms; Candrakirti's claim that Madhyamikas advance no thesis. Does not cite chapter 24.
+
+
+<a id="iep-nagarjuna"></a>
+### Nagarjuna (Internet Encyclopedia of Philosophy; secondary)
+
+Url
+: https://iep.utm.edu/nagarjun/
+
+Author
+: Douglas Berger
+
+Takes
+: read 2026-12-02: fixed natures would make change and causal relation impossible, so emptiness is lack of autonomous existence and makes dependent arising possible; ultimate taught only through convention; the no-thesis reply.
+
+
+<a id="wiki-mmk"></a>
+### Mulamadhyamakakarika (Wikipedia; secondary, quoting Garfield 1995)
+
+Url
+: https://en.wikipedia.org/wiki/M%C5%ABlamadhyamakak%C4%81rik%C4%81
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: verses 24:18-19 as cited from Garfield: the dependently co-arisen is emptiness, a dependent designation, the middle way; nothing non-empty exists; svabhava glossed as uncaused self-sufficiency.
+
+
+<a id="sep-huayan"></a>
+### Huayan Buddhism (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/buddhism-huayan/
+
+Author
+: Bryan Van Norden and Nicholaos Jones
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: Indra's net from the Avatamsaka Sutra; Fazang's rafter and building and the golden lion; Chengguan's four dharma-realms; Huayan extending Madhyamaka to one is all, all is one.
+
+
+<a id="sep-japanese-zen"></a>
+### Japanese Zen Buddhist Philosophy (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/japanese-zen/
+
+Author
+: not shown in the text read
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: no dependence on words and letters as a Rinzai motto; critique of either-or thinking; not two and not one; no-mind; Dogen's practice-realization; Zen rejects clinging to concepts, not language.
+
+
+<a id="lankavatara-wikiquote"></a>
+### Lankavatara Sutra (Wikiquote; excerpts from D. T. Suzuki's 1932 translation)
+
+Url
+: https://en.wikiquote.org/wiki/La%E1%B9%85k%C4%81vat%C4%81ra_S%C5%ABtra
+
+Author
+: trans. D. T. Suzuki
+
+Year
+: 1932
+
+Takes
+: read 2026-12-02: the fingertip mistaken for the thing pointed at is like clinging to words as if meaning sat in them; truth is not in the letters; a separate image of the moon in water.
+
+
+<a id="dogen-wikiquote"></a>
+### Dogen (Wikiquote; Genjokoan excerpt in Paul Jaffe's 1996 translation)
+
+Url
+: https://en.wikiquote.org/wiki/D%C5%8Dgen
+
+Author
+: Dogen; trans. Paul Jaffe
+
+Year
+: 1996
+
+Takes
+: read 2026-12-02: studying the Buddha way is studying oneself, which is forgetting oneself, which is being enlightened by the myriad dharmas and the dropping away of body and mind.
+
+
+<a id="wiki-genjokoan"></a>
+### Genjokoan (Wikipedia; secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Genj%C5%8Dk%C5%8Dan
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: written by Dogen in 1233 for a lay practitioner; title rendered as actualizing the fundamental point; no passages of the text itself.
+
+
+<a id="beschta-ripple-2006"></a>
+### River channel dynamics following extirpation of wolves in northwestern Yellowstone National Park, USA (Earth Surface Processes and Landforms)
+
+Url
+: https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/gallatin_river_channels_bescheta_ripple_2006.pdf
+
+Author
+: Robert L. Beschta and William J. Ripple
+
+Year
+: 2006
+
+Takes
+: read 2026-12-02 (abstract, introduction, conclusions): after wolf loss, elk browsing removed Gallatin willows; control versus winter-range reaches differ in willow cover and bankfull return period; channels enlarged and lost floodplain connection.
+
+
+<a id="beschta-ripple-2016"></a>
+### Riparian vegetation recovery in Yellowstone: The first two decades after wolf reintroduction (Biological Conservation 198)
+
+Url
+: https://trophiccascades.forestry.oregonstate.edu/sites/trophic/files/Beschta_Ripple2016.pdf
+
+Author
+: Robert L. Beschta and William J. Ripple
+
+Year
+: 2016
+
+Takes
+: read 2026-12-02 (abstract and introduction): 24 studies, all but two showing woody-plant increases concurrent with less browsing; consistent with a restored three-level cascade; early stage and not everywhere.
+
+
+<a id="beschta-ripple-2018-release"></a>
+### Yellowstone streams recovering thanks to wolf reintroduction (ScienceDaily press release on Beschta and Ripple, Ecohydrology 2018; secondary)
+
+Url
+: https://www.sciencedaily.com/releases/2018/11/181108134136.htm
+
+Author
+: Oregon State University
+
+Year
+: 2018
+
+Takes
+: read 2026-12-02: Blacktail Deer Creek willows under 2 ft in the 1990s and over 6 ft by 2017, canopy 43 and 93 percent, channels starting to recover, with the caution that channel change may not reverse quickly.
+
+
+<a id="sustainable-human-video"></a>
+### How Wolves Change Rivers (Sustainable Human; video page with transcript)
+
+Url
+: https://sustainablehuman.org/stories/how-wolves-change-rivers/
+
+Author
+: George Monbiot (narration); Sustainable Human
+
+Year
+: 2014
+
+Takes
+: read 2026-12-02: the narrated chain from wolves through deer behaviour, regrowing trees, birds, beavers and coyotes to rivers that meander less and a changed physical geography; no caveat on the page.
+
+
+<a id="monbiot-2014"></a>
+### How Wolves Change Rivers (monbiot.com post)
+
+Url
+: https://www.monbiot.com/2014/02/13/how-wolves-change-rivers
+
+Author
+: George Monbiot
+
+Year
+: 2014
+
+Takes
+: read 2026-12-02: posted 13 February 2014; a short extract from his TED talk, written and narrated by him, set to pictures and music by Sustainable Human.
+
+
+<a id="esa-hobbs-release"></a>
+### Apex predators not a quick fix for restoring ecosystems, 20-year CSU study finds (ESA press release on Hobbs et al. 2024, Ecological Monographs; secondary)
+
+Url
+: https://esa.org/blog/2024/02/07/apex-predators-not-a-quick-fix-for-restoring-ecosystems-20-year-csu-study-finds/
+
+Author
+: Jayme DeLoss
+
+Year
+: 2024
+
+Takes
+: read 2026-12-02: after predator loss, beaver-willow streamsides became grassland under elk browsing; that alternative state resisted return after wolves, cougars and grizzlies were restored.
+
+
+<a id="macnulty-2025"></a>
+### Flawed analysis invalidates claim of a strong Yellowstone trophic cascade after wolf reintroduction: A comment on Ripple et al. (2025) (Global Ecology and Conservation 63, e03899)
+
+Url
+: https://www.npshistory.com/publications/yell/gec-v63-2025.pdf
+
+Author
+: Daniel MacNulty, David Cooper, Michael Procko, T. J. Clark-Wolf
+
+Year
+: 2025
+
+Takes
+: read 2026-12-02 (full text): the 1500 percent crown-volume rise is height re-expressed through a tautological model; unmatched plots, equilibrium assumption, selected photos, hunting omitted; agrees with Hobbs on a weak, patchy cascade.
+
+
+<a id="eurekalert-macnulty"></a>
+### News release on the MacNulty et al. comment (EurekAlert; secondary)
+
+Url
+: https://www.eurekalert.org/news-releases/1102790
+
+Author
+: university press office
+
+Year
+: 2025
+
+Takes
+: read 2026-12-02: summary of the comment's five objections and its statement that the authors are not downplaying the ecological role of large carnivores.
+
+
+<a id="wiki-trophic-cascade"></a>
+### Trophic cascade (Wikipedia; secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Trophic_cascade
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02 (first 100k characters): definition; Hairston, Smith and Slobodkin's green world; Yellowstone's shift from a beaver-willow to an elk-grassland state with hysteresis; behaviour-mediated versus density-mediated effects.
+
+
+<a id="sep-whitehead"></a>
+### Alfred North Whitehead (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/whitehead/
+
+Author
+: not shown in the text read
+
+Year
+: 2022
+
+Takes
+: read 2026-12-02: actual occasions as basic units, each constituted by its feelings of the antecedent world; simple location as a case of the fallacy of misplaced concreteness.
+
+
+<a id="nlab-yoneda"></a>
+### Yoneda lemma (nLab)
+
+Url
+: https://ncatlab.org/nlab/show/Yoneda+lemma
+
+Author
+: nLab contributors
+
+Takes
+: read 2026-12-02: statement of the lemma; the embedding is full and faithful, so objects are isomorphic exactly when their representables are; objects are probed and told apart by their relations to others.
+
+
+<a id="sep-leibniz"></a>
+### Gottfried Wilhelm Leibniz (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/leibniz/
+
+Author
+: not shown in the text read
+
+Year
+: 2013
+
+Takes
+: read 2026-12-02: monads as simple substances without mutual causal influence, each representing the universe from its viewpoint under pre-established harmony; relations founded on intrinsic properties.
+
+
+<a id="sep-spinoza"></a>
+### Baruch Spinoza (Stanford Encyclopedia of Philosophy; secondary)
+
+Url
+: https://plato.stanford.edu/entries/spinoza/
+
+Author
+: Steven Nadler
+
+Year
+: 2023
+
+Takes
+: read 2026-12-02: one substance, God or Nature; attributes; particular things as finite modes in and conceived through it, determined by other finite things, all by necessity.
+
+
+<a id="wiki-ant"></a>
+### Actor-network theory (Wikipedia; secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Actor%E2%80%93network_theory
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: everything exists in shifting networks of relationships with nothing outside them; human and non-human actors; punctualization; relations must be performed or dissolve.
+
+
+<a id="wiki-systems-theory"></a>
+### Systems theory (Wikipedia; secondary)
+
+Url
+: https://en.wikipedia.org/wiki/Systems_theory
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: von Bertalanffy's 1968 General System Theory; a system as interdependent components that can be more than the sum of its parts; principles holding for systems in general.

@@ -236,3 +236,38 @@ Sources
 
 About
 : one
+
+
+<a id="a-wider-view-things-relations-processes"></a>
+### a-wider-view-things-relations-processes
+
+Date
+: 2026-12-02
+
+Brief
+: Hegel, Heidegger, the Buddhist texts and the wolves confirm our rule from outside computing and add three things: a level to every thing, how each relation is known, and that undoing is not reversing
+
+Question
+: What do philosophies of things as inseparable from relations and processes - Hegel's Logic, Heidegger, the Buddha, Zen - and the wolves-and-rivers finding give our picture, and how is that best approached?
+
+Found
+: The author asked (turn 2026-12-02-philosophy-and-the-wolves) for inspiration from philosophy that takes things as inseparable from their relations and processes - Hegel's Science of Logic with its actual notions, Heidegger, the Buddha and Zen - and from the finding that wolves shaped rivers; and for the best way to approach it. The approach taken: read each from its own text (Hegel's two Logics on marxists.org, the suttas in translation; Heidegger only through encyclopedia entries, his books being in copyright), keep each notion as a row with how it stands to its neighbours (table teachings, 33 rows, tad q teachings), and ask of each one thing only: what does it sharpen, correct or warn of in our picture. Decoration was left out. Ten insights came of it (notions of kind insight); three change the picture, the rest confirm or caution.
+
+What confirms. That a thing is where its relations meet is said, independently, by Hegel (something and other share a limit through which each is what it is; the thing dissolves into its properties), by the Buddhist formula of dependent origination and Nagarjuna's emptiness (what arises dependently has no being of its own - which is exactly why it can change and relate), by Huayan's rafter that is a rafter only in the building, by Heidegger's hammer defined by what it is for, and as a theorem by the Yoneda lemma. That is our rule - the answer to a question is another thing - reached from five directions, none of them about computers. That what holds a thing up shows only in what it does (Hegel: essence is not behind appearance; a person is the series of their acts) says where the answers to where from, why and what do you touch must be looked for: in observed behaviour. That we see the web only where it tears (Heidegger's breakdown) says the retrospective of pains was the right first instrument, and that a cure which must be stopped for and consulted is itself a broken tool. That things are slow processes (becoming; finitude; impermanence) says lifetime belongs to every thing as much as its name.
+
+What changes the picture. First, a third side: the kind, the variant and this one (Hegel's universal, particular and individual, each understood only through the other two, the kind not a common feature but what produces its instances). Our grid has kinds of thing and questions; every cell also has a level. Two of our seven troubles are level mistakes - the service written once per variant is variants without their kind; the version copied into a test is a fact about this one stated as if about the kind. Second, every relation is a claim that carries how it is known. The wolves teach this best, because the famous story is disputed: that removing wolves let elk strip the streamsides and that the channels changed is measured (Gallatin: willow cover 85 percent above the elk range, 26 and 5 within; the channel-filling flood every 3.1 years against 32.4 and 10.6); that restoring wolves restored the rivers is contested (a twenty-year experiment found a weak, patchy response; a 2025 claim of a very strong one was answered as circular - a volume computed from height, then regressed on height). So a link in our picture should say declared, observed or tested, and under what conditions. Third, causes loop and undoing is not reversing (Hegel's causality passing into reciprocity, which he says explains nothing until both sides are grasped as moments of a third; the valley that did not return when the wolves did, because beavers were gone, streams had cut down and the water table had fallen). Our picture of origin cannot be a family tree, and removing or rolling back is an event of its own.
+
+What cautions. Enough of a little becomes something else (Hegel's measure and nodal line; the stream that tipped): 'are you still true' needs the creeping amounts and their tipping points, not a yes or no. The gap between wish and what is does the work (limitation and ought; end, means, realised end): three of our seven kinds are this sequence, and a wish never compared with what is observed stays a wish for ever. And the model is a raft: the simile of the raft and of the snake grasped wrongly, the finger that is not what it points at, Nagarjuna's emptiness that is itself not to be held, Heidegger's warning that a way of revealing which shows everything as stock on call presents itself as the only way. Our seven kinds and eleven questions are a convention for getting across. They must stay easy to change, say not-known where nothing is known, never be read back as the system, and never turn people into inventory. Indra's net - every jewel reflecting all the others, no jewel in the middle - is the shape our direction already chose: owners, each reflecting the rest from its place, and no central store.
+
+Beyond computing. The seven kinds and eleven questions were found in machines, but nothing in them is about machines. A valley has things at rest, things that run, things that arrive, actors, places; ecology's questions about it are ours - where from, what does it touch, is it still so, how do we know. That is an analogy that held in every tradition read, not a proven general law; general systems theory claims such laws and was read only through a secondary page.
+
+Limits. Heidegger was read only through the Stanford and Internet encyclopedias. Hegel's shorter Logic was read where the larger one was not reached (the thing's dissolution, reciprocity, teleology, the absolute idea), through a tool that summarises long pages. Nagarjuna's verses were read as cited in secondary sources; of Dogen one passage. Of the wolves, Hobbs's study and Ripple's 2025 paper were read only through a press release and through their critics. Bateson could not be opened. Each teaching row names what it rests on; what could not be read is listed in the material file. The application to our picture is mine and is offered to consider, not decided.
+
+Sources
+: hegel-sol-contents, hegel-el-being, hegel-el-essence, hegel-el-appearance, hegel-el-actuality, hegel-el-notion, hegel-el-object, sep-heidegger-2020, ud-1-3, mn-22, sep-nagarjuna, sep-huayan, sep-japanese-zen, beschta-ripple-2006, esa-hobbs-release, macnulty-2025, nlab-yoneda
+
+About
+: one
+
+Material
+: research/one/2026-12-02/

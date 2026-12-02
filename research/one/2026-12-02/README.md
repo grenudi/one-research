@@ -9,6 +9,7 @@ read from that day. The findings are the rows (`tad q about --subject one`); rea
 | `world-operating-systems.md` | `world-operating-systems` | Genode, seL4, Fuchsia, Theseus, Hubris, Redox, Midori, Barrelfish, DBOS, Plan 9, images, Urbit and more; the other AI's claims checked |
 | `world-on-linux.md` | `world-on-linux` | Nix, Guix, systemd, osbuild, devicetree and kernel data, Nura, configuration languages, init-neutral services, Talos, AerynOS |
 | `world-code-and-data.md` | `world-code-and-data` | Unison, content addressing, fact databases, incremental computation, code as facts, editors, local-first, shells, interfaces; why the dead died |
+| `wider-view-philosophy-and-wolves.md` | `a-wider-view-things-relations-processes` | Hegel's Science of Logic in outline and its notions, Heidegger, the Buddhist and Zen texts, the wolves-and-rivers research and its dispute; what could not be read |
 
 Each report ends in two blocks, `sources` and `candidates`, as JSON lines: they were entered into the tables through
 `ikb source` and `ikb candidate`.

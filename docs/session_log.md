@@ -100,3 +100,24 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-02-a-wider-view-philosophy-and-the-wolves"></a>
+### A wider view: Hegel, Heidegger, the Buddhist texts, and the wolves
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's direct word. One read-only researcher read the texts (Hegel's two Logics, suttas in translation, encyclopedia entries for Heidegger, Nagarjuna, Huayan and Zen, the wolves studies and their dispute); its report is kept whole as material, 44 sources entered. The synthesis is this session's: 33 teachings as rows, each tied to the insight it feeds; ten insights in plain words with what each means for us; research a-wider-view-things-relations-processes; four questions to consider; part 4 of the overview.
+
+Considered
+: Deciding the three additions (a level for every thing, how each relation is known, undoing as its own event): the author said to consider, so they are questions, not a decision.
+
+Rejected
+: Quoting the texts at length: paraphrase only. Presenting the wolves story as the film tells it: the restoration half is disputed, and the row says so. Heidegger as if read first-hand: every row from him says it was read through a secondary source.
+
+About
+: one
