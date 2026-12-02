@@ -121,3 +121,24 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-02-who-grasps-each-notion-best"></a>
+### Who in the world grasps each notion best
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's correction: the notions stated on their own (five added from two texts he pasted), then searched by two read-only readers in turn - working practices and standards; sciences, mathematics, linguistics and other traditions, counter-positions included. 137 further teachings and about 140 sources entered; 73 ranked with reasons (tad q best); the deep-space claims checked; our lists of kinds and questions tested against eight standards and the old lists, and found incomplete. The teachings table widened to any field, with how it holds the notion, since when, its limit, rank and why. Part 4 of the overview rewritten around who grasps each notion best.
+
+Considered
+: Changing the seven kinds and eleven questions now: left to the author, as question which-kinds-and-questions-to-add. Ranking every row: only the top of each notion, where a judgment can be defended.
+
+Rejected
+: Keeping the three first-named traditions in front: by the three tests they are never first, and the overview now shows where each stands.
+
+About
+: one

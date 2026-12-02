@@ -964,7 +964,7 @@ Noted
 : 2026-12-02
 
 Explained
-: Our first question - which one are you - is not separate from the others. A name is a label people agreed on; what makes a thing this thing is what it is made of and what it rests on. That is the idea our earlier design, rhizome, had for program code: identify a thing by a fingerprint of itself and everything beneath it. It should hold for every kind of thing, not only code.
+: Our first question - which one are you - is not separate from the others. A name is a label people agreed on; what makes a thing this thing is what it is made of and what it rests on. But the opponents are right that relations alone are not enough: two things can stand in the same relations and still be two. Those who handle this best all anchor a thing the same way - in its origin: the record made at its making, the specimen, the registered birth. So: identity is where a thing came from, held fast; names are labels; the rest is relations. Our earlier design, rhizome, had the first half of this for program code - a fingerprint of a thing and everything beneath it.
 
 World
 : We speak as if things came first and then happened to be connected. Look closely and it is the other way round: take away everything a thing depends on, borders on and is used for, and nothing is left to point at. A rafter is a rafter only in a building; a hammer is a hammer only among nails, boards and somebody building.
@@ -1139,3 +1139,98 @@ Explained
 
 World
 : A map is for finding the way; nobody carries it on their head once they have arrived, and nobody mistakes it for the land. Every way of making things visible leaves other things out and tends to forget that it does. A finger pointing at the moon is useful exactly as long as you do not stare at the finger.
+
+
+<a id="every-thing-answers-for-itself"></a>
+### Every thing can answer for itself
+
+What
+: Each thing carries, or can be asked for, the answers to the same plain questions about itself: which one, what, where, whose, where from, why, what it touches, whether it still holds, who may change it, how we know.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: This is the picture of part 2, seen as other fields already live it. The question for us is not whether it can be done - whole industries run on it - but what it costs them and which of their habits carry over to software.
+
+World
+: Pick up any object in a well-run trade - a part, a parcel, a blood bag - and it can tell you what it is, where it came from, who vouches for it and until when it is good. Nobody has to remember; nobody has to go and dig. The thing answers for itself.
+
+
+<a id="answers-are-thrown-away-at-each-handover"></a>
+### The answers exist at birth, and are thrown away at each handover
+
+What
+: Whoever makes a thing knows what it is made of, why and by whom; that knowledge is lost each time the thing passes on, unless it travels with the thing.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: This may be the most practical notion of all for us. A compiler knows exactly which sources made a program; an installer knows which package brought a file; a service manager knows why it started a process. Each then hands on the thing and throws the knowledge away. Nothing needs to be discovered later that was not known, for free, at the moment of making.
+
+World
+: The person who makes a thing knows everything about it at that moment: what went in, why, who did it. Each time the thing changes hands - maker to shipper, shipper to shop, shop to you - some of that knowledge is left behind, unless it is attached to the thing and travels with it.
+
+
+<a id="there-is-no-up"></a>
+### There is no 'up': every answer is relative to a reference
+
+What
+: Where a thing is, which way it faces, how big or how late it is, can only be said against chosen references; the references are a convention that must itself be named.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Our question 'where are you' has no absolute answer either: a path means something only on one machine, in one container, at one moment. An answer that does not name its reference - which machine, which root, which version of the map - is the string we set out to get rid of.
+
+World
+: Far from any ground there is no up or down, no here. A position means something only against things you agree to steer by; change the references and the same place has a different address. The references are chosen, not given - and whoever answers 'where?' has to say against what.
+
+
+<a id="what-is-known-has-an-age-and-a-width"></a>
+### What is known has an age and a width
+
+What
+: Every answer was true as of some moment and to within some margin; it drifts until the next observation, and several weak observations combined give one better answer.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Our question 'are you still true' was asked as yes or no. It should come back as: true as of when, how sure, and how fast it goes stale. A cached answer without its age is a guess; two tools that disagree are two sightings to be weighed, not a contradiction to be patched.
+
+World
+: Nothing is simply known. It was seen at a certain moment, to a certain exactness, and has been drifting since. Good practice says how old the knowledge is and how wide its margin, and gets a better fix by combining several rough sightings instead of trusting one.
+
+
+<a id="the-name-is-not-the-thing"></a>
+### The name is not the thing
+
+What
+: A name is a label attached to a thing by someone, for a while; things have several names, names move, and the tie between them is itself a fact with an owner.
+
+Kind
+: insight
+
+Noted
+: 2026-12-02
+
+Explained
+: Half of our string troubles are names taken for things: a path, a package name, a version, a branch. Our own earlier design already said that names should be labels pointing at things identified some surer way. The fields that handle this best treat the name as an entry of its own, with its own owner and history.
+
+World
+: The same thing is called differently by different people, and the same name comes to mean something else over time. A name is a tag somebody tied on. To know what is meant, you need to know who tied it on, and when.

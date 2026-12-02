@@ -3,7 +3,7 @@
 # Teachings
 
 <a id="hegel-something-and-other"></a>
-### Something and other; limit
+### Hegel: something and other; limit
 
 Tradition
 : hegel
@@ -23,9 +23,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="hegel-thing-and-properties"></a>
-### The thing and its properties
+### Hegel: the thing and its properties
 
 Tradition
 : hegel
@@ -45,9 +51,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="hegel-ground-and-existence"></a>
-### Ground; existence as a network of grounds
+### Hegel: ground; existence as a network of grounds
 
 Tradition
 : hegel
@@ -67,9 +79,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="hegel-appearance-inner-outer"></a>
-### Appearance; inner and outer
+### Hegel: appearance; inner and outer
 
 Tradition
 : hegel
@@ -89,9 +107,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 5
+
+Why
+: The clearest statement of why the hidden ground is not behind the thing but in what it does.
+
 
 <a id="hegel-whole-and-parts"></a>
-### Whole and parts; force and its expression
+### Hegel: whole and parts; force and its expression
 
 Tradition
 : hegel
@@ -111,9 +141,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="hegel-becoming-and-finitude"></a>
-### Becoming; finitude
+### Hegel: becoming; finitude
 
 Tradition
 : hegel
@@ -133,9 +169,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 5
+
+Why
+: The argument for it: a finite thing's end belongs to what it is.
+
 
 <a id="hegel-measure-nodal-line"></a>
-### Measure; the nodal line
+### Hegel: measure; the nodal line
 
 Tradition
 : hegel
@@ -155,9 +203,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 3
+
+Why
+: The first clear statement: gradualness is only the outside of change; the turn is a leap.
+
 
 <a id="hegel-causality-reciprocity"></a>
-### Causality passing into reciprocity
+### Hegel: causality passing into reciprocity
 
 Tradition
 : hegel
@@ -177,9 +237,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 4
+
+Why
+: Says why a loop explains nothing until both sides are understood as parts of a third.
+
 
 <a id="hegel-universal-particular-individual"></a>
-### Universal, particular, individual; the syllogism
+### Hegel: universal, particular, individual; the syllogism
 
 Tradition
 : hegel
@@ -199,9 +271,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 4
+
+Why
+: The logic of it: each of the three is understood only through the other two, and the kind is what produces its instances.
+
 
 <a id="hegel-ought-and-limitation"></a>
-### Limitation and the ought
+### Hegel: limitation and the ought
 
 Tradition
 : hegel
@@ -221,9 +305,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="hegel-teleology"></a>
-### Teleology: end, means, realised end
+### Hegel: teleology: end, means, realised end
 
 Tradition
 : hegel
@@ -243,9 +333,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 5
+
+Why
+: The structure of purpose: an end keeps itself in its result, and every achieved end is again a means.
+
 
 <a id="hegel-contradiction"></a>
-### Identity, difference, contradiction
+### Hegel: identity, difference, contradiction
 
 Tradition
 : hegel
@@ -265,9 +367,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="hegel-method"></a>
-### The absolute idea: method
+### Hegel: the absolute idea: method
 
 Tradition
 : hegel
@@ -287,9 +395,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="heidegger-equipment"></a>
-### Equipment and the whole of involvements
+### Heidegger: equipment and the whole of involvements
 
 Tradition
 : heidegger
@@ -309,9 +423,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="heidegger-breakdown"></a>
-### Breakdown
+### Heidegger: breakdown
 
 Tradition
 : heidegger
@@ -331,9 +451,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
+Rank
+: 2
+
+Why
+: The original account of why: the tool in use is looked through, the broken tool is looked at.
+
 
 <a id="heidegger-the-they"></a>
-### The they
+### Heidegger: the they
 
 Tradition
 : heidegger
@@ -353,9 +485,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="heidegger-unconcealment"></a>
-### Truth as unconcealment
+### Heidegger: truth as unconcealment
 
 Tradition
 : heidegger
@@ -375,9 +513,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="heidegger-enframing"></a>
-### Enframing and standing-reserve
+### Heidegger: enframing and standing-reserve
 
 Tradition
 : heidegger
@@ -397,9 +541,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: philosophy
+
+Mode
+: stated
+
 
 <a id="buddhism-dependent-origination"></a>
-### Dependent origination
+### The Pali suttas: dependent origination
 
 Tradition
 : buddhism
@@ -419,9 +569,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
+Rank
+: 4
+
+Why
+: The oldest plain statement, and the most thorough when read with Nagarjuna: what arises in dependence has no being of its own.
+
 
 <a id="buddhism-not-self-impermanence"></a>
-### Not-self and impermanence
+### The Pali suttas: not-self and impermanence
 
 Tradition
 : buddhism
@@ -441,9 +603,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
 
 <a id="nagarjuna-emptiness"></a>
-### Emptiness of own-being; the two truths
+### Nagarjuna: emptiness of own-being; the two truths
 
 Tradition
 : buddhism
@@ -463,9 +631,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
 
 <a id="huayan-indras-net"></a>
-### Indra's net; the rafter and the building
+### Huayan: Indra's net; the rafter and the building
 
 Tradition
 : buddhism
@@ -485,9 +659,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
 
 <a id="buddhism-the-raft"></a>
-### The raft; the wrongly grasped snake
+### The Pali suttas: the raft; the wrongly grasped snake
 
 Tradition
 : buddhism
@@ -507,9 +687,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
+Rank
+: 4
+
+Why
+: The oldest plain statement that a teaching is for crossing over, not for carrying.
+
 
 <a id="zen-finger-and-words"></a>
-### The pointing finger; not relying on words
+### Zen: the pointing finger; not relying on words
 
 Tradition
 : zen
@@ -529,9 +721,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
 
 <a id="zen-dogen-myriad-things"></a>
-### Dogen: forgetting the self
+### Zen: Dogen, forgetting the self
 
 Tradition
 : zen
@@ -551,9 +749,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: tradition
+
+Mode
+: stated
+
 
 <a id="ecology-wolves-removal"></a>
-### Wolves, elk, willows and river channels: the removal
+### Yellowstone: wolves, elk, willows and river channels: the removal
 
 Tradition
 : ecology
@@ -573,9 +777,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: science
+
+Mode
+: tested
+
+Rank
+: 4
+
+Why
+: A measured case of a relation running through four kinds of thing - one valley, one study.
+
 
 <a id="ecology-wolves-restoration-disputed"></a>
-### Wolves restored: how strong, how general
+### Yellowstone: wolves restored: how strong, how general
 
 Tradition
 : ecology
@@ -595,9 +811,15 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: science
+
+Mode
+: tested
+
 
 <a id="ecology-no-way-back"></a>
-### Removal and restoration are not mirror images
+### Yellowstone: removal and restoration are not mirror images
 
 Tradition
 : ecology
@@ -617,9 +839,21 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: science
+
+Mode
+: tested
+
+Rank
+: 2
+
+Why
+: The same in a whole valley, from a twenty-year experiment: the ground had changed, so restoring the cause did not restore the effect.
+
 
 <a id="ecology-measure-threshold"></a>
-### A stream that flooded every three years, then every thirty
+### Yellowstone: a stream that flooded every three years, then every thirty
 
 Tradition
 : ecology
@@ -638,6 +872,18 @@ Sources
 
 Read on
 : 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Rank
+: 4
+
+Why
+: One measured stream.
 
 
 <a id="neighbour-yoneda"></a>
@@ -658,6 +904,18 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: mathematics
+
+Mode
+: tested
+
+Rank
+: 1
+
+Why
+: A proved theorem: an object is determined, up to sameness, by its relations to all others. Nothing states the notion more exactly.
+
 
 <a id="neighbour-whitehead"></a>
 ### Whitehead: actual occasions
@@ -676,6 +934,12 @@ Sources
 
 Read on
 : 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
 
 
 <a id="neighbour-actor-network"></a>
@@ -696,6 +960,18 @@ Sources
 Read on
 : 2026-12-02
 
+Domain
+: science
+
+Mode
+: stated
+
+Rank
+: 3
+
+Why
+: Adds that a whole network passes for one thing until it fails.
+
 
 <a id="neighbour-leibniz-spinoza"></a>
 ### Leibniz and Spinoza
@@ -714,3 +990,4535 @@ Sources
 
 Read on
 : 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+
+<a id="life-limited-aircraft-parts-14-cfr-43-10-birth"></a>
+### Life-limited aircraft parts (14 CFR 43.10)
+
+Tradition
+: aviation
+
+Says
+: A part's accumulated hours or cycles must be kept by record, tag or marking, and that record must go with the part when it is sold or transferred.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: cfr-14-43-10
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: US federal regulation, controls in force since 15 April 2002; legally enforced
+
+Limits
+: Applies only to parts with a mandatory limit; a mutilated part may travel without its record
+
+Rank
+: 2
+
+Why
+: The record must go with the part when it changes hands - the handover is exactly where the law bites.
+
+
+<a id="life-limited-aircraft-parts-14-cfr-43-10-life"></a>
+### Life-limited aircraft parts (14 CFR 43.10)
+
+Tradition
+: aviation
+
+Says
+: A part has a fixed life in hours or cycles, and whoever removes it must make sure it cannot be fitted again after its limit, down to destroying it.
+
+Feeds
+: process-before-thing
+
+Sources
+: cfr-14-43-10
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: US federal regulation since 2002; legally enforced
+
+Limits
+: Seven permitted control methods of unequal strength
+
+Rank
+: 1
+
+Why
+: Lifetime as enforced practice: a part has a counted life, and someone is answerable for making sure it is not used past it, down to destroying it.
+
+
+<a id="airworthiness-directives-14-cfr-part-39-levels"></a>
+### Airworthiness directives (14 CFR part 39)
+
+Tradition
+: aviation
+
+Says
+: A fault found in individual aircraft becomes a rule for every product of the same type design, so the question is asked at the level of the kind.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: cfr-14-39-5, cfr-14-39-7
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: US federal regulation; operating a non-compliant product is a violation
+
+Limits
+: Issued only after an unsafe condition is found
+
+Rank
+: 3
+
+Why
+: A fault found in this aircraft becomes a rule for the kind - asking at the right level, enforced by law.
+
+
+<a id="metrological-traceability-vim-claim"></a>
+### Metrological traceability (VIM)
+
+Tradition
+: metrology
+
+Says
+: A measurement result counts only if a documented, unbroken chain of calibrations links it to a reference, each link stating what it adds to the doubt.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: vim-2-41
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: International vocabulary, 2012 edition; ILAC elements include accredited competence
+
+Limits
+: Does not guarantee the uncertainty is good enough or that no mistake was made
+
+Rank
+: 1
+
+Why
+: The strictest practice anywhere: a measurement counts only with a documented, unbroken chain to a reference, every link stating what doubt it adds.
+
+
+<a id="guide-to-the-expression-of-uncertainty-gum-age"></a>
+### Guide to the expression of uncertainty (GUM)
+
+Tradition
+: metrology
+
+Says
+: A result is only an estimate and is complete only with a stated uncertainty; without it results cannot be compared.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: jcgm-100-gum, bipm-jcgm-publications
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: JCGM 100:2008, amended 2026; maintained by a joint committee at the BIPM
+
+Rank
+: 1
+
+Why
+: The rule of all measurement: a result without its uncertainty is not a result and cannot be compared with another.
+
+
+<a id="si-defined-by-fixed-constants-raft"></a>
+### SI defined by fixed constants
+
+Tradition
+: metrology
+
+Says
+: The units rest on seven agreed constant values rather than on any object or place, so the reference is a convention anyone can realise.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: bipm-si-defining-constants
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: Adopted by the 26th CGPM in 2018; worldwide
+
+
+<a id="international-celestial-reference-frame-icrf3-frame"></a>
+### International Celestial Reference Frame (ICRF3)
+
+Tradition
+: navigation
+
+Says
+: Direction in the sky is defined by a list of 4588 distant radio sources, 303 of which fix the axes; there is no direction apart from that list.
+
+Feeds
+: there-is-no-up
+
+Sources
+: icrf3-charlot-2020
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Adopted by the IAU in 2018, in force since 1 January 2019; third realisation
+
+Limits
+: Positions hold at epoch 2015.0 and must be propagated for the most accurate work
+
+Rank
+: 1
+
+Why
+: Direction itself is a published list of reference objects; there is no direction apart from that list, and the list is revised.
+
+
+<a id="international-terrestrial-reference-frame-itrf-frame"></a>
+### International Terrestrial Reference Frame (ITRF)
+
+Tradition
+: navigation
+
+Says
+: Position on Earth is a set of station coordinates at a stated epoch plus velocities, because the ground moves; each few years a new realisation replaces the last.
+
+Feeds
+: there-is-no-up
+
+Sources
+: wikipedia-itrf
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Eleven realisations from ITRF91 to ITRF2020; satellite navigation frames are aligned to it (secondary source)
+
+Limits
+: Earthquakes and seasonal loading need extra terms
+
+
+<a id="international-terrestrial-reference-frame-itrf-age"></a>
+### International Terrestrial Reference Frame (ITRF)
+
+Tradition
+: navigation
+
+Says
+: Every coordinate carries a reference epoch and a velocity, so a position without its date is incomplete.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: wikipedia-itrf
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Velocities estimated directly since ITRF2000 (secondary source)
+
+
+<a id="deep-space-orbit-determination-jpl-age"></a>
+### Deep-space orbit determination (JPL)
+
+Tradition
+: navigation
+
+Says
+: Range, Doppler, quasar-referenced angles and star-field images are combined by adjusting a trajectory model until weighted residuals are smallest, each datum weighted by its uncertainty.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: nasa-basics-ch13, descanso-monograph-1
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: Practised by JPL for decades, including Voyager; a missed encounter is the test
+
+Limits
+: Round-trip light time of hours; needs precise models of every error source
+
+Rank
+: 5
+
+Why
+: Many weak sightings fused into one fix, tested by arriving.
+
+
+<a id="deep-space-orbit-determination-jpl-frame"></a>
+### Deep-space orbit determination (JPL)
+
+Tradition
+: navigation
+
+Says
+: A spacecraft's sideways position is measured only as the difference between its signal and a quasar's at two stations.
+
+Feeds
+: there-is-no-up
+
+Sources
+: nasa-basics-ch13, descanso-monograph-1
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Used by JPL missions since the late 1970s
+
+Limits
+: Needs two far-apart stations and a quasar close in angle
+
+
+<a id="kalman-filter-age"></a>
+### Kalman filter
+
+Tradition
+: control
+
+Says
+: Keeps an estimate together with its uncertainty; the uncertainty grows between observations and each new observation is blended in by how much it can be trusted.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: wikipedia-kalman-filter
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: From about 1960; flown in Apollo navigation; standard in vehicle guidance (secondary source)
+
+Limits
+: Needs a model of the dynamics and of the noise
+
+Rank
+: 2
+
+Why
+: The working method: keep the estimate together with its doubt, let the doubt grow between sightings, weigh each new sighting by how far it can be trusted.
+
+
+<a id="desert-ant-path-integration-age"></a>
+### Desert ant path integration
+
+Tradition
+: ecology
+
+Says
+: The ant keeps a running estimate of the way home from its own movements, and the estimate carries small systematic errors that grow from the method itself.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: muller-wehner-1988
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: Shown by experiment on Cataglyphis fortis, 1988
+
+Limits
+: Approximate; error is built into the shortcut the ant uses
+
+
+<a id="archival-principle-of-provenance-birth"></a>
+### Archival principle of provenance
+
+Tradition
+: archives
+
+Says
+: Records made by one person or body are kept together and in their original order, so the context of their making is not lost.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: ica-ric-cm-1-0
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: The basis of current archival description per the ICA
+
+Limits
+: Yields inward-looking descriptions of single fonds, which the ICA model sets out to widen
+
+
+<a id="records-in-contexts-ric-cm-relations"></a>
+### Records in Contexts (RiC-CM)
+
+Tradition
+: archives
+
+Says
+: A record is described through typed relations to agents, activities, rules, dates, places and other records - has provenance, is copy of, has creator, is or was holder of.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: ica-ric-cm-1-0
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: ICA conceptual model, version 1.0, November 2023
+
+Limits
+: Dozens of relation types to maintain
+
+
+<a id="records-in-contexts-ric-cm-levels"></a>
+### Records in Contexts (RiC-CM)
+
+Tradition
+: archives
+
+Says
+: Separates the record as content from its instantiation as a carrier, and a record from the set it belongs to and the parts it has.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: ica-ric-cm-1-0
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: ICA conceptual model, 2023
+
+
+<a id="frbr-ifla-library-reference-model-levels"></a>
+### FRBR / IFLA Library Reference Model
+
+Tradition
+: libraries
+
+Says
+: Every book exists as a work, an expression, a manifestation and a single item, and each question belongs to one of these.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: ifla-frbr-2009, ifla-lrm-2017
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: FRBR approved 1997; LRM endorsed by IFLA 2017
+
+Limits
+: A conceptual model; cataloguing rules must implement it
+
+Rank
+: 1
+
+Why
+: Libraries made the levels explicit and standard: the work, its expression, its edition, this copy - and every question belongs to one of them.
+
+
+<a id="ifla-lrm-nomen-names"></a>
+### IFLA LRM nomen
+
+Tradition
+: libraries
+
+Says
+: The link between a thing and a designation is itself an entity: one thing can have many, an agent assigns them, and two can be declared equivalent.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: ifla-lrm-2017
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: IFLA standard, 2017
+
+Rank
+: 1
+
+Why
+: Makes the name a thing of its own: who assigned it, to what, and which names are equivalent.
+
+
+<a id="cidoc-crm-list"></a>
+### CIDOC CRM
+
+Tradition
+: museums
+
+Says
+: Sorts everything a museum records into temporal entities, time-spans, places, dimensions, persistent items and spacetime volumes, with actors, names and types below.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: cidoc-crm-home, cidoc-crm-v7-1-3
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: ISO standard since 2006, now ISO 21127:2023; 81 classes and 160 properties
+
+Limits
+: Large; needs trained modellers
+
+
+<a id="gs1-epcis-list"></a>
+### GS1 EPCIS
+
+Tradition
+: trade
+
+Says
+: Every supply-chain event answers five fixed questions - what, when, where, why and how - and where and why are asked both backward and forward.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: gs1-epcis-2-0
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: GS1 standard, release 2.0 ratified June 2022
+
+Limits
+: Records only what a capturing party chooses to report
+
+Rank
+: 1
+
+Why
+: In daily use across world trade: every event answers the same five questions - what, when, where, why, in what condition.
+
+
+<a id="hallmarking-of-precious-metals-birth"></a>
+### Hallmarking of precious metals
+
+Tradition
+: trade
+
+Says
+: Who submitted the piece, what metal and purity, and which office tested it are struck into the object itself.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: govuk-hallmarking, birmingham-assay-office
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: UK law (Hallmarking Act 1973); four assay offices, Birmingham's since 1773
+
+Limits
+: Applies above weight thresholds; the date letter is now optional
+
+Rank
+: 3
+
+Why
+: The answers are struck into the object itself, by an independent office, and have been for centuries.
+
+
+<a id="hallmarking-of-precious-metals-claim"></a>
+### Hallmarking of precious metals
+
+Tradition
+: trade
+
+Says
+: The purity mark is applied by an independent assay office, not by the maker, so the claim on the object is a tested one.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: govuk-hallmarking
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: UK law; selling unmarked items above the threshold breaks the law
+
+
+<a id="chain-of-custody-for-evidence-birth"></a>
+### Chain of custody for evidence
+
+Tradition
+: law
+
+Says
+: Each person who handles evidence, the time of each handover and its reason are logged from collection onward.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: nist-chain-of-custody
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Defined in NIST forensic guidance
+
+Limits
+: One unlogged handover weakens the chain
+
+
+<a id="rules-of-evidence-original-document-and-hearsay-claim"></a>
+### Rules of evidence (original document and hearsay)
+
+Tradition
+: law
+
+Says
+: Content must be proved by the original, and a statement made outside court is not accepted for its truth because it could not be tested by cross-examination.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: fre-1002, fre-801
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: US Federal Rules of Evidence; applied in every federal trial
+
+Limits
+: Many exceptions
+
+Rank
+: 5
+
+Why
+: Courts grade it daily: the original over the copy, the witness who can be questioned over the report.
+
+
+<a id="torrens-title-registration-raft"></a>
+### Torrens title registration
+
+Tradition
+: law
+
+Says
+: The state register itself is the title: a buyer relies on it alone and the state compensates those harmed by its errors.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: wikipedia-torrens
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Since 1858 in South Australia; used in several countries (secondary source)
+
+Limits
+: Exceptions for fraud and overriding interests; a wrong entry can defeat a true owner, hence the indemnity fund
+
+
+<a id="double-entry-bookkeeping-relations"></a>
+### Double-entry bookkeeping
+
+Tradition
+: accounting
+
+Says
+: Every transaction is written as a relation between at least two accounts with equal amounts, so an error shows as an imbalance.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-double-entry
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Known from a 1211 ledger, printed by Pacioli in 1494, universal since (secondary source)
+
+Limits
+: Balancing shows arithmetic errors, not whether the transaction was real
+
+Rank
+: 3
+
+Why
+: The longest-running practice: for seven centuries every fact of commerce has been written as a relation between two accounts, and an error shows as an imbalance.
+
+
+<a id="rea-accounting-model-relations"></a>
+### REA accounting model
+
+Tradition
+: accounting
+
+Says
+: Keeps only resources, events and agents and the links between them, each giving-up paired with a receiving; ledgers are derived when needed.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-rea
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: A theory since 1982, taught widely and reflected in an ISO standard (secondary source)
+
+Limits
+: Mainstream accounting formats still mirror double entry
+
+
+<a id="rea-accounting-model-wish"></a>
+### REA accounting model
+
+Tradition
+: accounting
+
+Says
+: Later versions separate commitments (promises to transact) from the events that fulfil them.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: wikipedia-rea
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: A theory (secondary source)
+
+
+<a id="asset-administration-shell-self"></a>
+### Asset Administration Shell
+
+Tradition
+: industry
+
+Says
+: Every industrial asset gets a standard digital shell whose submodels each answer one aspect - nameplate, technical data, documents, carbon footprint - through a defined interface.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: idta-aas-specs, idta-submodels
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: Specified by the Industrial Digital Twin Association; roughly 60 submodel templates listed
+
+Limits
+: Many templates still in development; uptake not measured here
+
+Rank
+: 3
+
+Why
+: The most literal attempt: every industrial thing gets a standard shell that answers for it; how widely it is used we did not measure.
+
+
+<a id="w3c-sosa-ssn-claim"></a>
+### W3C SOSA/SSN
+
+Tradition
+: industry
+
+Says
+: An observation always states which sensor, which procedure, which property of which thing, the result, and the time it applies to as distinct from when it was produced.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: w3c-sosa-ssn
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: W3C Recommendation and OGC standard, 2017
+
+
+<a id="fair-data-principles-self"></a>
+### FAIR data principles
+
+Tradition
+: science
+
+Says
+: Data must carry a persistent identifier, rich description, licence and provenance, and be retrievable by a standard protocol; the description must outlive the data.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: gofair-principles
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: Published 2016; fifteen principles
+
+Limits
+: Principles, not a test; compliance is self-declared
+
+Rank
+: 4
+
+Why
+: Science's own list for data, including that the description must outlive the thing.
+
+
+<a id="dublin-core-list"></a>
+### Dublin Core
+
+Tradition
+: libraries
+
+Says
+: Fifteen fixed elements describe any resource: who made it, what it is about, when, in what form, from what source, related to what, under what rights.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: dcmi-dces
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: ISO 15836; version 1.1
+
+Limits
+: Coarse; no element for validity, purpose or how to ask
+
+
+<a id="kanban-birth"></a>
+### Kanban
+
+Tradition
+: production
+
+Says
+: The request card stays attached to its bin and travels with it, so the part carries the information about what it is and where it goes.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: wikipedia-kanban
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Toyota machine shop from 1953; now widespread (secondary source)
+
+Limits
+: Works only under strict rules of use
+
+Rank
+: 5
+
+Why
+: The card travels with the bin, so the part says what it is and where it goes.
+
+
+<a id="jidoka-and-andon-wish"></a>
+### Jidoka and andon
+
+Tradition
+: production
+
+Says
+: When what happens departs from what should, machine or worker stops the line and a board shows it to everyone at once.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: toyota-tps
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: From the 1896 Toyoda loom; a pillar of the Toyota Production System
+
+Limits
+: Stopping the line is costly by design
+
+Rank
+: 2
+
+Why
+: The practice of it in work: when what happens departs from what should, stop, and show everyone at once.
+
+
+<a id="bradford-hill-viewpoints-claim"></a>
+### Bradford Hill viewpoints
+
+Tradition
+: medicine
+
+Says
+: Nine questions grade whether an association is causal, from its strength and repeatability to whether experiment supports it.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: wikipedia-bradford-hill, pmc-hill-1965
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Since 1965; used throughout epidemiology (secondary source)
+
+Limits
+: None is required and none is conclusive; application is debated
+
+
+<a id="pearl-s-causal-hierarchy-claim"></a>
+### Pearl's causal hierarchy
+
+Tradition
+: science
+
+Says
+: Claims come in three grades - seen together, shown by acting, and what would have happened otherwise - and a higher question cannot be answered from lower-grade data.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: pearl-r481
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: A theory, set out in a 2018 technical report
+
+Limits
+: Needs an explicit causal model
+
+Rank
+: 2
+
+Why
+: The exact grading: seen together, shown by acting, what would have happened otherwise - and a higher question cannot be answered from lower evidence.
+
+
+<a id="grade-claim"></a>
+### GRADE
+
+Tradition
+: medicine
+
+Says
+: Every body of evidence is given one of four certainty grades before a recommendation is made.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: grade-wg
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Since 2000; more than 120 organisations in over 20 countries
+
+
+<a id="paine-s-pisaster-removal-claim"></a>
+### Paine's Pisaster removal
+
+Tradition
+: ecology
+
+Says
+: The relation between a predator and the diversity of a shore was shown by removing the predator and watching species fall from 15 to 8.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: wikipedia-keystone
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: Field experiment published 1966 (secondary source)
+
+Limits
+: One site; years of observation
+
+
+<a id="good-regulator-theorem-and-requisite-variety-wish"></a>
+### Good regulator theorem and requisite variety
+
+Tradition
+: control
+
+Says
+: To hold a system to what is wanted, a regulator must be a model of that system and must have as many responses as there are disturbances.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: wikipedia-good-regulator, wikipedia-variety
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: A theory (Ashby 1956; Conant and Ashby 1970) (secondary source)
+
+Limits
+: The model may lose information and the proof's reach is disputed
+
+Rank
+: 3
+
+Why
+: States what regulating requires: a model of what is regulated, and as many responses as there are disturbances.
+
+
+<a id="observability-kalman-wish"></a>
+### Observability (Kalman)
+
+Tradition
+: control
+
+Says
+: Asks whether a system's inner state can be worked out from its outputs at all, with an exact test for linear systems.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: wikipedia-observability
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: Control theory since the 1960s (secondary source)
+
+Limits
+: The exact test holds for linear systems
+
+Rank
+: 4
+
+Why
+: Asks the prior question exactly: can the inner state be known from outside at all.
+
+
+<a id="civil-registration-life"></a>
+### Civil registration
+
+Tradition
+: civil-life
+
+Says
+: A person's legal identity begins with a birth registration and certificate and ends with a death certificate, each issued by a named authority.
+
+Feeds
+: process-before-thing
+
+Sources
+: un-crvs
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Worldwide but incomplete: 73% of countries register at least 90% of births
+
+Limits
+: A quarter of countries fall short
+
+Rank
+: 4
+
+Why
+: Beginning and end as records with a named authority, for every person - and a third of countries do not manage it for deaths.
+
+
+<a id="container-identification-number-names"></a>
+### Container identification number
+
+Tradition
+: trade
+
+Says
+: A container's name encodes its owner, category and serial, with a check digit that catches copying errors.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: bic-container-number
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Administered by the Bureau International des Containers
+
+Limits
+: Names the owner or operator, which can change
+
+
+<a id="taxonomic-type-specimens-names"></a>
+### Taxonomic type specimens
+
+Tradition
+: science
+
+Says
+: A scientific name is permanently tied to one physical specimen; when the group's boundaries are redrawn the name follows the specimen.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: wikipedia-type-biology
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Governed by the zoological and botanical codes; types kept in museums and herbaria (secondary source)
+
+Limits
+: Types get lost or destroyed and replacements are tightly restricted; some species have none
+
+Rank
+: 2
+
+Why
+: Anchors a name to one physical specimen, so the name follows the thing when everything else is redrawn.
+
+
+<a id="taxonomic-type-specimens-levels"></a>
+### Taxonomic type specimens
+
+Tradition
+: science
+
+Says
+: The individual specimen anchors the species name, a type species anchors the genus, and a type genus the family.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: wikipedia-type-biology
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Zoological code (secondary source)
+
+Limits
+: No types above superfamily
+
+Rank
+: 2
+
+Why
+: Anchors the levels to each other in practice: one specimen fixes the species name, one species the genus.
+
+
+<a id="coordinated-universal-time-utc-raft"></a>
+### Coordinated Universal Time (UTC)
+
+Tradition
+: metrology
+
+Says
+: No single clock keeps the world's time: laboratories each keep a local version and are told afterwards how far theirs was from the computed scale.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: bipm-time-metrology
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Run by the BIPM with national institutes; monthly circular
+
+Limits
+: The true scale is known only after the fact
+
+Rank
+: 3
+
+Why
+: A working whole with no centre that holds the truth: no clock shows the world's time; each is told afterwards how far off it was.
+
+
+<a id="coordinated-universal-time-utc-age"></a>
+### Coordinated Universal Time (UTC)
+
+Tradition
+: metrology
+
+Says
+: Each laboratory's offset is published at five-day spacing and a rapid weekly version lets clocks be steered in between.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: bipm-time-metrology
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: Monthly and weekly BIPM publications
+
+Rank
+: 4
+
+Why
+: Even time is known with an age: each laboratory learns its offset afterwards, at five-day spacing.
+
+
+<a id="drug-batch-records-gmp-birth"></a>
+### Drug batch records (GMP)
+
+Tradition
+: medicine
+
+Says
+: Every batch has a record made as it is made: a signed copy of the master recipe, each step, the lots of every ingredient, and who did and who checked each step.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: cfr-21-211-188
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: US federal regulation 21 CFR 211.188; legally enforced
+
+Limits
+: Heavy paperwork per batch
+
+Rank
+: 1
+
+Why
+: The record is made as the thing is made, step by step, with who did and who checked each - by law, for every batch.
+
+
+<a id="geological-boundary-stratotypes-gssp-names"></a>
+### Geological boundary stratotypes (GSSP)
+
+Tradition
+: science
+
+Says
+: The name of a geological stage boundary is fixed to one marked point in one rock section.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: ics-gssp
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: About 80 ratified by three successive votes up to the IUGS
+
+Limits
+: Slow; many boundaries still only proposed
+
+Rank
+: 5
+
+Why
+: A name fixed to one marked point in one rock.
+
+
+<a id="w3c-prov-o-list"></a>
+### W3C PROV-O
+
+Tradition
+: other
+
+Says
+: Describes where anything came from with three kinds - entity, activity, agent - and links such as generated by, derived from and attributed to.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: w3c-prov-o
+
+Read on
+: 2026-12-02
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Standing
+: W3C Recommendation, 2013
+
+
+<a id="aristotle-categories-list"></a>
+### Aristotle, Categories
+
+Tradition
+: philosophy
+
+Says
+: Ten kinds of thing one can say of a subject: substance, quantity, quality, relation, place, time, position, state, action, being acted on.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: aristotle-categories-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 4th century BCE; argued; the base list of Western ontology for two millennia
+
+Limits
+: A list of predicates of a sentence; relation is one item among ten, not the ground.
+
+
+<a id="aristotle-primary-substance-relations"></a>
+### Aristotle, primary substance
+
+Tradition
+: philosophy
+
+Says
+: AGAINST: The individual thing underlies everything else said of it and stays numerically one while its qualities and relations change, so identity is prior to relation.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: aristotle-categories-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 4th century BCE; argued
+
+Limits
+: Does not say what makes the individual this one apart from all it is related to.
+
+
+<a id="aristotle-categories-levels"></a>
+### Aristotle, Categories
+
+Tradition
+: philosophy
+
+Says
+: Individual (this man), species (man), genus (animal): the species says more exactly what the individual is than the genus does.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: aristotle-categories-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 4th century BCE; argued
+
+Limits
+: Three fixed tiers; no variant between kind and individual.
+
+Rank
+: 5
+
+Why
+: The oldest statement: individual, species, genus.
+
+
+<a id="aristotle-four-causes-list"></a>
+### Aristotle, four causes
+
+Tradition
+: philosophy
+
+Says
+: Four answers to why: out of what, by what form, from what source of change, for the sake of what.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: aristotle-physics-ii-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 4th century BCE; argued
+
+Limits
+: Final cause was dropped by much later science.
+
+Rank
+: 5
+
+Why
+: Four answers to why - out of what, in what form, by what, for what - where we have one.
+
+
+<a id="aristotle-four-causes-wish"></a>
+### Aristotle, four causes
+
+Tradition
+: philosophy
+
+Says
+: The end, that for the sake of which, is itself a cause: health is why one walks.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: aristotle-physics-ii-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 4th century BCE; argued
+
+Limits
+: States purpose as cause but gives no mechanism of correction by the gap.
+
+
+<a id="rhetorical-circumstances-hermagoras-to-the-confessors-list"></a>
+### Rhetorical circumstances (Hermagoras to the confessors)
+
+Tradition
+: tradition
+
+Says
+: Seven questions of any act: who, what, when, where, why, in what way, by what means; later lists add how often, with whom, how much.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: wikipedia-five-ws
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: about 2000 years of use in rhetoric, law, confession, journalism
+
+Limits
+: Asks about acts and events, not about standing things; read only through Wikipedia.
+
+Rank
+: 2
+
+Why
+: The oldest working list - who, what, when, where, why, how, by what means - used for two thousand years in courts, confession and newspapers.
+
+
+<a id="vaisesika-list"></a>
+### Vaisesika
+
+Tradition
+: tradition
+
+Says
+: All that is falls under substance, quality, action, generality, particularity, inherence, and later absence.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: wikipedia-vaisheshika
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: founded between the 6th and 2nd century BCE per the page; argued
+
+Limits
+: Absence was a later addition; read only through Wikipedia.
+
+
+<a id="vaisesika-ground"></a>
+### Vaisesika
+
+Tradition
+: tradition
+
+Says
+: Inherence, the tie that holds quality to substance and whole to part, is never perceived, only inferred.
+
+Feeds
+: the-ground-shows-in-the-thing
+
+Sources
+: wikipedia-vaisheshika
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: classical; argued
+
+
+<a id="vaisesika-levels"></a>
+### Vaisesika
+
+Tradition
+: tradition
+
+Says
+: Generality (what many share) and particularity (what makes an ultimate thing distinct) are two separate categories beside the substance itself.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: wikipedia-vaisheshika
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: classical; argued
+
+
+<a id="nyaya-pramana-theory-claim"></a>
+### Nyaya pramana theory
+
+Tradition
+: logic
+
+Says
+: Every claim is asked by which means it is known: perception, inference from a sign, analogy, or testimony of a trustworthy expert. A claim stands until a defeater appears and is restored by showing the rival leads to absurdity.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: sep-epistemology-india
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: practised
+
+Standing
+: classical India; argued and practised in debate for centuries
+
+Limits
+: No ranking of the sources is stated; default is acceptance until challenged; schools disagree on the number (one to six).
+
+Rank
+: 4
+
+Why
+: The oldest systematic account of the means of knowing, with defeaters and how a claim is restored.
+
+
+<a id="mimamsa-claim"></a>
+### Mimamsa
+
+Tradition
+: logic
+
+Says
+: Adds presumption (best explanation) and non-perception (how one knows an absence) as separate means of knowing.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: sep-epistemology-india
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: classical India; argued
+
+Limits
+: Nyaya folds both into inference or perception.
+
+
+<a id="jain-anekantavada-and-syadvada-raft"></a>
+### Jain anekantavada and syadvada
+
+Tradition
+: tradition
+
+Says
+: Reality is many-sided; every statement holds only from a standpoint and should be said with 'in some respect'; seven such forms.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: iep-jain
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: practised
+
+Standing
+: classical India; argued and lived as a discipline of speech
+
+Limits
+: Charged with inconsistency and self-refutation; the article concludes it ends as untenable relativism.
+
+
+<a id="abhidharma-life"></a>
+### Abhidharma
+
+Tradition
+: tradition
+
+Says
+: What exists are momentary events of 75 or 82 kinds, not enduring things, tied by 24 kinds of conditioning relation.
+
+Feeds
+: process-before-thing
+
+Sources
+: sep-abhidharma
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: practised
+
+Standing
+: early centuries BCE onward; argued and used in meditation training
+
+Limits
+: Leaves no thing at rest at all.
+
+Rank
+: 3
+
+Why
+: The most thorough working-out: only momentary events and their conditions, no enduring things at all - which also shows the limit of the notion.
+
+
+<a id="confucius-rectification-of-names-names"></a>
+### Confucius, rectification of names
+
+Tradition
+: tradition
+
+Says
+: If names do not fit, speech fails, work is not finished, rules misfire and people do not know how to act; so fixing names comes first.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: analects-13-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: practised
+
+Standing
+: Analects; statecraft doctrine for over two millennia
+
+Limits
+: Treats the right name as attainable; opposite emphasis to the Daodejing.
+
+Rank
+: 3
+
+Why
+: The oldest statement of the cost: when names do not fit, speech fails, work is not finished, and people do not know how to act.
+
+
+<a id="daodejing-names"></a>
+### Daodejing
+
+Tradition
+: tradition
+
+Says
+: The name that can be spoken is not the lasting name; the named and the nameless are one thing under different names.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: daodejing-legge-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: stated
+
+Standing
+: classical China; stated
+
+Limits
+: Aphorism, no test.
+
+
+<a id="daodejing-ground"></a>
+### Daodejing
+
+Tradition
+: tradition
+
+Says
+: The wheel turns by the empty hub, the vessel serves by its hollow, the room by its empty space: use comes from what is not there.
+
+Feeds
+: the-ground-shows-in-the-thing
+
+Sources
+: daodejing-legge-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: stated
+
+Standing
+: classical China; stated
+
+Limits
+: Image, not argument.
+
+
+<a id="zhuangzi-raft"></a>
+### Zhuangzi
+
+Tradition
+: tradition
+
+Says
+: Every this/not-that is said from somewhere; nature backs both sides; no single viewpoint is the cosmic one.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: sep-zhuangzi
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 4th-3rd century BCE; argued
+
+Limits
+: Mohist charge of self-condemnation; read through the encyclopedia only.
+
+
+<a id="ubuntu-hunhu-relations"></a>
+### Ubuntu / hunhu
+
+Tradition
+: tradition
+
+Says
+: A person becomes a person through other persons; I am because we are.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: iep-hunhu-ubuntu
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: practised
+
+Standing
+: southern African lived ethic; written philosophy since the 1960s
+
+Limits
+: About persons only; risk of romanticising; dispute whether community is prior or co-formed.
+
+
+<a id="marcus-aurelius-stoic-relations"></a>
+### Marcus Aurelius (Stoic)
+
+Tradition
+: philosophy
+
+Says
+: All things are implicated with one another and form one whole; consider this connexion often.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: marcus-meditations-6-mit
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: practised
+
+Standing
+: 2nd century CE; a daily exercise
+
+Limits
+: Asserted cosmology, no test.
+
+
+<a id="etak-navigators-caroline-islands-frame"></a>
+### Etak navigators (Caroline Islands)
+
+Tradition
+: tradition
+
+Says
+: The canoe is held still in thought and a reference island beyond the horizon is watched moving back under star bearings; position is the island's bearing.
+
+Feeds
+: there-is-no-up
+
+Sources
+: hutchins-micronav, wikipedia-etak
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: lived practice of open-sea voyaging; documented 1911-1995
+
+Limits
+: Outside accounts are reconstructions; Hutchins says he cannot be sure his is adequate.
+
+Rank
+: 3
+
+Why
+: Lived without instruments: the canoe is held still in thought and a reference island moves under the stars.
+
+
+<a id="songlines-aboriginal-australia-birth"></a>
+### Songlines (Aboriginal Australia)
+
+Tradition
+: tradition
+
+Says
+: Knowledge of a route is attached to the places themselves in ordered song; singing the verses walks the country, across language borders.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: wikipedia-songline
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: practised
+
+Standing
+: lived practice; one line given as 3,500 km
+
+Limits
+: Read only through Wikipedia, with citation-needed tags.
+
+
+<a id="saussure-relations"></a>
+### Saussure
+
+Tradition
+: linguistics
+
+Says
+: A sign has its value only from all the other signs in the system: sheep and mouton mean the same but differ in value because English also has mutton.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-course-general-linguistics
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1916; argued; the base of structural linguistics
+
+Limits
+: About signs within one language state; read through Wikipedia.
+
+Rank
+: 2
+
+Why
+: Exact for a whole domain and built on for a century: a word's value is nothing but its difference from the other words.
+
+
+<a id="saussure-names"></a>
+### Saussure
+
+Tradition
+: linguistics
+
+Says
+: Nothing natural ties the sound to what it signifies; languages cut experience differently.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: wikipedia-course-general-linguistics
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1916; argued
+
+
+<a id="evidential-languages-tuyuca-quechua-turkish-claim"></a>
+### Evidential languages (Tuyuca, Quechua, Turkish)
+
+Tradition
+: linguistics
+
+Says
+: The grammar obliges the speaker to mark how a statement is known: seen, sensed otherwise, inferred, reported, assumed.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: wals-78-evidentiality, wikipedia-evidentiality
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: lived daily by whole speech communities; surveyed across 418 languages
+
+Limits
+: Marks source, not truth or confidence; 181 of 418 sampled languages have none.
+
+Rank
+: 3
+
+Why
+: Whole peoples do it in every sentence: their grammar will not let a statement pass without saying how it is known.
+
+
+<a id="thematic-roles-gruber-fillmore-list"></a>
+### Thematic roles (Gruber, Fillmore)
+
+Tradition
+: linguistics
+
+Says
+: Every participant in an event fills a role: agent, patient, experiencer, instrument, source, goal, recipient, location, time, beneficiary, manner, purpose, cause.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: wikipedia-thematic-relation
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: since the mid-1960s; descriptive linguistics
+
+Limits
+: No settled finite list; boundaries unclear.
+
+
+<a id="korzybski-names"></a>
+### Korzybski
+
+Tradition
+: other
+
+Says
+: A map is not the territory but a correct one shares its structure, which is why it is useful.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: wikipedia-map-territory
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1931/1933; stated
+
+Limits
+: Slogan; no method.
+
+
+<a id="peirce-names"></a>
+### Peirce
+
+Tradition
+: logic
+
+Says
+: A sign works only as a three-place relation of sign, object and the understanding it produces; signs stand by likeness, by real connection, or by convention.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: sep-peirce-semiotics
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1867-1910; argued
+
+Limits
+: Late classification unfinished.
+
+
+<a id="frege-names"></a>
+### Frege
+
+Tradition
+: logic
+
+Says
+: Two names can pick out one thing and still differ in the way they present it; a name can have sense and no referent.
+
+Feeds
+: the-name-is-not-the-thing
+
+Sources
+: wikipedia-sense-reference
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1892; argued
+
+Limits
+: Kripke: names are rigid and not disguised descriptions.
+
+Rank
+: 4
+
+Why
+: Two names for one thing can present it differently; a name can have meaning and nothing behind it.
+
+
+<a id="kripke-relations"></a>
+### Kripke
+
+Tradition
+: logic
+
+Says
+: AGAINST: A name picks out the same individual however its descriptions vary, so the thing is not the bundle of what is said of it.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-sense-reference
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1970s; argued
+
+Limits
+: Read only as reported on the Wikipedia page.
+
+
+<a id="mach-frame"></a>
+### Mach
+
+Tradition
+: physics
+
+Says
+: Motion means something only relative to other bodies; inertia comes from the distant masses.
+
+Feeds
+: there-is-no-up
+
+Sources
+: wikipedia-machs-principle
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1880s; guided Einstein; partly supported by frame dragging
+
+Limits
+: General relativity is not fully Machian (22 to 3 in a 1993 expert poll).
+
+
+<a id="newton-bucket-and-two-spheres-frame"></a>
+### Newton, bucket and two spheres
+
+Tradition
+: physics
+
+Says
+: AGAINST: Two spheres on a cord alone in a universe could rotate or not with all their mutual relations the same; rotation is not relative.
+
+Feeds
+: there-is-no-up
+
+Sources
+: sep-spacetime-classical
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1687; argument from observable tension
+
+Limits
+: Relationist replies exist (Mach, Sklar, Huggett, Maudlin).
+
+
+<a id="einstein-1905-frame"></a>
+### Einstein 1905
+
+Tradition
+: physics
+
+Says
+: Nothing corresponds to absolute rest; whether two distant events are simultaneous depends on the frame.
+
+Feeds
+: there-is-no-up
+
+Sources
+: einstein-1905-fourmilab
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1905; confirmed physics
+
+Limits
+: Inertial frames remain a privileged class.
+
+Rank
+: 2
+
+Why
+: Tested physics: nothing corresponds to absolute rest, and even 'at the same time' depends on the frame.
+
+
+<a id="einstein-1905-raft"></a>
+### Einstein 1905
+
+Tradition
+: physics
+
+Says
+: Synchrony of distant clocks is set by an explicit definition using light signals: a convention chosen, then built on.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: einstein-1905-fourmilab
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1905; confirmed physics
+
+
+<a id="rovelli-relational-quantum-mechanics-relations"></a>
+### Rovelli, relational quantum mechanics
+
+Tradition
+: physics
+
+Says
+: A physical variable has a value only at an interaction and only relative to the other system; there is no observer-independent state.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: rovelli-rqm-arxiv, sep-qm-relational
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1996; an interpretation of a tested theory
+
+Limits
+: Cross-perspective consistency needed an added postulate; no-go objections; charge that it weakens intersubjective confirmation.
+
+
+<a id="gauge-theory-frame"></a>
+### Gauge theory
+
+Tradition
+: physics
+
+Says
+: Many descriptions give one physical situation; the zero of potential and the local phase are free; only what survives the change of description is physical.
+
+Feeds
+: there-is-no-up
+
+Sources
+: wikipedia-gauge-theory
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: Weyl 1918/1929; the base of tested field theories
+
+Rank
+: 5
+
+Why
+: Only what survives a change of description is real - the same lesson in the foundations of physics.
+
+
+<a id="bayes-and-laplace-age"></a>
+### Bayes and Laplace
+
+Tradition
+: mathematics
+
+Says
+: A prior degree of belief is updated by how likely the evidence is under the claim; a 99 percent test on a 0.3 percent condition is right only about 23 percent of the time.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: wikipedia-bayes-theorem
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: 1763; proved
+
+Limits
+: Needs a prior.
+
+Rank
+: 3
+
+Why
+: The proved core: what you knew is updated by how likely the evidence is - and a good test on a rare condition is mostly wrong.
+
+
+<a id="inverse-variance-weighting-and-the-law-of-large-numbers-age"></a>
+### Inverse-variance weighting and the law of large numbers
+
+Tradition
+: mathematics
+
+Says
+: Independent unbiased measurements weighted by one over their variance give an estimate tighter than any one of them; averages converge on the true mean.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: wikipedia-inverse-variance, wikipedia-lln, wikipedia-propagation-uncertainty
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: Bernoulli 1713 to Kolmogorov 1930; proved
+
+Limits
+: Fails with dependence and heavy tails; selection bias does not shrink with more data.
+
+
+<a id="sheaf-theory-raft"></a>
+### Sheaf theory
+
+Tradition
+: mathematics
+
+Says
+: Local data that agree on every overlap glue to exactly one global datum; Robinson claims this is the canonical structure for combining sensors.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: nlab-sheaf, robinson-sheaves-arxiv
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: 20th century mathematics; proved as definition and theorem; applied claim 2016
+
+Limits
+: Says by itself nothing when the pieces disagree.
+
+Rank
+: 7
+
+Why
+: The mathematics of the join: local accounts that agree where they overlap fit together into exactly one whole.
+
+
+<a id="codd-relational-model-frame"></a>
+### Codd, relational model
+
+Tradition
+: mathematics
+
+Says
+: No order of rows and no access path is privileged; users are shielded from how the data is laid out.
+
+Feeds
+: there-is-no-up
+
+Sources
+: codd-1970
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: standardised
+
+Standing
+: 1970; formal model, since standard practice
+
+
+<a id="codd-relational-model-raft"></a>
+### Codd, relational model
+
+Tradition
+: mathematics
+
+Says
+: A relation derivable from others is redundant, and consistency of the whole is a state that can be checked.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: codd-1970
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: standardised
+
+Standing
+: 1970; formal definition
+
+Limits
+: Codd allows redundancy to remain if it is declared.
+
+
+<a id="euler-konigsberg-bridges-relations"></a>
+### Euler, Konigsberg bridges
+
+Tradition
+: mathematics
+
+Says
+: Only which land is joined to which matters, not shape or distance; from that alone the walk is proved impossible.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-konigsberg
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: 1736; proved
+
+Limits
+: Shows that connection suffices for some questions, not that things are only their connections.
+
+
+<a id="curry-howard-claim"></a>
+### Curry-Howard
+
+Tradition
+: logic
+
+Says
+: A proof is a program and the proposition its type: the claim carries its own checkable evidence.
+
+Feeds
+: a-hidden-relation-is-a-claim-until-tested
+
+Sources
+: wikipedia-curry-howard
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: 1934-1969; proved
+
+Limits
+: Constructive logic only, as stated on the page.
+
+
+<a id="hysteresis-ewing-cell-cycle-switch-loops"></a>
+### Hysteresis (Ewing; cell-cycle switch)
+
+Tradition
+: physics
+
+Says
+: The state depends on the path taken: the threshold to switch on is higher than the one to switch off (cyclin B 32-40 nM in, 16-24 nM out).
+
+Feeds
+: causes-loop-and-undoing-is-not-reversing
+
+Sources
+: wikipedia-hysteresis
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: named 1881; shown by experiment in magnets, rubber, cells
+
+Rank
+: 1
+
+Why
+: Measured: the way in and the way out are at different points, in magnets and in living cells.
+
+
+<a id="catastrophe-theory-thom-zeeman-tipping"></a>
+### Catastrophe theory (Thom, Zeeman)
+
+Tradition
+: mathematics
+
+Says
+: Under smooth change of a parameter an equilibrium can vanish and the system jumps; with two parameters the jump out and the jump back sit at different places.
+
+Feeds
+: enough-of-a-little-is-something-else
+
+Sources
+: wikipedia-catastrophe-theory
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: 1960s; mathematics
+
+Limits
+: Over-applied to biology and society (criticised 1977).
+
+Rank
+: 2
+
+Why
+: The mathematics of it - and a warning, since it was over-applied.
+
+
+<a id="alternative-stable-states-lewontin-may-scheffer-tipping"></a>
+### Alternative stable states (Lewontin, May, Scheffer)
+
+Tradition
+: ecology
+
+Says
+: A lake pushed past a nutrient threshold turns turbid and stays so when nutrients are cut; reefs overgrown by algae did not return when grazers did.
+
+Feeds
+: enough-of-a-little-is-something-else
+
+Sources
+: wikipedia-alternative-stable-state
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: since 1969; field cases and some experiments
+
+Limits
+: Of 21 valid experiments, 14 supported it; hard to show in the field.
+
+Rank
+: 1
+
+Why
+: Observed and partly tested in lakes and reefs: past a threshold the system is a different one, and stays so.
+
+
+<a id="prigogine-dissipative-structures-life"></a>
+### Prigogine, dissipative structures
+
+Tradition
+: physics
+
+Says
+: Ordered structures (convection cells, chemical clocks, organisms) exist only as long as energy and matter flow through them far from equilibrium.
+
+Feeds
+: process-before-thing
+
+Sources
+: wikipedia-dissipative-system
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: Nobel 1977; laboratory systems
+
+Limits
+: His near-equilibrium principle does not hold far from equilibrium.
+
+Rank
+: 2
+
+Why
+: Tested in the laboratory: some structures exist only as long as something flows through them.
+
+
+<a id="shannon-relations"></a>
+### Shannon
+
+Tradition
+: mathematics
+
+Says
+: A message counts only as one chosen from a set of possible messages; its information is the log of the number of alternatives.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: shannon-1948
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: 1948; proved theory, the base of communications engineering
+
+Limits
+: Sets meaning aside by design.
+
+
+<a id="darwin-relations"></a>
+### Darwin
+
+Tradition
+: ecology
+
+Says
+: Cats, mice, humble-bees and clover: the number of a flower hangs on a chain of other beings; plants and animals far apart are bound in a web of relations.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: darwin-origin-gutenberg
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 19th century; observation and his own exclusion experiments
+
+Limits
+: A chain of plausible links, each from a different observer.
+
+Rank
+: 5
+
+Why
+: Shows it in the living world from observation and his own experiments: a flower's numbers hang on cats.
+
+
+<a id="darwin-ground"></a>
+### Darwin
+
+Tradition
+: ecology
+
+Says
+: We marvel at an extinction because we do not see its cause; the checks on any species are many and mostly unseen.
+
+Feeds
+: the-ground-shows-in-the-thing
+
+Sources
+: darwin-origin-gutenberg
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 19th century; observation
+
+Rank
+: 1
+
+Why
+: States it of nature and backs it by experiment: the checks on any species are many and mostly unseen, so we are surprised by what follows.
+
+
+<a id="humboldt-relations"></a>
+### Humboldt
+
+Tradition
+: earth-science
+
+Says
+: Nature is one interacting whole: plants, altitude, temperature and pressure drawn on a single sheet; forest clearing lowers a lake.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-humboldt
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: practised
+
+Standing
+: 1800-1862; measured in the field
+
+Limits
+: Read through Wikipedia.
+
+
+<a id="maturana-and-varela-autopoiesis-life"></a>
+### Maturana and Varela, autopoiesis
+
+Tradition
+: biology
+
+Says
+: A living thing is a network of processes that keeps producing the very components that make the network.
+
+Feeds
+: process-before-thing
+
+Sources
+: wikipedia-autopoiesis
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1972; argued
+
+Limits
+: No operational test for life; little mainstream uptake.
+
+
+<a id="rosen-relational-biology-relations"></a>
+### Rosen, relational biology
+
+Tradition
+: biology
+
+Says
+: An organism is its organisation of relations, not its matter; destroy the organisation and the parts do not give it back.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-rosen
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1958-1991; mathematical argument
+
+Limits
+: The mathematics and the non-computability claim are disputed.
+
+
+<a id="wolpert-positional-information-relations"></a>
+### Wolpert, positional information
+
+Tradition
+: biology
+
+Says
+: A cell becomes what it is by where it sits in a gradient made by other cells, read through thresholds.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-french-flag
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1969; supported by Bicoid and Dpp experiments
+
+Limits
+: Seven listed criticisms of gradient reading; not the only mechanism.
+
+
+<a id="c-elegans-cell-lineage-birth"></a>
+### C. elegans cell lineage
+
+Tradition
+: biology
+
+Says
+: Each of the 959 body cells has a known, near-invariant line of descent; what a cell is follows from its lineage.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: wikipedia-c-elegans
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: mapped in the 20th century; observed
+
+Limits
+: Holds for this worm; mammals rely more on cues from the embryo.
+
+
+<a id="matzinger-danger-model-relations"></a>
+### Matzinger, danger model
+
+Tradition
+: biology
+
+Says
+: The immune system answers to signals of damage from the tissue, not to a fixed list of self and foreign; what counts as tolerated is contextual.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-danger-model
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1994; contested model
+
+Limits
+: Burnet's fixed self/non-self remains the rival.
+
+
+<a id="dendrochronology-birth"></a>
+### Dendrochronology
+
+Tradition
+: earth-science
+
+Says
+: Wood carries the year of each ring and the mark of where it grew; overlapping samples chain into a calendar of over 12,000 years.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: wikipedia-dendrochronology
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: Douglass, early 20th century; cross-checked against radiocarbon
+
+Limits
+: Trimmed timber gives only an earliest date; needs a regional master chronology.
+
+Rank
+: 4
+
+Why
+: Nature does it unasked: wood carries the year of every ring and the mark of where it grew - readable only against outside references.
+
+
+<a id="isotope-provenance-birth"></a>
+### Isotope provenance
+
+Tradition
+: earth-science
+
+Says
+: Hair, bone and metal hold isotope ratios that record the water, food and ore they came from.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: wikipedia-isotope-analysis
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: late 20th century; laboratory practice
+
+Limits
+: Diagenesis, mixing and overlapping signatures; thin reference data.
+
+
+<a id="ice-cores-age"></a>
+### Ice cores
+
+Tradition
+: earth-science
+
+Says
+: Each depth has an age with an uncertainty that grows downward, and the trapped gas has a different age from the ice around it.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: wikipedia-ice-core
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: records to about 800,000 years; measured
+
+Limits
+: The gas-ice age gap can be uncertain by over 1,000 years.
+
+
+<a id="stigmergy-grasse-raft"></a>
+### Stigmergy (Grasse)
+
+Tradition
+: biology
+
+Says
+: Termites and ants coordinate with no plan and no centre: each acts on the trace the last one left.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: wikipedia-stigmergy
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1959; observed in insects
+
+Limits
+: Human cases are analogies.
+
+
+<a id="cannon-sterling-homeostasis-and-allostasis-wish"></a>
+### Cannon, Sterling: homeostasis and allostasis
+
+Tradition
+: biology
+
+Says
+: The body holds variables near a set point by correcting the difference, and the brain moves the set point ahead of need.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: wikipedia-allostasis
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1926 and 1988; physiology
+
+Limits
+: Whether allostasis is distinct from homeostasis is unsettled.
+
+Rank
+: 1
+
+Why
+: Every living body does it: holds what matters near where it should be by acting on the difference, and moves the target ahead of need.
+
+
+<a id="powers-perceptual-control-theory-wish"></a>
+### Powers, perceptual control theory
+
+Tradition
+: cybernetics
+
+Says
+: Behaviour is whatever keeps a perception at its reference value; higher loops set the references of lower ones.
+
+Feeds
+: the-gap-between-wish-and-what-is
+
+Sources
+: wikipedia-pct
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1960/1973; individual tracking models fit closely
+
+Limits
+: Not accepted in mainstream psychology; higher levels only sketched.
+
+
+<a id="contact-tracing-ground"></a>
+### Contact tracing
+
+Tradition
+: other
+
+Says
+: The chain of who infected whom is unseen until a case appears and is traced backward to its source and forward to its contacts.
+
+Feeds
+: the-ground-shows-in-the-thing
+
+Sources
+: wikipedia-contact-tracing
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: since the 1930s; public-health practice
+
+Limits
+: Two of three US cases were not reached or named no contacts.
+
+Rank
+: 3
+
+Why
+: A practice whose whole job is to bring a hidden chain into view, with its failure rate known.
+
+
+<a id="tobler-s-first-law-relations"></a>
+### Tobler's first law
+
+Tradition
+: earth-science
+
+Says
+: Everything is related to everything else, and nearer things more so.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-tobler
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: practised
+
+Standing
+: 1970; the working assumption of spatial statistics
+
+Limits
+: Its standing as a law is disputed.
+
+
+<a id="geodesy-under-plate-motion-frame"></a>
+### Geodesy under plate motion
+
+Tradition
+: earth-science
+
+Says
+: Plates move 50-100 mm a year, so a coordinate holds only in a named frame and changes from year to year in a global one.
+
+Feeds
+: there-is-no-up
+
+Sources
+: wikipedia-geodetic-datum
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: standardised
+
+Standing
+: current standard practice
+
+Rank
+: 4
+
+Why
+: The ground itself moves, so a coordinate holds only in a named frame at a named date.
+
+
+<a id="susan-leigh-star-infrastructure-breakdown"></a>
+### Susan Leigh Star, infrastructure
+
+Tradition
+: sociology
+
+Says
+: Infrastructure is transparent while it works and becomes visible upon breakdown.
+
+Feeds
+: breakdown-reveals
+
+Sources
+: eve-notes-star-1999
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1999; ethnographic observation
+
+Limits
+: Read through another scholar's notes, not the paper.
+
+Rank
+: 1
+
+Why
+: States it as a property of infrastructure itself, from field study: transparent in use, visible upon breakdown.
+
+
+<a id="susan-leigh-star-infrastructure-ground"></a>
+### Susan Leigh Star, infrastructure
+
+Tradition
+: sociology
+
+Says
+: What carries daily work sits on an installed base and on unseen maintenance work; it is infrastructure only relative to someone, as stairs are a barrier to a wheelchair user.
+
+Feeds
+: the-ground-shows-in-the-thing
+
+Sources
+: eve-notes-star-1999
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1999; ethnographic observation
+
+Rank
+: 2
+
+Why
+: Says it of exactly our subject - infrastructure rests on an installed base and on maintenance work nobody sees.
+
+
+<a id="star-and-griesemer-boundary-objects-raft"></a>
+### Star and Griesemer, boundary objects
+
+Tradition
+: sociology
+
+Says
+: Groups work together without one shared view through objects kept loose in common use and made tight in each local use.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: wikipedia-boundary-object
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1989; case study of a zoology museum
+
+Limits
+: Criticised as too mechanical and not politically neutral.
+
+Rank
+: 6
+
+Why
+: How groups work together without one shared view: through things kept loose in common and tight in each place - a description of the join we are after.
+
+
+<a id="james-c-scott-raft"></a>
+### James C. Scott
+
+Tradition
+: sociology
+
+Says
+: Making a society legible from the centre (fixed surnames, standard measures, monoculture) strips the local arrangements that made it work.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: wikipedia-seeing-like-a-state
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1998; historical cases
+
+Limits
+: AGAINST himself: the state is needed for vaccination and disasters; reviewers cite selective evidence and incentives.
+
+Rank
+: 5
+
+Why
+: The cost of making everything readable from the centre, from history - with its critics.
+
+
+<a id="hayek-raft"></a>
+### Hayek
+
+Tradition
+: economics
+
+Says
+: The knowledge a society runs on never exists in one place, only as scattered partial bits of particular time and place; prices pass on just what each needs.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: hayek-1945-econlib, wikipedia-seeing-like-a-state
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1945; argued
+
+Limits
+: Hardin's reading of collectivisation points to incentives rather than knowledge.
+
+Rank
+: 1
+
+Why
+: The most exact statement that no centre can hold the whole: the knowledge a society runs on exists only scattered, and much of it is of one time and place.
+
+
+<a id="polanyi-ground"></a>
+### Polanyi
+
+Tradition
+: philosophy
+
+Says
+: We know more than we can tell; skill rests on knowledge that passes only by apprenticeship.
+
+Feeds
+: the-ground-shows-in-the-thing
+
+Sources
+: wikipedia-tacit-knowledge
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1958/1966; argued
+
+Limits
+: The tacit/explicit line is not sharp.
+
+
+<a id="christopher-alexander-relations"></a>
+### Christopher Alexander
+
+Tradition
+: design
+
+Says
+: A center has its strength only from the centers around and within it; each pattern is completed by larger and smaller ones.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-nature-of-order, wikipedia-pattern-language
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: practised
+
+Standing
+: 1977 and 2002-2004; building practice
+
+Limits
+: Not tested; the page read is flagged as fan-written.
+
+
+<a id="bateson-relations"></a>
+### Bateson
+
+Tradition
+: cybernetics
+
+Says
+: Information is a difference that makes a difference; what survives is organism plus environment, not the organism alone.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-bateson
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1972/1979; argued
+
+Limits
+: The 'difference' line is often quoted without its energy requirement.
+
+
+<a id="herbert-simon-levels"></a>
+### Herbert Simon
+
+Tradition
+: other
+
+Says
+: Complex things that last are built of stable sub-assemblies; inside a part ties are strong and fast, between parts weak and slow.
+
+Feeds
+: kind-variant-and-this-one
+
+Sources
+: simon-1962
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1962; probability argument and examples
+
+Limits
+: Near, not full, decomposability.
+
+
+<a id="herbert-simon-life"></a>
+### Herbert Simon
+
+Tradition
+: other
+
+Says
+: Anything can be given as a state description (blueprint) or a process description (recipe).
+
+Feeds
+: process-before-thing
+
+Sources
+: simon-1962
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: stated
+
+Standing
+: 1962; argued
+
+
+<a id="donella-meadows-loops"></a>
+### Donella Meadows
+
+Tradition
+: cybernetics
+
+Says
+: Systems are run by feedback loops and delays; adding one information loop (a meter in the hall) cut use by about 30 percent.
+
+Feeds
+: causes-loop-and-undoing-is-not-reversing
+
+Sources
+: meadows-leverage-points
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: stated
+
+Standing
+: 1990s essay; practitioner's ordering
+
+Limits
+: The ranking is experience, not tested.
+
+Rank
+: 3
+
+Why
+: A practitioner's account of loops and delays, with where to act on them.
+
+
+<a id="donella-meadows-raft"></a>
+### Donella Meadows
+
+Tradition
+: cybernetics
+
+Says
+: The highest leverage is to hold no paradigm as true.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: meadows-leverage-points
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: stated
+
+Standing
+: 1990s essay
+
+
+<a id="elinor-ostrom-raft"></a>
+### Elinor Ostrom
+
+Tradition
+: economics
+
+Says
+: Commons last under many nested centres with locally fitted rules, users' own monitors and graded sanctions; there is no single cure.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: wikipedia-ostrom
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: tested
+
+Standing
+: 1990 onward; field studies and experiments
+
+Limits
+: Some arrangements failed; the principles were later revised.
+
+Rank
+: 2
+
+Why
+: Tested in the field: shared things last under many nested centres with local rules, not under one.
+
+
+<a id="kinship-terminology-relations"></a>
+### Kinship terminology
+
+Tradition
+: sociology
+
+Says
+: Every kin term names a person only relative to an ego; societies differ in which relations share a word.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-kinship-terminology
+
+Read on
+: 2026-12-02
+
+Domain
+: science
+
+Mode
+: practised
+
+Standing
+: Morgan, 19th century; Murdock 1949; surveyed
+
+
+<a id="mathematical-structuralism-dedekind-benacerraf-shapiro-relations"></a>
+### Mathematical structuralism (Dedekind, Benacerraf, Shapiro)
+
+Tradition
+: mathematics
+
+Says
+: A number is a position in a structure and nothing more.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: sep-structuralism-mathematics
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1888/1965; argued on formal ground
+
+Limits
+: Indiscernible positions (i and -i) are still two; identity may have to be primitive.
+
+
+<a id="ontic-structural-realism-ladyman-french-relations"></a>
+### Ontic structural realism (Ladyman, French)
+
+Tradition
+: philosophy
+
+Says
+: Relations are basic and objects derivative, as quantum particles and entanglement suggest.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: sep-structural-realism
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1998; argued from physics
+
+Limits
+: Relations need relata; fits biology poorly.
+
+
+<a id="relations-need-relata-objection-relations"></a>
+### Relations-need-relata objection
+
+Tradition
+: philosophy
+
+Says
+: AGAINST: A relation needs things to relate; a world of relations without relata is incoherent.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: sep-structural-realism
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1998-2001 (Chakravartty, Psillos, Dorato); argued
+
+Limits
+: Moderate versions put things and relations on a par.
+
+
+<a id="harman-object-oriented-ontology-relations"></a>
+### Harman, object-oriented ontology
+
+Tradition
+: philosophy
+
+Says
+: AGAINST: Objects withdraw from all relations; every relation is only a partial translation of its terms.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-ooo
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1999; argued
+
+Limits
+: Critics call it nihilist or still correlationist.
+
+
+<a id="lewis-intrinsic-properties-relations"></a>
+### Lewis, intrinsic properties
+
+Tradition
+: philosophy
+
+Says
+: AGAINST: A thing has some properties (mass, the stock example) by how it alone is, shared by any perfect duplicate.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: sep-intrinsic-extrinsic
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: 1983; argued
+
+Limits
+: Whether fundamental properties are intrinsic is itself doubted.
+
+
+<a id="critics-of-many-sidedness-sankara-iep-raft"></a>
+### Critics of many-sidedness (Sankara; IEP)
+
+Tradition
+: philosophy
+
+Says
+: AGAINST: If every view is only one side, so is that claim; the position cannot rule out its denial.
+
+Feeds
+: the-model-is-a-raft
+
+Sources
+: iep-jain
+
+Read on
+: 2026-12-02
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Standing
+: classical and modern; argued
+
+Limits
+: Reply: 'in some respect' removes the contradiction.
+
+
+<a id="failure-conditions-of-averaging-age"></a>
+### Failure conditions of averaging
+
+Tradition
+: mathematics
+
+Says
+: AGAINST: Many weak observations do not make a good one when they are dependent, heavy-tailed or selected.
+
+Feeds
+: what-is-known-has-an-age-and-a-width
+
+Sources
+: wikipedia-lln, wikipedia-inverse-variance
+
+Read on
+: 2026-12-02
+
+Domain
+: mathematics
+
+Mode
+: tested
+
+Standing
+: proved counterexamples (Cauchy)
+
+
+<a id="ranganathan-pmest-list"></a>
+### Ranganathan, PMEST
+
+Tradition
+: other
+
+Says
+: Any subject is analysed by five fixed facets: Personality, Matter, Energy, Space, Time.
+
+Feeds
+: every-thing-answers-for-itself
+
+Sources
+: wikipedia-faceted-classification
+
+Read on
+: 2026-12-02
+
+Domain
+: practice
+
+Mode
+: standardised
+
+Standing
+: 1933; library classification in use
+
+Limits
+: A concept can fit more than one facet; notation grows complex.
+
+
+<a id="whakapapa-maori-relations"></a>
+### Whakapapa (Maori)
+
+Tradition
+: tradition
+
+Says
+: Who a person is, is stated by reciting layered descent, which ties them to land and tribe; rocks and mountains have it too.
+
+Feeds
+: relations-make-the-thing
+
+Sources
+: wikipedia-whakapapa
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: practised
+
+Standing
+: lived practice
+
+Limits
+: Read through Wikipedia.
+
+
+<a id="whakapapa-maori-birth"></a>
+### Whakapapa (Maori)
+
+Tradition
+: tradition
+
+Says
+: Each being carries its line of descent as its identity.
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: wikipedia-whakapapa
+
+Read on
+: 2026-12-02
+
+Domain
+: tradition
+
+Mode
+: practised
+
+Standing
+: lived practice
+
+Limits
+: Held in recitation and by experts, not in the thing itself.

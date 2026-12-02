@@ -271,3 +271,40 @@ About
 
 Material
 : research/one/2026-12-02/
+
+
+<a id="who-grasps-each-notion-best"></a>
+### who-grasps-each-notion-best
+
+Date
+: 2026-12-02
+
+Brief
+: Fifteen notions searched across practice, science and traditions: the best grasp is nearly always a practice that had to work or a proved result; Hegel, Heidegger and the wolves are never first
+
+Question
+: Stated on their own, who in the world grasps each of our notions best - in practice, science, mathematics and other traditions - where may the notions be wrong, and are our lists of kinds and questions complete?
+
+Found
+: The author corrected the last round (turn 2026-12-02-notions-not-names-who-grasps-them-best): Hegel, Heidegger and the wolves were pointers to notions, not the assignment; the task is to state the notions on their own and look for who in the world grasps each best. So the notions were stated without their examples (15 notions of kind insight, five of them new from two texts he pasted), and two readers searched for them: one in working practice and standards - aviation, metrology, navigation, archives, libraries, museums, trade, law, accounting, industry, medicine - one in the sciences, mathematics, linguistics and the world's other traditions, asked also for the strongest counter-positions. 170 ways of grasping a notion are now rows (teachings, tad q teachings), each with how it holds the notion - practised, standardised, tested, stated - and since when; 73 are ranked, with the reason (tad q best).
+
+Who grasps each best, by our judgment (rank 1). A thing is where its relations meet: the Yoneda lemma, a proved theorem; then Saussure, then seven centuries of double-entry bookkeeping. What holds a thing up does not show: Darwin; then Star on infrastructure. We see the web only where it tears: Star, from field study of infrastructure; Heidegger second. Things are slow processes: aircraft parts with a counted life someone must end. Every thing answers for itself: the trade standard in which every event answers what, when, where, why and in what condition; the rhetoricians' circumstances, in use for two thousand years. The answers exist at birth and are lost at each handover: drug batch records, made as the batch is made; aircraft part records that must travel with the part; hallmarks struck into the metal. The kind, the variant, this one: the libraries' work, expression, edition and copy. A hidden relation is a claim until tested: metrological traceability, an unbroken documented chain; Pearl's three grades; whole languages whose grammar will not let a sentence pass without saying how it is known. Undoing is not reversing: hysteresis, measured in magnets and cells. There is no up: the celestial reference frame, which is a published list of objects; Einstein; Caroline Islands navigators who hold the canoe still in thought. What is known has an age and a width: the metrologists' rule that a result without its uncertainty is not a result; the Kalman filter. The name is not the thing: the library model in which the naming is itself a record with an assigner; type specimens. Enough of a little: lakes that tip and stay tipped. The gap between wish and what is: the body's own regulation; the factory line that stops and shows the fault. The model is a raft: Hayek, that no centre can hold the whole; Ostrom, tested; world time, which no clock shows.
+
+What this says about the three first read. Hegel is never first: third on tipping, fourth on levels and on loops, fifth elsewhere. Heidegger is second on breakdown. The wolves are second on undoing and fourth on hidden ground. They were fair pointers; the best grasp is almost always a practice that has had to work, or a result that was proved or measured. That is itself a finding: these notions are not waiting to be discovered - aviation, medicine, trade, libraries and metrology have each built one or two of them into law and daily habit, at a known cost. What nobody has is all of them together for one system, which is the same thing the first search found for computing.
+
+The pasted texts, checked. The deep-space account holds: Sun sensor, Canopus tracker and gyros; range from round-trip light time; line-of-sight speed from Doppler; sideways position against quasars; observations fused weighted by their uncertainty; the solution worked on Earth. Not confirmed: Kalman filtering for Voyager's trajectory (the source describes weighted least squares), and Voyager-specific optical navigation. Its notions are among the strongest found: there is no position without a named reference, and knowledge has an age and a width. The other text's notion - the answers exist when a thing is made and are thrown away at each handover - turned out to be what the best-regulated trades are organised around.
+
+Where the notions may be wrong. The readers were asked for counter-positions and found real ones (rows whose text opens with AGAINST). Against 'a thing is its relations': Aristotle's primary substance, which stays one while its relations change; the objection that relations need things to relate, accepted even by friends of the view; two things in the same relations that are still two (i and -i); Kripke's point that a name holds its thing through every change of description. Against 'there is no up': Newton's two spheres - rotation is not relative. Against combining weak observations: it fails when they are dependent, heavy-tailed or selected. Against the raft: 'every view is one side' undercuts itself, and a centre that can read everything is also what makes vaccination possible. The honest form of our rule is therefore weaker than last round's: things and relations are on a par, and a thing needs an anchor that is not a relation - which the practices supply the same way every time: its origin. A part's birth record, a specimen, a registered birth. Identity is where from, held fast; the rest is relations.
+
+The completeness test. Our seven kinds and eleven questions were set against the entity lists of archives, libraries, museums, trade, provenance and sensor standards, and against Aristotle's categories and causes, the rhetoricians' circumstances, the Indian lists and the roles of grammar. Kinds several of them have and we lack: a time-span or date as a thing of its own (four standards); the name as a thing of its own (two standards); the carrier or copy as distinct from the content; a past happening as distinct from a thing that runs; quantity with its unit; a group or role; and, in the old lists, absence. Questions they ask and we do not: when (and in two senses - when it was so, and when that was learned); how much, in what unit; out of what; what is it called; in what condition; who holds it now as distinct from who made it; where it goes next; what it is a copy of. Our why is one question where Aristotle has four. What ours has that almost none of theirs do: is it still valid and who ends it, who may change it, how to ask - and, outside the sensor standard and the evidential languages, how do we know. So the lists of part 2 are not complete, and the question an-eighth-nature-or-a-twelfth-question is answered: yes to both, with candidates named. They are not yet changed; that is for the author.
+
+Limits. Much was read through encyclopedia pages, marked secondary in each source's title; several official pages refused (the aviation release form, the 1966 keystone paper, Star's own paper). Ranking is this session's judgment on three tests - how exactly the notion is held, how long it has had to work, whether it was proved or measured - and another reader could order the top three differently. Uptake of the industrial self-description standard was not measured. Fields not read at all are listed in the two material files.
+
+Sources
+: nlab-yoneda, vim-2-41, jcgm-100-gum, ifla-lrm-2017, ica-ric-cm-1-0, gs1-epcis-2-0, cfr-14-43-10, cfr-21-211-188, icrf3-charlot-2020, pearl-r481, wals-78-evidentiality, hayek-1945-econlib, descanso-monograph-1, aristotle-categories-mit, sep-structural-realism
+
+About
+: one
+
+Material
+: research/one/2026-12-02/

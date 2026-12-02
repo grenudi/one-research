@@ -384,3 +384,51 @@ Aspect
 
 Says
 : What we take from this, to consider: three additions to the picture - every thing has a level (the kind, the variant, this one); every connection says how it is known (declared, observed, tested); and removal is an event of its own, not installation played backwards. And one rule for ourselves: the seven kinds and eleven questions are a raft for crossing, to be changed or left behind when they stop helping. None of this is decided; it is offered.
+
+
+### Row 33
+
+About
+: who-grasps-each-notion-best
+
+Aspect
+: plainly
+
+Says
+: Nothing in the last two parts is really about computers. A thing that cannot say where it came from, or what depends on it, is as familiar in a hospital, a shipyard or a library as in a machine. So we asked a wider question: who in the world has understood these things best? Not only the philosophers one would first think of - we read them too - but anyone: trades where a mistake kills, sciences that had to measure it, mathematics that proved it, peoples who navigate oceans by it or build it into their grammar. We stated each notion on its own, without its example, went looking for everyone who holds it, and ranked them on three tests: how exactly they hold it, how long it has had to work, and whether it was ever proved or measured.
+
+
+### Row 34
+
+About
+: who-grasps-each-notion-best
+
+Aspect
+: map
+
+Says
+: The result, notion by notion. The surprise is how rarely the best grasp belongs to a thinker, and how often to somebody whose aircraft must not fall and whose medicine must not poison.
+
+
+### Row 35
+
+About
+: who-grasps-each-notion-best
+
+Aspect
+: questions
+
+Says
+: We also turned the question on ourselves. Set beside the lists other fields have settled on - what an archive records about a document, what a shipping standard asks of every event, the seven questions lawyers and confessors have asked for two thousand years, Aristotle's ten kinds - our seven kinds of thing and eleven questions have gaps. Others treat a stretch of time and a name as things in their own right; they ask when (and when it was learned), how much, out of what, what is it called, in what condition, who holds it now. And ours has what theirs mostly lack: is it still true and who ends it, who may change it, how do I ask. So the lists in part 2 are a good first draft, not a finished one.
+
+
+### Row 36
+
+About
+: who-grasps-each-notion-best
+
+Aspect
+: caution
+
+Says
+: Three things to take away. First, none of this is waiting to be invented: aviation, medicine, trade, libraries and the science of measurement have each built one or two of these notions into law and daily habit, and know what it costs - what nobody has done is hold all of them together for one system. Second, the people who do it best all start in the same place: the answers are written down when the thing is made and travel with it; they are never reconstructed afterwards. Third, the notions have honest opponents. A thing is not only its relations - it needs an anchor, and the practices all anchor it in its origin; not everything is relative; and a centre that can read everything is dangerous and sometimes necessary. Nothing here is decided; the additions to the picture are listed among the open questions.

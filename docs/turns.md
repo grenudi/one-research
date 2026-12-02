@@ -130,3 +130,22 @@ About
 
 After
 : 2026-12-02-the-natures-of-things-and-what-all-need
+
+
+<a id="2026-12-02-notions-not-names-who-grasps-them-best"></a>
+### 2026-12-02-notions-not-names-who-grasps-them-best
+
+At
+: 2026-12-02T21:26:25+01:00
+
+By
+: author
+
+Text
+: to this research directly, after the wider view, with two answers of another AI pasted below his words (kept as claims to check in research/one/2026-12-02/, not his words): "more to consider bellow. my words are not to be taken as is. i have said their are notions and asked for you to generalize and look for yourself what else in the world grasps these notions even better, and you only took hegel, heideger, and wolf example specifically, what it was ment only as a notion, maybe they are best, maybe they arent."
+
+About
+: who-grasps-each-notion-best
+
+After
+: 2026-12-02-philosophy-and-the-wolves
