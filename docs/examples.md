@@ -442,3 +442,103 @@ Lang
 
 Tried
 : 2026-12-02
+
+
+### Row 15
+
+About
+: thing-that-runs
+
+Says
+: Something on your computer is running and you want to know what it is, who started it, and why. You can find out - by collecting the answers one at a time, from different corners of the system. And the last one, why, usually is not there at all.
+
+Before label
+: Five answers, from five places, in five forms
+
+Before
+: ps -o pid,ppid,lstart,user -p 857     # which, when, as whom
+readlink /proc/857/exe                 # what program
+cat /proc/857/cgroup                   # whose: a path that hints at a service
+ss -tnp | grep pid=857                 # what it touches on the network
+# why it runs: no command
+
+After label
+: One owner answers in one go - but only for what the service manager itself started
+
+After
+: systemctl show dbus-broker.service \
+  -p Id,Description,FragmentPath,TriggeredBy,ExecMainStartTimestamp,InvocationID
+# Id=dbus-broker.service
+# TriggeredBy=dbus.socket
+# Description=D-Bus System Message Bus
+# FragmentPath=/usr/lib/systemd/system/dbus-broker.service
+
+Lang
+: sh
+
+Tried
+: 2026-12-02
+
+
+### Row 16
+
+About
+: thing-at-rest
+
+Says
+: You find a file in a system folder and wonder what put it there and whether you may delete it. The machine can tell you who owns it and when it last changed. It cannot tell you what program wrote it, or why - unless the file came out of a package, in which case one tool does know.
+
+Before label
+: A file made while the system ran: three facts, no origin
+
+Before
+: stat -c '%U %y %s' /etc/hostname
+# root 2026-10-04 00:31:19 +0200 5
+# ...owner, time, size. What wrote it? For what? Nothing says.
+
+After label
+: A file a package shipped: its owner can be asked
+
+After
+: pacman -Qo /usr/bin/git      # /usr/bin/git is owned by git 2.56.1-1.1
+pacman -Qkk git              # git: 757 total files, 0 altered files
+# (Debian: dpkg -S and dpkg -V; Alpine: apk info --who-owns)
+
+Lang
+: sh
+
+Tried
+: 2026-12-02
+
+
+### Row 17
+
+About
+: thing-that-arrives
+
+Says
+: A program wants key presses. A machine has a dozen input devices - a power button, a lid switch, a mouse, a keyboard. Which one is the keyboard, and where does one listen for it? The system knows; it can say so in a page of text, or as data.
+
+Before label
+: A page of text to read through
+
+Before
+: cat /proc/bus/input/devices
+# I: Bus=0019 Vendor=0000 Product=0001 Version=0000
+# N: Name="Power Button"
+# H: Handlers=kbd event0
+# ...a dozen such blocks; pick the right one by eye
+
+After label
+: The device describes itself
+
+After
+: udevadm info --json=short /dev/input/event0 | jq '{DEVNAME, ID_INPUT_KEY, DEVPATH}'
+# {"DEVNAME":"/dev/input/event0","ID_INPUT_KEY":"1",
+#  "DEVPATH":"/devices/platform/PNP0C0C:00/input/input0/event0"}
+
+Lang
+: sh
+
+Tried
+: 2026-12-02

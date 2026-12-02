@@ -41,18 +41,6 @@ Says
 ### Row 4
 
 About
-: retrospective-pains-2026-11-10-to-12-02
-
-Aspect
-: plainly
-
-Says
-: We read back three weeks of our own records and collected every place where work stalled, went wrong or needed a workaround. They are not that many different problems. Sorted by cause they fall into seven kinds, and every one of the seven is known across the software world under a name of its own - none is peculiar to us, though a few single cases are local in their details. Five of the seven are one thing seen from different sides: knowledge that existed but could not be asked for, so somebody copied it or guessed it from text. The other two are of a different kind - resources nobody is responsible for, and people or agents imitating whatever is nearest. Each kind is described below first as the world knows it, then as it hit us.
-
-
-### Row 5
-
-About
 : one
 
 Aspect
@@ -62,7 +50,7 @@ Says
 : Imagine a machine that could answer questions about itself as reliably as a well-typed program answers its compiler: what is installed and why, which service needs which file, what was tested on which build, who is responsible for this setting. Nothing on that list is exotic - each answer exists somewhere on every machine today. What is missing is that the answers are connected and can be asked for. One is the name for a system built that way. It has the seven properties below. Each is an old and well-known idea; what is new is wanting all of them at once, across a whole machine.
 
 
-### Row 6
+### Row 5
 
 About
 : how-the-pieces-fit
@@ -74,7 +62,7 @@ Says
 : We are not the first to want this, and nearly every piece of it already exists somewhere. We read about a hundred systems from their own documentation: operating systems, Linux tooling, databases, programming environments. The finding is simple and a little surprising. Each of them solved the problem inside its own walls, and each falls back to plain text exactly where it meets the next one. The connecting piece - letting one tool rely on another tool's knowledge without copying it or re-reading its files - is missing everywhere. That is the very place where our own troubles sit. The world's gap and ours are the same gap.
 
 
-### Row 7
+### Row 6
 
 About
 : how-the-pieces-fit
@@ -86,7 +74,7 @@ Says
 : Nine ideas come up again and again, invented separately by people who never worked together. They are the building blocks anyone attempting this would reach for.
 
 
-### Row 8
+### Row 7
 
 About
 : how-the-pieces-fit
@@ -98,7 +86,7 @@ Says
 : For every system we looked at: what kind of knowledge it keeps in checked form, whether it could run on phones like ours, and whether we would use it, help it, learn from it or pass. Most are there to learn from. A handful are already on our machines and only need to be asked.
 
 
-### Row 9
+### Row 8
 
 About
 : how-the-pieces-fit
@@ -110,7 +98,7 @@ Says
 : Several earlier attempts at the grand version of this idea failed, and they failed alike: they asked everyone to move onto a new foundation before anyone was better off. That, and the cost of writing a whole operating system's hardware support again, are the main things to stay clear of.
 
 
-### Row 10
+### Row 9
 
 About
 : our-own-thinking-toward-one
@@ -122,7 +110,7 @@ Says
 : Our own tools already do the right thing inside their walls, like everyone else's. One keeps knowledge as checked tables. One knows exactly what goes into a system image. One tracks which of our changes ride on which outside project. One lists which tool knows what. And, like everyone else's, they still talk to each other through names and copied text. So we are a small, honest specimen of the world's problem - which makes us a good place to try the cure. An earlier design of ours, rhizome, already imagined the far end of this road for program code.
 
 
-### Row 11
+### Row 10
 
 About
 : 2026-12-02-one-is-the-join-among-owners
@@ -134,7 +122,7 @@ Says
 : The decision: do not build a new foundation; connect what exists. Give every tool a way to answer for what it knows, in a fixed and checked form. Let tools point at each other's facts instead of copying them. Treat tests, reports and checks as questions put to that connected knowledge. Keep Linux underneath. Every step has to pay for itself on the day it lands.
 
 
-### Row 12
+### Row 11
 
 About
 : 2026-12-02-one-is-the-join-among-owners
@@ -146,7 +134,7 @@ Says
 : Just as deliberate is what we leave alone for now. No new operating system kernel: none of the promising ones runs on our phones' chips, and each would need all its hardware support written again. No move to a fully declarative distribution such as NixOS or Guix: neither supports our devices. No single great database for everything: that is exactly how the famous earlier attempts died. And no new programming language, editor or synchronisation machinery until a measured need shows up. Nothing is sent to outside projects without the author's word.
 
 
-### Row 13
+### Row 12
 
 About
 : one
@@ -158,7 +146,7 @@ Says
 : What we do not know yet. These questions are where the next round of research starts; some of them need the author's word rather than more reading.
 
 
-### Row 14
+### Row 13
 
 About
 : osfact-answers-in-a-declared-shape
@@ -170,7 +158,7 @@ Says
 : Teach the tool that composes our system images to answer questions about an image in a fixed form, so that tests ask it instead of picking its files apart. This is the first tool made able to answer for itself.
 
 
-### Row 15
+### Row 14
 
 About
 : tad-joins-another-owners-answer
@@ -182,7 +170,7 @@ Says
 : Let our database treat another tool's answer as one of its tables, and let a row in one knowledge base point at a row in another. This is the connecting piece itself - the one nobody has.
 
 
-### Row 16
+### Row 15
 
 About
 : tools-table-is-the-catalogue-of-owners
@@ -194,7 +182,7 @@ Says
 : Turn our list of which tool knows what into something a machine checks: each entry names the question to ask, the check really asks it, and no entry repeats a version number that will go stale.
 
 
-### Row 17
+### Row 16
 
 About
 : one-service-declared-once
@@ -206,7 +194,7 @@ Says
 : Describe a background service once, and let the tool write out the two forms that the two service managers need - instead of writing both by hand and forgetting one.
 
 
-### Row 18
+### Row 17
 
 About
 : one-joins-shrink
@@ -218,7 +206,7 @@ Says
 : Count, on a schedule, how much string glue and how many copies each project still has, so that progress is a number and not a feeling.
 
 
-### Row 19
+### Row 18
 
 About
 : device-facts-as-rows
@@ -230,7 +218,7 @@ Says
 : Later: keep what a phone knows about its own hardware as rows that tools can ask for, instead of facts buried in scripts.
 
 
-### Row 20
+### Row 19
 
 About
 : tad-renders-a-document-from-a-query
@@ -242,7 +230,7 @@ Says
 : Let the database write a document like this one by itself. Today a small helper command stands between the data and the page.
 
 
-### Row 21
+### Row 20
 
 About
 : idealkb-summary-over-a-bases-own-rows
@@ -252,3 +240,99 @@ Aspect
 
 Says
 : Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.
+
+
+### Row 21
+
+About
+: natures-of-things-and-their-questions
+
+Aspect
+: plainly
+
+Says
+: The troubles above all come from things that could not answer a simple question about themselves. So what should any thing in a computer be able to tell you? Looked at closely, a machine holds only a few basic kinds of thing - seven, by our count - and every one of them, whatever its kind, needs to be able to answer the same short list of questions: which one are you, what are you, where are you, who answers for you, how do I ask, where did you come from, why are you here, what do you touch, are you still true, who may change you, and how do we know. A running program, a file on disk and a key press are very different things. They owe the same answers.
+
+
+### Row 22
+
+About
+: natures-of-things-and-their-questions
+
+Aspect
+: kinds
+
+Says
+: Seven kinds of thing. Everything we met - in our own troubles and in a hundred other systems - is one of these.
+
+
+### Row 23
+
+About
+: natures-of-things-and-their-questions
+
+Aspect
+: questions
+
+Says
+: Eleven questions. None is technical; you would ask the same of a parcel left at your door.
+
+
+### Row 24
+
+About
+: natures-of-things-and-their-questions
+
+Aspect
+: map
+
+Says
+: And this is how they come together: the answer to a question is another thing. Ask a file where it came from, and the answer is a program that ran. Ask that program why it ran, and the answer is a wish somebody wrote down. Ask who answers for the wish, and the answer is a person. Each answer can be asked the same questions in turn. A machine understood this way is one connected body of knowledge, and a program is simply a walk through it.
+
+
+### Row 25
+
+About
+: natures-of-things-and-their-questions
+
+Aspect
+: grid
+
+Says
+: How well does an ordinary Linux machine answer today? We asked it - seven kinds of thing, eleven questions each. Where things are, it answers well. Where a thing came from, what it is for and what depends on it, almost nobody knows: nothing on the machine records which program wrote a file, why a setting has its value, or which program reads which file. Most of the rest is known in pieces, each piece asked for in a different way.
+
+
+### Row 26
+
+About
+: natures-of-things-and-their-questions
+
+Aspect
+: roots
+
+Says
+: Read back with this list in hand, each kind of trouble in part 1 is one of the questions left unanswered - including the two we had first set aside as a different kind of trouble. Things nobody cleans up are things that cannot say who ends them; rules that lose to the nearest example are things that do not carry their own reason.
+
+
+### Row 27
+
+About
+: owners-say-which-questions-they-answer
+
+Aspect
+: plainly
+
+Says
+: Draw the same grid for our own tools: which kinds of thing each one holds, and which of the eleven questions it can answer - so that every gap has a name before it bites.
+
+
+### Row 28
+
+About
+: retrospective-pains-2026-11-10-to-12-02
+
+Aspect
+: plainly
+
+Says
+: We read back three weeks of our own records and collected every place where work stalled, went wrong or needed a workaround. They are not that many different problems. Sorted by cause they fall into seven kinds, and every one of the seven is known across the software world under a name of its own - none is peculiar to us, though a few single cases are local in their details. Five of the seven are one thing seen from different sides: knowledge that existed but could not be asked for, so somebody copied it or guessed it from text. The other two looked at first like a different kind of trouble - resources nobody is responsible for, and people or agents imitating whatever is nearest; the next part shows where they belong. Each kind is described below first as the world knows it, then as it hit us.

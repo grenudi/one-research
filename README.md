@@ -21,7 +21,7 @@ still open, the decisions, and the author's words that started it.
 | `AGENTS.md` | how to ask and record |
 | [`OVERVIEW.md`](OVERVIEW.md) | the whole probing as one document for any reader - plain words and the world first, details folded, diagrams - made from the rows: `tad q overview --format json \| jq -r '.[].md' > OVERVIEW.md` (renew it after the data changes; no CI checks it) |
 
-Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
+Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q answers`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
 
 Where it stands: the first probe (2026-12-02) ended in a direction - one is the typed join among owners of facts,
 over mainline Linux - recorded as decision `2026-12-02-one-is-the-join-among-owners`.

@@ -25,12 +25,13 @@ name = "what"
 type = "string"
 required = true
 
-# what it is: a root cause of pains, a property of the one system, a mechanism seen elsewhere, a risk
+# what it is: a root cause of pains, a property of the one system, a mechanism seen elsewhere, a risk, a nature (a kind of
+# thing a machine holds), a question (what every thing must be able to answer)
 [[tables.notions.fields]]
 name = "kind"
 type = "string"
 required = true
-enum = ["root", "property", "mechanism", "risk"]
+enum = ["root", "property", "mechanism", "risk", "nature", "question"]
 
 [[tables.notions.fields]]
 name = "noted"
@@ -66,6 +67,16 @@ type = "string"
 name = "world_sources"
 type = "string"
 pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+# for a question: the nature of thing its answer is (asked where a thing came from, the answer is a thing that
+# runs); for a root: the question that was left unanswered where that pain grows
+[[tables.notions.fields]]
+name = "answer_is"
+type = "string"
+
+[[tables.notions.fields]]
+name = "lacks"
+type = "string"
 
 # A pain: a gap, sign, drift or workaround we met in our own work, read off our records (where: the pull
 # requests, decisions or rows that show it, in which base), with the root it grows from (a notion of kind root).
@@ -309,7 +320,7 @@ required = true
 name = "aspect"
 type = "string"
 required = true
-enum = ["plainly", "problem", "idea", "next", "mechanisms", "map", "risks", "not-now", "open"]
+enum = ["plainly", "problem", "idea", "next", "mechanisms", "map", "risks", "not-now", "open", "kinds", "questions", "grid", "roots"]
 
 [[tables.plain.fields]]
 name = "says"
@@ -367,6 +378,66 @@ enum = ["sh", "sql", "ini", "toml", "rust", "text"]
 name = "tried"
 type = "date"
 required = true
+
+# An answer: how one question is answered for one nature of thing on an ordinary Linux machine today. means: what
+# the question comes to for this nature; today: who answers and how; form: asked (a typed answer can be asked
+# for), text (only as text laid out for people), scattered (in pieces, each asked differently), nobody (nothing
+# holds it). checked: run (tried on the lab machine that day) or standard (the tool's documented use, not run).
+[tables.answers]
+key = ["nature", "question"]
+
+[[tables.answers.fields]]
+name = "nature"
+type = "string"
+required = true
+
+[[tables.answers.fields]]
+name = "question"
+type = "string"
+required = true
+
+[[tables.answers.fields]]
+name = "means"
+type = "string"
+required = true
+
+[[tables.answers.fields]]
+name = "today"
+type = "string"
+required = true
+
+[[tables.answers.fields]]
+name = "form"
+type = "string"
+required = true
+enum = ["asked", "text", "scattered", "nobody"]
+
+[[tables.answers.fields]]
+name = "checked"
+type = "string"
+required = true
+enum = ["run", "standard"]
+
+[[tables.answers.fields]]
+name = "day"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "answers.nature"
+to = ["notions"]
+
+[[rules.references]]
+field = "answers.question"
+to = ["notions"]
+
+[[rules.references]]
+field = "notions.answer_is"
+to = ["notions"]
+
+[[rules.references]]
+field = "notions.lacks"
+to = ["notions"]
 
 [[rules.references]]
 field = "examples.about"

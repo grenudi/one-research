@@ -79,3 +79,24 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-02-the-natures-of-things-and-their-questions"></a>
+### The natures of things and the questions every one must answer
+
+Entry date
+: 2026-12-02
+
+Done
+: On the author's direct word. Seven natures of thing and eleven questions recorded as notions, each in plain words with its common names; which nature each question's answer is (answer_is) and which question each root of our pains lacks (lacks); a grid of 77 answers for a plain Linux machine (table answers, query tad q answers), the cells marked run tried on the lab machine; three everyday examples (a running program, a file, a key press). Five sources read: W3C PROV, Zachman, the DMTF's CIM, OpenTelemetry resources. A decision amending the direction, one more step and one open question. The overview gained a part 2 for it.
+
+Considered
+: Whether lifetimes and imitation stay a second nature: no - they are two of the questions; the earlier finding stays as written and the new one says so. Time as a nature of its own: left as a question.
+
+Rejected
+: Marking every cell as tried: only those run are marked run.
+
+About
+: one

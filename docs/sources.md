@@ -3174,3 +3174,68 @@ Author
 
 Takes
 : read 2026-12-02: turn input once into a more structured type at the boundary instead of checking it again and again; avoid shotgun parsing, where validation is mixed with processing; use data types that make illegal states unrepresentable.
+
+
+<a id="w3c-prov-dm"></a>
+### PROV-DM: The PROV Data Model (W3C Recommendation)
+
+Url
+: https://www.w3.org/TR/prov-dm/
+
+Author
+: W3C Provenance Working Group
+
+Takes
+: read 2026-12-02: a model of where things come from built on three kinds - entities, activities, and agents - with timestamps, derivation of one entity from another, and attribution of responsibility to agents; meant for trust and reproducibility.
+
+
+<a id="w3c-prov-overview"></a>
+### PROV-Overview (W3C)
+
+Url
+: https://www.w3.org/TR/prov-overview/
+
+Author
+: W3C Provenance Working Group
+
+Takes
+: read 2026-12-02: the PROV family defines how to exchange provenance - the entities, activities and people involved in producing a thing - so that its quality and reliability can be judged.
+
+
+<a id="wikipedia-zachman"></a>
+### Zachman Framework (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Zachman_Framework
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: a grid for describing an enterprise by six questions - what, how, when, who, where, why - against stages from idea to instance; John Zachman, IBM, 1980s; a classification, not a method, criticised as theoretical.
+
+
+<a id="wikipedia-dmtf-cim"></a>
+### Common Information Model (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Common_Information_Model_(computing)
+
+Author
+: Wikipedia contributors
+
+Takes
+: read 2026-12-02: a DMTF standard representing the managed elements of an IT environment as a common set of objects and relationships; implemented by Windows Management Instrumentation and others; basis of WBEM and SMI-S.
+
+
+<a id="opentelemetry-resources"></a>
+### OpenTelemetry: Resources
+
+Url
+: https://opentelemetry.io/docs/concepts/resources/
+
+Author
+: OpenTelemetry authors
+
+Takes
+: read 2026-12-02: a resource describes the thing that produced a measurement through shared attribute names - a process has a process name, a pod, a namespace, a deployment - so that a reading can be traced to what produced it.
