@@ -4,18 +4,18 @@ The research behind this found that most of our recorded pains have one nature: 
 
 | # | Proposal | Pains it would have prevented | Places changed | Status |
 |---|---|---|---|---|
-| 1 | One owner per fact; others ask or refer by identity | 17 | 4 | proposed |
-| 2 | A model is asked, in a declared shape | 9 | 3 | proposed |
-| 3 | An answer comes from the thing or its one origin; the stage is named | 8 | 3 | proposed |
-| 4 | State is a record; text is made from it | 6 | 3 | proposed |
-| 5 | Every limit and lifetime has an owner | 6 | 3 | proposed |
-| 6 | What is known has an age and a source | 5 | 2 | proposed |
+| 1 | One owner per fact; others ask or refer by identity | 17 | 4 | landed |
+| 2 | A model is asked, in a declared shape | 9 | 3 | landed |
+| 3 | An answer comes from the thing or its one origin; the stage is named | 8 | 3 | landed |
+| 4 | State is a record; text is made from it | 6 | 3 | landed |
+| 5 | Every limit and lifetime has an owner | 6 | 3 | landed |
+| 6 | What is known has an age and a source | 5 | 2 | landed |
 
 A pain may count for more than one finding, so the numbers are not added up. Each proposal below says the idea as the world knows it, then our case, then the exact change; the text now and the text proposed are folded under each place.
 
 ## 1. One owner per fact; others ask or refer by identity
 
-*F1 - would have prevented 17 of 47 recorded pains; status: proposed*
+*F1 - would have prevented 17 of 47 recorded pains; status: landed*
 
 **The idea, in the world.** A fact kept in two places will, sooner or later, differ in the two. The cure everybody knows is to keep it once and look it up: the name system gives every name one owner and every program asks; a database stores a customer once and the orders point at the customer's row. Where a copy has to exist - a cache, a pinned version, a rendered page - one thing moves it, so nobody has to remember.
 
@@ -91,7 +91,7 @@ Every piece of knowledge has one authoritative home. Where another tool, reposit
 
 ## 2. A model is asked, in a declared shape
 
-*F2 - would have prevented 9 of 47 recorded pains; status: proposed*
+*F2 - would have prevented 9 of 47 recorded pains; status: landed*
 
 **The idea, in the world.** A system that knows something but can only say it as a paragraph for people forces every other program to cut the answer out of the paragraph, and that breaks the day the wording changes. Better systems give each answer a declared shape: a command with structured output, a library, a schema. Then a second tool can join the owner's answer instead of guessing around it.
 
@@ -164,7 +164,7 @@ Caveat: A library function or a command is enough; no service is needed. For glu
 
 ## 3. An answer comes from the thing or its one origin; the stage is named
 
-*F7 - would have prevented 8 of 47 recorded pains; status: proposed*
+*F7 - would have prevented 8 of 47 recorded pains; status: landed*
 
 **The idea, in the world.** A number typed into a test is a claim about the world, made on the day it was typed. A thermometer reading is the world answering. A check that compares one typed value with another can pass while both are wrong; one that asks the thing, or the one place the thing was made from, cannot disagree with it. And every fact is known at some stage - written in the source, fixed in the build, present in the image, true on the running machine - and asking the wrong stage gives a stale answer.
 
@@ -226,7 +226,7 @@ Where a fact is needed in several places, declare it once and compute the rest. 
 
 ## 4. State is a record; text is made from it
 
-*F3 - would have prevented 6 of 47 recorded pains; status: proposed*
+*F3 - would have prevented 6 of 47 recorded pains; status: landed*
 
 **The idea, in the world.** A comment in a configuration file says the nightly backup is switched off until a disk is replaced. The disk was replaced in spring. Is the backup on? A sentence cannot say; the machine has known all along. Text for people is still wanted, but it is made from the record or from the machine's own answer - a rendering - and nobody reads it back to learn the state.
 
@@ -283,7 +283,7 @@ Caveat: Free text is right where nothing is to be computed - prose, a rationale,
 
 ## 5. Every limit and lifetime has an owner
 
-*F5 - would have prevented 6 of 47 recorded pains; status: proposed*
+*F5 - would have prevented 6 of 47 recorded pains; status: landed*
 
 **The idea, in the world.** Anything finite - a disk, a RAM disk, a token budget, a lease, a clone, a scratch folder - is used by someone, and unless someone owns the limit, nobody clears it. A script that makes a scratch folder every hour fills the disk in a year, each folder harmless and none anybody's. The cures are old: a lease, a quota, a timeout. What is created has an owner and an end, and something measures the limit.
 
@@ -330,7 +330,7 @@ Caveat: A harmless, bounded scratch use needs no ceremony; the rule is for what 
 
 ## 6. What is known has an age and a source
 
-*F8 - would have prevented 5 of 47 recorded pains; status: proposed*
+*F8 - would have prevented 5 of 47 recorded pains; status: landed*
 
 **The idea, in the world.** A map without its year, or a figure read from memory, is trusted exactly as long as nothing has changed - and nobody can tell. Newspapers date their stories; good measurement says where a value was read; a library catalogue says which edition. Systems that report well attach an age and a source to every fact, so that a reader can tell fresh from stale and "not known yet" from "zero".
 

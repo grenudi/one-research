@@ -184,3 +184,18 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-03-the-ways-applied"></a>
+### The six proposals approved and landed in their owners' repositories
+
+Entry date
+: 2026-12-03
+
+Done
+: The author approved all (Approve all, 2026-12-03). All 18 changes landed as proposed, one change per repository: software-engineering-canon 7bdcb7f (#49), ideal-project-playbook a0d2397 (#39), ideal-agent 775d1d7 (#160; released 0.3.86 in 2c8a55a, #161, installed), ideal-knowledge-base 4bb63b0 (#127; release 0.32.0 landed in ec39f31, #128). Every proposal here is status landed; the approval is a turn in the canon, ideal-agent, ideal-knowledge-base and here. Signs: the playbook keeps its records the ocoeco way (a glimpse and ocoeco commit, a source row a concept needs, no turns table, so no turn there), and its new concept needed its concept_sources row added first.
+
+About
+: one
