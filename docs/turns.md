@@ -165,3 +165,29 @@ Text
 
 About
 : stages-and-machines
+
+
+<a id="2026-12-03-013000"></a>
+### 2026-12-03-013000
+
+At
+: 2026-12-03T01:30:00+01:00
+
+By
+: author
+
+Text
+: can we do a proper design research and plan first, especially with findings from one-research taken into consideration ? we can ask reasearchtowardone to take a look and sowftware canons and ideal project, practices, and so on that are made into ikb and enchance them with what was discovered by the research, most important practical pieces. and then an agent armed with these can outlane the design, and a builder armed with them start implementing it.
+
+
+<a id="2026-12-03-014000"></a>
+### 2026-12-03-014000
+
+At
+: 2026-12-03T01:40:00+01:00
+
+By
+: author
+
+Text
+: can another agent like ikb just consult from reasearchtowardone ? because having reasearch towardone doing the work is too expensive
