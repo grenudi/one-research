@@ -255,3 +255,25 @@ Proof
 
 Rank
 : 9
+
+
+<a id="facts-name-their-stage"></a>
+### For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
+
+Status
+: open
+
+About
+: it-answers-or-is-described
+
+Opened
+: 2026-12-03
+
+Needs
+: research
+
+Proof
+: a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down
+
+Rank
+: 10

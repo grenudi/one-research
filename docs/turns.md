@@ -149,3 +149,19 @@ About
 
 After
 : 2026-12-02-philosophy-and-the-wolves
+
+
+<a id="2026-12-03-011232"></a>
+### 2026-12-03-011232
+
+At
+: 2026-12-03T01:12:32+01:00
+
+By
+: author
+
+Text
+: another side of the whole research. so far you have layed out natures of processed but said nothing about natures of actual machines, hardware. i mean a lot of caveats and hurdles come out because a written programm, is one intelligance, during its development its one state but when its compiled its "backed" and now interacting with it from outside is not the same as it was during pre compile development. angain its only one notion, look wider, look what i have missed and so on. and it doesnt mean that the hardware phisicly has this boundry of communication of layers, somewhere it may have such boundry, again for you to research, discover, consider, intelligence, discover notions, layout and make sense of it all
+
+About
+: stages-and-machines

@@ -1181,3 +1181,100 @@ field = "hardware.about"
 to = ["backlog"]
 
 # idealkb:end
+
+# A stage: one step in the life of a thing on its way from a wish to something that runs or stands on a bench
+# (track: software | machine). settles: what this stage fixes that was open before; drops: what was known before
+# and is not in its result; adds: what its result holds that no earlier stage had; carried_by: what, where
+# anything, carries the earlier knowledge across beside the result. basis: read (from the sources named) or known
+# (general knowledge of the craft, not read from a source on the day - to be taken as such).
+[tables.stages]
+key = ["track", "pos"]
+
+[[tables.stages.fields]]
+name = "track"
+type = "string"
+required = true
+enum = ["software", "machine"]
+
+[[tables.stages.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.stages.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.stages.fields]]
+name = "settles"
+type = "string"
+required = true
+
+[[tables.stages.fields]]
+name = "drops"
+type = "string"
+required = true
+
+[[tables.stages.fields]]
+name = "adds"
+type = "string"
+
+[[tables.stages.fields]]
+name = "carried_by"
+type = "string"
+
+[[tables.stages.fields]]
+name = "basis"
+type = "string"
+required = true
+enum = ["read", "known"]
+
+[[tables.stages.fields]]
+name = "sources"
+type = "string"
+
+# A boundary: a line people draw in or around a machine, and what it is made of (made_of: physical - it holds in
+# matter; convention - it is an agreement kept by a mechanism, and holds as far as the mechanism does; both).
+# says: what the line is; shows: where it has been seen not to hold, or what it costs; ours: where we met it.
+[tables.boundaries]
+key = ["id"]
+
+[[tables.boundaries.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.boundaries.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.boundaries.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.boundaries.fields]]
+name = "made_of"
+type = "string"
+required = true
+enum = ["physical", "convention", "both"]
+
+[[tables.boundaries.fields]]
+name = "says"
+type = "string"
+required = true
+
+[[tables.boundaries.fields]]
+name = "shows"
+type = "string"
+
+[[tables.boundaries.fields]]
+name = "ours"
+type = "string"
+
+[[tables.boundaries.fields]]
+name = "sources"
+type = "string"

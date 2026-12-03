@@ -432,3 +432,83 @@ Aspect
 
 Says
 : Three things to take away. First, none of this is waiting to be invented: aviation, medicine, trade, libraries and the science of measurement have each built one or two of these notions into law and daily habit, and know what it costs - what nobody has done is hold all of them together for one system. Second, the people who do it best all start in the same place: the answers are written down when the thing is made and travel with it; they are never reconstructed afterwards. Third, the notions have honest opponents. A thing is not only its relations - it needs an anchor, and the practices all anchor it in its origin; not everything is relative; and a centre that can read everything is dangerous and sometimes necessary. Nothing here is decided; the additions to the picture are listed among the open questions.
+
+
+### Row 37
+
+About
+: stages-and-machines
+
+Aspect
+: plainly
+
+Says
+: Everything made passes through stages, and at each one something is settled for good. Bread is flour until it is baked; a building is a drawing until it is poured. A program is the same: while it is being written it has names, types, a shape and people who know why; once built, most of that is gone, and what is left has to be dealt with from outside, on other terms.
+
+That much the author saw. Reading how the world understands it adds four things. First, 'baked' is not one line but a chain: writing, building, joining, packing, installing, starting and running each settle a little more, and where the lines fall is a choice. Second, even the source is already baked - the reasons were never in it. Third, each stage also adds things no earlier stage knew, so the result cannot be read from the origin. Fourth, the earlier stage can be made to ride along, and a settled thing can be opened again - but only where someone prepared for it.
+
+And the machine: most of the lines we draw in it are agreements kept by mechanisms, not walls. A few are truly in matter. Knowing which is which says where a system can be made to answer for itself, and where it can only be watched.
+
+
+### Row 38
+
+About
+: stages-and-machines
+
+Aspect
+: kinds
+
+Says
+: Two lives, side by side: a program's and a machine's. Read each row as: what this step settles, what it drops, what it adds, and what - if anything - carries the earlier knowledge across.
+
+
+### Row 39
+
+About
+: stages-and-machines
+
+Aspect
+: map
+
+Says
+: The lines people draw in and around a machine, sorted by what they are made of. 'Convention' does not mean unreal: it means the line holds exactly as far as the mechanism that keeps it describes what is really there.
+
+
+### Row 40
+
+About
+: stages-and-machines
+
+Aspect
+: roots
+
+Says
+: Several of our own troubles are of this kind, not of the kind 'a fact kept twice'. A health check run in the wrong system, a service written for one way of starting, a run that took an old build file by its name: in each, a thing made at one stage was met at another with nothing that said which stage it belonged to or what it was made from. And our phone work lives on the boundary between a part that can say what it is and one that cannot: every hour spent on a board description is an hour spent writing down what no chip on the board will tell.
+
+
+### Row 41
+
+About
+: stages-and-machines
+
+Aspect
+: caution
+
+Says
+: What this changes in the direction. 'Every thing answers for itself' needs a second half: an answer is trustworthy when it is in the thing or made from the one origin the thing was made from, and untrustworthy when it is written beside the thing by someone who does not test it. The world's working cases are all of the first kind - a plugged-in device that carries its own identity, type tables shipped inside the kernel, register maps and manuals made from one file, builds named by what went into them. Its failures are all of the second.
+
+So for each fact one wants to ask, the first question is not 'where is it stored' but 'at which stage is it known, and does that stage hand it on'. Where it does not, there are three honest moves: carry it along from where it is known; ask the thing as it now is; or say plainly that it is lost.
+
+And one limit to keep in mind: the reasons were never in any stage. No system will answer 'why' for its parts unless people write it down while they still know.
+
+
+### Row 42
+
+About
+: stages-and-machines
+
+Aspect
+: open
+
+Says
+: Not read from any source on the day, and so not claimed here: privilege levels, power domains, how reconfigurable chips are loaded, the wear of batteries and the drift of clocks, the speed of signals as a limit, and whether baking can be undone in living cells. The partial-evaluation literature was read only through secondary pages. Per-unit calibration data on our own devices is not sourced at all.
