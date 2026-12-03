@@ -16,7 +16,7 @@
 - [Plain](plain.md): 42
 - [Questions](questions.md): 18
 - [Research](research.md): 11
-- [Session Log](session_log.md): 7
+- [Session Log](session_log.md): 8
 - [Sources](sources.md): 461
 - [Stages](stages.md): 16
 - [Summaries](summaries.md): 1

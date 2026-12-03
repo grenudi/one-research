@@ -142,3 +142,24 @@ Rejected
 
 About
 : one
+
+---
+
+
+<a id="2026-12-03-stages-and-machines"></a>
+### Another side: stages and machines
+
+Entry date
+: 2026-12-03
+
+Done
+: On the author's turn of 2026-12-03: one reader searched the world on stages (what is settled, dropped, added at each), on which machine boundaries are physical, and on who carries knowledge across a stage; 66 sources entered. Drawn together as ten notions, tables stages (16 rows) and boundaries (13 rows) with records and queries, 56 teachings, a decision amending 'every thing answers the same questions', three open questions, one backlog row, and part 5 of the overview.
+
+Considered
+: Whether these notions are new or the old ones again: 'each stage forgets' is the existing 'answers are thrown away at each handover' and feeds it; the rest are new.
+
+Rejected
+: Claims on privilege levels, power domains, reconfigurable chips, battery and clock drift: nothing was read on them that day, so they are named as not read.
+
+About
+: it-answers-or-is-described
