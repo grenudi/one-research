@@ -380,3 +380,22 @@ Not done here: where each finding already stands in the canon, the playbook, the
 
 About
 : one
+
+
+<a id="ways-from-one-research"></a>
+### ways-from-one-research
+
+Date
+: 2026-12-03
+
+Brief
+: Six of ten findings carried as 18 exact proposed changes in the canon, playbook, practices, skills, cards and idealkb; awaiting the author
+
+Question
+: Which findings of one-research change how someone designs or builds tomorrow, and what exact change does each ask of the places agents and people learn from?
+
+Found
+: Six of the ten practical findings are proposed for the ways, ranked by pains prevented: F1 one owner per fact (17), F2 ask the owner in a declared shape (9), F7 an answer comes from the thing or its one origin, the stage named (8), F3 state is a record and text a rendering (6), F5 every limit and lifetime has an owner (6), F8 what is known has an age and a source (5). Eighteen exact changes, one per place, in four repositories (canon: two principles amended, three new; playbook: three concepts amended, one new; ideal-agent: five practices (three amended, two new), two skills, one card; idealkb: one sentence of the generic block). Nothing is changed in any of them: each is a row of proposals and proposal_changes, with the text now (verbatim from the place's main on the day read) and the text proposed, and WAYS.md renders them for the author's approval. Not proposed: F4 (5, where a thing lives is declared - handed to the design as a requirement), F10 (4, the eleven questions - the design's checklist), F6 (3, once per variant - osfact's own design), F9 (0 pains; already practices 1, 19, 34). Already in the ways before this: DRY and derive-dont-verify (canon), one-fact-one-place and check-the-property (playbook), practices 25, 28, 31, 46, and the 'Ask the model' section of look-around-first - so most proposals sharpen what is there, three add a new principle or practice. The whole canon, playbook, skills and cards were not re-read end to end: only the places the findings touch, found by asking each base's ids.
+
+About
+: one

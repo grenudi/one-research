@@ -512,3 +512,39 @@ Aspect
 
 Says
 : Not read from any source on the day, and so not claimed here: privilege levels, power domains, how reconfigurable chips are loaded, the wear of batteries and the drift of clocks, the speed of signals as a limit, and whether baking can be undone in living cells. The partial-evaluation literature was read only through secondary pages. Per-unit calibration data on our own devices is not sourced at all.
+
+
+### Row 43
+
+About
+: ways-from-one-research
+
+Aspect
+: plainly
+
+Says
+: The research behind this found that most of our recorded pains have one nature: a fact that exists but is joined to other things by typed strings and copies instead of being asked of whoever owns it. Ten practical findings came out of it. This document carries the six that would have prevented the most pains into the places agents and people learn from - the software canon, the playbook, ideal-agent's practices, skills and cards, and idealkb's generic text - as exact proposed changes, each with the text now beside the text proposed. Nothing is changed until the author approves.
+
+
+### Row 44
+
+About
+: ways-from-one-research
+
+Aspect
+: not-now
+
+Says
+: Four findings are not carried. F4 (where a thing lives is declared and asked, 5 pains) and F10 (every new thing answers the same eleven questions, 4) shape the design of the next system rather than how anyone writes tomorrow; they go to the design agent directly. F6 (written once, variants as data, 3 pains) belongs to osfact's own design. F9 (the reasons are recorded with the work) prevented no recorded pain and is already practices 1, 19 and 34.
+
+
+### Row 45
+
+About
+: ways-from-one-research
+
+Aspect
+: next
+
+Says
+: The author approves, changes or rejects each proposal (its status is then recorded). Each approved change is made by the owner of its place, in that place's own repository, with its own record and checks - this research changes none of them. The design agent that redoes rust-ide-one's design then starts with the approved ways, and with one-research's decisions beside them.

@@ -7,16 +7,18 @@
 - [Boundaries](boundaries.md): 13
 - [Candidates](candidates.md): 106
 - [Decisions](decisions.md): 7
-- [Examples](examples.md): 17
+- [Examples](examples.md): 18
 - [Hardware](hardware.md): 0
 - [Measures](measures.md): 21
 - [Notions](notions.md): 71
 - [Ours](ours.md): 7
 - [Pains](pains.md): 47
-- [Plain](plain.md): 42
+- [Plain](plain.md): 45
+- [Proposal Changes](proposal_changes.md): 18
+- [Proposals](proposals.md): 6
 - [Questions](questions.md): 18
-- [Research](research.md): 12
-- [Session Log](session_log.md): 8
+- [Research](research.md): 13
+- [Session Log](session_log.md): 9
 - [Sources](sources.md): 461
 - [Stages](stages.md): 16
 - [Summaries](summaries.md): 1

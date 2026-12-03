@@ -1278,3 +1278,121 @@ type = "string"
 [[tables.boundaries.fields]]
 name = "sources"
 type = "string"
+
+# A proposal: one finding of the research, offered for carrying into the ways agents and people learn from (the
+# software canon, the ideal-project playbook, ideal-agent's practices, skills and cards, idealkb's generic parts).
+# Nothing here changes those texts: the author approves first, then the owner of each place makes the change.
+# The proposal says what the world knows (world), what it would have prevented of our recorded pains (pains,
+# pains_of), and an everyday case (example, a row of examples); its changes are the rows of proposal_changes.
+[tables.proposals]
+key = ["id"]
+
+[[tables.proposals.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+# the finding it carries (F1 ... F10 of research findings-ranked-by-pains-prevented)
+[[tables.proposals.fields]]
+name = "finding"
+type = "string"
+required = true
+pattern = "^F[0-9]+$"
+
+[[tables.proposals.fields]]
+name = "rank"
+type = "integer"
+required = true
+
+[[tables.proposals.fields]]
+name = "title"
+type = "string"
+required = true
+
+# the idea in plain words, as the world knows it, before our case
+[[tables.proposals.fields]]
+name = "world"
+type = "string"
+required = true
+pattern = "^(?s).{1,1500}$"
+
+# how many of the 47 recorded pains it would have prevented, and which (ids of pains or roots, in words)
+[[tables.proposals.fields]]
+name = "pains"
+type = "integer"
+required = true
+
+[[tables.proposals.fields]]
+name = "pains_of"
+type = "string"
+required = true
+
+# what a person or agent does differently tomorrow, in a few sentences
+[[tables.proposals.fields]]
+name = "tomorrow"
+type = "string"
+required = true
+pattern = "^(?s).{1,1500}$"
+
+# the notion whose everyday example (a row of examples) illustrates it
+[[tables.proposals.fields]]
+name = "example"
+type = "string"
+
+[[tables.proposals.fields]]
+name = "status"
+type = "string"
+required = true
+enum = ["proposed", "approved", "changed", "rejected", "landed"]
+
+# one exact change to one place
+[tables.proposal_changes]
+key = ["proposal", "place"]
+
+[[tables.proposal_changes.fields]]
+name = "proposal"
+type = "string"
+required = true
+
+# where it lives: the repository and the id inside it, e.g. software-engineering-canon: principles/dry
+[[tables.proposal_changes.fields]]
+name = "place"
+type = "string"
+required = true
+
+[[tables.proposal_changes.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["canon-principle", "canon-practice", "playbook-concept", "practice", "skill", "card", "idealkb"]
+
+[[tables.proposal_changes.fields]]
+name = "how"
+type = "string"
+required = true
+enum = ["amend", "add"]
+
+# the text now, verbatim from the place's main on the day read (absent for an addition)
+[[tables.proposal_changes.fields]]
+name = "current"
+type = "string"
+
+[[tables.proposal_changes.fields]]
+name = "proposed"
+type = "string"
+required = true
+
+# the commit of the place's main it was read from
+[[tables.proposal_changes.fields]]
+name = "read_at"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "proposal_changes.proposal"
+to = ["proposals"]
+
+[[rules.references]]
+field = "proposals.example"
+to = ["notions"]
