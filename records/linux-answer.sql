@@ -1,6 +1,6 @@
 -- An answer on Linux: how one question is answered for one nature of thing on an ordinary Linux machine today (replaced).
--- --nature    string   the nature of thing (a notion of kind nature)
--- --question  string   the question (a notion of kind question)
+-- --nature    string   the kind of thing (a row of kinds, laid by idealkb)
+-- --question  string   the question (a row of thing_questions, laid by idealkb)
 -- --means     string   what the question comes to for this nature
 -- --today     string   who answers today, and how
 -- --form      string   asked | text | scattered | nobody
