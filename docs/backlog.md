@@ -277,3 +277,25 @@ Proof
 
 Rank
 : 10
+
+
+<a id="kinds-and-questions-owned-by-idealkb"></a>
+### Point the natures and questions at idealkb's rows as their owner
+
+Status
+: open
+
+Note
+: idealkb 0.33.0 lays data/kinds.json and data/thing_questions.json (ids unchanged) and its own record answer; ours was renamed linux-answer so the pin lands. Next, once pinned: answers.nature and notions.answer_is refer to kinds, answers.question to thing_questions; the notions of kind nature and question keep their explanation and name idealkb as owner of the list.
+
+Waits
+: one-research pinned to idealkb 0.33.0 or later (it stands at 0.31.1 and is not in idealkb's consumers list)
+
+About
+: thing-at-rest
+
+Opened
+: 2026-12-03
+
+Proof
+: tad check passes with the references pointing at kinds and thing_questions
