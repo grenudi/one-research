@@ -27,7 +27,7 @@ Example
 : fact-kept-as-copies
 
 Status
-: proposed
+: landed
 
 
 <a id="ask-the-owner-in-a-declared-shape"></a>
@@ -55,7 +55,7 @@ Example
 : model-not-askable
 
 Status
-: proposed
+: landed
 
 
 <a id="an-answer-comes-from-the-thing"></a>
@@ -83,7 +83,7 @@ Example
 : asking-nearer-than-deriving
 
 Status
-: proposed
+: landed
 
 
 <a id="state-is-a-record-text-is-a-rendering"></a>
@@ -111,7 +111,7 @@ Example
 : state-as-text
 
 Status
-: proposed
+: landed
 
 
 <a id="every-limit-has-an-owner"></a>
@@ -139,7 +139,7 @@ Example
 : limits-nobody-owns
 
 Status
-: proposed
+: landed
 
 
 <a id="known-has-an-age-and-a-source"></a>
@@ -167,4 +167,4 @@ Example
 : what-is-known-has-an-age-and-a-width
 
 Status
-: proposed
+: landed
