@@ -163,3 +163,24 @@ Rejected
 
 About
 : it-answers-or-is-described
+
+---
+
+
+<a id="2026-12-03-the-ways-from-one-research"></a>
+### The ways, from one-research: six findings as proposals
+
+Entry date
+: 2026-12-03
+
+Done
+: On the author's two words of 2026-12-03 (a design agent armed with the findings; another agent consults, not the researcher). Read one-research's base and the ten findings, then the canon, playbook, ideal-agent practices, skills and cards, and idealkb's generic block from their main, through their ids. Six findings chosen by pains prevented, each as a proposals row with its idea in the world, our case, tomorrow and an example, and 18 proposal_changes rows (the text now, verbatim, and the text proposed). New: tables proposals and proposal_changes, records proposal and proposal-change, query ways, WAYS.md; research ways-from-one-research. No text of any of the ways was changed; the author approves first.
+
+Considered
+: Proposing all ten findings (rejected: the ways must stay light, practice 45). Proposing a practice for every finding (rejected: three findings sharpen principles that already exist - DRY, derive-dont-verify, practices 25 and 28). Asking Research: toward one for its understanding (not needed: the findings row, the decision and the examples were enough).
+
+Rejected
+: Editing the ways here: the brief says the author approves first and each place's owner makes its own change.
+
+About
+: one

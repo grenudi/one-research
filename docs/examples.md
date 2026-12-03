@@ -542,3 +542,30 @@ Lang
 
 Tried
 : 2026-12-02
+
+
+### Row 18
+
+About
+: what-is-known-has-an-age-and-a-width
+
+Says
+: A weather app shows 18 degrees. Is that the temperature now, or this morning's? The same number is a different truth. A good app shows when it was read and from which station.
+
+Before label
+: A bare figure (a sketch, no real app)
+
+Before
+: 18°C
+
+After label
+: A figure with its age and source (a sketch)
+
+After
+: 18°C - read 10:42, airport station
+
+Lang
+: text
+
+Tried
+: 2026-12-03

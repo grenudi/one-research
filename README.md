@@ -19,6 +19,7 @@ still open, the decisions, and the author's words that started it.
 | `docs/` | the pages rendered from the data, for people: start at [docs/index.md](docs/index.md) |
 | `research/` | each research row's own material, by subject and date |
 | `AGENTS.md` | how to ask and record |
+| [`WAYS.md`](WAYS.md) | the six findings proposed for the ways agents and people learn from, each change with the text now beside the text proposed - from the rows: `tad q ways --format json \| jq -r '.[].md' > WAYS.md` |
 | [`OVERVIEW.md`](OVERVIEW.md) | the whole probing as one document for any reader - plain words and the world first, details folded, diagrams - made from the rows: `tad q overview --format json \| jq -r '.[].md' > OVERVIEW.md` (renew it after the data changes; no CI checks it) |
 
 Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q answers`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
