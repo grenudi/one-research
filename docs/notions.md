@@ -1234,3 +1234,133 @@ Explained
 
 World
 : The same thing is called differently by different people, and the same name comes to mean something else over time. A name is a tag somebody tied on. To know what is meant, you need to know who tied it on, and when.
+
+
+<a id="a-chain-of-bindings"></a>
+### Baked is a matter of when, not of what
+
+What
+: A thing is fixed in steps: each stage settles something the stage before left open. A compiled program is what is left of a program once part of its input is known. Where the line between 'still open' and 'settled' falls is a choice of design, and it can be moved.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="the-reasons-stay-in-people"></a>
+### The reasons stay in people
+
+What
+: No stage holds the why - not even the source. The understanding that makes a program changeable lives in those who built it, and what is written down afterwards is a reconstruction.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="each-stage-also-adds"></a>
+### Each stage also adds
+
+What
+: A later stage holds facts no earlier stage has: what the compiler put in, what the build found on that machine, how this unit came out of the factory. So the result cannot be read from the origin, nor the origin from the result.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="the-shadow-that-rides-along"></a>
+### The earlier stage can ride along - as a shadow
+
+What
+: What was known before can be carried beside the result: debug information, type tables, maps back to the source, statements of origin. It travels as a second thing, which can be missing, stale or wrong while the first still works.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="unbaking-must-be-prepared"></a>
+### Unbaking has to be prepared
+
+What
+: A settled thing can be opened again while it runs, but only where the way back was laid in advance: safe points, both versions kept side by side, rules for who moves when.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="it-answers-or-is-described"></a>
+### A thing answers for itself, or someone describes it
+
+What
+: Some things carry their own description and give it when asked. Others cannot say what they are, so a description is written beside them by someone else - and nothing forces that description to be true.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="a-description-that-is-read-becomes-law"></a>
+### A description that is read becomes law
+
+What
+: Once another party depends on a description, it can no longer be corrected freely, and those who write it start writing for the reader they know instead of for the truth.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="layers-are-weak-coupling-not-walls"></a>
+### Layers are weak coupling, not walls
+
+What
+: The parts of a machine are nearly independent in the short run and tied together in the long run. The lines we draw - code and data, hardware and software, one process and another, the machine and what is under it - hold as far as that 'nearly' holds, and no further.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="this-unit-is-not-its-specification"></a>
+### This unit is not its specification
+
+What
+: Every physical unit has facts of its own that no specification contains - how it came out, what is written into it, where it is flawed - and they change as it ages.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03
+
+
+<a id="forgetting-and-looking-cost"></a>
+### Forgetting and looking both cost
+
+What
+: Two limits are physical: to make a signal independent of its past, something must be given up as heat; and to observe a thing is to touch it. Standardising is forgetting, and no probe is free.
+
+Kind
+: insight
+
+Noted
+: 2026-12-03

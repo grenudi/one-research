@@ -246,3 +246,51 @@ About
 
 Asked
 : 2026-12-02
+
+
+<a id="which-stage-knows-each-fact"></a>
+### which-stage-knows-each-fact
+
+Question
+: For the facts our tools ask today (which kernel, which init, which panel, which run proved a part): at which stage is each known, and which of them do we now type by hand at a later stage?
+
+Status
+: open
+
+About
+: a-chain-of-bindings
+
+Asked
+: 2026-12-03
+
+
+<a id="what-is-under-our-machines"></a>
+### what-is-under-our-machines
+
+Question
+: What does each of our phones consist of beneath what Linux is shown - which processors, which fixed code, which per-unit values - and which of it can be asked at all?
+
+Status
+: open
+
+About
+: layers-are-weak-coupling-not-walls
+
+Asked
+: 2026-12-03
+
+
+<a id="where-to-keep-the-reasons"></a>
+### where-to-keep-the-reasons
+
+Question
+: The reasons are in no artifact. Is recording the author's turns and decisions with the work (as now) enough to answer 'why' for a part later, or does each part need its reasons attached where it is made?
+
+Status
+: open
+
+About
+: the-reasons-stay-in-people
+
+Asked
+: 2026-12-03

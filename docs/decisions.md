@@ -189,3 +189,31 @@ Scope
 
 Tracked by
 : owners-say-which-questions-they-answer
+
+
+<a id="2026-12-03-an-answer-comes-from-the-thing-or-its-one-origin"></a>
+### 2026-12-03-an-answer-comes-from-the-thing-or-its-one-origin
+
+Date
+: 2026-12-03
+
+Brief
+: An answer about a thing counts when the thing gives it or it is made from the thing's one origin; each fact names the stage that knows it
+
+Decision
+: For every fact one wants to ask of a thing, record at which stage it is known and whether that stage hands it on. Take the answer from the thing as it now is, or carry it from the stage that knows it, made from the same origin the thing was made from. Where neither is possible, say that it is lost. The reasons (why) are asked of people and records, never expected of the artifact.
+
+Why
+: Every carrier the world has that works is of this kind (devices that carry their identity, type tables inside the kernel, manuals and register maps from one file, builds named by their inputs), and every one that fails is a description written beside the thing by a party that does not test it (system tables, firmware that asks who is reading). Our own typed check values and stale build files are the same failure.
+
+Rejected
+: Writing a separate description of the system and keeping it true by care: this is what SMBIOS and typed fixtures are. Demanding that built artifacts answer 'why': Naur and Parnas show the reasons were never in any stage.
+
+About
+: it-answers-or-is-described
+
+Research
+: stages-and-machines
+
+Amends
+: 2026-12-02-every-thing-answers-the-same-questions

@@ -308,3 +308,43 @@ About
 
 Material
 : research/one/2026-12-02/
+
+
+<a id="stages-and-machines"></a>
+### stages-and-machines
+
+Date
+: 2026-12-03
+
+Brief
+: Baked is a chain of bindings; most machine boundaries are conventions kept by mechanisms, a few are in matter
+
+Question
+: What are the natures of machines and of the stages a thing passes through, and which boundaries are physical?
+
+Found
+: Asked by the author on 2026-12-03: what are the natures of actual machines, and of the change a program undergoes when it is built ('baked'); which boundaries between layers are physical. Read on 2026-12-03 by one reader from 66 sources (material: research/one/2026-12-03/stages-and-machines-reader.md), then drawn together here.
+
+1. Baked is a chain, not a line. Each stage binds what the one before left open (Cardelli: compile time and run time are phases a language design enforces; partial evaluation: the built program is the 'residual' once part of the input is fixed; Futamura: a compiled program is an interpreter specialised to its source). Table stages holds sixteen stages in two tracks with what each settles, drops, adds and carries; rows marked 'known' are general craft knowledge, not read that day.
+
+2. The source is already baked. Naur: the theory of a program 'could not conceivably be expressed' and lives in its people; Parnas: the rationale is reconstructed, not recorded. Law meets the same gap between enacted text and intent.
+
+3. Baking also adds. Thompson's compiler carries behaviour 'with no trace in source anywhere'; a dopant change exists only in silicon; a build keeps paths to what it was built against. Biology states the general form: between origin and result lies a development, and the map is many-to-many.
+
+4. The earlier stage can ride along, as a second artifact that drifts: debug information (24 confirmed toolchain bugs in one study), type tables in the kernel, source maps, statements of origin ('completeness is best effort').
+
+5. Unbaking is possible where prepared: Self turns optimised code back on demand at prepared points; Erlang keeps two versions; kernel live patching moves tasks one by one and can hang; CO-RE records intent and re-binds on the target.
+
+6. A thing answers for itself, or is described from outside. USB and PCI devices carry their identity; I2C and SPI parts carry nothing, hence Devicetree and ACPI. Descriptions written by a party who does not test them fail (the DMI table 'more often than not' wrong); once read they become contract (Devicetree ABI; Linux claiming to be Windows to ACPI).
+
+7. Layers are weak coupling, not walls (Simon: nearly decomposable). Convention kept by mechanism: written/baked, hardware/software (Moor: pragmatic, not ontological), code/data in main memory, isolation between programs (Rowhammer, Spectre), 'the machine' the OS sees (an ensemble of firmware and co-processors).
+
+8. Physical: what is fixed in matter (mask, dopant, blown fuse); per-unit variation and silent faults; ageing; metastability between clocks; the heat cost of erasing (Landauer; measured on one bit; contested as a general proof); the probe disturbing what it measures. Table boundaries holds thirteen lines with what each is made of.
+
+For one: the working carriers put the answer in the thing or derive it from the one origin; the failing ones are written beside it and untested. Ten notions were added (kind insight) and 56 findings feed them. Not covered: see plain row open.
+
+Sources
+: naur-theory-building, cardelli-phase, wikipedia-partial-evaluation, thompson-trust, simon-architecture-complexity, fiedler-dumpster-fire, landauer-1961, dt-spec, dmidecode-man, hochschild-cores
+
+Material
+: research/one/2026-12-03/

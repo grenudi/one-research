@@ -5522,3 +5522,1733 @@ Standing
 
 Limits
 : Held in recitation and by experts, not in the thing itself.
+
+
+<a id="m-luca-cardelli-binding-chain"></a>
+### Luca Cardelli
+
+Tradition
+: computing
+
+Says
+: Execution is two phases, typechecking and running, and simple type systems enforce the line syntactically. Dependent types mix the phases, so the line is a property of the language design, not of computation.
+
+Relates
+: part A; convention
+
+Feeds
+: a-chain-of-bindings
+
+Sources
+: cardelli-phase
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: Keeping the phases apart restricts what types may depend on.
+
+
+<a id="m-iso-iec-ieee-vocabulary-as-summarised-on-wik-binding-chain"></a>
+### ISO/IEC/IEEE vocabulary as summarised on Wikipedia
+
+Tradition
+: computing
+
+Says
+: Binding time is when an association between two entities is made. Early binding is fixed before the program runs and cannot change; late binding is made while it runs.
+
+Relates
+: part A; convention
+
+Feeds
+: a-chain-of-bindings
+
+Sources
+: wikipedia-binding-time
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: Only two times are named; the finer chain (link, load, install) was not found in what was read.
+
+
+<a id="m-yoshihiko-futamura-partial-evaluation-residual"></a>
+### Yoshihiko Futamura; partial evaluation
+
+Tradition
+: computing
+
+Says
+: Fix the static part of the input and a residual program remains that awaits the rest. Specialising an interpreter to a source text gives the compiled program, so 'compiled' is a degree of specialisation and not a different kind of thing.
+
+Relates
+: part A; convention
+
+Feeds
+: a-chain-of-bindings
+
+Sources
+: wikipedia-partial-evaluation, kiselyov-metaprogramming
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: Read through secondary pages; in practice realised by PyPy and Truffle rather than general specialisers.
+
+
+<a id="m-oleg-kiselyov-metaocaml-staging-residual"></a>
+### Oleg Kiselyov, MetaOCaml staging
+
+Tradition
+: computing
+
+Says
+: Each subexpression is annotated static or dynamic, so the programmer says explicitly what is baked now and what is left for later. The type system guarantees the generated code is well-typed and well-scoped.
+
+Relates
+: part A; n/a
+
+Feeds
+: a-chain-of-bindings
+
+Sources
+: kiselyov-metaprogramming
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Some guarantees are only dynamic: ill-scoped generation raises an exception at generation time.
+
+
+<a id="m-java-language-specification-erasure-is-specifi"></a>
+### Java Language Specification
+
+Tradition
+: computing
+
+Says
+: Erasure is a defined mapping from generic types to plain ones. The specification names which types remain available at run time (reifiable) and which do not.
+
+Relates
+: part A; convention
+
+Feeds
+: a-chain-of-bindings
+
+Sources
+: jls-erasure
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: List<String> and List<Integer> are the same thing at run time; unchecked warnings are the visible cost.
+
+
+<a id="m-michael-eager-dwarf-each-step-discards"></a>
+### Michael Eager, DWARF
+
+Tradition
+: computing
+
+Says
+: Compilation recasts source into simpler and simpler forms, discarding information at each step. DWARF is the compiler writing down what it knew so a debugger can map the result back.
+
+Relates
+: part A; n/a
+
+Feeds
+: answers-are-thrown-away-at-each-handover
+
+Sources
+: eager-dwarf
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: Optimisation moves, merges and removes code, so the mapping is partial.
+
+
+<a id="m-assaiante-d-elia-di-luna-querzoni-carried-shadow"></a>
+### Assaiante, D'Elia, Di Luna, Querzoni
+
+Tradition
+: computing
+
+Says
+: For missing debug information there is no oracle that tells an unavoidable effect of optimisation from a compiler defect. They test conjectures about expected availability and found 24 confirmed bugs in the gcc and clang ecosystems.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: assaiante-debug-holes
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: The carried description is a second artifact with its own bugs; its completeness cannot be decided in general.
+
+
+<a id="m-ecma-tc39-source-maps-carried-shadow"></a>
+### Ecma TC39 source maps
+
+Tradition
+: computing
+
+Says
+: A separate JSON document maps generated positions back to original files and names, linked by an HTTP header or a trailing comment.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: ecma-426
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: Carries positions and some names only; scopes and variables are not covered, and the map is detachable from the code.
+
+
+<a id="m-btf-in-the-linux-kernel-carried-shadow"></a>
+### BTF in the Linux kernel
+
+Tradition
+: computing
+
+Says
+: Type information is reduced from DWARF to a compact form and shipped inside the kernel and inside BPF objects. The verifier, bpftool and loaders ask it at run time.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: kernel-btf, nakryiko-core
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: The kernel must be built with it; macros are not recorded.
+
+
+<a id="m-andrii-nakryiko-bpf-co-re-rebinding-has-a-pr"></a>
+### Andrii Nakryiko, BPF CO-RE
+
+Tradition
+: computing
+
+Says
+: The compiler records intent (which field, by name and type) instead of an offset, and the loader binds it against the running kernel's own types. One binary then fits many kernels.
+
+Relates
+: part C; n/a
+
+Feeds
+: unbaking-must-be-prepared
+
+Sources
+: nakryiko-core
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Incompatible type changes need hand-written workarounds; the earlier route shipped a compiler and kernel headers to every host.
+
+
+<a id="m-hoelzle-chambers-ungar-self-rebinding-has-a-pr"></a>
+### Hoelzle, Chambers, Ungar (Self)
+
+Tradition
+: computing
+
+Says
+: Optimised code is turned back into source-level state on demand, only for the activations being debugged. The same mechanism lets a running program be changed.
+
+Relates
+: part A; n/a
+
+Feeds
+: unbaking-must-be-prepared
+
+Sources
+: holzle-deopt
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: The compiler must keep debugging information at discrete interrupt points; unbaking is possible only where it was prepared.
+
+
+<a id="m-linux-livepatch-rebinding-has-a-pr"></a>
+### Linux livepatch
+
+Tradition
+: computing
+
+Says
+: Function calls in a running kernel are redirected to new code, task by task, when each task is deemed safe to switch.
+
+Relates
+: part A; n/a
+
+Feeds
+: unbaking-must-be-prepared
+
+Sources
+: kernel-livepatch
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Only traceable functions; needs reliable stack traces; a transition can remain unfinished indefinitely; the page read does not cover data-structure changes.
+
+
+<a id="m-erlang-code-loading-rebinding-has-a-pr"></a>
+### Erlang code loading
+
+Tradition
+: computing
+
+Says
+: Two versions of a module live side by side, and a process moves to the new one only at a fully qualified call.
+
+Relates
+: part A; n/a
+
+Feeds
+: unbaking-must-be-prepared
+
+Sources
+: erlang-code-loading
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Only two versions are kept; processes still in the old one when a third loads are terminated.
+
+
+<a id="m-daniel-ingalls-smalltalk-refuse-the-boundar"></a>
+### Daniel Ingalls, Smalltalk
+
+Tradition
+: computing
+
+Says
+: Every component should present itself for observation and manipulation. An operating system is the things that do not fit the language, and there should not be one.
+
+Relates
+: part A; convention
+
+Feeds
+: unbaking-must-be-prepared
+
+Sources
+: ingalls-smalltalk
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: The cost of the image approach was not read today.
+
+
+<a id="m-stephen-kell-liballocs-refuse-the-boundar"></a>
+### Stephen Kell, liballocs
+
+Tradition
+: computing
+
+Says
+: Unix processes already hold pieces of a meta-level (dynamic loading, DWARF, debuggers) but no object model joining them. He builds whole-process reflection from the debugging information rather than a new VM.
+
+Relates
+: part C; n/a
+
+Feeds
+: unbaking-must-be-prepared
+
+Sources
+: kell-liballocs
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Must be retrofitted and stay compatible; it depends on the quality of the debug information.
+
+
+<a id="m-peter-naur-theory-stays-in-pe"></a>
+### Peter Naur
+
+Tradition
+: philosophy
+
+Says
+: The essential part of a program is a theory held by its programmers that could not conceivably be expressed. When the team dissolves the program is dead even though it runs, and this shows when modifications are demanded.
+
+Relates
+: part A; n/a
+
+Feeds
+: the-reasons-stay-in-people
+
+Sources
+: naur-theory-building
+
+Read on
+: 2026-12-03
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Limits
+: If Naur is right, no artifact can fully answer for itself; revival means rebuilding the theory.
+
+
+<a id="m-parnas-and-clements-theory-stays-in-pe"></a>
+### Parnas and Clements
+
+Tradition
+: computing
+
+Says
+: Designers rarely explain why they did what they did and no project proceeds rationally. The documentation should be written as if it had.
+
+Relates
+: part A; n/a
+
+Feeds
+: the-reasons-stay-in-people
+
+Sources
+: parnas-fake-it
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: The rationale that survives is a reconstruction, not a recording.
+
+
+<a id="m-wirth-and-gutknecht-project-oberon-theory-stays-in-pe"></a>
+### Wirth and Gutknecht, Project Oberon
+
+Tradition
+: computing
+
+Says
+: They set out to understand every detail of a whole system, which fixed its size at what two part-time people could build in three years. They began because the designers of an existing system could not explain it.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-reasons-stay-in-people
+
+Sources
+: wirth-oberon
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Full understanding was bought by keeping the system very small.
+
+
+<a id="m-legal-interpretation-theory-stays-in-pe"></a>
+### Legal interpretation
+
+Tradition
+: law
+
+Says
+: For contested legislation there may be no coherent and discoverable intention behind the enacted text. Textualists let the text prevail; purposivists subordinate the words to the purpose.
+
+Relates
+: part A; n/a
+
+Feeds
+: the-reasons-stay-in-people
+
+Sources
+: sep-legal-interpretation
+
+Read on
+: 2026-12-03
+
+Domain
+: tradition
+
+Mode
+: stated
+
+Limits
+: Both sides end up constructing an intention.
+
+
+<a id="m-g-k-chesterton-theory-stays-in-pe"></a>
+### G. K. Chesterton
+
+Tradition
+: philosophy
+
+Says
+: A thing whose reason you do not know should not be removed until you have found out why it was put there.
+
+Relates
+: part A; n/a
+
+Feeds
+: the-reasons-stay-in-people
+
+Sources
+: wikipedia-chesterton-fence
+
+Read on
+: 2026-12-03
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Limits
+: Read through a secondary page; it gives no method for recovering the reason.
+
+
+<a id="m-ken-thompson-baking-also-adds"></a>
+### Ken Thompson
+
+Tradition
+: computing
+
+Says
+: A compiler binary can hold and pass on behaviour that appears in no source text. No amount of source-level scrutiny protects against it, and the lower the level, the harder it is to detect.
+
+Relates
+: part A; n/a
+
+Feeds
+: each-stage-also-adds
+
+Sources
+: thompson-trust
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Trust cannot be re-established from source alone.
+
+
+<a id="m-becker-regazzoni-paar-burleson-baking-also-adds"></a>
+### Becker, Regazzoni, Paar, Burleson
+
+Tradition
+: hardware
+
+Says
+: Changing the dopant polarity of a few transistors alters a chip's behaviour while every wiring layer still looks legitimate. The change exists only at the silicon stage and survives optical inspection and golden-chip comparison.
+
+Relates
+: part B; physical
+
+Feeds
+: each-stage-also-adds
+
+Sources
+: becker-dopant
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Shown on two designs; detection remains hard.
+
+
+<a id="m-eelco-dolstra-nix-baking-also-adds"></a>
+### Eelco Dolstra, Nix
+
+Tradition
+: computing
+
+Says
+: A build stores paths to its dependencies inside its output. Nix names every input by hash, runs builders with an emptied environment, and finds the retained references by scanning outputs for the hash strings.
+
+Relates
+: part C; n/a
+
+Feeds
+: each-stage-also-adds
+
+Sources
+: dolstra-thesis
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Scanning is format-blind; the thesis says it cannot know every file format.
+
+
+<a id="m-reproducible-builds-project-recover-the-origin"></a>
+### Reproducible Builds project
+
+Tradition
+: computing
+
+Says
+: If the same source, environment and instructions give bit-identical output for anyone, the artifact can be checked against its origin by rebuilding.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: reproducible-builds-def
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: The whole build environment has to be declared and pinned.
+
+
+<a id="m-slsa-and-in-toto-recover-the-origin"></a>
+### SLSA and in-toto
+
+Tradition
+: computing
+
+Says
+: A signed statement travels with the artifact saying who built it, from which parameters and with which resolved dependencies. in-toto records each step of the chain.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: slsa-provenance, intoto-usenix
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: Completeness is best effort, and the statement is only as true as the builder is trusted.
+
+
+<a id="m-ntia-sbom-minimum-elements-recover-the-origin"></a>
+### NTIA SBOM minimum elements
+
+Tradition
+: computing
+
+Says
+: A formal record of components and their supply relationships. It asks the author to mark known unknowns rather than stay silent.
+
+Relates
+: part C; n/a
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: ntia-sbom
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: Depth beyond top-level components may not be available from suppliers.
+
+
+<a id="m-johannsen-waddington-taylor-and-lewontin-many-to-many"></a>
+### Johannsen, Waddington, Taylor and Lewontin
+
+Tradition
+: biology
+
+Says
+: Between genotype and phenotype lies a whole complex of developmental processes, and the mapping is many-to-many. The genotype cannot be read back from the phenotype, and uniform phenotypes do not prove uniform genotypes.
+
+Relates
+: part A; physical
+
+Feeds
+: each-stage-also-adds
+
+Sources
+: sep-genotype-phenotype
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+
+<a id="m-c-h-waddington-differentiation-na"></a>
+### C. H. Waddington
+
+Tradition
+: biology
+
+Says
+: Development is a ball rolling into one of several valleys, with ridges rising behind it. Cell fates become increasingly irreversible; most cells terminally differentiate, plant cells do not.
+
+Relates
+: part A; physical
+
+Feeds
+: each-stage-also-adds
+
+Sources
+: wikipedia-epigenetic-landscape
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: A metaphor, not a mechanism; reversal by reprogramming was not read today.
+
+
+<a id="m-nist-digital-thread-as-designed-vs-as"></a>
+### NIST digital thread
+
+Tradition
+: manufacturing
+
+Says
+: Product information flows one way from design to manufacture to inspection. Design intent has limited semantic means of reaching inspection, and results have no formal way back.
+
+Relates
+: part A; n/a
+
+Feeds
+: each-stage-also-adds
+
+Sources
+: nist-digital-thread, wikipedia-as-built
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: The project ended in 2018; the carriers (STEP AP242, QIF, MTConnect) were piloted, and adoption is not known from what was read.
+
+
+<a id="m-herbert-simon-nearly-decomposabl"></a>
+### Herbert Simon
+
+Tradition
+: philosophy
+
+Says
+: In a nearly decomposable system each part behaves almost independently in the short run and depends on the others only in aggregate in the long run. This is the sense in which layers exist in physical systems.
+
+Relates
+: part B; both
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: simon-architecture-complexity
+
+Read on
+: 2026-12-03
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Limits
+: The 'nearly' is where the leaks are.
+
+
+<a id="m-joel-spolsky-nearly-decomposabl"></a>
+### Joel Spolsky
+
+Tradition
+: computing
+
+Says
+: All non-trivial abstractions are leaky to some degree. The layer below shows through when it fails or slows.
+
+Relates
+: part B; n/a
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: spolsky-leaky
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: An observation without a remedy.
+
+
+<a id="m-james-moor-via-the-stanford-encyclopedia-hardware-software"></a>
+### James Moor (via the Stanford Encyclopedia)
+
+Tradition
+: philosophy
+
+Says
+: The software/hardware split has pragmatic, not ontological, significance; what is software for one professional is hardware for another. The entry concludes that the distinction is not sharp.
+
+Relates
+: part B; convention
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: sep-computer-science
+
+Read on
+: 2026-12-03
+
+Domain
+: philosophy
+
+Mode
+: stated
+
+Limits
+: Colburn and Irmak disagree on what software is.
+
+
+<a id="m-koppe-et-al-hardware-software"></a>
+### Koppe et al.
+
+Tradition
+: hardware
+
+Says
+: Microcode is a layer above the physical CPU that lets it be patched in place. Its workings are proprietary and had to be reverse engineered.
+
+Relates
+: part B; convention
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: koppe-microcode
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: The owner of the machine cannot normally read or write this layer.
+
+
+<a id="m-harvard-and-von-neumann-designs-code-data-split"></a>
+### Harvard and von Neumann designs
+
+Tradition
+: hardware
+
+Says
+: A pure Harvard machine has physically separate storage and signal paths for code and data. Modern CPUs split only the caches over one shared memory, so software must synchronise caches after writing code.
+
+Relates
+: part B; both
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: wikipedia-harvard
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Read from a secondary page.
+
+
+<a id="m-kim-mutlu-et-al-isolation-is-a-cla"></a>
+### Kim, Mutlu et al.
+
+Tradition
+: hardware
+
+Says
+: Memory isolation assumes that touching one address does not affect another. In scaled-down DRAM cells interact electrically, so repeated reads of one row flip bits in its neighbours.
+
+Relates
+: part B; physical
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: kim-rowhammer
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Manufacturer screening did not keep affected chips out of the field.
+
+
+<a id="m-kocher-et-al-linux-kernel-documentation-isolation-is-a-cla"></a>
+### Kocher et al.; Linux kernel documentation
+
+Tradition
+: hardware
+
+Says
+: The architecture promises that mis-speculated work is undone, but cache state is not reverted and can be measured. The ISA did not describe the state that matters.
+
+Relates
+: part B; both
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: kocher-spectre, kernel-spectre
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Mitigations cost performance and are applied case by case with no guarantee of full coverage.
+
+
+<a id="m-rolf-landauer-erasure-is-the-flo"></a>
+### Rolf Landauer
+
+Tradition
+: physics
+
+Says
+: Operations without a single-valued inverse must dissipate heat of order kT each. That dissipation is what makes a signal independent of its history, so standardising is forgetting.
+
+Relates
+: part B; physical
+
+Feeds
+: forgetting-and-looking-cost
+
+Sources
+: landauer-1961, sep-information-entropy
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: The Stanford entry says the principle is often assumed rather than derived, and that it is contested.
+
+
+<a id="m-berut-petrosyan-ciliberto-erasure-is-the-flo"></a>
+### Berut, Petrosyan, Ciliberto
+
+Tradition
+: physics
+
+Says
+: They erased one bit held by a trapped particle and measured the heat. The mean approaches the Landauer bound for long erasure cycles.
+
+Relates
+: part B; physical
+
+Feeds
+: forgetting-and-looking-cost
+
+Sources
+: berut-landauer-experiment
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: The bound is reached only slowly; faster erasure costs more. Today's chips dissipate far above it (not measured in what was read).
+
+
+<a id="m-ran-ginosar-clock-boundary"></a>
+### Ran Ginosar
+
+Tradition
+: hardware
+
+Says
+: Any flip-flop sampling a signal that changes near its clock edge can become metastable, and with asynchronous inputs this cannot be ruled out. Synchronisers only make the mean time between failures much longer than the product's life.
+
+Relates
+: part B; physical
+
+Feeds
+: forgetting-and-looking-cost
+
+Sources
+: ginosar-metastability
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: The guarantee is statistical, never absolute.
+
+
+<a id="m-jim-gray-observer-disturbs"></a>
+### Jim Gray
+
+Tradition
+: computing
+
+Says
+: Most production faults are Heisenbugs that go away when looked at, because the bug-catcher perturbs the situation. He turns this into design: fail fast and retry.
+
+Relates
+: part B; both
+
+Feeds
+: forgetting-and-looking-cost
+
+Sources
+: gray-why-computers-stop, wikipedia-probe-effect
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: His figure (1 solid bug in 132) comes from one small log.
+
+
+<a id="m-suh-and-devadas-spec-is-not-the-un"></a>
+### Suh and Devadas
+
+Tradition
+: hardware
+
+Says
+: Random variation in fabrication gives each chip its own wire and transistor delays. These are stable and unpredictable enough to derive a secret key that is never stored.
+
+Relates
+: part B; physical
+
+Feeds
+: this-unit-is-not-its-specification
+
+Sources
+: suh-puf
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+
+<a id="m-hochschild-et-al-google-dixit-et-al-facebook-spec-is-not-the-un"></a>
+### Hochschild et al. (Google); Dixit et al. (Facebook)
+
+Tradition
+: hardware
+
+Says
+: Particular cores compute wrong answers silently, from defects that passed manufacturing test. Fleets find them only by checking results; the fail-stop CPU 'has always been a fiction'.
+
+Relates
+: part B; physical
+
+Feeds
+: this-unit-is-not-its-specification
+
+Sources
+: hochschild-cores, dixit-sdc
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Detection needs fleet scale and knowledge of the hardware that operators mostly lack.
+
+
+<a id="m-hochschild-et-al-schroeder-et-al-units-age"></a>
+### Hochschild et al.; Schroeder et al.
+
+Tradition
+: hardware
+
+Says
+: Mercurial cores often get worse with time, and ageing is a suspected factor. In flash, raw bit errors grow with wear more slowly than assumed and do not predict uncorrectable errors.
+
+Relates
+: part B; physical
+
+Feeds
+: this-unit-is-not-its-specification
+
+Sources
+: hochschild-cores, schroeder-flash
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Schroeder was read as abstract only; the ageing evidence in Hochschild is called partial by its authors.
+
+
+<a id="m-linux-nvmem-eeprom-efuse-per-unit-facts-in"></a>
+### Linux nvmem (EEPROM, eFuse)
+
+Tradition
+: hardware
+
+Says
+: Facts that belong to one unit (MAC address, revision ID, part number) are written into non-volatile cells on it. Consumers read them as named cells.
+
+Relates
+: part C; physical
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: kernel-nvmem
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Where the cells sit and what they mean still has to be described from outside.
+
+
+<a id="m-fiedler-schwyn-gierczak-galle-cock-roscoe-visible-machine-is"></a>
+### Fiedler, Schwyn, Gierczak-Galle, Cock, Roscoe
+
+Tradition
+: hardware
+
+Says
+: A real machine is an ensemble of firmware blobs, co-processors and CPUs, most of them invisible to Linux, which is sandboxed on a corner of the chip. They propose modelling exactly what a given platform consists of.
+
+Relates
+: part B; both
+
+Feeds
+: layers-are-weak-coupling-not-walls
+
+Sources
+: fiedler-dumpster-fire, roscoe-keynote
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: stated
+
+Limits
+: They expect the first provable statements to be 'depressingly weak'; some firmware cannot be replaced.
+
+
+<a id="m-alastair-reid-arm-spec-as-single-ori"></a>
+### Alastair Reid, Arm
+
+Tradition
+: hardware
+
+Says
+: The architecture manual and a machine-readable, executable specification are generated from the same material. Running it against processors and test suites found bugs in all of them.
+
+Relates
+: part C; n/a
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: reid-arm-spec
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Five years of work; it covers the architecture, not a board or its peripherals.
+
+
+<a id="m-solt-et-al-rememberr-spec-as-single-ori"></a>
+### Solt et al., RemembERR
+
+Tradition
+: hardware
+
+Says
+: Vendors publish errata as prose documents. Making them queryable took two people classifying each erratum by hand.
+
+Relates
+: part B; n/a
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: rememberr
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Only the repository page was read; the paper's findings are not known here.
+
+
+<a id="m-usb-and-pci-self-describing"></a>
+### USB and PCI
+
+Tradition
+: hardware
+
+Says
+: Each device carries its own identity and structure (vendor, product and class codes; configuration space). The host reads it at enumeration and matches a driver.
+
+Relates
+: part C; both
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: usb-descriptors, kernel-pci, dt-spec
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: The device needs logic and memory to answer; it says what it is, not how it is wired on the board.
+
+
+<a id="m-devicetree-described-from-out"></a>
+### Devicetree
+
+Tradition
+: hardware
+
+Says
+: Hardware that cannot be detected is described in a data structure handed to the kernel. Board knowledge moves from code into data.
+
+Relates
+: part C; convention
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: kernel-dt-usage, dt-spec
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: It 'doesn't magically make all hardware configuration problems go away'; the description is written by people and can be wrong.
+
+
+<a id="m-devicetree-abi-rule-description-become"></a>
+### Devicetree ABI rule
+
+Tradition
+: hardware
+
+Says
+: Once kernels read device trees, a newer kernel must not break on an older tree. An incompatible change needs a new compatible string and a driver that binds both.
+
+Relates
+: part C; convention
+
+Feeds
+: a-description-that-is-read-becomes-law
+
+Sources
+: kernel-dt-abi
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Every early mistake in a binding is carried for good.
+
+
+<a id="m-acpi-osi-description-become"></a>
+### ACPI _OSI
+
+Tradition
+: hardware
+
+Says
+: Firmware asks the OS what it supports and branches on the answer, and only the Windows paths are tested. Linux therefore claims to be every version of Windows.
+
+Relates
+: part C; convention
+
+Feeds
+: a-description-that-is-read-becomes-law
+
+Sources
+: kernel-acpi-osi
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: A description that contains code and asks who is reading stops being a fact.
+
+
+<a id="m-acpi-enumeration-described-from-out"></a>
+### ACPI enumeration
+
+Tradition
+: hardware
+
+Says
+: For devices behind I2C and SPI, firmware supplies the identity and resources the bus cannot. PRP0001 lets ACPI reuse Devicetree's compatible strings.
+
+Relates
+: part C; convention
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: kernel-acpi-enumeration
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: Two description systems exist for the same facts, joined by a bridge.
+
+
+<a id="m-smbios-dmi-per-dmidecode-described-from-out"></a>
+### SMBIOS/DMI, per dmidecode
+
+Tradition
+: hardware
+
+Says
+: A firmware table describes the system's components, serial numbers and BIOS revision. It is read without probing the hardware.
+
+Relates
+: part C; convention
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: dmidecode-man
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: 'More often than not' inaccurate, incomplete or wrong: nothing checks the table against the machine.
+
+
+<a id="m-cmsis-svd-and-ip-xact-spec-as-single-ori"></a>
+### CMSIS-SVD and IP-XACT
+
+Tradition
+: hardware
+
+Says
+: The silicon vendor's register map is published as a machine-readable file, down to single bit fields. Headers and debugger views are generated from the same file.
+
+Relates
+: part C; n/a
+
+Feeds
+: it-answers-or-is-described
+
+Sources
+: cmsis-svd, ip-xact
+
+Read on
+: 2026-12-03
+
+Domain
+: standard
+
+Mode
+: standardised
+
+Limits
+: The vendor maintains it; the page says nothing about accuracy, and IP-XACT was read only as a summary.
+
+
+<a id="m-cheri-carried-shadow"></a>
+### CHERI
+
+Tradition
+: hardware
+
+Says
+: Pointers become capabilities that carry their permissions, protected by tagged memory. What a compiler knew about a pointer is kept and enforced at run time by the processor.
+
+Relates
+: part C; both
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: cheri-cambridge
+
+Read on
+: 2026-12-03
+
+Domain
+: science
+
+Mode
+: tested
+
+Limits
+: Needs new processors and adapted compilers and operating systems; exists as prototypes and the experimental Morello board.
+
+
+<a id="m-lisp-machines-carried-shadow"></a>
+### Lisp machines
+
+Tradition
+: hardware
+
+Says
+: Extra bits in every word held the type and were checked in hardware, and the whole operating system was in Lisp.
+
+Relates
+: part C; both
+
+Feeds
+: the-shadow-that-rides-along
+
+Sources
+: wikipedia-lisp-machine
+
+Read on
+: 2026-12-03
+
+Domain
+: practice
+
+Mode
+: practised
+
+Limits
+: Cheaper general-purpose PCs ran Lisp faster without special hardware; most makers were gone by the early 1990s.

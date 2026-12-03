@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 396 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-02).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 461 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-03).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -1123,7 +1123,7 @@ Ask: `tad q teachings --feeds every-thing-answers-for-itself`
 
 **For us.** This may be the most practical notion of all for us. A compiler knows exactly which sources made a program; an installer knows which package brought a file; a service manager knows why it started a process. Each then hands on the thing and throws the knowledge away. Nothing needs to be discovered later that was not known, for free, at the moment of making.
 
-<details><summary>Everyone found who grasps this, ranked where we judged, with why and where it was read (11)</summary>
+<details><summary>Everyone found who grasps this, ranked where we judged, with why and where it was read (12)</summary>
 
 | Rank | Who | Field | How it holds it | What it does or says | Since when, how widely | Its limit | Why ranked there | Read from |
 |---|---|---|---|---|---|---|---|---|
@@ -1134,6 +1134,7 @@ Ask: `tad q teachings --feeds every-thing-answers-for-itself`
 | 5 | **Kanban** | production | practised | The request card stays attached to its bin and travels with it, so the part carries the information about what it is and where it goes. | Toyota machine shop from 1953; now widespread (secondary source) | Works only under strict rules of use | The card travels with the bin, so the part says what it is and where it goes. | [Kanban (Wikipedia, secondary source)](https://en.wikipedia.org/wiki/Kanban) |
 |  | **Archival principle of provenance** | archives | practised | Records made by one person or body are kept together and in their original order, so the context of their making is not lost. | The basis of current archival description per the ICA | Yields inward-looking descriptions of single fonds, which the ICA model sets out to widen |  | [Records in Contexts - Conceptual Model, Version 1.0](https://www.ica.org/app/uploads/2024/01/ric-cm-1.0_0.pdf) |
 |  | **C. elegans cell lineage** | biology | tested | Each of the 959 body cells has a known, near-invariant line of descent; what a cell is follows from its lineage. | mapped in the 20th century; observed | Holds for this worm; mammals rely more on cues from the embryo. |  | [Caenorhabditis elegans (Wikipedia, secondary)](https://en.wikipedia.org/wiki/Caenorhabditis_elegans) |
+|  | **Michael Eager, DWARF** | computing | standardised | Compilation recasts source into simpler and simpler forms, discarding information at each step. DWARF is the compiler writing down what it knew so a debugger can map the result back. |  | Optimisation moves, merges and removes code, so the mapping is partial. |  | [Introduction to the DWARF Debugging Format](https://dwarfstd.org/doc/Debugging%20using%20DWARF-2012.pdf) |
 |  | **Isotope provenance** | earth-science | tested | Hair, bone and metal hold isotope ratios that record the water, food and ore they came from. | late 20th century; laboratory practice | Diagenesis, mixing and overlapping signatures; thin reference data. |  | [Isotope analysis (Wikipedia, secondary)](https://en.wikipedia.org/wiki/Isotope_analysis) |
 |  | **Chain of custody for evidence** | law | practised | Each person who handles evidence, the time of each handover and its reason are logged from collection onward. | Defined in NIST forensic guidance | One unlogged handover weakens the chain |  | [NIST Glossary: chain of custody](https://csrc.nist.gov/glossary/term/chain_of_custody) |
 |  | **Songlines (Aboriginal Australia)** | tradition | practised | Knowledge of a route is attached to the places themselves in ordered song; singing the verses walks the country, across language borders. | lived practice; one line given as 3,500 km | Read only through Wikipedia, with citation-needed tags. |  | [Songline (Wikipedia, secondary)](https://en.wikipedia.org/wiki/Songline) |
@@ -1442,7 +1443,320 @@ The readings themselves, whole: [working practices and standards](research/one/2
 
 </details>
 
-## 5. What the world already has
+## 5. Another side: what is baked, and what a machine is
+
+Everything made passes through stages, and at each one something is settled for good. Bread is flour until it is baked; a building is a drawing until it is poured. A program is the same: while it is being written it has names, types, a shape and people who know why; once built, most of that is gone, and what is left has to be dealt with from outside, on other terms.
+
+That much the author saw. Reading how the world understands it adds four things. First, 'baked' is not one line but a chain: writing, building, joining, packing, installing, starting and running each settle a little more, and where the lines fall is a choice. Second, even the source is already baked - the reasons were never in it. Third, each stage also adds things no earlier stage knew, so the result cannot be read from the origin. Fourth, the earlier stage can be made to ride along, and a settled thing can be opened again - but only where someone prepared for it.
+
+And the machine: most of the lines we draw in it are agreements kept by mechanisms, not walls. A few are truly in matter. Knowing which is which says where a system can be made to answer for itself, and where it can only be watched.
+
+### The stages
+
+Two lives, side by side: a program's and a machine's. Read each row as: what this step settles, what it drops, what it adds, and what - if anything - carries the earlier knowledge across.
+
+```mermaid
+flowchart LR
+  s1["A wish, and an understanding in someone's head"]
+  s2["Source text"]
+  s3["Compiled"]
+  s4["Linked"]
+  s5["Packaged"]
+  s6["Installed"]
+  s7["Loaded"]
+  s8["Running"]
+  m1["Specification and datasheet"]
+  m2["Described as logic"]
+  m3["Turned into gates and laid out"]
+  m4["Silicon"]
+  m5["Written once: fuses, fixed memory, first code"]
+  m6["On a board"]
+  m7["Started"]
+  m8["In use, and ageing"]
+  s1 --> s2
+  s2 --> s3
+  s3 --> s4
+  s4 --> s5
+  s5 --> s6
+  s6 --> s7
+  s7 --> s8
+  m1 --> m2
+  m2 --> m3
+  m3 --> m4
+  m4 --> m5
+  m5 --> m6
+  m6 --> m7
+  m7 --> m8
+  m7 -. is what runs it .-> s7
+```
+
+**A program**
+
+| Stage | Settles | Drops | Adds | What carries the earlier knowledge across |
+|---|---|---|---|---|
+| **1. A wish, and an understanding in someone's head** | what it is for, and why this way and not another | nothing yet - but most of it is never written down at all | '' | the people who hold it |
+| **2. Source text** | names, structure, types, the order of things | the reasons, the ways tried and rejected, what the authors took for granted | the accidents of the language it is written in | comments, commit messages, design records - written afterwards, a reconstruction |
+| **3. Compiled** | the kind of processor, how data is laid out, which calls are folded in | local names, most types, the shape of the source, every comment | whatever the compiler itself chose or put in | debug information beside the code (DWARF), type tables (BTF), maps back to the source |
+| **4. Linked** * | which library and which function each call means; addresses | which piece came from which file; whatever was not used | paths and versions of what it was linked against, kept inside the result | symbol tables and build identifiers, where they are not stripped |
+| **5. Packaged** | a version, a list of files, declared needs | where, by whom, with which compiler and settings it was built | the packager's own choices and install scripts | statements of origin, bills of materials, builds that anyone can repeat |
+| **6. Installed** * | where it lies on this machine and which settings it gets | which package a file came from, unless the package list is asked; the files as shipped, once edited | local changes and local state | the machine's package list |
+| **7. Loaded** * | real addresses, which libraries were found this time, the environment it was started in | nothing by itself - but the file it came from can change under it | this run's arguments, environment and open files | what the kernel shows of a running program |
+| **8. Running** | moment by moment, its state | its own past, unless it writes it down | state that exists nowhere else | logs, traces, a dump on failure; and, where prepared, a way to change it while it runs |
+
+**A machine**
+
+| Stage | Settles | Drops | Adds | What carries the earlier knowledge across |
+|---|---|---|---|---|
+| **1. Specification and datasheet** | what the part shall do | why, and what was tried | '' | the manual; later, lists of where the part differs from it |
+| **2. Described as logic** * | structure and behaviour, register by register | the intent behind a layout | '' | machine-readable register maps made from the same origin |
+| **3. Turned into gates and laid out** * | gates, wires, distances | the names and the hierarchy of the description | timing as it really came out | '' |
+| **4. Silicon** | everything - in matter | whatever is not brought out to a pin or a register | this piece's own variation and flaws, which no drawing shows | test results, where kept; nothing else |
+| **5. Written once: fuses, fixed memory, first code** | identity, keys, per-unit values, the first instructions | who wrote them, and from what | facts of this one unit | named cells that can be read; the processor's inner code can be patched in place |
+| **6. On a board** | what is wired to what: which line, which address, which voltage | nothing - but no chip on the board knows it | the board's own facts | a description written beside the board (Devicetree, ACPI, system tables) |
+| **7. Started** | which first code, which kernel, which description were handed over | what the earlier steps of starting did and kept to themselves | the parts of the machine the operating system is never shown | start-up logs |
+| **8. In use, and ageing** | nothing: it drifts | the state it was tested in | wear, and faults that give wrong answers without a sign | wear counters; checking results across many machines |
+
+*Rows marked \* are general knowledge of the craft, not read from a source on the day (5 of 16). Ask: `tad q stages`*
+
+### Which lines are in matter, and which are agreements
+
+The lines people draw in and around a machine, sorted by what they are made of. 'Convention' does not mean unreal: it means the line holds exactly as far as the mechanism that keeps it describes what is really there.
+
+```mermaid
+pie showData title What the 13 lines are made of
+  "both" : 4
+  "an agreement kept by a mechanism" : 4
+  "in matter" : 5
+```
+
+| The line | Made of | What it is | Where it gives, or what it costs |
+|---|---|---|---|
+| **Written and baked** | agreement | The line between a program as text and a program as a finished thing. It marks how much was settled early, not two kinds of thing: a compiled program is an interpreter with the source already fed in. | It can be moved or crossed back - turned to source-level state on demand, re-bound to the machine it lands on, swapped while running - wherever the way was prepared, and at that price. *With us: ''* |
+| **Hardware and software** | agreement | What one trade calls software another calls hardware. A processor's inner code can be replaced in place; a chip can be a program for a reconfigurable part. | The owner of the machine usually cannot read or write that inner layer. *With us: ''* |
+| **One program and another** | agreement | The promise that what one program does cannot be seen or changed by another is kept by a mechanism, and holds as far as the mechanism describes the real state. | Memory cells disturb their neighbours electrically; work the processor undid still left its mark in the fast copies and could be measured. *With us: ''* |
+| **The description, and what it describes** | agreement | A table that says what a machine consists of is a second thing beside the machine. Nothing ties the two unless someone checks one against the other. | The common system table is 'more often than not' wrong; a firmware that asks who is reading is answered by every system claiming to be the one that was tested. *With us: Our checks carried values typed from memory, and a self-test used typed partition rows.* |
+| **Code and data** | both | A few machines keep them in separate stores with separate wires. Ordinary ones keep one memory and split only the small fast copies near the processor. | After writing code, software must tell the processor to refresh its copies. *With us: ''* |
+| **The machine, and what is under it** | both | What the operating system calls the machine is the part it was handed. Around it run other processors and fixed code it cannot see or ask. | The authors who mapped this expect the first provable statements about a real platform to be very weak. *With us: On our phones the first start-up code, the radio and the vendor's fixed code are of this kind: handed over, not asked.* |
+| **A part that can say what it is, and one that cannot** | both | Some connections make each part carry its own identity and structure, read when it is plugged in. On others the part has nothing to say, so the knowledge is written in a file beside the board. | The part that answers says what it is, not how it is wired here; the file beside the board is written by people and can be wrong. *With us: Our panel told the kernel its size (62 by 110 mm); our own data did not hold it, and the author saw unreadable text.* |
+| **Looking** | both | A probe adds its own load to what it measures, and a debugger changes the timing. Most faults in running systems go away when looked at. | So: fail at once and try again, instead of hunting. *With us: ''* |
+| **This unit, and its kind** | matter | Each piece comes out of the factory a little different, enough to tell one from another and to key a secret on. Some pieces compute wrongly and silently. | Found only by checking results, across many machines. *With us: ''* |
+| **What is fixed in matter** | matter | What is in the silicon, in a memory written at the factory, or in a fuse once blown cannot be rewritten. | A change made only at that level leaves every drawing looking right. *With us: ''* |
+| **Two clocks** | matter | A part that samples a signal timed by another clock can be caught between zero and one. This cannot be ruled out, only made rare. | The guarantee is a mean time between failures, never 'never'. *With us: ''* |
+| **Now, and later** | matter | What was true of a unit when it was tested does not stay true: storage wears, and faulty processors often get worse. | Error counts do not reliably foretell the failure. *With us: ''* |
+| **Forgetting** | matter | Making a signal independent of where it came from costs heat. The smallest cost was measured on a single bit. | As a general proof the principle is still argued; real chips give off far more. *With us: ''* |
+
+Ask: `tad q boundaries`
+
+### The notions, one by one
+
+**Baked is a matter of when, not of what.** A thing is fixed in steps: each stage settles something the stage before left open. A compiled program is what is left of a program once part of its input is known. Where the line between 'still open' and 'settled' falls is a choice of design, and it can be moved.
+
+<details><summary>Who says or shows it (5)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| ISO/IEC/IEEE vocabulary as summarised on Wikipedia | Binding time is when an association between two entities is made. Early binding is fixed before the program runs and cannot change; late binding is made while it runs. | Only two times are named; the finer chain (link, load, install) was not found in what was read. |
+| Java Language Specification | Erasure is a defined mapping from generic types to plain ones. The specification names which types remain available at run time (reifiable) and which do not. | List<String> and List<Integer> are the same thing at run time; unchecked warnings are the visible cost. |
+| Luca Cardelli | Execution is two phases, typechecking and running, and simple type systems enforce the line syntactically. Dependent types mix the phases, so the line is a property of the language design, not of computation. | Keeping the phases apart restricts what types may depend on. |
+| Oleg Kiselyov, MetaOCaml staging | Each subexpression is annotated static or dynamic, so the programmer says explicitly what is baked now and what is left for later. The type system guarantees the generated code is well-typed and well-scoped. | Some guarantees are only dynamic: ill-scoped generation raises an exception at generation time. |
+| Yoshihiko Futamura; partial evaluation | Fix the static part of the input and a residual program remains that awaits the rest. Specialising an interpreter to a source text gives the compiled program, so 'compiled' is a degree of specialisation and not a different kind of thing. | Read through secondary pages; in practice realised by PyPy and Truffle rather than general specialisers. |
+
+Ask: `tad q teachings --feeds a-chain-of-bindings`
+
+</details>
+
+**The reasons stay in people.** No stage holds the why - not even the source. The understanding that makes a program changeable lives in those who built it, and what is written down afterwards is a reconstruction.
+
+<details><summary>Who says or shows it (5)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| G. K. Chesterton | A thing whose reason you do not know should not be removed until you have found out why it was put there. | Read through a secondary page; it gives no method for recovering the reason. |
+| Legal interpretation | For contested legislation there may be no coherent and discoverable intention behind the enacted text. Textualists let the text prevail; purposivists subordinate the words to the purpose. | Both sides end up constructing an intention. |
+| Parnas and Clements | Designers rarely explain why they did what they did and no project proceeds rationally. The documentation should be written as if it had. | The rationale that survives is a reconstruction, not a recording. |
+| Peter Naur | The essential part of a program is a theory held by its programmers that could not conceivably be expressed. When the team dissolves the program is dead even though it runs, and this shows when modifications are demanded. | If Naur is right, no artifact can fully answer for itself; revival means rebuilding the theory. |
+| Wirth and Gutknecht, Project Oberon | They set out to understand every detail of a whole system, which fixed its size at what two part-time people could build in three years. They began because the designers of an existing system could not explain it. | Full understanding was bought by keeping the system very small. |
+
+Ask: `tad q teachings --feeds the-reasons-stay-in-people`
+
+</details>
+
+**Each stage also adds.** A later stage holds facts no earlier stage has: what the compiler put in, what the build found on that machine, how this unit came out of the factory. So the result cannot be read from the origin, nor the origin from the result.
+
+<details><summary>Who says or shows it (6)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| Becker, Regazzoni, Paar, Burleson | Changing the dopant polarity of a few transistors alters a chip's behaviour while every wiring layer still looks legitimate. The change exists only at the silicon stage and survives optical inspection and golden-chip comparison. | Shown on two designs; detection remains hard. |
+| C. H. Waddington | Development is a ball rolling into one of several valleys, with ridges rising behind it. Cell fates become increasingly irreversible; most cells terminally differentiate, plant cells do not. | A metaphor, not a mechanism; reversal by reprogramming was not read today. |
+| Eelco Dolstra, Nix | A build stores paths to its dependencies inside its output. Nix names every input by hash, runs builders with an emptied environment, and finds the retained references by scanning outputs for the hash strings. | Scanning is format-blind; the thesis says it cannot know every file format. |
+| Johannsen, Waddington, Taylor and Lewontin | Between genotype and phenotype lies a whole complex of developmental processes, and the mapping is many-to-many. The genotype cannot be read back from the phenotype, and uniform phenotypes do not prove uniform genotypes. |  |
+| Ken Thompson | A compiler binary can hold and pass on behaviour that appears in no source text. No amount of source-level scrutiny protects against it, and the lower the level, the harder it is to detect. | Trust cannot be re-established from source alone. |
+| NIST digital thread | Product information flows one way from design to manufacture to inspection. Design intent has limited semantic means of reaching inspection, and results have no formal way back. | The project ended in 2018; the carriers (STEP AP242, QIF, MTConnect) were piloted, and adoption is not known from what was read. |
+
+Ask: `tad q teachings --feeds each-stage-also-adds`
+
+</details>
+
+**The earlier stage can ride along - as a shadow.** What was known before can be carried beside the result: debug information, type tables, maps back to the source, statements of origin. It travels as a second thing, which can be missing, stale or wrong while the first still works.
+
+<details><summary>Who says or shows it (8)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| Assaiante, D'Elia, Di Luna, Querzoni | For missing debug information there is no oracle that tells an unavoidable effect of optimisation from a compiler defect. They test conjectures about expected availability and found 24 confirmed bugs in the gcc and clang ecosystems. | The carried description is a second artifact with its own bugs; its completeness cannot be decided in general. |
+| BTF in the Linux kernel | Type information is reduced from DWARF to a compact form and shipped inside the kernel and inside BPF objects. The verifier, bpftool and loaders ask it at run time. | The kernel must be built with it; macros are not recorded. |
+| CHERI | Pointers become capabilities that carry their permissions, protected by tagged memory. What a compiler knew about a pointer is kept and enforced at run time by the processor. | Needs new processors and adapted compilers and operating systems; exists as prototypes and the experimental Morello board. |
+| Ecma TC39 source maps | A separate JSON document maps generated positions back to original files and names, linked by an HTTP header or a trailing comment. | Carries positions and some names only; scopes and variables are not covered, and the map is detachable from the code. |
+| Lisp machines | Extra bits in every word held the type and were checked in hardware, and the whole operating system was in Lisp. | Cheaper general-purpose PCs ran Lisp faster without special hardware; most makers were gone by the early 1990s. |
+| NTIA SBOM minimum elements | A formal record of components and their supply relationships. It asks the author to mark known unknowns rather than stay silent. | Depth beyond top-level components may not be available from suppliers. |
+| Reproducible Builds project | If the same source, environment and instructions give bit-identical output for anyone, the artifact can be checked against its origin by rebuilding. | The whole build environment has to be declared and pinned. |
+| SLSA and in-toto | A signed statement travels with the artifact saying who built it, from which parameters and with which resolved dependencies. in-toto records each step of the chain. | Completeness is best effort, and the statement is only as true as the builder is trusted. |
+
+Ask: `tad q teachings --feeds the-shadow-that-rides-along`
+
+</details>
+
+**Unbaking has to be prepared.** A settled thing can be opened again while it runs, but only where the way back was laid in advance: safe points, both versions kept side by side, rules for who moves when.
+
+<details><summary>Who says or shows it (6)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| Andrii Nakryiko, BPF CO-RE | The compiler records intent (which field, by name and type) instead of an offset, and the loader binds it against the running kernel's own types. One binary then fits many kernels. | Incompatible type changes need hand-written workarounds; the earlier route shipped a compiler and kernel headers to every host. |
+| Daniel Ingalls, Smalltalk | Every component should present itself for observation and manipulation. An operating system is the things that do not fit the language, and there should not be one. | The cost of the image approach was not read today. |
+| Erlang code loading | Two versions of a module live side by side, and a process moves to the new one only at a fully qualified call. | Only two versions are kept; processes still in the old one when a third loads are terminated. |
+| Hoelzle, Chambers, Ungar (Self) | Optimised code is turned back into source-level state on demand, only for the activations being debugged. The same mechanism lets a running program be changed. | The compiler must keep debugging information at discrete interrupt points; unbaking is possible only where it was prepared. |
+| Linux livepatch | Function calls in a running kernel are redirected to new code, task by task, when each task is deemed safe to switch. | Only traceable functions; needs reliable stack traces; a transition can remain unfinished indefinitely; the page read does not cover data-structure changes. |
+| Stephen Kell, liballocs | Unix processes already hold pieces of a meta-level (dynamic loading, DWARF, debuggers) but no object model joining them. He builds whole-process reflection from the debugging information rather than a new VM. | Must be retrofitted and stay compatible; it depends on the quality of the debug information. |
+
+Ask: `tad q teachings --feeds unbaking-must-be-prepared`
+
+</details>
+
+**A thing answers for itself, or someone describes it.** Some things carry their own description and give it when asked. Others cannot say what they are, so a description is written beside them by someone else - and nothing forces that description to be true.
+
+<details><summary>Who says or shows it (8)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| ACPI enumeration | For devices behind I2C and SPI, firmware supplies the identity and resources the bus cannot. PRP0001 lets ACPI reuse Devicetree's compatible strings. | Two description systems exist for the same facts, joined by a bridge. |
+| Alastair Reid, Arm | The architecture manual and a machine-readable, executable specification are generated from the same material. Running it against processors and test suites found bugs in all of them. | Five years of work; it covers the architecture, not a board or its peripherals. |
+| CMSIS-SVD and IP-XACT | The silicon vendor's register map is published as a machine-readable file, down to single bit fields. Headers and debugger views are generated from the same file. | The vendor maintains it; the page says nothing about accuracy, and IP-XACT was read only as a summary. |
+| Devicetree | Hardware that cannot be detected is described in a data structure handed to the kernel. Board knowledge moves from code into data. | It 'doesn't magically make all hardware configuration problems go away'; the description is written by people and can be wrong. |
+| Linux nvmem (EEPROM, eFuse) | Facts that belong to one unit (MAC address, revision ID, part number) are written into non-volatile cells on it. Consumers read them as named cells. | Where the cells sit and what they mean still has to be described from outside. |
+| SMBIOS/DMI, per dmidecode | A firmware table describes the system's components, serial numbers and BIOS revision. It is read without probing the hardware. | 'More often than not' inaccurate, incomplete or wrong: nothing checks the table against the machine. |
+| Solt et al., RemembERR | Vendors publish errata as prose documents. Making them queryable took two people classifying each erratum by hand. | Only the repository page was read; the paper's findings are not known here. |
+| USB and PCI | Each device carries its own identity and structure (vendor, product and class codes; configuration space). The host reads it at enumeration and matches a driver. | The device needs logic and memory to answer; it says what it is, not how it is wired on the board. |
+
+Ask: `tad q teachings --feeds it-answers-or-is-described`
+
+</details>
+
+**A description that is read becomes law.** Once another party depends on a description, it can no longer be corrected freely, and those who write it start writing for the reader they know instead of for the truth.
+
+<details><summary>Who says or shows it (2)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| ACPI _OSI | Firmware asks the OS what it supports and branches on the answer, and only the Windows paths are tested. Linux therefore claims to be every version of Windows. | A description that contains code and asks who is reading stops being a fact. |
+| Devicetree ABI rule | Once kernels read device trees, a newer kernel must not break on an older tree. An incompatible change needs a new compatible string and a driver that binds both. | Every early mistake in a binding is carried for good. |
+
+Ask: `tad q teachings --feeds a-description-that-is-read-becomes-law`
+
+</details>
+
+**Layers are weak coupling, not walls.** The parts of a machine are nearly independent in the short run and tied together in the long run. The lines we draw - code and data, hardware and software, one process and another, the machine and what is under it - hold as far as that 'nearly' holds, and no further.
+
+<details><summary>Who says or shows it (8)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| Fiedler, Schwyn, Gierczak-Galle, Cock, Roscoe | A real machine is an ensemble of firmware blobs, co-processors and CPUs, most of them invisible to Linux, which is sandboxed on a corner of the chip. They propose modelling exactly what a given platform consists of. | They expect the first provable statements to be 'depressingly weak'; some firmware cannot be replaced. |
+| Harvard and von Neumann designs | A pure Harvard machine has physically separate storage and signal paths for code and data. Modern CPUs split only the caches over one shared memory, so software must synchronise caches after writing code. | Read from a secondary page. |
+| Herbert Simon | In a nearly decomposable system each part behaves almost independently in the short run and depends on the others only in aggregate in the long run. This is the sense in which layers exist in physical systems. | The 'nearly' is where the leaks are. |
+| James Moor (via the Stanford Encyclopedia) | The software/hardware split has pragmatic, not ontological, significance; what is software for one professional is hardware for another. The entry concludes that the distinction is not sharp. | Colburn and Irmak disagree on what software is. |
+| Joel Spolsky | All non-trivial abstractions are leaky to some degree. The layer below shows through when it fails or slows. | An observation without a remedy. |
+| Kim, Mutlu et al. | Memory isolation assumes that touching one address does not affect another. In scaled-down DRAM cells interact electrically, so repeated reads of one row flip bits in its neighbours. | Manufacturer screening did not keep affected chips out of the field. |
+| Kocher et al.; Linux kernel documentation | The architecture promises that mis-speculated work is undone, but cache state is not reverted and can be measured. The ISA did not describe the state that matters. | Mitigations cost performance and are applied case by case with no guarantee of full coverage. |
+| Koppe et al. | Microcode is a layer above the physical CPU that lets it be patched in place. Its workings are proprietary and had to be reverse engineered. | The owner of the machine cannot normally read or write this layer. |
+
+Ask: `tad q teachings --feeds layers-are-weak-coupling-not-walls`
+
+</details>
+
+**This unit is not its specification.** Every physical unit has facts of its own that no specification contains - how it came out, what is written into it, where it is flawed - and they change as it ages.
+
+<details><summary>Who says or shows it (3)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| Hochschild et al. (Google); Dixit et al. (Facebook) | Particular cores compute wrong answers silently, from defects that passed manufacturing test. Fleets find them only by checking results; the fail-stop CPU 'has always been a fiction'. | Detection needs fleet scale and knowledge of the hardware that operators mostly lack. |
+| Hochschild et al.; Schroeder et al. | Mercurial cores often get worse with time, and ageing is a suspected factor. In flash, raw bit errors grow with wear more slowly than assumed and do not predict uncorrectable errors. | Schroeder was read as abstract only; the ageing evidence in Hochschild is called partial by its authors. |
+| Suh and Devadas | Random variation in fabrication gives each chip its own wire and transistor delays. These are stable and unpredictable enough to derive a secret key that is never stored. |  |
+
+Ask: `tad q teachings --feeds this-unit-is-not-its-specification`
+
+</details>
+
+**Forgetting and looking both cost.** Two limits are physical: to make a signal independent of its past, something must be given up as heat; and to observe a thing is to touch it. Standardising is forgetting, and no probe is free.
+
+<details><summary>Who says or shows it (4)</summary>
+
+| Who | What they say or do | Where it fails, or what it costs |
+|---|---|---|
+| Berut, Petrosyan, Ciliberto | They erased one bit held by a trapped particle and measured the heat. The mean approaches the Landauer bound for long erasure cycles. | The bound is reached only slowly; faster erasure costs more. Today's chips dissipate far above it (not measured in what was read). |
+| Jim Gray | Most production faults are Heisenbugs that go away when looked at, because the bug-catcher perturbs the situation. He turns this into design: fail fast and retry. | His figure (1 solid bug in 132) comes from one small log. |
+| Ran Ginosar | Any flip-flop sampling a signal that changes near its clock edge can become metastable, and with asynchronous inputs this cannot be ruled out. Synchronisers only make the mean time between failures much longer than the product's life. | The guarantee is statistical, never absolute. |
+| Rolf Landauer | Operations without a single-valued inverse must dissipate heat of order kT each. That dissipation is what makes a signal independent of its history, so standardising is forgetting. | The Stanford entry says the principle is often assumed rather than derived, and that it is contested. |
+
+Ask: `tad q teachings --feeds forgetting-and-looking-cost`
+
+</details>
+
+### Our own troubles, read again
+
+Several of our own troubles are of this kind, not of the kind 'a fact kept twice'. A health check run in the wrong system, a service written for one way of starting, a run that took an old build file by its name: in each, a thing made at one stage was met at another with nothing that said which stage it belonged to or what it was made from. And our phone work lives on the boundary between a part that can say what it is and one that cannot: every hour spent on a board description is an hour spent writing down what no chip on the board will tell.
+
+### What it changes
+
+What this changes in the direction. 'Every thing answers for itself' needs a second half: an answer is trustworthy when it is in the thing or made from the one origin the thing was made from, and untrustworthy when it is written beside the thing by someone who does not test it. The world's working cases are all of the first kind - a plugged-in device that carries its own identity, type tables shipped inside the kernel, register maps and manuals made from one file, builds named by what went into them. Its failures are all of the second.
+
+So for each fact one wants to ask, the first question is not 'where is it stored' but 'at which stage is it known, and does that stage hand it on'. Where it does not, there are three honest moves: carry it along from where it is known; ask the thing as it now is; or say plainly that it is lost.
+
+And one limit to keep in mind: the reasons were never in any stage. No system will answer 'why' for its parts unless people write it down while they still know.
+
+**Decided:** An answer about a thing counts when the thing gives it or it is made from the thing's one origin; each fact names the stage that knows it.
+
+<details><summary>The whole finding, and what was not read</summary>
+
+Asked by the author on 2026-12-03: what are the natures of actual machines, and of the change a program undergoes when it is built ('baked'); which boundaries between layers are physical. Read on 2026-12-03 by one reader from 66 sources (material: research/one/2026-12-03/stages-and-machines-reader.md), then drawn together here.
+
+1. Baked is a chain, not a line. Each stage binds what the one before left open (Cardelli: compile time and run time are phases a language design enforces; partial evaluation: the built program is the 'residual' once part of the input is fixed; Futamura: a compiled program is an interpreter specialised to its source). Table stages holds sixteen stages in two tracks with what each settles, drops, adds and carries; rows marked 'known' are general craft knowledge, not read that day.
+
+2. The source is already baked. Naur: the theory of a program 'could not conceivably be expressed' and lives in its people; Parnas: the rationale is reconstructed, not recorded. Law meets the same gap between enacted text and intent.
+
+3. Baking also adds. Thompson's compiler carries behaviour 'with no trace in source anywhere'; a dopant change exists only in silicon; a build keeps paths to what it was built against. Biology states the general form: between origin and result lies a development, and the map is many-to-many.
+
+4. The earlier stage can ride along, as a second artifact that drifts: debug information (24 confirmed toolchain bugs in one study), type tables in the kernel, source maps, statements of origin ('completeness is best effort').
+
+5. Unbaking is possible where prepared: Self turns optimised code back on demand at prepared points; Erlang keeps two versions; kernel live patching moves tasks one by one and can hang; CO-RE records intent and re-binds on the target.
+
+6. A thing answers for itself, or is described from outside. USB and PCI devices carry their identity; I2C and SPI parts carry nothing, hence Devicetree and ACPI. Descriptions written by a party who does not test them fail (the DMI table 'more often than not' wrong); once read they become contract (Devicetree ABI; Linux claiming to be Windows to ACPI).
+
+7. Layers are weak coupling, not walls (Simon: nearly decomposable). Convention kept by mechanism: written/baked, hardware/software (Moor: pragmatic, not ontological), code/data in main memory, isolation between programs (Rowhammer, Spectre), 'the machine' the OS sees (an ensemble of firmware and co-processors).
+
+8. Physical: what is fixed in matter (mask, dopant, blown fuse); per-unit variation and silent faults; ageing; metastability between clocks; the heat cost of erasing (Landauer; measured on one bit; contested as a general proof); the probe disturbing what it measures. Table boundaries holds thirteen lines with what each is made of.
+
+For one: the working carriers put the answer in the thing or derive it from the one origin; the failing ones are written beside it and untested. Ten notions were added (kind insight) and 56 findings feed them. Not covered: see plain row open.
+
+**Not read.** Not read from any source on the day, and so not claimed here: privilege levels, power domains, how reconfigurable chips are loaded, the wear of batteries and the drift of clocks, the speed of signals as a limit, and whether baking can be undone in living cells. The partial-evaluation literature was read only through secondary pages. Per-unit calibration data on our own devices is not sourced at all.
+
+The reading itself, whole: [stages and machines](research/one/2026-12-03/stages-and-machines-reader.md).
+
+</details>
+
+## 6. What the world already has
 
 We are not the first to want this, and nearly every piece of it already exists somewhere. We read about a hundred systems from their own documentation: operating systems, Linux tooling, databases, programming environments. The finding is simple and a little surprising. Each of them solved the problem inside its own walls, and each falls back to plain text exactly where it meets the next one. The connecting piece - letting one tool rely on another tool's knowledge without copying it or re-reading its files - is missing everywhere. That is the very place where our own troubles sit. The world's gap and ours are the same gap.
 
@@ -1806,7 +2120,7 @@ Several earlier attempts at the grand version of this idea failed, and they fail
 | **The general substrate first** | WinFS, NEPOMUK, OpenDoc, Eve and Subtext each asked every program and user onto one new general substrate before any one of them was better off, and each fell with its patron or its performance bar. Rhizome named the same risk. |
 | **Typed inside, strings at the edge** | Every system read is typed within its own boundary and falls back to strings where it meets another: Nix's bash builders and activation script, systemd Exec lines, deviceinfo sourced by shell, 9P's bytes. The join between owners is absent everywhere - it is the piece nobody has. |
 
-## 6. What we already have
+## 7. What we already have
 
 Our own tools already do the right thing inside their walls, like everyone else's. One keeps knowledge as checked tables. One knows exactly what goes into a system image. One tracks which of our changes ride on which outside project. One lists which tool knows what. And, like everyone else's, they still talk to each other through names and copied text. So we are a small, honest specimen of the world's problem - which makes us a good place to try the cure. An earlier design of ours, rhizome, already imagined the far end of this road for program code.
 
@@ -1847,7 +2161,7 @@ What we have toward the cure, and where each still meets the others by strings (
 
 </details>
 
-## 7. The direction, and the next steps
+## 8. The direction, and the next steps
 
 The decision: do not build a new foundation; connect what exists. Give every tool a way to answer for what it knows, in a fixed and checked form. Let tools point at each other's facts instead of copying them. Treat tests, reports and checks as questions put to that connected knowledge. Keep Linux underneath. Every step has to pay for itself on the day it lands.
 
@@ -1862,6 +2176,7 @@ The steps, in order:
 7. Let the database write a document like this one by itself. Today a small helper command stands between the data and the page.
 8. Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.
 9. Draw the same grid for our own tools: which kinds of thing each one holds, and which of the eleven questions it can answer - so that every gap has a name before it bites.
+10. For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
 
 ```mermaid
 flowchart TD
@@ -1874,6 +2189,7 @@ flowchart TD
     s_tad_renders_a_document_from_a_query["step 7: tad-renders-a-document-from-a-query"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
     s_idealkb_summary_over_a_bases_own_rows["step 8: idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
     s_owners_say_which_questions_they_answer["step 9: owners-say-which-questions-they-answer"] -->|answers| n_q_ask(["How do I ask you?"])
+    s_facts_name_their_stage["step 10: facts-name-their-stage"] -->|answers| n_it_answers_or_is_described(["A thing answers for itself, or someone describes it"])
     s_tad_joins_another_owners_answer -.->|must come before| s_device_facts_as_rows
     s_tools_table_is_the_catalogue_of_owners -.->|must come before| s_owners_say_which_questions_they_answer
 ```
@@ -1893,6 +2209,7 @@ flowchart TD
 | 7 | **tad-engine: a document rendered from a named query - text out as it is, so no jq stands between the data and the page** (`tad-renders-a-document-from-a-query`) | in tad-engine's suite: a named query whose rows are Markdown blocks is written to a file by tad alone, byte for byte what the rows hold | the Top Coordinator passes it to the tad-engine builder |
 | 8 | **ideal-knowledge-base: a summary of a subject whose knowledge is the base's own rows, and a summary in ordered parts** (`idealkb-summary-over-a-bases-own-rows`) | in idealkb's suite: ikb summary on a subject known only through a base's own table (here a root notion, known through its pains) is kept, and names those rows in condenses | the Top Coordinator passes it to the ikb lane |
 | 9 | **The catalogue of owners says, for each of our tools, which natures of thing it holds and which of the eleven questions it answers - our own grid** (`owners-say-which-questions-they-answer`) | a query over the tools table prints our grid - nature by question, which tool answers, in what form - and every empty cell is a named gap, not a surprise | the Top Coordinator passes it to orchestration (docs base), with step tools-table-is-the-catalogue-of-owners Blocked by: tools-table-is-the-catalogue-of-owners |
+| 10 | **For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)** (`facts-name-their-stage`) | a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down |  |
 
 Ask: `tad q next`
 
@@ -1950,7 +2267,7 @@ A kind with no row has not been counted: not known yet, never zero. Ask: `tad q 
 
 </details>
 
-## 8. What we will not do now
+## 9. What we will not do now
 
 Just as deliberate is what we leave alone for now. No new operating system kernel: none of the promising ones runs on our phones' chips, and each would need all its hardware support written again. No move to a fully declarative distribution such as NixOS or Guix: neither supports our devices. No single great database for everything: that is exactly how the famous earlier attempts died. And no new programming language, editor or synchronisation machinery until a measured need shows up. Nothing is sent to outside projects without the author's word.
 
@@ -1970,7 +2287,7 @@ Also not now, each waiting on evidence: a new language or configuration language
 
 </details>
 
-## 9. What is still open
+## 10. What is still open
 
 What we do not know yet. These questions are where the next round of research starts; some of them need the author's word rather than more reading.
 
@@ -1988,6 +2305,9 @@ What we do not know yet. These questions are where the next round of research st
 - Should the join layer be Trustfall (one schema over tad, osfact, cargo metadata, rustdoc, each behind an adapter; a tad adapter could go upstream) rather than DuckDB foreign tables? Open: whether it expresses transitive closure, its cost on 10^5 rows, one main maintainer. *(about: adapters, not import)*
 - Where in our work is removing or rolling back treated as installing played backwards - package removal, a pin moved back, a schema change undone - and what did the ground already change in between? *(about: causes run in circles, and undoing is not doing backwards)*
 - The completeness test found kinds and questions that archives, libraries, museums, trade standards and the old lists have and ours lack. Which belong in ours? Strongest candidates: a time-span and a name as kinds of thing; when (and when learned), how much in what unit, and what is it called as questions. *(about: every thing can answer for itself)*
+- What does each of our phones consist of beneath what Linux is shown - which processors, which fixed code, which per-unit values - and which of it can be asked at all? *(about: layers are weak coupling, not walls)*
+- The reasons are in no artifact. Is recording the author's turns and decisions with the work (as now) enough to answer 'why' for a part later, or does each part need its reasons attached where it is made? *(about: the reasons stay in people)*
+- For the facts our tools ask today (which kernel, which init, which panel, which run proved a part): at which stage is each known, and which of them do we now type by hand at a later stage? *(about: baked is a matter of when, not of what)*
 
 Ask: `tad q questions`
 

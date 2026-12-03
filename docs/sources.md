@@ -1981,22 +1981,6 @@ Takes
 : read 2026-12-02: machine-readable YAML descriptions of netlink families, attribute sets and operations with JSON Schema; used to generate uAPI headers, policy tables and docs; 36 spec files in mainline today, ynltool and pyynl in tools/net/ynl.
 
 
-<a id="kernel-btf"></a>
-### Linux kernel docs: BPF Type Format (BTF)
-
-Url
-: https://docs.kernel.org/bpf/btf.html
-
-Author
-: Linux kernel contributors
-
-Year
-: 2026
-
-Takes
-: read 2026-12-02: BTF encodes types and debug info in 22 kinds including struct, union, enum, func and datasec; pahole converts DWARF to BTF; the kernel verifies BTF before use.
-
-
 <a id="drgn-docs"></a>
 ### drgn documentation
 
@@ -5721,3 +5705,1059 @@ Author
 
 Takes
 : read 2026-12-02: Urges frequent reflection on the connexion of all things, which are implicated with one another and form one whole with a common end. (fetched over http; the address is recorded with https)
+
+
+<a id="naur-theory-building"></a>
+### Programming as Theory Building
+
+Url
+: https://pablo.rauzy.name/dev/naur1985programming.pdf
+
+Author
+: Peter Naur
+
+Year
+: 1985
+
+Takes
+: read 2026-12-03: the theory of a program 'could not conceivably be expressed' and is bound to people; a program dies when its team is dissolved though it still executes; full text plus documentation did not carry the design to a second group.
+
+
+<a id="parnas-fake-it"></a>
+### A Rational Design Process: How and Why to Fake It
+
+Url
+: https://users.ece.utexas.edu/~perry/education/SE-Intro/fakeit.pdf
+
+Author
+: David L. Parnas, Paul C. Clements
+
+Year
+: 1986
+
+Takes
+: read 2026-12-03: design never proceeds rationally and 'their rationale is rarely explained'; the documentation should be written as if it had, i.e. the rationale is reconstructed, not recorded.
+
+
+<a id="cardelli-phase"></a>
+### Phase Distinctions in Type Theory
+
+Url
+: https://lucacardelli.name/Papers/PhaseDistinctions.pdf
+
+Author
+: Luca Cardelli
+
+Year
+: 1988
+
+Takes
+: read 2026-12-03: execution is two phases, typechecking (compile-time) and run-time; simple type systems enforce the split syntactically, dependent types cause 'phase mixing' unless care is taken.
+
+
+<a id="wikipedia-partial-evaluation"></a>
+### Partial evaluation
+
+Url
+: https://en.wikipedia.org/wiki/Partial_evaluation
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: static input is fixed early and a residual program awaits the dynamic input; Futamura (1971, English 1983) showed specialising an interpreter to a source yields the compiled program; PyPy and Truffle implement the first projection.
+
+
+<a id="kiselyov-metaprogramming"></a>
+### Meta-programming and staging (okmij.org)
+
+Url
+: https://okmij.org/ftp/meta-programming/index.html
+
+Author
+: Oleg Kiselyov
+
+Year
+: 2024
+
+Takes
+: read 2026-12-03: binding-time analysis annotates each subexpression static or dynamic; typed staging (MetaOCaml) guarantees generated code is well-typed and well-scoped.
+
+
+<a id="wikipedia-binding-time"></a>
+### Binding time
+
+Url
+: https://en.wikipedia.org/wiki/Binding_time
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: binding time is when an association between two entities is made; early binding is fixed before run, late binding happens while running. The page is thin and lists no finer stages.
+
+
+<a id="jls-erasure"></a>
+### Java Language Specification SE 21, 4.6 Type Erasure and 4.7 Reifiable Types
+
+Url
+: https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html
+
+Author
+: Oracle
+
+Year
+: 2023
+
+Takes
+: read 2026-12-03: erasure is a defined mapping; 'because some type information is erased during compilation, not all types are available at run time', and the spec names exactly which types survive (reifiable).
+
+
+<a id="eager-dwarf"></a>
+### Introduction to the DWARF Debugging Format
+
+Url
+: https://dwarfstd.org/doc/Debugging%20using%20DWARF-2012.pdf
+
+Author
+: Michael J. Eager
+
+Year
+: 2012
+
+Takes
+: read 2026-12-03: compilation recasts source into simpler forms 'discarding information at each step'; DWARF is the compiler's record of what it knew, carried beside the code.
+
+
+<a id="assaiante-debug-holes"></a>
+### Where Did My Variable Go? Poking Holes in Incomplete Debug Information
+
+Url
+: https://arxiv.org/abs/2211.09568
+
+Author
+: Assaiante, D'Elia, Di Luna, Querzoni
+
+Year
+: 2022
+
+Takes
+: read 2026-12-03 (abstract): for missing debug info there is no oracle to tell an unavoidable effect of optimisation from a compiler defect; testing found 24 confirmed bugs in gcc-gdb and clang-lldb.
+
+
+<a id="kernel-btf"></a>
+### BPF Type Format (BTF), Linux kernel documentation
+
+Url
+: https://docs.kernel.org/bpf/btf.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: BTF is compact type and debug metadata derived from DWARF (pahole) or emitted by LLVM, stored in .BTF sections and loaded into the kernel, used by verifier logs and bpftool.
+
+
+<a id="nakryiko-core"></a>
+### BPF Portability and CO-RE
+
+Url
+: https://nakryiko.com/posts/bpf-portability-and-co-re/
+
+Author
+: Andrii Nakryiko
+
+Year
+: 2020
+
+Takes
+: read 2026-12-03: the compiler records which field by name and type is wanted and the loader re-binds offsets against the running kernel's BTF; the earlier way shipped a compiler and headers to every host; macros are not in BTF, and the kernel must be built with it.
+
+
+<a id="ecma-426"></a>
+### ECMA-426 Source map format specification
+
+Url
+: https://tc39.es/ecma426/
+
+Author
+: Ecma TC39
+
+Year
+: 2024
+
+Takes
+: read 2026-12-03: a separate JSON document maps generated positions to original sources and optional names, linked by header or comment; the spec does not cover scopes or variables.
+
+
+<a id="holzle-deopt"></a>
+### Debugging Optimized Code with Dynamic Deoptimization
+
+Url
+: https://bibliography.selflanguage.org/_static/dynamic-deoptimization.pdf
+
+Author
+: Urs Hoelzle, Craig Chambers, David Ungar
+
+Year
+: 1992
+
+Takes
+: read 2026-12-03: optimised code is turned back into source-level state on demand, only for activations being debugged; the compiler must supply debugging information at discrete interrupt points.
+
+
+<a id="kell-liballocs"></a>
+### Towards a Dynamic Object Model within Unix Processes
+
+Url
+: https://www.humprog.org/~stephen/research/papers/kell15towards-preprint.pdf
+
+Author
+: Stephen Kell
+
+Year
+: 2015
+
+Takes
+: read 2026-12-03: Unix processes already hold fragments of a meta-level (dlsym, DWARF, debuggers) but lack an object model; liballocs builds whole-process reflection from the debugging information instead of a separate VM.
+
+
+<a id="kernel-livepatch"></a>
+### Livepatch, Linux kernel documentation
+
+Url
+: https://docs.kernel.org/livepatch/livepatch.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: function calls are redirected in a running kernel per task when the task is 'deemed safe to switch over'; only traceable functions, needs reliable stack traces, and a transition can hang indefinitely.
+
+
+<a id="erlang-code-loading"></a>
+### Erlang System Documentation: Compilation and Code Loading
+
+Url
+: https://www.erlang.org/doc/system/code_loading.html
+
+Author
+: Ericsson
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: two versions of a module (current and old) coexist; a process moves to new code only on a fully qualified call; when a third version loads, processes lingering in the old code are terminated.
+
+
+<a id="ingalls-smalltalk"></a>
+### Design Principles Behind Smalltalk
+
+Url
+: https://www.cs.virginia.edu/~evans/cs655/readings/smalltalk.html
+
+Author
+: Daniel H. H. Ingalls
+
+Year
+: 1981
+
+Takes
+: read 2026-12-03: every component should 'present itself in a meaningful way for observation and manipulation'; 'an operating system is a collection of things that don't fit into a language. There shouldn't be one.'
+
+
+<a id="thompson-trust"></a>
+### Reflections on Trusting Trust
+
+Url
+: https://aeb.win.tue.nl/linux/hh/thompson/trust.html
+
+Author
+: Ken Thompson
+
+Year
+: 1984
+
+Takes
+: read 2026-12-03: a compiler binary can carry and perpetuate knowledge 'with no trace in source anywhere'; 'no amount of source-level verification' protects you; a microcode bug would be nearly undetectable.
+
+
+<a id="reproducible-builds-def"></a>
+### Reproducible Builds: Definition
+
+Url
+: https://reproducible-builds.org/docs/definition/
+
+Author
+: Reproducible Builds project
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: a build is reproducible if the same source, build environment and instructions let any party recreate bit-identical artifacts; the environment must be declared and kept small.
+
+
+<a id="slsa-provenance"></a>
+### SLSA Provenance v1.0
+
+Url
+: https://slsa.dev/spec/v1.0/provenance
+
+Author
+: OpenSSF SLSA
+
+Year
+: 2023
+
+Takes
+: read 2026-12-03: an attestation records external parameters, resolved dependencies and the builder; 'completeness is best effort' and its accuracy is implied by trust in the builder.
+
+
+<a id="intoto-usenix"></a>
+### in-toto: Providing farm-to-table guarantees for bits and bytes
+
+Url
+: https://www.usenix.org/system/files/sec19-torres-arias.pdf
+
+Author
+: Torres-Arias, Afzali, Kuppusamy, Curtmola, Cappos
+
+Year
+: 2019
+
+Takes
+: read 2026-12-03 (abstract and introduction): software passes a chain of steps (written, tested, built, packaged, distributed), each of which transforms or verifies; in-toto records the chain so the product can be checked against it.
+
+
+<a id="ntia-sbom"></a>
+### The Minimum Elements For a Software Bill of Materials (SBOM)
+
+Url
+: https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf
+
+Author
+: NTIA, US Department of Commerce
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03: an SBOM is a formal record of components and supply-chain relationships; 'known unknowns' and depth are named practices, and depth beyond top-level components 'may not be easily available'.
+
+
+<a id="dolstra-thesis"></a>
+### The Purely Functional Software Deployment Model
+
+Url
+: https://edolstra.github.io/pubs/phd-thesis.pdf
+
+Author
+: Eelco Dolstra
+
+Year
+: 2006
+
+Takes
+: read 2026-12-03 (chapter 2 passages): builds store paths to dependencies inside the output ('retained dependencies'); Nix finds them by scanning for the hash part of store paths, since file formats are not known in general; builders run with an emptied environment.
+
+
+<a id="sep-genotype-phenotype"></a>
+### The Genotype/Phenotype Distinction (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/genotype-phenotype/
+
+Author
+: Peter Taylor, Richard Lewontin
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03: Johannsen 1909; between genotype and phenotype lies 'a whole complex of developmental processes' (Waddington); the map is many-many and the genotype cannot be read back from the phenotype.
+
+
+<a id="wikipedia-epigenetic-landscape"></a>
+### Epigenetics: Waddington's epigenetic landscape and canalisation
+
+Url
+: https://en.wikipedia.org/wiki/Epigenetic_landscape
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: differentiation is a ball rolling into valleys with 'increasing irreversibility'; most cells terminally differentiate, plant cells do not. Reprogramming was not covered in what was read.
+
+
+<a id="sep-legal-interpretation"></a>
+### Legal Interpretation (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/legal-interpretation/
+
+Author
+: Stanford Encyclopedia of Philosophy
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03: for contested legislation there may be no 'coherent and discoverable' intention behind the enacted text; textualism answers by letting the text prevail, purposivism by subordinating the words to purpose.
+
+
+<a id="wikipedia-chesterton-fence"></a>
+### Wikipedia: Chesterton's fence (essay)
+
+Url
+: https://en.wikipedia.org/wiki/Wikipedia:Chesterton%27s_fence
+
+Author
+: Wikipedia contributors, citing G. K. Chesterton, The Thing
+
+Year
+: 1929
+
+Takes
+: read 2026-12-03: from The Thing (1929), 'The Drift from Domesticity': do not remove a thing until you know why it was put there. Read only through this essay page, not Chesterton's text.
+
+
+<a id="nist-digital-thread"></a>
+### Digital Thread for Smart Manufacturing
+
+Url
+: https://www.nist.gov/programs-projects/digital-thread-smart-manufacturing
+
+Author
+: NIST
+
+Year
+: 2018
+
+Takes
+: read 2026-12-03: product information 'flows in one direction'; design intent has limited semantic means to reach inspection, and inspection results have 'no formal way' back to the designer; STEP AP242, QIF and MTConnect are the carriers.
+
+
+<a id="wikipedia-as-built"></a>
+### Engineering drawing: as-fitted (as-built) drawings
+
+Url
+: https://en.wikipedia.org/wiki/As-built_drawing
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: an as-built drawing is the working drawing 'updated to reflect any changes during construction or manufacture', a record of the completed work as fitted. The page is thin.
+
+
+<a id="simon-architecture-complexity"></a>
+### The Architecture of Complexity
+
+Url
+: https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/ArchitectureOfComplexity.HSimon1962.pdf
+
+Author
+: Herbert A. Simon
+
+Year
+: 1962
+
+Takes
+: read 2026-12-03: in a nearly decomposable system the short-run behaviour of each part is approximately independent, and in the long run each depends on the others only in aggregate.
+
+
+<a id="spolsky-leaky"></a>
+### The Law of Leaky Abstractions
+
+Url
+: https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/
+
+Author
+: Joel Spolsky
+
+Year
+: 2002
+
+Takes
+: read 2026-12-03: 'All non-trivial abstractions, to some degree, are leaky'; TCP, virtual memory, SQL and NFS each show the layer below when it fails or slows.
+
+
+<a id="sep-computer-science"></a>
+### The Philosophy of Computer Science (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/computer-science/
+
+Author
+: Nicola Angius, Giuseppe Primiero, Raymond Turner
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03 (first 100k characters): Moor 1978 holds that software/hardware 'has a pragmatic, but not an ontological, significance'; six levels from intention to execution; a specification is what holds 'correctness jurisdiction' over an artifact.
+
+
+<a id="wikipedia-harvard"></a>
+### Harvard architecture
+
+Url
+: https://en.wikipedia.org/wiki/Harvard_architecture
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: pure Harvard has physically separate storage and signal paths for code and data; modern CPUs split only the caches over one shared memory, so software must synchronise caches after writing code.
+
+
+<a id="landauer-1961"></a>
+### Irreversibility and Heat Generation in the Computing Process
+
+Url
+: https://worrydream.com/refs/Landauer_1961_-_Irreversibility_and_Heat_Generation_in_the_Computing_Process.pdf
+
+Author
+: Rolf Landauer
+
+Year
+: 1961
+
+Takes
+: read 2026-12-03: logical irreversibility is associated with physical irreversibility and needs heat of order kT per irreversible function; the dissipation makes signals 'independent of their exact logical history'.
+
+
+<a id="berut-landauer-experiment"></a>
+### Information and thermodynamics: Experimental verification of Landauer's erasure principle
+
+Url
+: https://arxiv.org/abs/1503.06537
+
+Author
+: Antoine Berut, Artyom Petrosyan, Sergio Ciliberto
+
+Year
+: 2015
+
+Takes
+: read 2026-12-03: with a colloidal particle in a double-well trap, the mean heat to erase one bit saturates at the Landauer bound for long erasure cycles; faster erasure costs more.
+
+
+<a id="sep-information-entropy"></a>
+### Information Processing and Thermodynamic Entropy (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/information-entropy/
+
+Author
+: Owen Maroney
+
+Year
+: 2009
+
+Takes
+: read 2026-12-03: Landauer's principle 'seems to be assumed, rather than derived' in many arguments; the proofs rest on assumptions; Bennett puts the cost in resetting memory, not in measuring; Earman and Norton dispute the reasoning.
+
+
+<a id="ginosar-metastability"></a>
+### Metastability and Synchronizers: A Tutorial
+
+Url
+: https://webee.technion.ac.il/~ran/papers/Metastability-and-Synchronizers.IEEEDToct2011.pdf
+
+Author
+: Ran Ginosar
+
+Year
+: 2011
+
+Takes
+: read 2026-12-03: any flip-flop can be made metastable; with asynchronous inputs 'we can't guarantee that it will never become metastable'; designers only push the MTBF far beyond the product's lifetime.
+
+
+<a id="kim-rowhammer"></a>
+### Flipping Bits in Memory Without Accessing Them: An Experimental Study of DRAM Disturbance Errors
+
+Url
+: https://users.ece.cmu.edu/~yoonguk/papers/kim-isca14.pdf
+
+Author
+: Yoongu Kim et al.
+
+Year
+: 2014
+
+Takes
+: read 2026-12-03: as DRAM scales down cells interact electrically; repeatedly reading one address flips bits in others; post-production screening let faulty chips into the field.
+
+
+<a id="kocher-spectre"></a>
+### Spectre Attacks: Exploiting Speculative Execution
+
+Url
+: https://spectreattack.com/spectre.pdf
+
+Author
+: Paul Kocher et al.
+
+Year
+: 2019
+
+Takes
+: read 2026-12-03: mis-speculated work is reverted in nominal state but 'changes made to the cache state are not reverted'; sound fixes need ISA updates that give hardware and software a common understanding.
+
+
+<a id="kernel-spectre"></a>
+### Spectre Side Channels, Linux kernel documentation
+
+Url
+: https://docs.kernel.org/admin-guide/hw-vuln/spectre.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: side effects left in the caches during speculation can be measured to infer data; mitigations cost performance, are applied case by case, and carry 'no guarantee' of covering every vector.
+
+
+<a id="hochschild-cores"></a>
+### Cores that don't count
+
+Url
+: https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf
+
+Author
+: Peter H. Hochschild et al. (Google)
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03: individual 'mercurial' cores compute wrongly and silently from defects missed at manufacturing test; they often worsen with time and ageing is a suspected factor; fail-stop CPUs 'has always been a fiction'.
+
+
+<a id="dixit-sdc"></a>
+### Silent Data Corruptions at Scale
+
+Url
+: https://arxiv.org/abs/2102.11245
+
+Author
+: Harish Dattatraya Dixit et al. (Facebook)
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03 (abstract): hundreds of CPUs in the fleet were found producing silent corruptions that hardware error reporting does not capture and that surface as application-level problems.
+
+
+<a id="suh-puf"></a>
+### Physical Unclonable Functions for Device Authentication and Secret Key Generation
+
+Url
+: https://people.csail.mit.edu/devadas/pubs/puf-dac07.pdf
+
+Author
+: G. Edward Suh, Srinivas Devadas
+
+Year
+: 2007
+
+Takes
+: read 2026-12-03: random fabrication variation in wire and transistor delays gives each chip a secret that is not stored digitally and is extremely hard to predict or extract.
+
+
+<a id="becker-dopant"></a>
+### Stealthy Dopant-Level Hardware Trojans
+
+Url
+: https://sharps.org/wp-content/uploads/BECKER-CHES.pdf
+
+Author
+: Georg T. Becker, Francesco Regazzoni, Christof Paar, Wayne P. Burleson
+
+Year
+: 2013
+
+Takes
+: read 2026-12-03: changing the dopant polarity of a few transistors leaves all wiring layers looking legitimate and resists optical inspection and golden-chip comparison.
+
+
+<a id="koppe-microcode"></a>
+### Reverse Engineering x86 Processor Microcode
+
+Url
+: https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-koppe.pdf
+
+Author
+: Philipp Koppe et al.
+
+Year
+: 2017
+
+Takes
+: read 2026-12-03 (abstract): microcode is an abstraction layer on top of the physical CPU that lets it be patched in place; its workings are proprietary and largely undocumented.
+
+
+<a id="fiedler-dumpster-fire"></a>
+### Putting out the hardware dumpster fire
+
+Url
+: https://sigops.org/s/conferences/hotos/2023/papers/fiedler.pdf
+
+Author
+: Ben Fiedler, Daniel Schwyn, Constantin Gierczak-Galle, David Cock, Timothy Roscoe
+
+Year
+: 2023
+
+Takes
+: read 2026-12-03: a modern machine is an ensemble of firmware blobs, co-processors and CPUs, the 'de facto OS'; most cores are invisible to Linux and sandbox it on a corner of the chip; the authors propose a model of what the platform really consists of.
+
+
+<a id="roscoe-keynote"></a>
+### It's Time for Operating Systems to Rediscover Hardware (ATC/OSDI 2021 keynote)
+
+Url
+: https://www.usenix.org/conference/osdi21/presentation/fri-keynote
+
+Author
+: Timothy Roscoe
+
+Year
+: 2021
+
+Takes
+: read 2026-12-03 (abstract only): OS design should follow the hardware, yet research still assumes a machine that is 'essentially a multiprocessor VAX'.
+
+
+<a id="reid-arm-spec"></a>
+### Trustworthy Specifications of ARM v8-A and v8-M System Level Architecture
+
+Url
+: https://alastairreid.github.io/papers/fmcad2016-trustworthy.pdf
+
+Author
+: Alastair Reid
+
+Year
+: 2016
+
+Takes
+: read 2026-12-03: a five-year effort made Arm's specification machine-readable and executable from the same material as the manual; testing it against processors and test suites found bugs in all of them.
+
+
+<a id="rememberr"></a>
+### RemembERR: Leveraging Microprocessor Errata for Improving Design Testing and Validation (artifact repository)
+
+Url
+: https://github.com/comsec-group/rememberr
+
+Author
+: Flavien Solt et al. (ETH COMSEC)
+
+Year
+: 2022
+
+Takes
+: read 2026-12-03 (repository page only): a database of Intel Core and AMD errata since 2008, classified by trigger, context and observable effect by two human readers over tens of hours. The paper's counts and findings were not read.
+
+
+<a id="gray-why-computers-stop"></a>
+### Why Do Computers Stop and What Can Be Done About It?
+
+Url
+: https://jimgray.azurewebsites.net/papers/TandemTR85.7_WhyDoComputersStop.pdf
+
+Author
+: Jim Gray
+
+Year
+: 1985
+
+Takes
+: read 2026-12-03: most production software faults are Heisenbugs that vanish when looked at; the bug-catcher 'may perturb the situation'; in one log 1 of 132 faults was a solid Bohrbug.
+
+
+<a id="wikipedia-probe-effect"></a>
+### Probe effect
+
+Url
+: https://en.wikipedia.org/wiki/Probe_effect
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: measuring alters the system; a multimeter or oscilloscope adds capacitance, resistance or inductance that can cause or cure failures; a debugger changes timing. Thinly cited.
+
+
+<a id="schroeder-flash"></a>
+### Flash Reliability in Production: The Expected and the Unexpected
+
+Url
+: https://www.usenix.org/conference/fast16/technical-sessions/presentation/schroeder
+
+Author
+: Bianca Schroeder, Raghav Lagisetty, Arif Merchant
+
+Year
+: 2016
+
+Takes
+: read 2026-12-03 (abstract only): over six years in production, raw bit error rates grow more slowly with wear-out than commonly assumed and do not predict uncorrectable errors.
+
+
+<a id="kernel-dt-usage"></a>
+### Linux and the Devicetree
+
+Url
+: https://docs.kernel.org/devicetree/usage-model.html
+
+Author
+: Grant Likely, Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: 'the DT is simply a data structure that describes the hardware'; it came from Open Firmware and was flattened into a blob in 2005; it 'doesn't magically make all hardware configuration problems go away'.
+
+
+<a id="dt-spec"></a>
+### Devicetree Specification v0.4
+
+Url
+: https://github.com/devicetree-org/devicetree-specification/releases/download/v0.4/devicetree-specification-v0.4.pdf
+
+Author
+: devicetree.org
+
+Year
+: 2023
+
+Takes
+: read 2026-12-03: a devicetree describes devices that 'cannot necessarily be dynamically detected'; PCI devices can be probed and need no nodes, but the host bridge often does.
+
+
+<a id="kernel-dt-abi"></a>
+### Devicetree (DT) ABI
+
+Url
+: https://docs.kernel.org/devicetree/bindings/ABI.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2013
+
+Takes
+: read 2026-12-03: 'a newer kernel will not break on an older device tree'; an incompatible change needs a new compatible string and the driver must bind against both.
+
+
+<a id="kernel-acpi-enumeration"></a>
+### ACPI Based Device Enumeration
+
+Url
+: https://docs.kernel.org/firmware-guide/acpi/enumeration.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: devices behind I2C and SPI controllers have no hardware enumeration, so firmware names them (_HID, _CRS); _DSD carries what the hardware cannot report; PRP0001 reuses Devicetree compatible strings inside ACPI.
+
+
+<a id="kernel-acpi-osi"></a>
+### ACPI _OSI and _REV methods
+
+Url
+: https://docs.kernel.org/firmware-guide/acpi/osi.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: firmware branches on the OS's answers and only the Windows paths are tested, so Linux 'must continue to claim compatibility with all versions of Windows'; _OSI("Linux") was removed in 2009 after causing BIOS malfunctions.
+
+
+<a id="usb-descriptors"></a>
+### USB in a NutShell, chapter 5: USB Descriptors
+
+Url
+: https://www.beyondlogic.org/usbnutshell/usb5.shtml
+
+Author
+: Craig Peacock (Beyond Logic)
+
+Year
+: 2010
+
+Takes
+: read 2026-12-03: every device carries a hierarchy of device, configuration, interface and endpoint descriptors; the host reads idVendor, idProduct and class codes at enumeration to pick a driver. Secondary to the USB specification.
+
+
+<a id="kernel-pci"></a>
+### How To Write Linux PCI Drivers
+
+Url
+: https://docs.kernel.org/PCI/pci.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: the PCI core discovers devices and notifies the driver whose ID table matches; configuration space can be read at any time.
+
+
+<a id="kernel-nvmem"></a>
+### NVMEM Subsystem
+
+Url
+: https://docs.kernel.org/driver-api/nvmem.html
+
+Author
+: Linux kernel developers
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: EEPROMs and eFuses hold SoC- or device-specific data (MAC addresses, SoC or revision ID, part numbers) that consumers read as named cells.
+
+
+<a id="dmidecode-man"></a>
+### dmidecode(8) manual page
+
+Url
+: https://linux.die.net/man/8/dmidecode
+
+Author
+: Alan Cox, Jean Delvare
+
+Year
+: 2010
+
+Takes
+: read 2026-12-03: the table is read instead of probing the hardware, which makes it 'possibly unreliable'; 'more often than not, information contained in the DMI tables is inaccurate, incomplete or simply wrong'.
+
+
+<a id="cmsis-svd"></a>
+### CMSIS-SVD System View Description
+
+Url
+: https://open-cmsis-pack.github.io/svd-spec/main/index.html
+
+Author
+: Arm, Open-CMSIS-Pack
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: an XML description of memory-mapped peripherals down to single bit fields, maintained by silicon vendors; device headers and debugger views are generated from the same file. The page says nothing on accuracy.
+
+
+<a id="ip-xact"></a>
+### IP-XACT (IEEE 1685), Accellera page
+
+Url
+: https://www.accellera.org/downloads/standards/ip-xact
+
+Author
+: Accellera Systems Initiative
+
+Year
+: 2022
+
+Takes
+: read 2026-12-03 (summary page only): a standard structure for packaging, integrating and reusing IP within tool flows, describing meta-data of IP designs and the interconnection of interfaces; vendor extensions carry tool-specific data.
+
+
+<a id="cheri-cambridge"></a>
+### Capability Hardware Enhanced RISC Instructions (CHERI)
+
+Url
+: https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/
+
+Author
+: University of Cambridge, SRI International
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: capabilities replace integer addresses with hardware-supported descriptions of permissions, protected by tagged memory; prototypes on MIPS, RISC-V and Arm Morello; C/C++ toolchains and operating systems had to be adapted.
+
+
+<a id="wikipedia-lisp-machine"></a>
+### Lisp machine
+
+Url
+: https://en.wikipedia.org/wiki/Lisp_machine
+
+Author
+: Wikipedia contributors
+
+Year
+: 2026
+
+Takes
+: read 2026-12-03: extra word bits held type tags checked in hardware and the whole operating system was written in Lisp; cheaper PCs ran Lisp faster without special hardware and most makers were gone by the early 1990s.
+
+
+<a id="wirth-oberon"></a>
+### Project Oberon: The Design of an Operating System, a Compiler, and a Computer (2013 edition, system part)
+
+Url
+: https://people.inf.ethz.ch/wirth/ProjectOberon/PO.System.pdf
+
+Author
+: Niklaus Wirth, Juerg Gutknecht
+
+Year
+: 2013
+
+Takes
+: read 2026-12-03 (preface and chapter 1 passages): the goal was 'full understanding of every detail', which fixed the team at two part-time programmers for three years; the designers of the earlier system could not explain it in a language outsiders understood.
