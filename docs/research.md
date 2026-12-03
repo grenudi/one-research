@@ -348,3 +348,35 @@ Sources
 
 Material
 : research/one/2026-12-03/
+
+
+<a id="findings-ranked-by-pains-prevented"></a>
+### findings-ranked-by-pains-prevented
+
+Date
+: 2026-12-03
+
+Brief
+: Ten practical findings ranked by pains prevented: one owner per fact 17, askable models 9, answers from the thing 8, state as records 6
+
+Question
+: Which findings of this research change how someone designs or builds tomorrow, by how often they would have prevented our recorded pains?
+
+Found
+: For whoever carries this research into the texts agents learn from: the ten practical findings, ranked by how many of our 47 recorded pains each would have prevented (pains: tad q pains; the roots are notions of kind root). Counted on 2026-12-03 from the pains table; a pain may count for more than one finding.
+
+F1 (17) One owner per fact; everyone else asks the owner or refers by identity; no copies. Pains: all 16 under root fact-kept-as-copies, and briefs-restate-and-carry-specifics. Property: one-owner-per-fact, reference-by-identity.
+F2 (9) A model must be askable in a declared shape; a join goes through the owner's answer, never around it. Pains: the 9 under model-not-askable. Property: asking-nearer-than-deriving. Backlog: osfact-answers-in-a-declared-shape, tad-joins-another-owners-answer.
+F7 (8) An answer comes from the thing or from its one origin; never type a value a thing can be asked; each fact names the stage that knows it. Pains: checks-expect-typed-values, recording-fails-on-typed-values, run-took-a-stale-build-file, health-run-on-the-wrong-system, versions-copied-into-tests, apk-version-bumped-by-hand, proven-parts-typed-per-pack-script, device-data-says-nothing-of-the-display. Decision: 2026-12-03-an-answer-comes-from-the-thing-or-its-one-origin; tables stages and boundaries.
+F3 (6) State is a record or read off the work; free text is a rendering. Pains: the 6 under state-as-text. Property: text-is-a-rendering.
+F5 (6) Every limit and lifetime has an owner. Pains: the 5 under limits-nobody-owns, and retired-route-followed.
+F4 (5) Where a thing lives is declared and asked, never assumed. Pains: the 5 under place-assumed.
+F8 (5) What is known has an age and a source; nothing reported from memory. Pains: report-written-from-memory, stale-shared-clones-read-as-main, retired-route-followed, tools-row-carries-a-version, release-timing-and-renames-ripple. Notion: what-is-known-has-an-age-and-a-width.
+F10 (4) Every new thing answers the same eleven questions. Pains: no-record-of-what-tools-model, device-cannot-name-the-proving-run, manifest-has-no-key-for-the-fact, device-data-says-nothing-of-the-display. Decision: 2026-12-02-every-thing-answers-the-same-questions; table answers.
+F6 (3) Written once, variants as data. Pains: the 3 under once-per-variant.
+F9 (0) The reasons are in no artifact; record why with the work. No recorded pain of ours; already practices 1, 19 and 34.
+
+Not done here: where each finding already stands in the canon, the playbook, the practices and skills was not read. Everyday examples for most of these exist as rows: tad q row on table examples (about the root or property).
+
+About
+: one
