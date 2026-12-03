@@ -9,6 +9,7 @@
 - [Decisions](decisions.md): 7
 - [Examples](examples.md): 18
 - [Hardware](hardware.md): 0
+- [Kinds](kinds.md): 7
 - [Measures](measures.md): 21
 - [Notions](notions.md): 71
 - [Ours](ours.md): 7
@@ -23,6 +24,9 @@
 - [Stages](stages.md): 16
 - [Summaries](summaries.md): 1
 - [Teachings](teachings.md): 226
+- [Thing Answers](thing_answers.md): 0
+- [Thing Questions](thing_questions.md): 11
+- [Things](things.md): 0
 - [Turns](turns.md): 12
 - [Upstream Items](upstream_items.md): 0
 - [Upstreams](upstreams.md): 0
