@@ -1,4 +1,4 @@
--- An answer: how one question is answered for one nature of thing on an ordinary Linux machine today (replaced).
+-- An answer on Linux: how one question is answered for one nature of thing on an ordinary Linux machine today (replaced).
 -- --nature    string   the nature of thing (a notion of kind nature)
 -- --question  string   the question (a notion of kind question)
 -- --means     string   what the question comes to for this nature
