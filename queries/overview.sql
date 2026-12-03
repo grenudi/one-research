@@ -38,9 +38,10 @@ latest AS (
     SELECT l.place, l.day, l.count AS logic, t.count AS total, round(100.0 * l.count / t.count) AS pct
       FROM measures l JOIN measures t ON t.place = l.place AND t.day = l.day AND t.kind = 'shell-total' AND t.count > 0
      WHERE l.kind = 'logic-shell' AND l.day = (SELECT max(day) FROM measures m WHERE m.place = l.place AND m.kind = 'logic-shell')),
--- the questions and the natures, in the order they are told
-qs AS (SELECT n.*, o.pos, o.short FROM notions n JOIN (VALUES ('q-which', 1, 'which one'), ('q-what', 2, 'what'), ('q-where', 3, 'where'), ('q-whose', 4, 'who answers'), ('q-ask', 5, 'how to ask'), ('q-whence', 6, 'where from'), ('q-why', 7, 'why'), ('q-touch', 8, 'touches'), ('q-until', 9, 'still true'), ('q-may', 10, 'who may'), ('q-proof', 11, 'how known')) o(id, pos, short) ON o.id = n.id),
-nats AS (SELECT n.*, o.pos FROM notions n JOIN (VALUES ('thing-at-rest', 1), ('thing-that-runs', 2), ('thing-that-arrives', 3), ('actor', 4), ('place', 5), ('intent', 6), ('evidence', 7)) o(id, pos) ON o.id = n.id),
+-- the questions and the natures, in the order they are told: wording and order of the questions from idealkb's rows
+-- (thing_questions, kinds), which own the lists; the notions add what the research says around them
+qs AS (SELECT n.* REPLACE (t.ask AS name, t.means AS what), t.seq AS pos, o.short FROM notions n JOIN thing_questions t ON t.id = n.id JOIN (VALUES ('q-which', 'which one'), ('q-what', 'what'), ('q-where', 'where'), ('q-whose', 'who answers'), ('q-ask', 'how to ask'), ('q-whence', 'where from'), ('q-why', 'why'), ('q-touch', 'touches'), ('q-until', 'still true'), ('q-may', 'who may'), ('q-proof', 'how known')) o(id, short) ON o.id = n.id),
+nats AS (SELECT n.* REPLACE (k.title AS name, k.what AS what), o.pos FROM notions n JOIN kinds k ON k.id = n.id JOIN (VALUES ('thing-at-rest', 1), ('thing-that-runs', 2), ('thing-that-arrives', 3), ('actor', 4), ('place', 5), ('intent', 6), ('evidence', 7)) o(id, pos) ON o.id = n.id),
 forms AS (SELECT form, count(*) AS n FROM answers GROUP BY form),
 -- the insights of the wider view, in the order they are told, and each teaching's sources as links
 ins AS (SELECT n.*, o.pos, o.grp FROM notions n JOIN (VALUES ('relations-make-the-thing', 1, 1), ('the-ground-shows-in-the-thing', 2, 1), ('breakdown-reveals', 3, 1), ('process-before-thing', 4, 1),

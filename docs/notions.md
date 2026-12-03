@@ -553,7 +553,7 @@ Noted
 ### A thing at rest
 
 What
-: Something that is kept: a file, a package, a system image, a setting's value, a row, a device description.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -575,7 +575,7 @@ World sources
 ### A thing that runs
 
 What
-: Something that happens over time and does work: a process, a service, a job, a build, a test run, a session.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -597,7 +597,7 @@ World sources
 ### A thing that arrives
 
 What
-: Something that crosses the machine's edge at a moment: a key press, a network packet, a sensor reading, a message, a log line - and what the machine sends out the same way.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -616,7 +616,7 @@ Also called
 ### Someone who acts
 
 What
-: Whoever or whatever is responsible for doing something: a person, an account, a service's identity, an AI agent, a vendor.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -638,7 +638,7 @@ World sources
 ### A place
 
 What
-: Where things are and what contains what: a device, a disk, a folder, a namespace, a network address, a port, a repository.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -657,7 +657,7 @@ Also called
 ### A wish written down
 
 What
-: What should be so, as distinct from what is: a configuration, a declaration, a recipe, a rule, a schedule, a decision.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -676,7 +676,7 @@ Also called
 ### Something observed
 
 What
-: A record that something was seen to be so, with when and under what conditions: a test result, a measurement, a log entry, a health report, a signature.
+: One of the seven kinds of thing. idealkb owns the list and its wording: the row of this id in kinds. This notion holds what the research says around it.
 
 Kind
 : nature
@@ -698,7 +698,7 @@ World sources
 ### Which one are you?
 
 What
-: Identity: a way to tell this thing from every other, that stays the same when it moves or is renamed.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -717,7 +717,7 @@ Also called
 ### What are you?
 
 What
-: Kind and shape: what sort of thing it is, and what its answers mean - their form and their units.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -739,7 +739,7 @@ World sources
 ### Where are you?
 
 What
-: Place: where it is and how to reach it.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -764,7 +764,7 @@ Answer is
 ### Who answers for you?
 
 What
-: The source of truth: the one place or party that holds this thing's facts and is responsible for them.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -789,7 +789,7 @@ Answer is
 ### How do I ask you?
 
 What
-: A plain way to put the questions and an answer that can be understood without guessing.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -811,7 +811,7 @@ World sources
 ### Where did you come from?
 
 What
-: Origin: what produced it, from what, who started that, and when.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -836,7 +836,7 @@ Answer is
 ### Why are you here?
 
 What
-: Purpose: which wish, decision or need it serves.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -861,7 +861,7 @@ Answer is
 ### What do you touch, and what touches you?
 
 What
-: Relations: what it uses, reads, changes and depends on, and what depends on it.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -886,7 +886,7 @@ Answer is
 ### Are you still true, and who ends you?
 
 What
-: State and lifetime: whether it is current, alive or stale, when it began, when it should end, and who ends it.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -908,7 +908,7 @@ World sources
 ### Who may use or change you?
 
 What
-: Authority: who is allowed to see it, use it and change it.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question
@@ -930,7 +930,7 @@ Answer is
 ### How do we know?
 
 What
-: Evidence: what was observed that makes its claims believable, when, and under which conditions - or that nobody has looked yet.
+: One of the eleven questions every thing must answer. idealkb owns the list, its wording and order: the row of this id in thing_questions. This notion holds what the research says around it.
 
 Kind
 : question

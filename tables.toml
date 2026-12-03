@@ -509,19 +509,19 @@ to = ["notions"]
 
 [[rules.references]]
 field = "answers.nature"
-to = ["notions"]
+to = ["kinds"]
 
 [[rules.references]]
 field = "answers.question"
-to = ["notions"]
+to = ["thing_questions"]
 
 [[rules.references]]
 field = "notions.answer_is"
-to = ["notions"]
+to = ["kinds"]
 
 [[rules.references]]
 field = "notions.lacks"
-to = ["notions"]
+to = ["thing_questions"]
 
 [[rules.references]]
 field = "examples.about"
