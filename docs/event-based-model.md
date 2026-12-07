@@ -31,7 +31,7 @@ sequenceDiagram
     end
     rect rgb(220, 252, 231)
     Note over W,V: decided - every actor seen, each way chosen, the writer tells
-    Note over V: A writes in a hold window until 20:05; B subscribes; C reads a snapshot and never waits
+    Note over V: A writes in a hold window until 20:05, B subscribes, C reads a snapshot and never waits
     W->>V: change "rename-key", why: "migrating to v2"
     V->>V: change row: who = A, when = change 812 at 20:03, why = migrating to v2
     V-->>R: changed: rename-key, by A, change 812, migrating to v2

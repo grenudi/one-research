@@ -59,7 +59,7 @@ UNION ALL SELECT 100, '## 1. A change discovered after, and a change told' || ch
     || '    end' || chr(10)
     || '    rect rgb(220, 252, 231)' || chr(10)
     || '    Note over W,V: decided - every actor seen, each way chosen, the writer tells' || chr(10)
-    || '    Note over V: A writes in a hold window until 20:05; B subscribes; C reads a snapshot and never waits' || chr(10)
+    || '    Note over V: A writes in a hold window until 20:05, B subscribes, C reads a snapshot and never waits' || chr(10)
     || '    W->>V: change "rename-key", why: "migrating to v2"' || chr(10)
     || '    V->>V: change row: who = A, when = change 812 at 20:03, why = migrating to v2' || chr(10)
     || '    V-->>R: changed: rename-key, by A, change 812, migrating to v2' || chr(10)

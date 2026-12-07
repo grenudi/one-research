@@ -19,7 +19,7 @@ quadrantChart
     title Lisps by how deep their events go and which layer they share
     x-axis Events in the runtime --> Events in the hardware
     y-axis Shares nothing --> Shares a common layer
-    quadrant-1 Both: asked for
+    quadrant-1 Both, as asked for
     quadrant-2 Shared layer, runtime events
     quadrant-3 Its own world
     quadrant-4 Hardware events, its own layers
@@ -68,19 +68,19 @@ Each Lisp's own forms, from text down, for one function `(add a b)`, as its tool
 
 ```mermaid
 flowchart LR
+    carp(["Carp"]) --> j_c
+    chicken(["CHICKEN Scheme"]) --> j_c
     clasp(["Clasp"]) --> j_llvm
+    clojure(["Clojure"]) --> j_vm
+    ecl(["ECL (Embeddable Common Lisp)"]) --> j_c
+    gambit(["Gambit Scheme"]) --> j_c
+    genera(["Symbolics Genera"]) --> j_hw
+    guile(["GNU Guile"]) --> j_own
+    janet(["Janet"]) --> j_byte
+    jank(["jank"]) --> j_llvm
+    lfe(["LFE (Lisp Flavoured Erlang)"]) --> j_vm
     racket(["Racket"]) --> j_own
     sbcl(["SBCL (Steel Bank Common Lisp)"]) --> j_own
-    lfe(["LFE (Lisp Flavoured Erlang)"]) --> j_vm
-    ecl(["ECL (Embeddable Common Lisp)"]) --> j_c
-    clojure(["Clojure"]) --> j_vm
-    gambit(["Gambit Scheme"]) --> j_c
-    jank(["jank"]) --> j_llvm
-    guile(["GNU Guile"]) --> j_own
-    chicken(["CHICKEN Scheme"]) --> j_c
-    carp(["Carp"]) --> j_c
-    genera(["Symbolics Genera"]) --> j_hw
-    janet(["Janet"]) --> j_byte
     steel(["Steel"]) --> j_byte
     j_c["C"] --> j_cc["GCC or clang"] --> j_llvm
     j_llvm["LLVM IR<br/>shared with C++, Rust, Swift"] --> mc[["machine code"]]
@@ -107,7 +107,7 @@ flowchart LR
 | **SBCL (Steel Bank Common Lisp)** | IR1 (blocks of combinations, derived types) -> IR2 (VOPs, virtual operations on registers) -> assembly -> x86-64 (a generic add: 61 bytes calling the + routine; with fixnum declarations: 12 bytes, one ADD) | its own native compiler, shares nothing | every | [sbcl](../research/event-lisps-and-layers/2026-12-07/sbcl/) |
 | **Symbolics Genera** | Lisp -> macroinstructions -> microcode -> the hardware (tags checked by it) | microcode and its own hardware | not-measured | - |
 
-*Observed with:* jank - jank 20261127 (CachyOS), its clang 23.1.2: jank compile-module --output-target cpp; clang++ $(jank print-cflags) -O2 -S -emit-llvm; Racket - Racket 9.3 [cs] (nixpkgs racket-minimal): expand; PLT_LINKLET_SHOW, PLT_LINKLET_SHOW_CP0, PLT_LINKLET_SHOW_ASSEMBLY; SBCL (Steel Bank Common Lisp) - SBCL 2.6.9 (nixpkgs): compile-file :trace-file; ECL (Embeddable Common Lisp) - ECL 26.5.5 (nixpkgs): compile-file :c-file; Clasp - Clasp 3.0.1 (nixpkgs): disassemble; compile; disassemble :type :ir; GNU Guile - Guile 3.0.12 (CachyOS): compile #:to tree-il and cps; guild compile; guild disassemble; CHICKEN Scheme - CHICKEN 5.4.0 (nixpkgs): csc -debug 23; csc -t -O2; Gambit Scheme - Gambit 4.9.5 (nixpkgs): gsc -c -expansion -gvm.
+*Observed with:* CHICKEN Scheme - CHICKEN 5.4.0 (nixpkgs): csc -debug 23; csc -t -O2; Clasp - Clasp 3.0.1 (nixpkgs): disassemble; compile; disassemble :type :ir; ECL (Embeddable Common Lisp) - ECL 26.5.5 (nixpkgs): compile-file :c-file; GNU Guile - Guile 3.0.12 (CachyOS): compile #:to tree-il and cps; guild compile; guild disassemble; Gambit Scheme - Gambit 4.9.5 (nixpkgs): gsc -c -expansion -gvm; Racket - Racket 9.3 [cs] (nixpkgs racket-minimal): expand; PLT_LINKLET_SHOW, PLT_LINKLET_SHOW_CP0, PLT_LINKLET_SHOW_ASSEMBLY; SBCL (Steel Bank Common Lisp) - SBCL 2.6.9 (nixpkgs): compile-file :trace-file; jank - jank 20261127 (CachyOS), its clang 23.1.2: jank compile-module --output-target cpp; clang++ $(jank print-cflags) -O2 -S -emit-llvm.
 
 ## 4. Where an event can live in the machine
 
