@@ -3,7 +3,7 @@
 # Index
 
 - [Answers](answers.md): 77
-- [Backlog](backlog.md): 64
+- [Backlog](backlog.md): 65
 - [Boundaries](boundaries.md): 13
 - [Candidates](candidates.md): 429
 - [Change Channels](change_channels.md): 40
@@ -29,7 +29,7 @@
 - [Questions](questions.md): 32
 - [Research](research.md): 85
 - [Rulings](rulings.md): 52
-- [Session Log](session_log.md): 30
+- [Session Log](session_log.md): 31
 - [Sources](sources.md): 1096
 - [Stages](stages.md): 16
 - [Summaries](summaries.md): 12
@@ -39,6 +39,6 @@
 - [Thing Answers](thing_answers.md): 0
 - [Thing Questions](thing_questions.md): 11
 - [Things](things.md): 0
-- [Turns](turns.md): 39
+- [Turns](turns.md): 41
 - [Upstream Items](upstream_items.md): 0
 - [Upstreams](upstreams.md): 0

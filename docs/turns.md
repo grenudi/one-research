@@ -735,3 +735,38 @@ About
 
 After
 : 2026-12-07-194345
+
+
+<a id="2026-12-07-212127"></a>
+### 2026-12-07-212127
+
+At
+: 2026-12-07T21:21:27+01:00
+
+By
+: author
+
+Text
+: looks like a bug
+
+About
+: diagrams-checked-on-land
+
+
+<a id="2026-12-07-212150"></a>
+### 2026-12-07-212150
+
+At
+: 2026-12-07T21:21:50+01:00
+
+By
+: author
+
+Text
+: Yes, record it
+
+About
+: diagrams-checked-on-land
+
+After
+: 2026-12-07-212127

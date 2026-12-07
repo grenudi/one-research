@@ -619,3 +619,24 @@ Rejected
 
 About
 : event-lisps-and-layers
+
+---
+
+
+<a id="2026-12-07-two-diagrams-unrendered"></a>
+### Two pages landed with diagrams GitHub could not render
+
+Entry date
+: 2026-12-07
+
+Done
+: The author saw it on docs/event-lisps-and-layers.md: a quadrantChart label held a colon. The Top then opened all 11 pages with diagrams (48) on GitHub and found a second, docs/event-based-model.md: a sequenceDiagram note held semicolons. Both research leads had said 'the Mermaid was not rendered to check it'. Fixed in grenudi/one-research#36, with the Lisp page's edges put in a fixed order (DISTINCT aggregates without ORDER BY shuffled them on every render).
+
+Considered
+: Practice 17 says to look after a change; no tool looks: the README's renders say 'no CI checks it', and land passed both pages.
+
+Rejected
+: Leaving it to each session to remember: two did not, on the same day.
+
+About
+: text-is-a-rendering
