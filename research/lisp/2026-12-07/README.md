@@ -14,3 +14,5 @@ read again by the lead through the GitHub API before anything was written on the
 | `landscape.md` | each Lisp and each neighbour, as read: runtime, how it reaches Rust, state, risk |
 | `checks.md` | each claim of the pasted talk this research leans on, checked against its source: true, partly, false |
 | `themes.md` | the author's six themes, and what in the world answers each - a Lisp, a model, a store |
+| `practice.md` | second pass (high effort): who runs Steel, Carp, Guix, NixOS, Datomic, Coalton, Janet, Racket, and where each broke for its users - behind `lisp-in-practice-2026-12-07` |
+| `census.jsonl` | the whole field: 110 Lisps and Lisp-like systems, one JSON object per line (id, name, lineage, memory, host, typing, purpose, maturity, seen, users, note, url, licence), read by a researcher subagent from lists, registries and the projects' APIs; loaded as candidate rows by `ikb candidates-surveyed` - behind `lisp-field-2026-12-07` |

@@ -20,7 +20,8 @@ still open, the decisions, and the author's words that started it.
 | `research/` | each research row's own material, by subject and date |
 | `AGENTS.md` | how to ask and record |
 | [`WAYS.md`](WAYS.md) | the six findings proposed for the ways agents and people learn from, each change with the text now beside the text proposed - from the rows: `tad q ways --format json \| jq -r '.[].md' > WAYS.md` |
-| [`docs/lisp.md`](docs/lisp.md) | a Lisp for one: the question, how each Lisp would sit beside Rust, the decision (not yet) and its measure - from the rows: `tad q lisp --format json \| jq -r '.[].md' > docs/lisp.md` (renew it after the data changes; no CI checks it) |
+| [`docs/lisp.md`](docs/lisp.md) | a Lisp for one: the whole field of Lisps by group, how the nearest would sit beside Rust, the decision (not yet) and its measure - from the rows: `tad q lisp --format json \| jq -r '.[].md' > docs/lisp.md` (renew it after the data changes; no CI checks it) |
+| [`docs/needs.md`](docs/needs.md) | what a script needs: 136 tools by who makes a need true, the decision (declared once in Rust, made true by each fact's owner) and its next steps - from the rows: `tad q needs --format json \| jq -r '.[].md' > docs/needs.md` (renew it after the data changes; no CI checks it) |
 | [`OVERVIEW.md`](OVERVIEW.md) | the whole probing as one document for any reader - plain words and the world first, details folded, diagrams - made from the rows: `tad q overview --format json \| jq -r '.[].md' > OVERVIEW.md` (renew it after the data changes; no CI checks it) |
 
 Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q answers`, `tad q candidates`, `tad q questions`, `tad q shrinking`.

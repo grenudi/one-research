@@ -220,3 +220,24 @@ Rejected
 
 About
 : a-lisp-for-one
+
+---
+
+
+<a id="2026-12-07-a-lisp-for-one-deepened-and-scripts-needs"></a>
+### A Lisp for one deepened; what a script needs, opened and decided
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's two turns (shallow; a full list by groups). Read in practice who runs Steel, Carp, Guix, NixOS, Datomic and where they broke; measured cargo script (nightly-only) and rust-script (ignores a system need), and pacman -Qo against osctrl's needs (8 of 9). Two researcher subagents surveyed the whole fields: 110 Lisps and 133 declared-needs tools, kept as JSON Lines material and loaded as candidate rows by a new record (candidates-surveyed) whose stance comes from a group ruling (new table rulings, records ruling, query rulings); new candidate fields lineage, memory, typing, purpose, maturity, users, home, satisfied_by. Question a-script-that-declares-its-needs; research rows lisp-field-2026-12-07, needs-field-2026-12-07 and four more; the Lisp decision superseded on the whole field; the needs decision; three new backlog items and two revised; plain words, hand-overs, summaries. Rewrote tad q lisp (a table per memory group, a purpose-by-memory grid, a maturity pie, the declared-vs-live diagram) and wrote tad q needs (who makes a need true, a table per group, the decided shape); rendered docs/lisp.md and docs/needs.md.
+
+Considered
+: Grouping Lisps by lineage, by host or by memory; grouping needs tools by language or by who satisfies; cargo as the OS's package manager; Nix and Guix shebangs; a per-distro name table; containers; config management; a scripting Lisp; Lisp syntax compiled into Rust (ISLE)
+
+Rejected
+: Typing the tables into the page (the author asked for rows and queries); a shell loop to load the census (practice 21: a named record reads the JSON Lines in DuckDB); cargo as a second owner of the system; any Lisp group that is a second runtime
+
+About
+: a-lisp-for-one

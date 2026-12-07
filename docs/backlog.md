@@ -305,7 +305,7 @@ Status
 : open
 
 Note
-: Decision 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one. Count for each way: lines of glue between the REPL and the Rust type, copies of the value, whether the REPL sees the type's fields without a schema written twice. The way with no second schema and no copy wins; if neither needs a Lisp, the answer is no Lisp.
+: Decision 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius (replacing 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one). Read schemesh (a shell fused with a Chez REPL) and scsh first. Count for each way: lines of glue between the REPL and the Rust type, copies of the value, whether the REPL sees the type's fields without a schema written twice. The way with no second schema and no copy wins; if neither needs a Lisp, the answer is no Lisp. Steel's cost, known now: pin 0.8.x in process, register our types by value (values cross by clone), no dylib path (abi_stable quiet since 2023), our own sandbox (none yet).
 
 Waits
 : crius' first Rust shell (crius is the author's direction for later; it starts on his word)
@@ -358,7 +358,7 @@ Status
 : open
 
 Note
-: What would change the decision: Steel 1.0 or merged into Helix (embedding settles); Metacarp replacing the reference compiler with more than one author (Carp no longer a research project); a Rust-native Lisp with static types sharing Rust's types.
+: What would change the decision: Steel 1.0, or merged into Helix after its next release (none since 25.07.1, 2025-07-18); Metacarp replacing the reference compiler with more than one author; a Rust-native Lisp with static types sharing Rust's types; a Lisp DSL compiled into Rust (ISLE's way) wanted by a tool of ours; Snix becoming a drop-in Nix; Pre-Scheme's restoration landing. Also read what the census could not: Scopes, Cakelisp, newLISP.
 
 About
 : a-lisp-for-one
@@ -371,6 +371,87 @@ Needs
 
 Proof
 : a new landscape research row about a-lisp-for-one that supersedes lisp-landscape-2026-12-07, with its sources read that day
+
+Rank
+: 3
+
+
+<a id="argenv-declares-needs"></a>
+### argenv grows from what a program is given to what it needs: commands, libraries, users, files, services, setup steps - declared once in Rust, emitted as package depends and systemd drop-ins, checked by PROGRAM needs --check
+
+Status
+: open
+
+Note
+: Decision 2026-12-07-needs-declared-once-made-true-by-their-owners. The test cannot live here (one-research holds no code): it belongs in argenv's repository, raised to the Top for argenv's owner. First step there: the declaration type and the check, asking pacman -Qo and pkg-config (pacman answered 8 of 9 of osctrl's needs); then emitting PKGBUILD depends through the conveyor, and sysusers.d/tmpfiles.d/units. A need is named by capability (a command, a library by pkg-config name, a file) where the distro can resolve it, else by package.
+
+Waits
+: argenv's owner, through the Top
+
+About
+: a-script-that-declares-its-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: test still to write, in argenv's repository, in Rust: a program declaring a command and a library it needs, one absent, gets from needs --check the unmet one named with its owner (pacman -Qo / pkg-config), before it runs - fails until argenv declares needs
+
+Rank
+: 1
+
+
+<a id="setup-is-units-not-scripts"></a>
+### Propose to the Top and ideal-agent: a machine's setup is units that ask the fact's owner before they act, shipped in packages (osctrl-arch PR #6's shape), never a setup script
+
+Status
+: open
+
+Note
+: Decision 2026-12-07-needs-declared-once-made-true-by-their-owners. Our three reconcilers by hand (osctrl's first start, conveyor init-repo, the lab machine's idempotent scripts) each re-ask what an owner already answers. Arch's devblog (2026-08-09) moves its own scriptlets to hooks applying sysusers and tmpfiles. The proposal names osctrl-arch #6 as the example and lists which lab-machine steps would become units.
+
+About
+: a-script-that-declares-its-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: the proposal sent to the Top, and its answer recorded as a turn or decision here
+
+Rank
+: 2
+
+
+<a id="needs-by-capability-measure"></a>
+### Measure whether needs named by capability resolve on Arch: of our programs' commands and libraries, how many map to one package through pacman -F or pkgfile
+
+Status
+: open
+
+Note
+: Decision 2026-12-07-needs-declared-once-made-true-by-their-owners. pkgfile's database is empty on the lab machine and pacman -Fy needs root: not run. RPM's pkgconfig()/file provides is the vocabulary to copy; this measure says whether Arch can answer it.
+
+Waits
+: root on the lab machine for pacman -Fy, on the author's go
+
+About
+: a-script-that-declares-its-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a research row with the count: needs resolved to exactly one package, to several, to none
 
 Rank
 : 3

@@ -137,7 +137,7 @@ required = true
 name = "family"
 type = "string"
 required = true
-enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "other"]
+enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "other"]
 
 [[tables.candidates.fields]]
 name = "types"
@@ -199,6 +199,54 @@ type = "string"
 name = "with_rust"
 type = "string"
 enum = ["inside", "through-c", "beside", "none"]
+
+# the groups a candidate falls in, for a survey of a whole field (a Lisp for one; what a script needs): set for
+# the families lisp and declared-needs, left empty elsewhere. lineage: the dialect family; memory: no-gc (compiled,
+# no garbage collector and no VM), gc-native (native code with a GC), own-vm (its own bytecode VM, maybe a JIT),
+# host-runtime (lives on another platform's runtime: JVM, JS, CLR, Lua, BEAM, Python, Go, Dart), interpreter (a
+# small interpreter inside a host program); typing; purpose: what it is mainly for; maturity: production (named
+# production users), stable, young (under three years, active), experimental (says so itself), dormant (no commit
+# for two years), historical (gone but influential); users: named real users or uses; home: its primary page;
+# satisfied_by (declared-needs): who makes a declared need true - its own store, the distro's package manager,
+# a distro package built from the declaration, a container or image, or nobody (it only checks, or only reads)
+[[tables.candidates.fields]]
+name = "lineage"
+type = "string"
+enum = ["scheme", "common-lisp", "clojure", "other-lisp", "lisp-like"]
+
+[[tables.candidates.fields]]
+name = "memory"
+type = "string"
+enum = ["no-gc", "gc-native", "own-vm", "host-runtime", "interpreter"]
+
+[[tables.candidates.fields]]
+name = "typing"
+type = "string"
+enum = ["dynamic", "static", "gradual"]
+
+[[tables.candidates.fields]]
+name = "purpose"
+type = "string"
+enum = ["systems", "general", "scripting", "embedded-in-host", "data-and-facts", "configuration-and-os", "teaching-and-research", "proof-and-types"]
+
+[[tables.candidates.fields]]
+name = "maturity"
+type = "string"
+enum = ["production", "stable", "young", "experimental", "dormant", "historical"]
+
+[[tables.candidates.fields]]
+name = "users"
+type = "string"
+
+[[tables.candidates.fields]]
+name = "home"
+type = "string"
+pattern = "^https?://"
+
+[[tables.candidates.fields]]
+name = "satisfied_by"
+type = "string"
+enum = ["own-store", "distro-manager", "distro-package", "container-or-image", "checks-only", "reads-only"]
 
 # A question the probing holds open, and its answer once a finding gives one (answered_by: the research or
 # decision id). Open questions are the research queue.
@@ -1538,3 +1586,45 @@ to = ["proposals"]
 [[rules.references]]
 field = "proposals.example"
 to = ["notions"]
+
+# A ruling on a group of candidates for one question: the whole group is ruled in or out with its reason, so a
+# decision rests on the field, not on the names someone happened to mention. dimension is the candidates field the
+# group is by (memory, purpose, lineage, maturity, typing, satisfied_by, with_rust); value is that field's value.
+[tables.rulings]
+key = ["question", "dimension", "value"]
+
+[[tables.rulings.fields]]
+name = "question"
+type = "string"
+required = true
+
+[[tables.rulings.fields]]
+name = "dimension"
+type = "string"
+required = true
+enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust"]
+
+[[tables.rulings.fields]]
+name = "value"
+type = "string"
+required = true
+
+[[tables.rulings.fields]]
+name = "stance"
+type = "string"
+required = true
+enum = ["adopt", "contribute", "learn", "leave", "unknown"]
+
+[[tables.rulings.fields]]
+name = "why"
+type = "string"
+required = true
+
+[[tables.rulings.fields]]
+name = "decided"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "rulings.question"
+to = ["questions"]

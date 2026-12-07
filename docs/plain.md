@@ -596,3 +596,99 @@ Aspect
 
 Says
 : Carp is moving: its self-hosting compiler Metacarp appeared in 2026 and is young and mostly one person's work. Steel is not 1.0 and its use as the Helix editor's plugin system is still a proposal. Pre-Scheme's state is not known. The decision is a 'not yet' with a measure, not a 'never'.
+
+
+### Row 50
+
+About
+: 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius
+
+Aspect
+: problem
+
+Says
+: Should one - the project to make a machine one typed system of related data - have a Lisp, a language whose programs are themselves data? If so which one, for what, and how would it live beside Rust, which our programs are written in? The author named Carp first, and asked that the answer weigh every Lisp there is, not a handful.
+
+
+### Row 51
+
+About
+: 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius
+
+Aspect
+: idea
+
+Says
+: Not yet. We read 113 Lisps and sorted them by how they hold memory, because that decides whether a Lisp can share values with a Rust program. Four of the five groups bring a second runtime that would own our data beside Rust's, so they are ruled out; their ideas (immutable values, facts with history, a whole system declared as one value) are taken without them. The fifth group, Lisps with no garbage collector such as Carp, is worth learning from but none is used in production beside Rust. One door stays open: a Lisp living inside a Rust shell, sharing its values - Steel first.
+
+
+### Row 52
+
+About
+: 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius
+
+Aspect
+: next
+
+Says
+: When crius - the author's planned shell written in Rust - has its first version, a measure decides: the same task done once with Steel embedded and once with a typed command language in Rust, counting glue, copies and schemas written twice. Before that, read the two shells that already fuse a Unix shell with a Lisp (schemesh, scsh). By mid-2027 look again at Steel, Metacarp and the rest.
+
+
+### Row 53
+
+About
+: 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius
+
+Aspect
+: caution
+
+Says
+: Some of the census was not read on the day (Scopes, Cakelisp, newLISP did not answer), licences left empty were not checked, and a group's ruling stands for the rows not weighed one by one. Steel has no sandbox yet and has not reached 1.0.
+
+
+### Row 54
+
+About
+: 2026-12-07-needs-declared-once-made-true-by-their-owners
+
+Aspect
+: problem
+
+Says
+: Most of a machine's setup is done by scripts, yet a script cannot say 'I need these programs, this user, this folder' and have that made true: the shell is not at home in the distribution it runs on. The same holds for Rust scripts, whose tools only fetch Rust libraries. Would it make sense to let cargo, Rust's package tool, manage the whole system's packages, and has anyone done it?
+
+
+### Row 55
+
+About
+: 2026-12-07-needs-declared-once-made-true-by-their-owners
+
+Aspect
+: idea
+
+Says
+: No to cargo as the system's package manager: it would be a second owner of what is installed, unknown to the distribution, and nobody has done it. We read 136 tools and found that the ones that make a script feel at home (Nix, Guix, pkgx) all do it by keeping their own store beside the distribution. Instead, a program of ours says once, in Rust, what it needs, and each need goes to whoever already owns that fact: programs and libraries to the distribution's package manager, users, folders and services to systemd. A check asks those owners what is missing before the program runs.
+
+
+### Row 56
+
+About
+: 2026-12-07-needs-declared-once-made-true-by-their-owners
+
+Aspect
+: next
+
+Says
+: First, argenv - our Rust library that describes what a program is given - learns to describe what a program needs, with a test that fails until a missing need is reported before the program runs; this is proposed to argenv's owner. Then a proposal that a machine's setup is made of systemd units that check before acting, not scripts. Then a measure of how many of our needs Arch can resolve from a command or library name to one package.
+
+
+### Row 57
+
+About
+: 2026-12-07-needs-declared-once-made-true-by-their-owners
+
+Aspect
+: caution
+
+Says
+: Naming a need by what it provides (a command, a library) rather than by package name works widely only in Fedora-family distributions; on Arch it is not yet measured. Nix stays for one-off tools, and this decision binds other projects only once their owners accept the proposals.

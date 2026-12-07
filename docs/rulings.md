@@ -1,0 +1,401 @@
+<!-- Generated from data/ by tad. Do not edit by hand. -->
+
+# Rulings
+
+### Row 1
+
+Question
+: a-lisp-for-one
+
+Dimension
+: memory
+
+Value
+: no-gc
+
+Stance
+: learn
+
+Why
+: Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Decided
+: 2026-12-07
+
+
+### Row 2
+
+Question
+: a-lisp-for-one
+
+Dimension
+: memory
+
+Value
+: gc-native
+
+Stance
+: leave
+
+Why
+: A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Decided
+: 2026-12-07
+
+
+### Row 3
+
+Question
+: a-lisp-for-one
+
+Dimension
+: memory
+
+Value
+: own-vm
+
+Stance
+: leave
+
+Why
+: A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Decided
+: 2026-12-07
+
+
+### Row 4
+
+Question
+: a-lisp-for-one
+
+Dimension
+: memory
+
+Value
+: host-runtime
+
+Stance
+: leave
+
+Why
+: Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Decided
+: 2026-12-07
+
+
+### Row 5
+
+Question
+: a-lisp-for-one
+
+Dimension
+: memory
+
+Value
+: interpreter
+
+Stance
+: leave
+
+Why
+: A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Decided
+: 2026-12-07
+
+
+### Row 6
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: embedded-in-host
+
+Stance
+: learn
+
+Why
+: The one place a Lisp may earn its keep in one: a REPL inside crius' Rust shell over live typed values - if a host is Rust, the Lisp shares its values
+
+Decided
+: 2026-12-07
+
+
+### Row 7
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: configuration-and-os
+
+Stance
+: learn
+
+Why
+: Guix shows a whole system as one declared value in one language; learn the model (desired state, extensions, generations); do not adopt the language: it replaces the distro's owners instead of joining them, and leaves /var to hand steps like every model
+
+Decided
+: 2026-12-07
+
+
+### Row 8
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: data-and-facts
+
+Stance
+: learn
+
+Why
+: Facts, history, Datalog and pull are the model the author asks for instead of an ORM; take it into tad and Rust (question a-store-of-facts-for-one)
+
+Decided
+: 2026-12-07
+
+
+### Row 9
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: systems
+
+Stance
+: learn
+
+Why
+: Systems Lisps (Carp, Pre-Scheme, Scopes) prove a Lisp can be low-level; Rust already is ours there, with the users and the tools
+
+Decided
+: 2026-12-07
+
+
+### Row 10
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: proof-and-types
+
+Stance
+: learn
+
+Why
+: Static types inside a live Lisp (Coalton, Typed Racket, Shen) is the idea a Rust REPL lacks; learn, no runtime of theirs
+
+Decided
+: 2026-12-07
+
+
+### Row 11
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: scripting
+
+Stance
+: leave
+
+Why
+: A script is not at home because no language is: the need it cannot declare is answered by declared needs and their owners (question a-script-that-declares-its-needs), not by a scripting Lisp
+
+Decided
+: 2026-12-07
+
+
+### Row 12
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: general
+
+Stance
+: leave
+
+Why
+: A second general-purpose language beside Rust splits our code, tools and reviewers in two (practice 21)
+
+Decided
+: 2026-12-07
+
+
+### Row 13
+
+Question
+: a-lisp-for-one
+
+Dimension
+: purpose
+
+Value
+: teaching-and-research
+
+Stance
+: leave
+
+Why
+: Teaching and research systems: read when an idea needs them, never a dependency
+
+Decided
+: 2026-12-07
+
+
+### Row 14
+
+Question
+: a-script-that-declares-its-needs
+
+Dimension
+: satisfied_by
+
+Value
+: own-store
+
+Stance
+: learn
+
+Why
+: Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Decided
+: 2026-12-07
+
+
+### Row 15
+
+Question
+: a-script-that-declares-its-needs
+
+Dimension
+: satisfied_by
+
+Value
+: distro-manager
+
+Stance
+: learn
+
+Why
+: Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Decided
+: 2026-12-07
+
+
+### Row 16
+
+Question
+: a-script-that-declares-its-needs
+
+Dimension
+: satisfied_by
+
+Value
+: distro-package
+
+Stance
+: adopt
+
+Why
+: The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Decided
+: 2026-12-07
+
+
+### Row 17
+
+Question
+: a-script-that-declares-its-needs
+
+Dimension
+: satisfied_by
+
+Value
+: container-or-image
+
+Stance
+: learn
+
+Why
+: Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Decided
+: 2026-12-07
+
+
+### Row 18
+
+Question
+: a-script-that-declares-its-needs
+
+Dimension
+: satisfied_by
+
+Value
+: checks-only
+
+Stance
+: adopt
+
+Why
+: A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Decided
+: 2026-12-07
+
+
+### Row 19
+
+Question
+: a-script-that-declares-its-needs
+
+Dimension
+: satisfied_by
+
+Value
+: reads-only
+
+Stance
+: adopt
+
+Why
+: The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner
+
+Decided
+: 2026-12-07
