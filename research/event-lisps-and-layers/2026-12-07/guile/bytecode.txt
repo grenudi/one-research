@@ -1,0 +1,41 @@
+;; layer 3 - bytecode (guild compile; guild disassemble), Guile 3.0.12
+Disassembly of <unnamed function> at #xe8:
+
+   0    (instrument-entry 16340)                              at add.scm:1:0
+   2    (assert-nargs-ee/locals 1 1)    ;; 2 slots (0 args)
+   3    (call-scm<-thread 1 62)         ;; current-module
+   5    (static-ref 0 16329)            ;; add
+   7    (call-scm<-scm-scm 1 1 0 41)    ;; define!
+   9    (make-non-immediate 0 16327)    ;; #<procedure add (a b)>
+  11    (scm-set!/immediate 1 1 0)      
+  12    (make-immediate 1 2052)         ;; #<unspecified>
+  13    (reset-frame 1)                 ;; 1 slot
+  14    (handle-interrupts)             
+  15    (return-values)                 
+
+
+Disassembly of add at #x128:
+
+   0    (instrument-entry 16330)                              at add.scm:1:0
+   2    (assert-nargs-ee/locals 3 0)    ;; 3 slots (2 args)
+   3    (call-scm<-scm-scm 2 1 0 0)     ;; add                at add.scm:1:18
+   5    (reset-frame 1)                 ;; 1 slot
+   6    (handle-interrupts)             
+   7    (return-values)                 
+
+
+Disassembly of <unnamed function> at #x148:
+
+   0    (instrument-entry 16328)                              at add.scm:1:18
+   2    (assert-nargs-ee/locals 1 1)    ;; 2 slots (0 args)
+   3    (static-patch! 16301 15)        
+   6    (make-non-immediate 1 16296)    ;; "add"
+   8    (call-scm<-scm 1 1 14)          ;; string->symbol
+  10    (static-set! 1 16300)           ;; add
+  12    (static-patch! 16302 -20)       
+  15    (reset-frame 1)                 ;; 1 slot
+  16    (make-immediate 0 2052)         ;; #<unspecified>
+  17    (return-values)                 
+
+
+;; layer 4 - machine code: Guile's JIT (lightening) writes x86-64 at run time from the bytecode; no flag prints it

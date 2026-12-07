@@ -1,0 +1,64 @@
+;; compile-linklet: phase: 0
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.get-syntax-literal!) (.set-transformer!) (configure)) ()
+  (void) (configure #f) (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 configure3)
+  (print-as-expression #t)
+  '#<void>)
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: add
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet ((.get-syntax-literal!) (.set-transformer!)) (add) (void)
+  (define-values (add)
+    (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 add3)
+  (define add (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (variable-set!/define add3 add 'consistent))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: #f
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.top-level-bind! .top-level-require!)
+    (.mpi-vector .syntax-literals)
+    (.namespace .phase .self .inspector .bulk-binding-registry
+      .set-transformer!))
+  ()
+  (.top-level-require!
+    (unsafe-vector*-ref .syntax-literals 0)
+    .namespace
+    '()))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .top-level-bind!1
+         .top-level-require!2 .mpi-vector3 .syntax-literals4
+         .namespace5 .phase6 .self7 .inspector8
+         .bulk-binding-registry9 .set-transformer!10)
+  (#%app
+    .top-level-require!2
+    (unsafe-vector*-ref .syntax-literals4 0)
+    .namespace5
+    '()))
+;; compile-linklet: step: compiled
+;; ---------------------
+done

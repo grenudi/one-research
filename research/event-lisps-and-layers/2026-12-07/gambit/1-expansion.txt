@@ -1,0 +1,14 @@
+Expansion:
+
+(define add
+  (lambda (a b)
+    (if ('#<procedure #2 ##eq?> + '#<procedure #3 +>)
+        (if (and ('#<procedure #4 ##fixnum?> b) ('#<procedure #4 ##fixnum?> a))
+            (let ((temp.2 ('#<procedure #5 ##fx+?> a b)))
+              (if temp.2 temp.2 (+ a b)))
+            (if (and ('#<procedure #6 ##flonum?> b)
+                     ('#<procedure #6 ##flonum?> a))
+                ('#<procedure #7 ##fl+> a b)
+                (+ a b)))
+        (+ a b))))
+

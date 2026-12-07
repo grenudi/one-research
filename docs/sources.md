@@ -13792,3 +13792,473 @@ Year
 
 Takes
 : One HTML document, hundreds of stylesheets: one structure, many representations
+
+
+<a id="racket-events"></a>
+### Racket Reference: Events
+
+Url
+: https://docs.racket-lang.org/reference/sync.html
+
+By
+: Racket team
+
+Takes
+: read 2026-12-07: CML-style first-class events - sync, choice-evt, wrap-evt, handle-evt, nack-guard-evt
+
+
+<a id="racket-custodians"></a>
+### Racket Reference: Custodians
+
+Url
+: https://docs.racket-lang.org/reference/custodians.html
+
+By
+: Racket team
+
+Takes
+: read 2026-12-07: custodian-managed-list lists the threads and ports a custodian holds; custodian-shutdown-all
+
+
+<a id="racket-rktio"></a>
+### rktio, Racket's I/O layer
+
+Url
+: https://github.com/racket/racket/tree/master/racket/src/rktio
+
+By
+: Racket team
+
+Takes
+: read 2026-12-07: the scheduler waits on epoll or kqueue, else poll or select
+
+
+<a id="guile-fibers-manual"></a>
+### Fibers manual
+
+Url
+: https://github.com/wingo/fibers/wiki/Manual
+
+Author
+: Andy Wingo
+
+Takes
+: read 2026-12-07: CML operations (wrap-operation, choice-operation, perform-operation), channels, conditions; one scheduler per kernel thread; epoll by default
+
+
+<a id="chicken-srfi-18"></a>
+### CHICKEN srfi-18 egg
+
+Url
+: https://wiki.call-cc.org/eggref/5/srfi-18
+
+By
+: CHICKEN team
+
+Takes
+: read 2026-12-07: green threads on first-class continuations, one core; blocking I/O blocks all threads
+
+
+<a id="gambit-manual"></a>
+### Gambit manual: Threads
+
+Url
+: https://raw.githubusercontent.com/gambit/gambit/master/doc/gambit.txi
+
+Author
+: Marc Feeley
+
+Takes
+: read 2026-12-07: green threads managed by Gambit's runtime, at most one running
+
+
+<a id="termite-scheme-2006"></a>
+### Concurrency Oriented Programming in Termite Scheme
+
+Url
+: https://www.cs.tufts.edu/~nr/cs257/archive/marc-feeley/09-germain.pdf
+
+Author
+: Germain, Feeley, Monnier
+
+Year
+: 2006
+
+Takes
+: read 2026-12-07: Erlang-style processes, links and supervisors on Gambit; now in Gambit's lib/termite
+
+
+<a id="lfe-home"></a>
+### LFE: Lisp Flavoured Erlang
+
+Url
+: https://lfe.io/
+
+Takes
+: read 2026-12-07: a Lisp on BEAM; the Erlang ecosystem fully reachable - processes, links, monitors
+
+
+<a id="erlang-processes"></a>
+### Erlang reference manual: Processes; kernel trace
+
+Url
+: https://www.erlang.org/doc/system/ref_man_processes.html
+
+By
+: Erlang/OTP team
+
+Takes
+: read 2026-12-07: register/2, links, monitors with DOWN; trace sessions over send, receive, spawn, link, scheduling
+
+
+<a id="core-async-flow"></a>
+### core.async and core.async.flow
+
+Url
+: https://clojure.github.io/core.async/flow.html
+
+By
+: Clojure team
+
+Takes
+: read 2026-12-07: CSP channels and go blocks on (virtual) JVM threads; flow (alpha, 2026-04-06) holds the whole process graph as one value and can ask each process its state
+
+
+<a id="jank-issue-323"></a>
+### jank issue 323: green threads / core.async
+
+Url
+: https://github.com/jank-lang/jank/issues/323
+
+By
+: jank
+
+Takes
+: read 2026-12-07: no core.async in jank yet; green threads in C++ called immature; open
+
+
+<a id="sbcl-manual"></a>
+### SBCL User Manual
+
+Url
+: https://www.sbcl.org/manual/index.html
+
+By
+: SBCL developers
+
+Takes
+: read 2026-12-07: native threads; serve-event loop for non-blocking I/O; compile-file :trace-file prints IR1, IR2 and the assembly
+
+
+<a id="clasp-repo"></a>
+### Clasp
+
+Url
+: https://github.com/clasp-developers/clasp
+
+Author
+: Christian Schafmeister
+
+Takes
+: read 2026-12-07: Common Lisp with a bytecode compiler and a native compiler to LLVM IR; mp package over pthreads
+
+
+<a id="steel-async"></a>
+### Steel docs: async and threads
+
+Url
+: https://github.com/mattwparas/steel/blob/master/docs/src/patterns/async.md
+
+Author
+: Matt Paras
+
+Takes
+: read 2026-12-07: Rust async fns registered as futures awaited on a host tokio runtime; no async run of its own; native threads and channels
+
+
+<a id="janet-event-loop"></a>
+### Janet docs: Event Loop; src/core/ev.c
+
+Url
+: https://janet-lang.org/docs/event_loop.html
+
+By
+: Janet team
+
+Takes
+: read 2026-12-07: fibers as tasks in an implicit loop on epoll, kqueue, IOCP or poll; supervisor channels get each child's status
+
+
+<a id="lisp-machine-manual-processes"></a>
+### Lisp Machine Manual: Processes
+
+Url
+: https://unlambda.com/lmman/lmman_38.html
+
+Author
+: Weinreb, Moon et al.
+
+Takes
+: read 2026-12-07: processes as stack groups; process-wait takes a predicate the scheduler keeps testing; sys:all-processes and the who-line show every process
+
+
+<a id="cadr-memo-528"></a>
+### CADR (AI Memo 528)
+
+Url
+: https://unlambda.com/lispm/memo528.html
+
+Author
+: Knight, Moon, Holloway, Steele
+
+Year
+: 1979
+
+Takes
+: read 2026-12-07: a sequence-break bit in the interrupt-control register, tested by microcode - the hardware's one event
+
+
+<a id="moon-gc-1984"></a>
+### Garbage Collection in a Large Lisp System
+
+Url
+: https://bernsteinbear.com/assets/img/moon-gc.pdf
+
+Author
+: David Moon
+
+Year
+: 1984
+
+Takes
+: read 2026-12-07: the 3600 examines every stored word in hardware and marks the page that received a reference to a young object - where, for the collector, not who or why
+
+
+<a id="xmos-prog-model"></a>
+### XMOS programming model
+
+Url
+: https://xmos.com/documentation/XM-014363-PC/html/prog-guide/quick-start/prog-model.html
+
+By
+: XMOS
+
+Takes
+: read 2026-12-07: channels, ports and timers raise events that wake hardware threads; select waits on several (vendor material)
+
+
+<a id="transputer"></a>
+### Transputer
+
+Url
+: https://en.wikipedia.org/wiki/Transputer
+
+By
+: Inmos
+
+Takes
+: read 2026-12-07: scheduler and link channels in hardware, occam channels as virtual links (secondary source)
+
+
+<a id="reduceron-2012"></a>
+### The Reduceron reconfigured and re-evaluated
+
+Url
+: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9818E081664ADAFE9F61F1AEDAD0B043/S0956796812000214a.pdf/the-reduceron-reconfigured-and-re-evaluated.pdf
+
+Author
+: Naylor, Runciman
+
+Year
+: 2012
+
+Takes
+: read 2026-12-07: graph reduction on a Virtex-5 at 96 MHz averaged 4.1x slower than GHC -O2 over 16 programs; the project ran 2008-2010
+
+
+<a id="maas-hwgc-2018"></a>
+### A Hardware Accelerator for Tracing Garbage Collection
+
+Url
+: https://people.eecs.berkeley.edu/~krste/papers/maas-isca18-hwgc.pdf
+
+Author
+: Maas, Asanovic, Kubiatowicz
+
+Year
+: 2018
+
+Takes
+: read 2026-12-07: a GC unit beside the memory controller marked 4.2x faster than an in-order CPU in 18.5% of its area - the gain comes from sitting on the chip
+
+
+<a id="neugebauer-pcie-2018"></a>
+### Understanding PCIe performance for end host networking
+
+Url
+: https://www.cl.cam.ac.uk/research/srg/netos/projects/pcie-bench/neugebauer2018understanding-slides.pdf
+
+Author
+: Neugebauer et al.
+
+Year
+: 2018
+
+Takes
+: read 2026-12-07: 64-byte DMA read median 547 ns (Xeon E5) to 1213 ns (E3), 99th percentile 5.7 us
+
+
+<a id="pcie-pio-2024"></a>
+### Rethinking Programmed I/O
+
+Url
+: https://arxiv.org/html/2409.08141v2
+
+Year
+: 2024
+
+Takes
+: read 2026-12-07: a PCIe round trip has stayed near 1 us while bandwidth grew; reads cannot be pipelined
+
+
+<a id="umwait-c0x-2023"></a>
+### Sapphire Rapids C0.x idle states (UMWAIT) patch series
+
+Url
+: https://lore.kernel.org/all/20230310122110.895093-1-dedekind1@gmail.com/T/
+
+Author
+: Artem Bityutskiy
+
+Year
+: 2023
+
+Takes
+: read 2026-12-07: UMWAIT's light sleep wakes in about 0.2-1 us, measured with wult
+
+
+<a id="dlb-white-paper"></a>
+### Queue management and load balancing on Intel architecture
+
+Url
+: https://builders.intel.com/docs/networkbuilders/SKU-343247-001US-queue-management-and-load-balancing-on-intel-architecture.pdf
+
+By
+: Intel
+
+Takes
+: read 2026-12-07: DLB, a hardware queue manager in recent Xeons; passing a queue entry between cores about 50 ns
+
+
+<a id="litefury-board"></a>
+### LiteFury (M.2 Artix-7 XC7A100T)
+
+Url
+: https://boards.fpgadeveloper.com/boards/LiteFury
+
+By
+: RHS Research
+
+Takes
+: read 2026-12-07: an M.2 PCIe Gen2 x4 FPGA board; listed at 109 USD (SpecPicks, April 2026); LiteX and LitePCIe run on it
+
+
+<a id="litex-cores"></a>
+### LiteX cores ecosystem; LitePCIe
+
+Url
+: https://github.com/enjoy-digital/litex/wiki/Cores-Ecosystem
+
+By
+: Enjoy-Digital
+
+Takes
+: read 2026-12-07: an open SoC builder; LitePCIe on Xilinx 7-series and UltraScale
+
+
+<a id="openxc7"></a>
+### openXC7 (NLnet)
+
+Url
+: https://nlnet.nl/project/openXC7/
+
+Takes
+: read 2026-12-07: an open toolchain for Xilinx 7-series, funded 2023-06 to 2025-04
+
+
+<a id="alveo-u55c"></a>
+### AMD Alveo U55C
+
+Url
+: https://www.amd.com/en/products/accelerators/alveo/u55c/a-u55c-p00g-pq-g.html
+
+By
+: AMD
+
+Takes
+: read 2026-12-07: 4747 USD, 24 weeks lead time; a datacenter card needing a server
+
+
+<a id="jlcpcb-6-layer"></a>
+### JLCPCB 6-layer PCB and BGA assembly
+
+Url
+: https://jlcpcb.com/6-layer-pcb
+
+By
+: JLCPCB
+
+Takes
+: read 2026-12-07: 6-layer impedance control (+-10%), X-ray on BGA assembly, ENIG for edge connectors; no quote taken
+
+
+<a id="eggsampler-pciedma"></a>
+### PCIeDMA: a KiCad Artix-7 PCIe board
+
+Url
+: https://github.com/eggsampler/PCIeDMA
+
+Author
+: eggsampler
+
+Takes
+: read 2026-12-07: an open PCIe FPGA board with a JLCPCB 6-layer stackup, largely complete, never ordered, archived 2025-08-23
+
+
+<a id="cpus-caddr"></a>
+### cpus-caddr: the MIT CADR in Verilog
+
+Url
+: https://github.com/lisper/cpus-caddr
+
+Author
+: Brad Parker
+
+Takes
+: read 2026-12-07: a CADR rewrite that boots a load band on Spartan-6 boards (Pipistrello); no PCIe version
+
+
+<a id="portable-genera"></a>
+### Genera (operating system)
+
+Url
+: https://en.wikipedia.org/wiki/Genera_(operating_system)
+
+By
+: Symbolics
+
+Takes
+: read 2026-12-07: Portable Genera 2.0 (2021) emulates the Ivory on x86-64 and Arm64; proprietary
+
+
+<a id="xc7a100t-avnet"></a>
+### XC7A100T-2FGG484C at Avnet
+
+Url
+: https://www.avnet.com/americas/product/amd/xc7a100t-2fgg484c/evolve-5755245
+
+By
+: Avnet
+
+Takes
+: read 2026-12-07: 197 USD for the FPGA alone, commercial grade

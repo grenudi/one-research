@@ -1,0 +1,1 @@
+guile 3.0.12 (CachyOS package), compile #:to tree-il and cps, guild disassemble, Linux 7.3.8-1-cachyos, the author's CachyOS desktop, 2026-12-07

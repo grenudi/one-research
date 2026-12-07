@@ -870,3 +870,38 @@ Scope
 
 Tracked by
 : providers-of-a-need
+
+
+<a id="2026-12-07-no-event-lisp-the-cpu-first"></a>
+### 2026-12-07-no-event-lisp-the-cpu-first
+
+Date
+: 2026-12-07
+
+Brief
+: No Lisp is taken for events or layers: none is event-based below its runtime and the readable shared layer is rustc's; no hardware now - the CPU's own events first, an FPGA before any PCB
+
+Decision
+: 1. No Lisp is taken for its events. None is event-based below its runtime, and each one measured polls in its compiled code (event-lisps-field-2026-12-07). One's event model stays event-based-model's: a change told by whoever writes it, with who, when and why; sharing chosen from a view of all actors. From the Lisps one learns three things: Concurrent ML's composable events with a negative acknowledgement (Racket, Guile Fibers), BEAM's view of its actors (registry, links, monitors, trace - through LFE), and core.async.flow's process graph held as one value.
+
+2. No Lisp is taken for its layers. The shared layer one reads is rustc's, as a-program-composition decided. jank and Clasp reach LLVM IR, but their runtime's generic arithmetic fills it: one add became 3904 lines in jank. SBCL and Racket print every layer, but share none (lisp-layers-measured-2026-12-07). No Lisp with both is made. Adding CML events to jank or Clasp would still poll on epoll. The Lisp decision 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius stands unchanged: Steel inside crius' shell is the one opening.
+
+3. Nothing is bought or made now. The order is: (1) the CPU's own events, measured - cpu-told-measured, the failing test told_by_the_cpu.rs; (2) a bought FPGA board, only when one task that crosses the link once per batch is named and its CPU baseline leaves room (fpga-batch-task-named; a LiteFury at 109 USD); (3) a custom board from JLCPCB, only after the FPGA proof measured a gain. Any board is the author's decision and his purchase.
+
+Why
+: Measured on the author's desktop on 2026-12-07: a tag check, the Lisp Machine's chief work in hardware, is 2-3 instructions on a stock CPU, and SBCL's fixnum add is one ADD. A PCIe round trip is about 1 us (Neugebauer 2018; Rethinking PIO 2024), so offloading such fine-grained work loses about a thousand to one. Reduceron on an FPGA was 4.1x slower than GHC -O2. The one modern gain for Lisp hardware, a GC unit, sits beside the memory controller, on the chip (Maas et al. 2018). The CPU already has event hardware: MONITORX/MWAITX is on this Ryzen; UMWAIT wakes in 0.2-1 us on Intel. The author asked for the research (turns 2026-12-07-193648 and its follow-up); the Top's leads held, except that the Lisp Machine reached hardware only with an interrupt bit and store checks, and still polled its waiters.
+
+Rejected
+: jank or Clasp plus a CML event library: an event model at the runtime level, still polling on epoll, over an LLVM IR its runtime fills. LFE: BEAM sees its actors best, but it is a second runtime beside Rust, ruled out in the Lisp field (lisp-field-2026-12-07). Steel as an event Lisp: it borrows tokio and has no async run of its own. Reviving the Lisp Machine on an FPGA (cpus-caddr): a whole machine, a museum piece, no help to a modern CPU. A custom JLCPCB PCIe board first: months of layout and re-spins that prove only that a board can be made, which a 109 USD board already shows. An Alveo card or a CXL kit: 4747 USD, a server, and no consumer CXL board found. A Reduceron-style reduction core: measured slower than a PC.
+
+About
+: event-lisps-and-layers
+
+Research
+: lisp-hardware-paths-2026-12-07
+
+Scope
+: one-research; the author (any board is his decision and purchase); crius' shell (Steel stays the one Lisp opening)
+
+Tracked by
+: cpu-told-measured

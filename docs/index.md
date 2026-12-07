@@ -3,10 +3,11 @@
 # Index
 
 - [Answers](answers.md): 77
-- [Backlog](backlog.md): 54
+- [Backlog](backlog.md): 56
 - [Boundaries](boundaries.md): 13
 - [Candidates](candidates.md): 429
-- [Decisions](decisions.md): 24
+- [Coprocessor Paths](coprocessor_paths.md): 8
+- [Decisions](decisions.md): 25
 - [Examples](examples.md): 18
 - [Hardware](hardware.md): 0
 - [Idea Parts](idea_parts.md): 20
@@ -14,28 +15,29 @@
 - [Kinds](kinds.md): 7
 - [Languages](languages.md): 18
 - [Layers](layers.md): 23
+- [Lisp Stacks](lisp_stacks.md): 14
 - [Measures](measures.md): 21
 - [Notions](notions.md): 72
 - [One Offs](one_offs.md): 27
 - [Ours](ours.md): 7
 - [Pains](pains.md): 47
-- [Plain](plain.md): 92
+- [Plain](plain.md): 95
 - [Program Needs](program_needs.md): 76
 - [Proposal Changes](proposal_changes.md): 18
 - [Proposals](proposals.md): 6
-- [Questions](questions.md): 29
-- [Research](research.md): 72
+- [Questions](questions.md): 30
+- [Research](research.md): 76
 - [Rulings](rulings.md): 52
-- [Session Log](session_log.md): 26
-- [Sources](sources.md): 967
+- [Session Log](session_log.md): 27
+- [Sources](sources.md): 1002
 - [Stages](stages.md): 16
-- [Summaries](summaries.md): 10
+- [Summaries](summaries.md): 11
 - [Surfaces](surfaces.md): 62
 - [Symptoms](symptoms.md): 13
 - [Teachings](teachings.md): 226
 - [Thing Answers](thing_answers.md): 0
 - [Thing Questions](thing_questions.md): 11
 - [Things](things.md): 0
-- [Turns](turns.md): 34
+- [Turns](turns.md): 36
 - [Upstream Items](upstream_items.md): 0
 - [Upstreams](upstreams.md): 0

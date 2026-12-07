@@ -1993,3 +1993,97 @@ About
 
 Material
 : research/the-tree-of-needs/2026-12-07/
+
+
+<a id="event-lisps-field-2026-12-07"></a>
+### event-lisps-field-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: No living Lisp is event-based below its runtime; each measured one polls in its compiled code; the Lisp Machines reached hardware only with an interrupt bit and GC store checks
+
+Question
+: Which Lisps are event-based in event-based-model's sense (a change told with who, when, why; sharing chosen from a view of all actors), and how deep does each go: language, runtime, OS, hardware?
+
+Found
+: Every living Lisp's events stop at its runtime or a borrowed one: Racket and Guile Fibers have Concurrent ML events (first-class, composable, a rendezvous - not a told change); Gambit+Termite and LFE have Erlang-style processes, and only LFE, on BEAM, sees its actors fully (registry, links, monitors, trace); Clojure's core.async.flow holds the whole graph as one value (alpha); Janet's supervisors report children's status; jank has none yet; SBCL, Clasp, ECL have OS threads; Carp none; Steel borrows tokio. At the bottom: epoll, kqueue, libuv or OS threads. Measured in their compiled output (lisp-layers-measured-2026-12-07), each notices an event by polling: Chez (Racket) decrements $trap at every procedure entry and jumps to event-detour, Guile emits handle-interrupts, CHICKEN C_check_for_interrupt, Gambit jump/poll; SBCL and ECL take signals. No Lisp records why. The Lisp Machines went deepest: the CADR's sequence-break bit tested by microcode, the 3600's hardware check of every stored word for the collector - where, not who or why - and a scheduler that polled each waiter's predicate. The stacks that put events in hardware are not Lisps: occam on the Transputer, XMOS xC. The leads given (Racket, Guile Fibers, LFE, core.async as event models) hold; 'none down to the hardware' holds, with the Lisp Machine as a partial exception.
+
+Sources
+: racket-events, racket-custodians, racket-rktio, guile-fibers-manual, chicken-srfi-18, gambit-manual, termite-scheme-2006, lfe-home, erlang-processes, core-async-flow, jank-issue-323, sbcl-manual, clasp-repo, steel-async, janet-event-loop, lisp-machine-manual-processes, cadr-memo-528, moon-gc-1984, xmos-prog-model, transputer
+
+About
+: event-lisps-and-layers
+
+Material
+: research/event-lisps-and-layers/2026-12-07/
+
+
+<a id="lisp-layers-measured-2026-12-07"></a>
+### lisp-layers-measured-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Eight Lisps' layers printed for one add: Clasp and jank reach LLVM IR, CHICKEN, Gambit, ECL reach C; SBCL and Racket print every layer of their own native compilers
+
+Question
+: Which Lisps have a solid, transparent part in the shared composition layers (HIR, MIR, LLVM IR, machine code) - measured by printing each one's layers on the author's machine, as was done for Rust?
+
+Found
+: Printed on the author's CachyOS desktop for (add a b), Lisps from the Nix store (material per Lisp). Join LLVM IR: Clasp (bytecode on defun, LLVM IR after compile, 224 lines, 6 functions) and jank (C++ per fn, then LLVM IR from jank's own clang 23: one (+ a b) became 3904 lines with the runtime's add for integers, ratios and bignums inlined; 1870 lines of x86-64, 136 calls) - shared in name, not readable as one's own program. Join C, then GCC or clang: CHICKEN (canonical, CPS, C), Gambit (expansion, GVM, C), ECL (C), Carp (not measured: removed from nixpkgs). Own native compiler, every layer printable, none shared: SBCL (IR1, IR2 as VOPs, assembly; a generic add 61 bytes calling +, a fixnum add 12 bytes, one ADD) and Racket CS (expanded, schemified, Chez cp0, Chez assembly: a fixnum tag test, add, overflow branch). Guile: Tree-IL, CPS, bytecode printable; its JIT's machine code is not. Steel and Janet: bytecode VMs, Steel's VM goes through rustc. The most transparent stacks (SBCL, Racket) share nothing; the ones that share LLVM (jank, Clasp) bring a runtime whose generic arithmetic fills the shared layer. None has both an event model below its runtime and a shared readable layer.
+
+Sources
+: sbcl-manual, clasp-repo, jank-issue-323
+
+About
+: event-lisps-and-layers
+
+Material
+: research/event-lisps-and-layers/2026-12-07/
+
+
+<a id="lisp-hardware-paths-2026-12-07"></a>
+### lisp-hardware-paths-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: No plug-in Lisp or event coprocessor exists; a PCIe crossing costs about 1 us, a tag check 2-3 instructions; the CPU's own events first, an FPGA board before any JLCPCB board
+
+Question
+: What if the missing hardware were designed and made - a PCB from JLCPCB in a PCIe slot - or does a working plug-in already exist?
+
+Found
+: Nothing buyable does useful work: the CADR runs again on Spartan-6 boards (cpus-caddr) as a whole machine, not a coprocessor; Reduceron was 4.1x slower than GHC -O2; Portable Genera is software. A PCIe round trip is about 0.5-2 us (547-1213 ns median DMA read, 5.7 us at the 99th percentile; near 1 us for a decade), while what a Lisp machine did in hardware costs 2-3 instructions on a stock CPU, measured here (Chez's tag test, SBCL's 12-byte fixnum add): across the link it loses about a thousand to one. The one modern gain is a GC unit beside the memory controller (4.2x on marking, ISCA 2018) - on the chip, not across a link. The CPU already has event hardware: MONITOR/MWAIT, AMD MONITORX/MWAITX (present on the author's Ryzen 5 3600), Intel UMWAIT (0.2-1 us wake; absent here), MSI-X, DLB queues on Xeons. Costs: LiteFury M.2 FPGA board 109 USD (April 2026), Alveo U55C 4747 USD and 24 weeks, a custom JLCPCB 6-layer BGA board unquoted (FPGA alone 197 USD; 300-800 USD for five, an estimate) with months of layout; the one open PCIe FPGA board with a JLCPCB stackup found was never ordered. Sequence: the CPU's own events measured; a bought FPGA board only for a named batch task with a CPU baseline; a custom board only after an FPGA proof.
+
+Sources
+: reduceron-2012, maas-hwgc-2018, neugebauer-pcie-2018, pcie-pio-2024, umwait-c0x-2023, dlb-white-paper, litefury-board, litex-cores, openxc7, alveo-u55c, jlcpcb-6-layer, eggsampler-pciedma, cpus-caddr, portable-genera, xc7a100t-avnet, wikipedia-lisp-machine
+
+About
+: event-lisps-and-layers
+
+Material
+: research/event-lisps-and-layers/2026-12-07/
+
+
+<a id="event-lisps-and-layers-how-it-stands"></a>
+### event-lisps-and-layers-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: Event Lisps and layers stands answered: no Lisp is event-based below its runtime or shares a readable layer with events; no hardware now, the CPU's own events measured first
+
+Question
+: How does event-lisps-and-layers stand, for whoever takes it next?
+
+Found
+: Answered 2026-12-07 by decision 2026-12-07-no-event-lisp-the-cpu-first, from the author's turns 2026-12-07-193648 and 2026-12-07-194345 (he proposed lisps-event-based-hir-thir-ir-llvm; held to 24 characters as event-lisps-and-layers). Rows: 14 Lisps in lisp_stacks (event model, depth, how their code notices, layers, first shared layer), 8 hardware paths in coprocessor_paths (cost, effort, latency, what each proves, the decided order). Findings: event-lisps-field-2026-12-07, lisp-layers-measured-2026-12-07 (eight Lisps compiled from the Nix store, outputs in the material), lisp-hardware-paths-2026-12-07. Next: cpu-told-measured, its failing test research/event-lisps-and-layers/2026-12-07/told_by_the_cpu.rs (no one_events; its home chosen with event-based-model's backlog); fpga-batch-task-named, waiting on it and on the author's word. The Lisp decision 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius stands. Not known yet: a measured MWAITX wake here, a JLCPCB quote, whether UINTR is in Linux, jank's plan for core.async. Page: docs/event-lisps-and-layers.md (tad q event-lisps-and-layers).
+
+About
+: event-lisps-and-layers

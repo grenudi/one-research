@@ -645,3 +645,38 @@ Text
 
 About
 : the-tree-of-needs
+
+
+<a id="2026-12-07-193648"></a>
+### 2026-12-07-193648
+
+At
+: 2026-12-07T19:36:48.737Z
+
+By
+: author
+
+Text
+: what lisps are naturally event based(with hardware event basedness) and have solid transparent part in the common (llvm, HIR, THIR, IR and all that composition) ? can you answer from memory for sure or should we launch another research composition for lisps-event-based-hir-thir-ir-llvm(write a proper composition sequence from the research please) ?
+
+About
+: event-lisps-and-layers
+
+
+<a id="2026-12-07-194345"></a>
+### 2026-12-07-194345
+
+At
+: 2026-12-07T19:43:45.526Z
+
+By
+: author
+
+Text
+: yes, launch the research. "The historical exception is the Lisp Machines (Symbolics, LMI), where the hardware itself was built for Lisp. They're long gone."  and with a research of what if we project and manufacture (with jlcpcb) a missing hardware and connect it through pcie slot ? or maybe even there is already working hardware plug-ins solutions for that that can be used .
+
+About
+: event-lisps-and-layers
+
+After
+: 2026-12-07-193648

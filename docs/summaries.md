@@ -150,3 +150,18 @@ Says
 
 Condenses
 : 2026-12-07-needs-are-rows-providers-are-asked, needs-not-findable-2026-12-07, needs-tree-2026-12-07, representation-not-data-2026-12-07, the-tree-of-needs-how-it-stands
+
+
+### Row 11
+
+About
+: event-lisps-and-layers
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-no-event-lisp-the-cpu-first), from the author's two turns (2026-12-07-193648, -194345; his name lisps-event-based-hir-thir-ir-llvm held to 24 characters). No living Lisp is event-based below its runtime; each compiled one polls - Chez's $trap, Guile's handle-interrupts, CHICKEN's C_check_for_interrupt, Gambit's jump/poll (event-lisps-field-2026-12-07). Clasp and jank reach LLVM IR, filled by their runtime (one add, 3904 lines in jank); SBCL and Racket print every layer and share none (lisp-layers-measured-2026-12-07; 14 rows in lisp_stacks). No plug-in coprocessor does useful work; a PCIe crossing is about 1 us against a 2-3 instruction tag check; the CPU's own events first, an FPGA board (109 USD) only for a named batch task, a JLCPCB board only after (lisp-hardware-paths-2026-12-07; 8 rows in coprocessor_paths). Next: cpu-told-measured (failing test told_by_the_cpu.rs), fpga-batch-task-named (the author's word). Page: docs/event-lisps-and-layers.md (tad q event-lisps-and-layers). Hand-over: event-lisps-and-layers-how-it-stands.
+
+Condenses
+: 2026-12-07-no-event-lisp-the-cpu-first, event-lisps-and-layers-how-it-stands, event-lisps-field-2026-12-07, lisp-hardware-paths-2026-12-07, lisp-layers-measured-2026-12-07

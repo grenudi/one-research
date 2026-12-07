@@ -1,0 +1,49 @@
+**** #<primitive add#> =
+#1 fs=0 entry-point nparams=0 ()            [] r0=#ret
+  global[add] = '#<procedure add>           [] r0=#ret
+  r1 = '#!void                              [] r0=#ret r1=#
+  jump fs=0 r0                              [] r1=#
+
+**** #<procedure add> =
+#1 fs=0 entry-point nparams=2 ()            [] r0=#ret r1=a r2=b
+  jump fs=0 #2                              [] r0=#ret r1=a r2=b
+#2 fs=0                                     [] r0=#ret r1=a r2=b
+  if (##eq? global[+] '#<primitive +>) jump fs=0 #3 else #4 [] r0=#ret r1=a r2=b
+#3 fs=0                                     [] r0=#ret r1=a r2=b
+  if (##fixnum? r2) jump fs=0 #5 else #6    [] r0=#ret r1=a r2=b
+#4 fs=0                                     [] r0=#ret r1=a r2=b
+  jump/poll fs=0 #19                        [] r0=#ret r1=a r2=b
+#5 fs=0                                     [] r0=#ret r1=a r2=b
+  if (##fixnum? r1) jump fs=0 #7 else #8    [] r0=#ret r1=a r2=b
+#6 fs=0                                     [] r0=#ret r1=a r2=b
+  jump fs=0 #9                              [] r0=#ret r1=a r2=b
+#7 fs=0                                     [] r0=#ret r1=a r2=b
+  r3 = (##fx+? r1 r2)                       [] r0=#ret r1=a r2=b r3=#
+  if r3 jump fs=0 #10 else #11              [] r0=#ret r1=a r2=b r3=#
+#8 fs=0                                     [] r0=#ret r1=a r2=b
+  jump fs=0 #9                              [] r0=#ret r1=a r2=b
+#9 fs=0                                     [] r0=#ret r1=a r2=b
+  if (##flonum? r2) jump fs=0 #13 else #14  [] r0=#ret r1=a r2=b
+#10 fs=0                                    [] r0=#ret r3=#
+  r1 = r3                                   [] r0=#ret r1=#
+  jump fs=0 r0                              [] r1=#
+#11 fs=0                                    [] r0=#ret r1=a r2=b
+  jump/poll fs=0 #12                        [] r0=#ret r1=a r2=b
+#12 fs=0                                    [] r0=#ret r1=a r2=b
+  jump/safe fs=0 global[+] nargs=2          [] r0=#ret r1=# r2=#
+#13 fs=0                                    [] r0=#ret r1=a r2=b
+  if (##flonum? r1) jump fs=0 #15 else #16  [] r0=#ret r1=a r2=b
+#14 fs=0                                    [] r0=#ret r1=a r2=b
+  jump fs=0 #17                             [] r0=#ret r1=a r2=b
+#15 fs=0                                    [] r0=#ret r1=a r2=b
+  r1 = (##fl+ r1 r2)                        [] r0=#ret r1=#
+  jump fs=0 r0                              [] r1=#
+#16 fs=0                                    [] r0=#ret r1=a r2=b
+  jump fs=0 #17                             [] r0=#ret r1=a r2=b
+#17 fs=0                                    [] r0=#ret r1=a r2=b
+  jump/poll fs=0 #18                        [] r0=#ret r1=a r2=b
+#18 fs=0                                    [] r0=#ret r1=a r2=b
+  jump/safe fs=0 global[+] nargs=2          [] r0=#ret r1=# r2=#
+#19 fs=0                                    [] r0=#ret r1=a r2=b
+  jump/safe fs=0 global[+] nargs=2          [] r0=#ret r1=# r2=#
+

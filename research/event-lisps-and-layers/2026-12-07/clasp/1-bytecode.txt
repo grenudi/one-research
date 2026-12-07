@@ -1,0 +1,12 @@
+
+CORE:BYTECODE-SIMPLE-FUN function ADD
+  check-arg-count-EQ 2
+  bind-required-args 2
+  save-sp 2
+  called-fdefinition '#<CORE::FUNCTION-CELL CORE:TWO-ARG-+>
+  ref 0
+  ref 1
+  call 2
+  return
+
+CORE:BYTECODE-SIMPLE-FUN 

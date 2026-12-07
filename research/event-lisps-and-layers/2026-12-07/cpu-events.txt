@@ -1,0 +1,8 @@
+CPU event features on the author's desktop, 2026-12-07, read-only: grep -o -w FLAG /proc/cpuinfo
+model name	: AMD Ryzen 5 3600 6-Core Processor
+mwaitx: mwaitx
+monitor: monitor
+waitpkg: absent
+uintr: absent
+movdir64b: absent
+kernel: 7.3.8-1-cachyos

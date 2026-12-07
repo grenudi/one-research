@@ -1,0 +1,274 @@
+;; compile-linklet: phase: 0
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.get-syntax-literal!) (.set-transformer!) (configure)) ()
+  (void) (configure #f) (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 configure3)
+  (print-as-expression #t)
+  '#<void>)
+;; compile-linklet: passes: assembly
+;; ---------------------
+output of np-generate-code (assembly):
+
+entry.4:
+0:       subi           (imm 1), $trap
+5:       beq            lt.3(118)
+ej.5:
+7:       cmpi           (imm 4), %ac0
+11:      bne            lf.2(100)
+dcl.6:
+13:      cmp            %sfp, $esp
+17:      bls            overflowed.1(80)
+post-overflow-check.0:
+19:      movi           (imm 14), %r8
+26:      addi           (imm 8), %sfp
+docall.7:
+30:      movi           (literal 0 (object \x31;/print-as-expression.rkt-io.sls-1/print-as-expression-0)), %xp
+40:      mov            (disp 5 %xp), %cp
+45:      lea            (riprel 32), %rcx
+52:      mov            %rcx, (disp 0 %sfp)
+56:      movi           (imm 1), %ac0
+63:      jmp            (disp 13 %xp)
+rpl.8:
+68:      code-top-link  
+76:      mrv pt:        (0 1 continue)
+mrvl.9:
+84:      subi           (imm 8), %sfp
+88:      movi           (imm 46), %ac0
+95:      jmp            (disp 0 %sfp)
+overflowed.1:
+99:      movi           (imm 4294967295), %ts
+109:     call           %ts
+111:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+111:     bra            post-overflow-check.0(-94)
+lf.2:
+113:     movi           (imm 4294967295), %ts
+123:     jmp            %ts
+125:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+lt.3:
+125:     movi           (imm 4294967295), %ts
+135:     jmp            %ts
+137:     relocation:    (x86_64-jump 65 (library-code #(libspec event-detour 180)))
+137:     <end>
+
+dcl.10:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: add
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet ((.get-syntax-literal!) (.set-transformer!)) (add) (void)
+  (define-values (add)
+    (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 add3)
+  (define add (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (variable-set!/define add3 add 'consistent))
+;; compile-linklet: passes: assembly
+;; ---------------------
+output of np-generate-code (assembly):
+
+entry.16:
+0:       subi           (imm 1), $trap
+5:       beq            lt.12(69)
+ej.17:
+7:       cmpi           (imm 4), %ac0
+11:      bne            lf.11(51)
+dcl.18:
+13:      mov            (disp 8 %sfp), %r8
+17:      movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %rdi
+27:      movi           (literal 0 (object consistent)), %rsi
+37:      movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+47:      mov            (disp 5 %xp), %cp
+52:      movi           (imm 3), %ac0
+59:      jmp            (disp 13 %xp)
+lf.11:
+64:      movi           (imm 4294967295), %ts
+74:      jmp            %ts
+76:      relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+lt.12:
+76:      movi           (imm 4294967295), %ts
+86:      jmp            %ts
+88:      relocation:    (x86_64-jump 65 (library-code #(libspec event-detour 180)))
+88:      <end>
+
+add: 
+entry.19:
+0:       cmpi           (imm 2), %ac0
+4:       bne            lf.15(105)
+dcl.20:
+6:       mov            %rdi, %rcx
+9:       or             %r8, %rcx
+12:      testib         (imm 7), %rcx
+15:      bne            Lfail.14(12)
+lt.21:
+17:      mov            %r8, %ac0
+20:      add            %rdi, %ac0
+23:      bvs            Lfail.14(4)
+lf.22:
+25:      jmp            (disp 0 %sfp)
+Lfail.14:
+29:      subi           (imm 1), $trap
+34:      bne            ej.13(63)
+lt.23:
+36:      mov            %r8, (disp 8 %sfp)
+40:      mov            %rdi, (disp 16 %sfp)
+44:      addi           (imm 24), %sfp
+docall.24:
+48:      lea            (riprel 32), %rcx
+55:      mov            %rcx, (disp 0 %sfp)
+59:      movi           (imm 4294967295), %ts
+69:      jmp            %ts
+71:      relocation:    (x86_64-jump 65 (library-code #(libspec event 32817)))
+rpl.25:
+71:      code-top-link  
+79:      mrv pt:        (3 3 continue)
+mrvl.26:
+87:      subi           (imm 24), %sfp
+91:      mov            (disp 8 %sfp), %r8
+95:      mov            (disp 16 %sfp), %rdi
+ej.13:
+99:      movi           (imm 4294967295), %ts
+109:     jmp            %ts
+111:     relocation:    (x86_64-jump 65 (library-code #(libspec + 34838)))
+lf.15:
+111:     movi           (imm 4294967295), %ts
+121:     jmp            %ts
+123:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+123:     <end add>
+
+dcl.27:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: #f
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.top-level-bind! .top-level-require!)
+    (.mpi-vector .syntax-literals)
+    (.namespace .phase .self .inspector .bulk-binding-registry
+      .set-transformer!))
+  ()
+  (.top-level-require!
+    (unsafe-vector*-ref .syntax-literals 0)
+    .namespace
+    '()))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .top-level-bind!1
+         .top-level-require!2 .mpi-vector3 .syntax-literals4
+         .namespace5 .phase6 .self7 .inspector8
+         .bulk-binding-registry9 .set-transformer!10)
+  (#%app
+    .top-level-require!2
+    (unsafe-vector*-ref .syntax-literals4 0)
+    .namespace5
+    '()))
+;; compile-linklet: passes: assembly
+;; ---------------------
+output of np-generate-code (assembly):
+
+entry.35:
+0:       cmpi           (imm 11), %ac0
+4:       bne            lf.34(256)
+dcl.36:
+10:      mov            (disp 16 %sfp), %yp
+14:      mov            (disp 24 %sfp), %rcx
+18:      cmp            %sfp, $esp
+22:      bls            overflowed.33(221)
+post-overflow-check.28:
+28:      subi           (imm 1), $trap
+33:      beq            lt.32(134)
+ej.29:
+39:      mov            %rsi, %rdx
+42:      andi           (imm 7), %rdx
+46:      cmpi           (imm 5), %rdx
+50:      bne            lf.31(28)
+lt.37:
+52:      mov            %rsi, %cp
+ej.30:
+55:      mov            (disp 9 %yp), %r8
+59:      mov            %rcx, %rdi
+62:      movi           (imm 38), %rsi
+69:      movi           (imm 3), %ac0
+76:      jmp            (disp 3 %cp)
+lf.31:
+80:      mov            %rsi, %r8
+83:      movi           (imm 24), %rdi
+90:      mov            %yp, (disp 16 %sfp)
+94:      mov            %rcx, (disp 24 %sfp)
+98:      addi           (imm 32), %sfp
+docall.38:
+102:     movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+112:     mov            (disp 5 %xp), %cp
+117:     lea            (riprel 32), %rcx
+124:     mov            %rcx, (disp 0 %sfp)
+128:     movi           (imm 2), %ac0
+135:     jmp            (disp 13 %xp)
+rpl.39:
+140:     code-top-link  
+148:     mrv pt:        (6 4 error)
+156:     subi           (imm 32), %sfp
+160:     mov            %ac0, %cp
+163:     mov            (disp 16 %sfp), %yp
+167:     mov            (disp 24 %sfp), %rcx
+171:     bra            ej.30(-118)
+lt.32:
+173:     mov            %rsi, (disp 8 %sfp)
+177:     mov            %yp, (disp 16 %sfp)
+181:     mov            %rcx, (disp 24 %sfp)
+185:     addi           (imm 32), %sfp
+docall.40:
+189:     lea            (riprel 32), %rcx
+196:     mov            %rcx, (disp 0 %sfp)
+200:     movi           (imm 4294967295), %ts
+210:     jmp            %ts
+212:     relocation:    (x86_64-jump 65 (library-code #(libspec event 32816)))
+rpl.41:
+212:     code-top-link  
+220:     mrv pt:        (7 4 continue)
+mrvl.42:
+228:     subi           (imm 32), %sfp
+232:     mov            (disp 8 %sfp), %rsi
+236:     mov            (disp 16 %sfp), %yp
+240:     mov            (disp 24 %sfp), %rcx
+244:     bra            ej.29(-210)
+overflowed.33:
+249:     movi           (imm 4294967295), %ts
+259:     call           %ts
+261:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+261:     bra            post-overflow-check.28(-238)
+lf.34:
+266:     movi           (imm 4294967295), %ts
+276:     jmp            %ts
+278:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+278:     <end>
+
+dcl.43:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done

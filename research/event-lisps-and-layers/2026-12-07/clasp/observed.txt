@@ -1,0 +1,1 @@
+clasp 3.0.1 (nixpkgs), disassemble after defun (bytecode), then compile and disassemble :type :ir, Linux 7.3.8-1-cachyos, the author's CachyOS desktop, 2026-12-07
