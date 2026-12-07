@@ -1531,3 +1531,22 @@ Opened
 
 Needs
 : research
+
+
+<a id="diagrams-checked-on-land"></a>
+### A page's diagrams are parsed before it lands, and its render is the same twice
+
+Status
+: open
+
+Note
+: Seen: session-log 2026-12-07-two-diagrams-unrendered. CI (or make check) parses every mermaid block in docs/ with Mermaid's own parser, offline, and renders each page twice to compare, so a label GitHub refuses or an unordered aggregate stops the change. Look first whether ideal-agent or tad already has a page check to grow, rather than a check of our own.
+
+About
+: text-is-a-rendering
+
+Opened
+: 2026-12-07
+
+Proof
+: a check that fails on a quadrant label with a colon, on a sequence note with a semicolon, and on a query whose two renders differ
