@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, 2026-12-07) - 33 ways a program meets its hardware (14 in Rust, 19 systems, distros and ways around the kernel), 4 CPU capabilities as needs of the tree, measured on the author's desktop, 78 sources each read on the day it names. It builds on [the tree of needs](the-tree-of-needs.md) (a capability is a need with providers), [a program's composition](a-program-composition.md) (Rust's layers, measured), [a program's surface](a-programs-surface.md) (doors declared once in Rust), [every program an actor](actors.md) (needs bound to providers) and [event Lisps and layers](event-lisps-and-layers.md) (the CPU's own events first).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, 2026-12-07) - 33 ways a program meets its hardware (14 in Rust, 19 systems, distros and ways around the kernel), 4 CPU capabilities as needs of the tree, measured on the author's desktop, 100 sources each read on the day it names. It builds on [the tree of needs](the-tree-of-needs.md) (a capability is a need with providers), [a program's composition](a-program-composition.md) (Rust's layers, measured), [a program's surface](a-programs-surface.md) (doors declared once in Rust), [every program an actor](actors.md) (needs bound to providers) and [event Lisps and layers](event-lisps-and-layers.md) (the CPU's own events first).*
 
 ## 1. The stack, bottom up, and where the adapters sit
 
@@ -106,6 +106,12 @@ The 21 layers of [a program's composition](a-program-composition.md), from the t
 
 *What to see: the top (tokens, a syntax tree) and the bottom (objects, linking, the loader, the CPU) are open to a stable Rust program; the middle - expanded AST, HIR, THIR, MIR - is open only to nightly, and rustc's own instruction selection to nobody. Ask: `tad q row --id lowering-chain-2026-12-07`.*
 
+### Other languages as dialects of it
+
+The author's further idea: if Rust could shape itself, any other language could be written as a dialect of it, so that syntax becomes a matter of taste. It holds for notation, not for meaning. A dialect enters where the program is still exactly as written - a reader of its own that turns another notation into Rust, or a macro inside a file - and the Rust compiler then checks it as it checks any Rust. The compiler's middle layers are closed, and a dialect entering there would skip the checks that make Rust what it is. So a Lisp-looking or Haskell-looking Rust is possible; a Rust that collects garbage or evaluates lazily is another language. Racket, the one system that lets dialects change meaning, pays for it at every boundary between them. The test is whether a program comes back byte for byte through the other notation; an existing project, Oxur, is tried first.
+
+*Where a dialect enters, by layer: a reader of its own over the lossless tree (source text, any notation, rustc still checks all) or a proc macro over tokens (inside one file, inside Rust's lexer); never HIR, THIR or MIR (closed, and below type and borrow checking). What no notation changes: ownership, strict evaluation, static types, Result and panic. The test is [a program's composition](a-program-composition.md)'s skin round trip, tried first on Oxur. Ask: `tad q row --id dialects-over-rust-2026-12-07`.*
+
 ## 4. Measured on the author's desktop
 
 The CPU's capabilities as needs of the tree, under *run instructions*, each with what provides it here and its fallback. Ask: `tad q program-needs --under run-instructions`.
@@ -175,10 +181,27 @@ quadrantChart
 
 ## 6. What was found
 
-1. **Here a default Rust build uses 3 of 28 CPU features rustc knows; one sum runs 736 us scalar, 181 SSE2, 44 AVX2 - an adapter is worth 16.8x, and must be written, not only enabled**
-2. **No word covers source to CPU; lowering and binding time come closest. A Rust program reaches its tokens, objects, link, loader and CPU stably; HIR, THIR, MIR only on nightly**
-3. **Nobody has one recipe that stands on Linux and later replaces it; MirageOS, Unikraft, Hubris compose per target, Asterinas runs Linux's programs, all stop at drivers - 5172 modules here**
-4. **Rust chooses adapters at compile, load and run time and every ecosystem has ports and adapters; none declares its ports, providers and fallbacks as data, or says why it chose**
+1. **A dialect over Rust joins at source text or tokens; HIR and MIR are closed. Racket's #lang alone changes meaning, paid at module edges; ownership, strictness, static types stay**
+2. **Here a default Rust build uses 3 of 28 CPU features rustc knows; one sum runs 736 us scalar, 181 SSE2, 44 AVX2 - an adapter is worth 16.8x, and must be written, not only enabled**
+3. **No word covers source to CPU; lowering and binding time come closest. A Rust program reaches its tokens, objects, link, loader and CPU stably; HIR, THIR, MIR only on nightly**
+4. **Nobody has one recipe that stands on Linux and later replaces it; MirageOS, Unikraft, Hubris compose per target, Asterinas runs Linux's programs, all stop at drivers - 5172 modules here**
+5. **Rust chooses adapters at compile, load and run time and every ecosystem has ports and adapters; none declares its ports, providers and fallbacks as data, or says why it chose**
+
+<details><summary>A dialect over Rust joins at source text or tokens; HIR and MIR are closed. Racket's #lang alone changes meaning, paid at module edges; ownership, strictness, static types stay</summary>
+
+*Asked:* If Rust's layers were one self-shaping toolset, could any language be a dialect on it - which layer would a dialect lower into, who has done it, and what stays out of reach?
+
+The author's turn 2026-12-07-222042: one Rust that shapes itself would be the ground on which any language is a dialect - syntax a matter of taste, not interop with existing code. Weighed against 20 systems where languages were built as dialects over one meaning.
+
+Where a dialect joins decides what it may change. At the reader or source text, syntax only, and the host's meaning untouched in their own words: Hy ("at run time essentially Python code"), Fennel (Lua's semantics, a subset), Coconut, Wisp and sweet-expressions (a preprocessor that does not understand the code), Reason over OCaml's Parsetree, LFE over BEAM, and over Rust Oxur ("Rust semantics, Lisp syntax": s-expressions to Rust AST to Rust source, its two-way converter about 80% done) and rlisp (did not build as posted). At the expander, more: Racket's #lang swaps the reader and the expander's starting point, so a dialect may change evaluation order (Lazy Racket) and typing (Typed Racket) - paid where modules meet, strict code forcing promises, contracts at each typed-untyped boundary; Lean 4's elaborators may add notation and inference, never the kernel's type theory; Elixir and Template Haskell macros shape code, not special forms or Core. Sharing only a VM or an IR - Scala, Kotlin, Clojure on the JVM, Truffle, MLIR, LLVM - is not a skin: each is its own semantics, meeting by interop.
+
+Over Rust, by layer (layer_reach): source text through a reader of our own is the most room - any token, comment and layout kept, rustc still checking everything - at the cost of mapping spans back for errors and rust-analyzer; proc macros give an in-file dialect inside Rust's lexer (balanced delimiters, Rust literals, operators split, no types); syn's AST the same room with structure; HIR, THIR and MIR are closed to dialects - no stable hook, nightly only to read, nothing takes MIR in from outside. Lowering a dialect into MIR would also skip type and borrow checking, which run before it.
+
+What no skin changes, at any layer, because it is meaning: ownership and borrows (no GC), strict evaluation (laziness only as explicit thunks), static types, Result and panic rather than exceptions, no first-class continuations, monomorphisation - as the-front-end-thesis-tested and syntax-as-a-view-systems already found: one structure under semantically different languages nobody has shown.
+
+Ask: `tad q row --id dialects-over-rust-2026-12-07`
+
+</details>
 
 <details><summary>Here a default Rust build uses 3 of 28 CPU features rustc knows; one sum runs 736 us scalar, 181 SSE2, 44 AVX2 - an adapter is worth 16.8x, and must be written, not only enabled</summary>
 
@@ -287,6 +310,30 @@ Names rejected: toolchain and compiler pipeline (stop at the linker), IR stack (
 
 *Binds:* one-research; lab-tools (the os-data reader); rust-ide-one and every Rust tool of ours that dispatches on the CPU; a-program-composition's words.
 
+*Amended by:* **A dialect is a notation over Rust's one meaning, entering at the lossless tree or tokens, never HIR or MIR; ownership, strictness, types stay; the skin round-trip decides** (`2026-12-07-a-dialect-is-a-notation-over-rusts-meaning`, 2026-12-07)
+
+Amends point 4 and adds a seventh, from the author's turn 2026-12-07-222042: one Rust that shapes itself as the ground on which any language is a dialect, syntax a matter of taste.
+
+7. Yes, within one meaning: Rust's semantics are the ground, and a dialect is a notation over them - not a second language. A dialect lowers at the top of the lowering chain, where nothing has been lost yet: a reader of its own over rust-analyzer's lossless tree, printing and parsing Rust (the skin of 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured), or, inside a file, a proc macro over Rust's tokens. It never lowers into HIR, THIR or MIR: they are closed to a program, and a dialect entering below them would skip the type and borrow checks that make Rust's meaning. Rust's layers below the tree are the self-shaping part - per machine, as points 1 to 3 say - not the place dialects enter.
+
+What a dialect may not change, because it is meaning, not syntax: ownership and borrows, strict evaluation, static types, Result and panic, monomorphisation. A Haskell-like dialect has Haskell's look, not its laziness; a Lisp-like one has s-expressions and macros over Rust, not a GC or dynamic types. A dialect that needs those is another language, and the JVM's and Truffle's languages show such languages meet only by interop - which the author ruled out as the aim.
+
+The honest test stays a-program-composition's skin-round-trip-measured (its failing test skin_round_trip.rs), run first against Oxur, which already turns s-expressions into Rust (oxur-weighed): whether a program comes back byte for byte, comments included, and what cannot be spelled. Until it counts, carrying skins is not decided.
+
+*Why.* dialects-over-rust-2026-12-07: every system that kept one meaning under many notations joined at the reader or the source text (Hy, Fennel, Wisp, Reason, LFE, Oxur over Rust); the one that let dialects change meaning, Racket's #lang, pays at every module edge (forcing promises, contracts at typed-untyped boundaries) and opens its expander - which rustc does not. layer_reach (lowering-chain-2026-12-07): HIR to MIR are nightly-only to read and take nothing in. the-front-end-thesis-tested and syntax-as-a-view-systems had already found that one structure under semantically different languages nobody has shown. The author's turn 2026-12-07-222042.
+
+<details><summary>What was weighed and not chosen</summary>
+
+Dialects lowered into HIR or MIR (a Rust with another front end): closed to programs, nightly-only even to read, and below type and borrow checking - a dialect there would have to redo both or bypass Rust's meaning.
+A Racket-style #lang for Rust that changes evaluation or typing: rustc has no open expander, and Racket shows the price at every module edge; that is a new language, not taste.
+Proc macros as the general ground: inside Rust's lexer (balanced delimiters, Rust literals, split operators), blind to types - good for a dialect inside one file (html!, query!), too narrow for a whole notation.
+A shared VM or IR as the ground (the JVM, Truffle, MLIR, LLVM): each language keeps its own meaning and they meet by interop, which the author said is not the aim.
+Writing our own skin before trying Oxur: practice 13, build on what exists first.
+
+</details>
+
+*Binds:* one-research; a-program-composition's skin (skin-round-trip-measured); rust-ide-one, where a skin would live.
+
 ## 8. Next, and what proves each done
 
 | Step | Waits on | Proof |
@@ -295,6 +342,7 @@ Names rejected: toolchain and compiler pipeline (stop at the linker), IR stack (
 | Count the CPU probes in our own crates' dependency trees - std_detect, cpufeatures, memchr's, pulp's, each crate asking cpuid on its own - and the adapters each keeps; a measure per lane | - | a measure row per lane: kind cpu-probes |
 | Build one of our Rust tools at the baseline, at x86-64-v3, and with multiversion on its hot path; measure time, size and what each run chose, to say whether a recipe per machine pays beside run-time dispatch | - | measure rows per build: kind build-per-level |
 | a-program-composition calls the whole of its layers the lowering chain, each layer with its binding time (compile, link, load, run) and how a Rust program reaches it (layer_reach), on its page and in tad q layers | - | tad q layers shows binding time and reach for all 21 layers |
+| Run Oxur's oxur-ast two-way converter through skin-round-trip-measured's test on our own crates, before any skin of ours is written: share of files back byte for byte, comments included, and what it cannot spell | - | research/a-program-composition/2026-12-07/skin_round_trip.rs run against oxur-ast, counted |
 
 Ask: `tad q next --about hardware-aware-rust`
 
@@ -304,18 +352,22 @@ Ask: `tad q next --about hardware-aware-rust`
 
 *The author, 2026-12-07T22:11:12+01:00:* ""A program that writes itself: adapters compiled on demand per machine." yes, but can it be done without reimplementing a wheel but manipulating the [the 21-layer table from a-program-composition, pasted] whats a proper name for all that ? can we compose one if there is none telling names ? so i meant that can rust program itself manipulate its own capabilities interacting with these layers as a rust program itself, and does rust ecosystem already has a proper way for that" (`tad q row --id 2026-12-07-221112`)
 
-<details><summary>The 78 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T22:20:42+01:00:* "basically if all that could be consolidated in one toolset, one rust that shapes itself, it is itself will be a ground for that composition that we were researching before, through it any other language could be constructed as a dialect, doesnt mean interop with existing code, just that syntax could be a matter of taste and not pl's hardwired requirement." (`tad q row --id 2026-12-07-222042`)
+
+<details><summary>The 100 sources, each with what was taken and the day it was read</summary>
 
 - [Asterinas: A Linux ABI-Compatible, Rust-Based Framekernel OS (USENIX ATC'25)](https://arxiv.org/html/2506.03876v1) - over 210 Linux syscalls, LMbench near 1.08x Linux, OSTD about 14% of the code; drivers virtio, USB controller and HID, in QEMU (read 2026-12-07)
 - [asterinas/asterinas on GitHub](https://github.com/asterinas/asterinas) - 240+ syscalls, v0.19.0 2026-10-12 with a DRM subsystem; Asterinas NixOS experimental; x86-64 Tier 1 (read 2026-12-07)
 - [autocfg crate documentation](https://docs.rs/autocfg/latest/autocfg/) - build.rs probes whether rustc accepts code and emits cfg flags: it probes the compiler, not the CPU (read 2026-12-07)
 - [Programming Language Pragmatics, ch. 3: names, scopes and bindings (course notes)](https://www.cs.rochester.edu/u/scott/courses/254/notes/03-names) - binding time: design, implementation, compile, link, load and run time - the one textbook ladder that reaches run (read 2026-12-07)
+- [Camlp5: the revised syntax](https://camlp5.readthedocs.io/en/latest/revsynt.html) - Read 2026-12-07 (by a researcher): a second OCaml syntax; pr_o and pr_r print one program in either
 - [Cargo: build scripts](https://doc.rust-lang.org/cargo/reference/build-scripts.html) - cargo::rustc-link-arg and the other instructions a build.rs gives (read 2026-12-07)
 - [Cargo configuration](https://doc.rust-lang.org/cargo/reference/config.html) - rustflags per target or cfg (-C target-cpu=native); Cargo has no target-cpu key of its own (read 2026-12-07)
 - [ronnychevalier/cargo-multivers](https://github.com/ronnychevalier/cargo-multivers) - the whole binary built per CPU-feature set, embedded, and the matching one run (read 2026-12-07)
 - [Kobzol/cargo-pgo](https://github.com/Kobzol/cargo-pgo) - instrument, gather, optimise; BOLT experimental; profiles are of workloads (read 2026-12-07)
 - [rust-lang/rustc_codegen_cranelift](https://github.com/rust-lang/rustc_codegen_cranelift) - the Cranelift backend as a nightly rustup preview component; a JIT mode (read 2026-12-07)
 - [rust-lang/rustc_codegen_gcc](https://github.com/rust-lang/rustc_codegen_gcc) - a GCC backend through a patched libgccjit, work in progress (read 2026-12-07)
+- [Coconut documentation](https://coconut.readthedocs.io/en/latest/DOCS.html) - a superset of Python 3 compiled to Python; laziness as a library (read 2026-12-07)
 - [cpufeatures crate documentation](https://docs.rs/cpufeatures/latest/cpufeatures/) - RustCrypto's runtime probe, no_std on x86, a constant when features are on at compile time; a stopgap until RFC 2725 (read 2026-12-07)
 - [cranelift-jit on crates.io](https://crates.io/crates/cranelift-jit) - compile Cranelift IR into memory and run it; 0.138.1 (read 2026-12-07)
 - [cranelift-native documentation](https://docs.rs/cranelift-native/latest/cranelift_native/) - builder() gives an ISA builder set up for the host (read 2026-12-07)
@@ -323,32 +375,45 @@ Ask: `tad q next --about hardware-aware-rust`
 - [DPDK AF_XDP poll mode driver](https://doc.dpdk.org/guides/nics/af_xdp.html) - AF_XDP keeps the kernel driver; zero-copy depends on it (read 2026-12-07)
 - [DPDK: Linux drivers](https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html) - a bound NIC is ignored by Linux; VFIO needs an IOMMU, UIO inherently unsafe (read 2026-12-07)
 - [CensoredUsername/dynasm-rs](https://github.com/CensoredUsername/dynasm-rs) - assembly checked at compile time by a proc macro, emitted at run time; x64, aarch64, riscv (read 2026-12-07)
+- [Elixir: macros](https://elixir.hexdocs.pm/macros.html) - hygienic, lexical AST transforms; special forms cannot be overridden (read 2026-12-07)
 - [embassy-rs/embassy](https://github.com/embassy-rs/embassy) - embassy-stm32 implements embedded-hal 0.2 and 1.0 and async; one chip feature of many picked (read 2026-12-07)
 - [embedded-hal 1.0 documentation](https://docs.rs/embedded-hal/latest/embedded_hal/) - hardware ports as traits: delay, digital, i2c, pwm, spi; drivers generic over them (read 2026-12-07)
 - [evcxr/evcxr](https://github.com/evcxr/evcxr) - calls rustc on each snippet, builds a cdylib, loads it with libloading (read 2026-12-07)
+- [Fennel rationale](https://fennel-lang.org/rationale) - an alternate notation for Lua; its runtime semantics a subset of Lua's (read 2026-12-07)
+- [GHC User's Guide: Template Haskell](https://downloads.haskell.org/ghc/latest/docs/users_guide/exts/template_haskell.html) - quasi-quoters parse any concrete syntax from a string, then into Core (read 2026-12-07)
+- [GraalVM polyglot programming](https://docs.oracle.com/en/graalvm/jdk/25/docs/reference-manual/polyglot-programming) - Read 2026-12-07 (by a researcher): Truffle languages share one memory space and pass values through an interop protocol
 - [gVisor documentation](https://gvisor.dev/docs/) - a Go application kernel in user space; reduced compatibility and higher cost per syscall, its own words (read 2026-12-07)
 - [gVisor platforms](https://gvisor.dev/docs/architecture_guide/platforms/) - systrap the default, KVM, ptrace no longer supported (read 2026-12-07)
 - [hermit-os/kernel](https://github.com/hermit-os/kernel) - Rust unikernel linked into the app as a crate; cargo features choose parts; virtio only (read 2026-12-07)
 - [oxidecomputer/hubris](https://github.com/oxidecomputer/hubris) - app.toml fixes tasks, drivers, priorities and memory; one build makes the image; release 2026-11-30 (read 2026-12-07)
+- [Hy 1.0: Why Hy](https://hylang.org/hy/doc/v1.0.0/whyhy) - Lisp forms compiled to Python AST; at run time essentially Python code (read 2026-12-07)
 - [inkwell on crates.io](https://crates.io/crates/inkwell) - LLVM IR built, optimised and JITted from Rust against a system LLVM (read 2026-12-07)
 - [Making Kernel Bypass Practical for the Cloud with Junction (NSDI'24)](https://www.usenix.org/conference/nsdi24/presentation/fried) - unmodified Linux binaries on a libOS per container; 19-62x more instances than other bypass systems (read 2026-12-07)
 - [JunctionOS/junction](https://github.com/JunctionOS/junction) - needs ConnectX-5 or newer and Linux 6.2+ (read 2026-12-07)
 - [Kani: Stable MIR](https://model-checking.github.io/kani/stable-mir.html) - Kani moving its MIR reading to rustc_public (read 2026-12-07)
 - [Beyond the Black Box: Open Implementation (Kiczales, IEEE Software 1996)](https://www.eecg.utoronto.ca/~jacobsen/courses/ece1770/reader/p481-kiczales.pdf) - clients given control over the selection of their implementation strategy (read 2026-12-07)
+- [Lazy Racket](https://docs.racket-lang.org/lazy/index.html) - a #lang that changes evaluation order; strict code forces promises with ! and !! (read 2026-12-07)
 - [ld.so(8)](https://www.man7.org/linux/man-pages/man8/ld.so.8.html) - glibc-hwcaps: x86-64-v4, v3, v2 searched before the plain directory, for shared libraries (read 2026-12-07)
+- [Lean reference: elaborators](https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Elaborators/) - notation as parser, macro and pretty printer; elaborators return Lean.Expr, the core type theory (read 2026-12-07)
+- [LFE: Lisp Flavoured Erlang](https://lfe.io/) - read 2026-12-07: a Lisp on BEAM; the Erlang ecosystem fully reachable - processes, links, monitors
 - [libloading on crates.io](https://crates.io/crates/libloading) - dlopen and dlsym from Rust (read 2026-12-07)
 - [lkl/linux](https://github.com/lkl/linux) - Linux as a library linked into programs; not merged upstream (read 2026-12-07)
 - [LLVM: A Compilation Framework for Lifelong Program Analysis and Transformation (CGO 2004)](https://llvm.org/pubs/2004-01-30-CGO-LLVM.html) - lifelong: compile-time, link-time, run-time and idle time between runs (read 2026-12-07)
 - [BurntSushi/memchr](https://github.com/BurntSushi/memchr) - an atomic pointer swapped from detect to AVX2, SSE2 or generic on first call (read 2026-12-07)
 - [MirageOS: Hello MirageOS World](https://mirage.io/docs/hello-world) - read 2026-12-02: config.ml registers jobs; unikernel is a functor over devices combined with @-> and bound with $; mirage configure generates main.ml; targets unix, hvt, spt, virtio, muen.
 - [Overview of MirageOS](https://mirage.io/docs/overview-of-mirage) - read 2026-12-02: a library operating system compiling only needed components into a unikernel, in OCaml, originally on Xen.
+- [MLIR Language Reference](https://mlir.llvm.org/docs/LangRef/) - dialects mix in one module and convert step by step (read 2026-12-07)
 - [MLIR Toy tutorial, chapter 5: partial lowering](https://mlir.llvm.org/docs/Tutorials/Toy/Ch-5/) - progressive lowering through dialects; it stops at the object file (read 2026-12-07)
 - [hexagonal-sun/moss-kernel](https://github.com/hexagonal-sun/moss-kernel) - Rust AArch64 kernel, 109 Linux syscalls, Arch Linux ARM userspace; syscalls as async fns (read 2026-12-07)
 - [multiversion attribute documentation](https://docs.rs/multiversion/latest/multiversion/attr.multiversion.html) - clones per target, static, indirect or direct dispatch; dispatcher removed when features are on at compile time (read 2026-12-07)
 - [object on crates.io](https://crates.io/crates/object) - read and write object files (read 2026-12-07)
+- [oxur (oubiwann, 2026)](https://docs.rs/crate/oxur/0.1.0) - Rust semantics, Lisp syntax: s-expressions to Rust AST to Rust source; oxur-ast two-way, about 80% (read 2026-12-07)
 - [proc_macro](https://doc.rust-lang.org/proc_macro/) - TokenStream in and out of a macro: the stable reach into tokens (read 2026-12-07)
 - [pulp crate documentation](https://docs.rs/pulp/latest/pulp/) - code written once over a Simd trait; typed tokens (V3::try_new) prove the CPU has a level (read 2026-12-07)
 - [ra_ap_syntax on crates.io](https://crates.io/crates/ra_ap_syntax) - rust-analyzer's crates published weekly as 0.0.x, 0.0.370 that day (read 2026-12-07)
+- [Racket Guide: Creating Languages](https://docs.racket-lang.org/guide/languages.html) - a macro only extends a language; a #lang swaps the reader and the expander's starting point (read 2026-12-07)
+- [The Racket Manifesto (Felleisen et al., SNAPL 2015)](https://www2.ccs.neu.edu/racket/pubs/manifesto.pdf) - a language for creating languages; each protects its own invariants (read 2026-12-07)
+- [Reason: what and why](https://reasonml.github.io/docs/en/what-and-why) - a syntax over OCaml's type system and compilers (read 2026-12-07)
 - [The hybrid networking stack (Red Hat)](https://next.redhat.com/2022/12/07/the-hybrid-networking-stack) - AF_XDP and io_uring keep the kernel's driver and sharing; from a search, secondary (read 2026-12-07)
 - [The Redox Book: Hardware Support](https://doc.redox-os.org/book/hardware-support.html) - read 2026-12-02: ARM 64-bit supported with limitations; hardware list is ACPI, PCI, USB, AHCI, NVMe, Intel and Realtek devices.
 - [Redox OS August 2026 (Phoronix)](https://www.phoronix.com/news/Redox-OS-August-2026) - 2026 progress: rustc and Cargo self-hosted, an io_uring-like API; from a search result, redox-os.org refused the fetch (read 2026-12-07)
@@ -356,18 +421,23 @@ Ask: `tad q next --about hardware-aware-rust`
 - [RFC 2725: target feature runtime (open PR)](https://github.com/rust-lang/rfcs/pull/2725) - detection in core with a pluggable runtime; still open (read 2026-12-07)
 - [RFC 3525: struct target features (open PR)](https://github.com/rust-lang/rfcs/pull/3525) - multiversioning work in the language; open, last updated 2026-10-02 (read 2026-12-07)
 - [rust: conclude the Rust experiment (LKML, 2025-12-12)](https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html) - Rust in the kernel no longer an experiment; from search results (read 2026-12-07)
+- [Show HN: Rust but Lisp (rlisp)](https://hn.svelte.dev/item/48078575) - s-expressions emitted as .rs files; reviewers found it did not build as posted (read 2026-12-07)
 - [Announcing Rust 1.86.0](https://blog.rust-lang.org/2025/04/03/Rust-1.86.0/) - target_feature 1.1 stable: safe #[target_feature] functions (read 2026-12-07)
 - [Rust for Linux](https://rust-for-linux.com/) - in mainline: Binder, Nova and Tyr GPU drivers, null block, PHY drivers; outside: AGX, NVMe (read 2026-12-07)
 - [Rust-GPU/rust-gpu](https://github.com/Rust-GPU/rust-gpu) - Rust to SPIR-V through -Z codegen-backend; early stage (read 2026-12-07)
 - [The Rust Reference: code generation attributes](https://doc.rust-lang.org/reference/attributes/codegen.html) - target_feature per function; calling it without the feature is undefined behaviour (read 2026-12-07)
+- [The Rust Reference: procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html) - token streams in and out, unhygienic, operators split, no types or names (read 2026-12-07)
 - [rustc codegen options](https://doc.rust-lang.org/rustc/codegen-options/index.html) - -C target-cpu and target-feature apply to the whole crate (read 2026-12-07)
 - [rustc-dev-guide: debugging the compiler](https://rustc-dev-guide.rust-lang.org/compiler-debugging.html) - -Z unpretty forms: expanded, hir, thir-tree, mir, stable-mir (read 2026-12-07)
 - [rustc-dev-guide: rustc_driver and rustc_interface](https://rustc-dev-guide.rust-lang.org/rustc-driver/intro.html) - Callbacks after each phase through rustc_private; internal APIs always unstable (read 2026-12-07)
 - [rustc: profile-guided optimization](https://doc.rust-lang.org/rustc/profile-guided-optimization.html) - -Cprofile-generate and -Cprofile-use stable (read 2026-12-07)
 - [Publish first version of rustc_public on crates.io - Rust Project Goals 2026](https://goals.rust-lang.org/2026/rustc-public.html) - Read 2026-12-07: rustc_public (formerly Stable MIR) is a SemVer-minded API over MIR for tools, still imported with extern crate, no version, not on crates.io; publishing it is a 2026 goal; rustc_private breaks without notice and needs nightly
 - [rustix::param](https://docs.rs/rustix/latest/rustix/param/index.html) - linux_hwcap reads AT_HWCAP and AT_HWCAP2 from the auxiliary vector (read 2026-12-07)
+- [Scala 3 syntax rewriting](https://docs.scala-lang.org/scala3/guides/migration/tooling-syntax-rewriting.html) - Read 2026-12-07 (by a researcher): -rewrite with -indent / -no-indent converts a codebase between braces and indentation, two passes each way
 - [Reflection and Semantics in Lisp (Smith, POPL 1984)](https://www.ics.uci.edu/~jajones/INF102-S18/readings/17_Smith84.pdf) - the reflective tower: a program reaching its own levels, each an interpreter (read 2026-12-07)
 - [SPDK: about](https://spdk.io/doc/about.html) - a user-space polled lockless NVMe driver; what is given up not said there (read 2026-12-07)
+- [SRFI 110: sweet-expressions (Wheeler, Gloria, 2013)](https://srfi.schemers.org/srfi-110/srfi-110.html) - additional abbreviations at the reader, nothing else (read 2026-12-07)
+- [SRFI 119: wisp (Babenhauserheide, 2015)](https://srfi.schemers.org/srfi-119/srfi-119.html) - indentation read as s-expressions by a preprocessor that does not understand the code (read 2026-12-07)
 - [RFC 0082: Starnix](https://fuchsia.dev/fuchsia-src/contribute/governance/rfcs/0082_starnix) - the Linux UAPI in Rust on Zircon, defined by bindgen from Linux's headers; futexes, signals, an ext4-class filesystem as costs (read 2026-12-07)
 - [std::arch](https://doc.rust-lang.org/std/arch/index.html) - is_x86_feature_detected! and is_aarch64_feature_detected! stable; arm, mips, powerpc experimental (read 2026-12-07)
 - [std::simd](https://doc.rust-lang.org/std/simd/index.html) - portable SIMD, nightly only (#86656) (read 2026-12-07)
@@ -378,6 +448,8 @@ Ask: `tad q next --about hardware-aware-rust`
 - [Tock repository README](https://github.com/tock/tock) - read 2026-12-02: embedded OS for mutually distrustful applications on Cortex-M and RISC-V; MPU isolates apps, Rust isolates drivers; Apache-2.0 or MIT.
 - [Tock TRD3: HIL design](https://book.tockos.org/trd/trd3-hil-design.html) - HILs are traits, every one virtualisable; capsules written against them (read 2026-12-07)
 - [Toolchain (Wikipedia)](https://en.wikipedia.org/wiki/Toolchain) - compiler, linker, debugger: it stops at the linker (read 2026-12-07)
+- [GraalVM: Truffle language implementation framework](https://www.graalvm.org/latest/graalvm-as-a-platform/language-implementation-framework/) - a language as an AST interpreter compiled by partial evaluation (read 2026-12-07)
+- [The Typed Racket Guide](https://docs.racket-lang.org/ts-guide/) - deep, shallow and optional types; contracts paid at each typed-untyped boundary (read 2026-12-07)
 - [unikernelLinux/ukl](https://github.com/unikernelLinux/ukl) - a small patch links one application into vmlinuz; every driver kept; EuroSys'23; quiet since 2025-08 (read 2026-12-07)
 - [Unikraft: compatibility](https://unikraft.org/docs/concepts/compatibility) - 160+ Linux syscalls, a missing one ENOSYS; PIE binaries on KVM (read 2026-12-07)
 - [Unikraft: concepts](https://unikraft.org/docs/concepts) - micro-libraries chosen per app by Kconfig (read 2026-12-07)

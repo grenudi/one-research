@@ -16320,3 +16320,183 @@ Url
 
 Takes
 : clients given control over the selection of their implementation strategy (read 2026-12-07)
+
+
+<a id="racket-guide-languages"></a>
+### Racket Guide: Creating Languages
+
+Url
+: https://docs.racket-lang.org/guide/languages.html
+
+Takes
+: a macro only extends a language; a #lang swaps the reader and the expander's starting point (read 2026-12-07)
+
+
+<a id="lazy-racket"></a>
+### Lazy Racket
+
+Url
+: https://docs.racket-lang.org/lazy/index.html
+
+Takes
+: a #lang that changes evaluation order; strict code forces promises with ! and !! (read 2026-12-07)
+
+
+<a id="racket-manifesto"></a>
+### The Racket Manifesto (Felleisen et al., SNAPL 2015)
+
+Url
+: https://www2.ccs.neu.edu/racket/pubs/manifesto.pdf
+
+Takes
+: a language for creating languages; each protects its own invariants (read 2026-12-07)
+
+
+<a id="typed-racket-guide"></a>
+### The Typed Racket Guide
+
+Url
+: https://docs.racket-lang.org/ts-guide/
+
+Takes
+: deep, shallow and optional types; contracts paid at each typed-untyped boundary (read 2026-12-07)
+
+
+<a id="lean-elaborators"></a>
+### Lean reference: elaborators
+
+Url
+: https://lean-lang.org/doc/reference/latest/Notations-and-Macros/Elaborators/
+
+Takes
+: notation as parser, macro and pretty printer; elaborators return Lean.Expr, the core type theory (read 2026-12-07)
+
+
+<a id="rust-ref-proc-macros"></a>
+### The Rust Reference: procedural macros
+
+Url
+: https://doc.rust-lang.org/reference/procedural-macros.html
+
+Takes
+: token streams in and out, unhygienic, operators split, no types or names (read 2026-12-07)
+
+
+<a id="hy-why"></a>
+### Hy 1.0: Why Hy
+
+Url
+: https://hylang.org/hy/doc/v1.0.0/whyhy
+
+Takes
+: Lisp forms compiled to Python AST; at run time essentially Python code (read 2026-12-07)
+
+
+<a id="fennel-rationale"></a>
+### Fennel rationale
+
+Url
+: https://fennel-lang.org/rationale
+
+Takes
+: an alternate notation for Lua; its runtime semantics a subset of Lua's (read 2026-12-07)
+
+
+<a id="coconut-docs"></a>
+### Coconut documentation
+
+Url
+: https://coconut.readthedocs.io/en/latest/DOCS.html
+
+Takes
+: a superset of Python 3 compiled to Python; laziness as a library (read 2026-12-07)
+
+
+<a id="srfi-119-wisp"></a>
+### SRFI 119: wisp (Babenhauserheide, 2015)
+
+Url
+: https://srfi.schemers.org/srfi-119/srfi-119.html
+
+Takes
+: indentation read as s-expressions by a preprocessor that does not understand the code (read 2026-12-07)
+
+
+<a id="srfi-110-sweet"></a>
+### SRFI 110: sweet-expressions (Wheeler, Gloria, 2013)
+
+Url
+: https://srfi.schemers.org/srfi-110/srfi-110.html
+
+Takes
+: additional abbreviations at the reader, nothing else (read 2026-12-07)
+
+
+<a id="elixir-macros"></a>
+### Elixir: macros
+
+Url
+: https://elixir.hexdocs.pm/macros.html
+
+Takes
+: hygienic, lexical AST transforms; special forms cannot be overridden (read 2026-12-07)
+
+
+<a id="ghc-template-haskell"></a>
+### GHC User's Guide: Template Haskell
+
+Url
+: https://downloads.haskell.org/ghc/latest/docs/users_guide/exts/template_haskell.html
+
+Takes
+: quasi-quoters parse any concrete syntax from a string, then into Core (read 2026-12-07)
+
+
+<a id="mlir-langref"></a>
+### MLIR Language Reference
+
+Url
+: https://mlir.llvm.org/docs/LangRef/
+
+Takes
+: dialects mix in one module and convert step by step (read 2026-12-07)
+
+
+<a id="truffle-framework"></a>
+### GraalVM: Truffle language implementation framework
+
+Url
+: https://www.graalvm.org/latest/graalvm-as-a-platform/language-implementation-framework/
+
+Takes
+: a language as an AST interpreter compiled by partial evaluation (read 2026-12-07)
+
+
+<a id="reason-what-and-why"></a>
+### Reason: what and why
+
+Url
+: https://reasonml.github.io/docs/en/what-and-why
+
+Takes
+: a syntax over OCaml's type system and compilers (read 2026-12-07)
+
+
+<a id="oxur-crate"></a>
+### oxur (oubiwann, 2026)
+
+Url
+: https://docs.rs/crate/oxur/0.1.0
+
+Takes
+: Rust semantics, Lisp syntax: s-expressions to Rust AST to Rust source; oxur-ast two-way, about 80% (read 2026-12-07)
+
+
+<a id="rlisp-show-hn"></a>
+### Show HN: Rust but Lisp (rlisp)
+
+Url
+: https://hn.svelte.dev/item/48078575
+
+Takes
+: s-expressions emitted as .rs files; reviewers found it did not build as posted (read 2026-12-07)

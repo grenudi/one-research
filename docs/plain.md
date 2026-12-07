@@ -1256,3 +1256,15 @@ Aspect
 
 Says
 : First, the os-data reader answers which adapters this machine gets for each processor capability, the stand-in always last, and says why (capability-providers-asked, its failing test capability_ports.rs, after providers-of-a-need). Then count how many of our crates ask the processor on their own (cpu-probes-counted), measure whether a build per machine pays beside choosing at run time (per-level-build-measured), and give a-program-composition its name for the chain (lowering-chain-named).
+
+
+### Row 105
+
+About
+: 2026-12-07-a-dialect-is-a-notation-over-rusts-meaning
+
+Aspect
+: plainly
+
+Says
+: The author's further idea: if Rust could shape itself, any other language could be written as a dialect of it, so that syntax becomes a matter of taste. It holds for notation, not for meaning. A dialect enters where the program is still exactly as written - a reader of its own that turns another notation into Rust, or a macro inside a file - and the Rust compiler then checks it as it checks any Rust. The compiler's middle layers are closed, and a dialect entering there would skip the checks that make Rust what it is. So a Lisp-looking or Haskell-looking Rust is possible; a Rust that collects garbage or evaluates lazily is another language. Racket, the one system that lets dialects change meaning, pays for it at every boundary between them. The test is whether a program comes back byte for byte through the other notation; an existing project, Oxur, is tried first.

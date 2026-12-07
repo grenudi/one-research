@@ -7,7 +7,7 @@
 WITH
 qid AS (SELECT 'hardware-aware-rust' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
-pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id QUALIFY row_number() OVER (PARTITION BY p.aspect ORDER BY d.date DESC) = 1),
+pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id AND d.amends IS NULL QUALIFY row_number() OVER (PARTITION BY p.aspect ORDER BY d.date DESC) = 1),
 strata AS (SELECT * FROM (VALUES
         ('whole-system', 8, 'A program and its OS built as one'), ('program', 7, 'The program: ports as traits, adapters as impls'),
         ('toolchain', 6, 'Rust''s toolchain: compile time'), ('link-load', 5, 'Linking and loading'),
@@ -76,6 +76,11 @@ UNION ALL SELECT 250, '## 3. A program on its own layers: the lowering chain' ||
         || CASE r.stable WHEN 'stable' THEN 'stable' WHEN 'crate' THEN 'a stable crate' WHEN 'unstable-api' THEN 'published, API unstable' WHEN 'nightly' THEN 'nightly only' ELSE 'no way' END || ' | ' || replace(coalesce(r.users, '-'), '|', '/') || ' |', chr(10) ORDER BY l.pos, l.toolchain) || chr(10) || chr(10)
     || '*What to see: the top (tokens, a syntax tree) and the bottom (objects, linking, the loader, the CPU) are open to a stable Rust program; the middle - expanded AST, HIR, THIR, MIR - is open only to nightly, and rustc''s own instruction selection to nobody. Ask: `tad q row --id lowering-chain-2026-12-07`.*' || chr(10)
     FROM layers l JOIN layer_reach r ON r.layer = l.id
+
+-- 3b: dialects on the chain
+UNION ALL SELECT 260, '### Other languages as dialects of it' || chr(10) || chr(10) || p.says || chr(10) || chr(10)
+    || '*Where a dialect enters, by layer: a reader of its own over the lossless tree (source text, any notation, rustc still checks all) or a proc macro over tokens (inside one file, inside Rust''s lexer); never HIR, THIR or MIR (closed, and below type and borrow checking). What no notation changes: ownership, strict evaluation, static types, Result and panic. The test is [a program''s composition](a-program-composition.md)''s skin round trip, tried first on Oxur. Ask: `tad q row --id dialects-over-rust-2026-12-07`.*' || chr(10)
+    FROM plain p JOIN decisions dd ON dd.id = p.about WHERE dd.about = (SELECT id FROM qid) AND dd.amends IS NOT NULL AND p.aspect = 'plainly'
 
 -- 3: measured here
 UNION ALL SELECT 300, '## 4. Measured on the author''s desktop' || chr(10) || chr(10)

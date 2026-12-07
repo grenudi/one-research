@@ -2460,3 +2460,28 @@ Found
 
 About
 : hardware-aware-rust
+
+
+<a id="dialects-over-rust-2026-12-07"></a>
+### dialects-over-rust-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: A dialect over Rust joins at source text or tokens; HIR and MIR are closed. Racket's #lang alone changes meaning, paid at module edges; ownership, strictness, static types stay
+
+Question
+: If Rust's layers were one self-shaping toolset, could any language be a dialect on it - which layer would a dialect lower into, who has done it, and what stays out of reach?
+
+Found
+: The author's turn 2026-12-07-222042: one Rust that shapes itself would be the ground on which any language is a dialect - syntax a matter of taste, not interop with existing code. Weighed against 20 systems where languages were built as dialects over one meaning.
+Where a dialect joins decides what it may change. At the reader or source text, syntax only, and the host's meaning untouched in their own words: Hy ("at run time essentially Python code"), Fennel (Lua's semantics, a subset), Coconut, Wisp and sweet-expressions (a preprocessor that does not understand the code), Reason over OCaml's Parsetree, LFE over BEAM, and over Rust Oxur ("Rust semantics, Lisp syntax": s-expressions to Rust AST to Rust source, its two-way converter about 80% done) and rlisp (did not build as posted). At the expander, more: Racket's #lang swaps the reader and the expander's starting point, so a dialect may change evaluation order (Lazy Racket) and typing (Typed Racket) - paid where modules meet, strict code forcing promises, contracts at each typed-untyped boundary; Lean 4's elaborators may add notation and inference, never the kernel's type theory; Elixir and Template Haskell macros shape code, not special forms or Core. Sharing only a VM or an IR - Scala, Kotlin, Clojure on the JVM, Truffle, MLIR, LLVM - is not a skin: each is its own semantics, meeting by interop.
+Over Rust, by layer (layer_reach): source text through a reader of our own is the most room - any token, comment and layout kept, rustc still checking everything - at the cost of mapping spans back for errors and rust-analyzer; proc macros give an in-file dialect inside Rust's lexer (balanced delimiters, Rust literals, operators split, no types); syn's AST the same room with structure; HIR, THIR and MIR are closed to dialects - no stable hook, nightly only to read, nothing takes MIR in from outside. Lowering a dialect into MIR would also skip type and borrow checking, which run before it.
+What no skin changes, at any layer, because it is meaning: ownership and borrows (no GC), strict evaluation (laziness only as explicit thunks), static types, Result and panic rather than exceptions, no first-class continuations, monomorphisation - as the-front-end-thesis-tested and syntax-as-a-view-systems already found: one structure under semantically different languages nobody has shown.
+
+Sources
+: racket-guide-languages, lazy-racket, racket-manifesto, typed-racket-guide, lean-elaborators, rust-ref-proc-macros, hy-why, fennel-rationale, coconut-docs, srfi-119-wisp, srfi-110-sweet, elixir-macros, ghc-template-haskell, mlir-langref, truffle-framework, reason-what-and-why, oxur-crate, rlisp-show-hn, lfe-home, camlp5-revsynt, scala3-rewriting, graalvm-polyglot
+
+About
+: hardware-aware-rust
