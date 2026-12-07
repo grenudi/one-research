@@ -18,14 +18,14 @@ still open, the decisions, and the author's words that started it.
 | `queries/`, `records/` | the named questions and the named ways to write |
 | [`OVERVIEW.md`](OVERVIEW.md) | the front page: the whole probing as one document for any reader - plain words and the world first, details folded, diagrams |
 | [`docs/composed/`](docs/composed/README.md) | the research pages, each the answer of one query written down whole - a Lisp for one, what a script needs, the OS as data, actors, a program's surface and composition, no one-offs, Koyaanisqatsi, the tree of needs, event Lisps, the event-based model, hardware-aware Rust, the ways; its README is their index, made from the rows |
-| [`docs/`](docs/index.md) | the pages tad renders, one per table |
+| `docs/` | the composed pages above, and on your own machine the pages tad renders one per table (`tad render`; ikb renders them after each record) - those are made on demand and never committed (`.gitignore`) |
 | `research/` | each research row's own material, by subject and date: `research/SUBJECT/YYYY-MM-DD/` |
 | `bin/` | the base's scripts: install tad and ikb at their pins, write the composed pages, check the licences |
-| `.github/workflows/` | the check every change passes: rows and rules, canonical data, the table pages and the composed pages exactly what the data writes, licences |
+| `.github/workflows/` | the check every change passes: rows and rules, canonical data, the table pages render, the composed pages exactly what the data writes, licences |
 | `AGENTS.md` | how to ask and record |
-| `idealkb.toml`, `REUSE.toml` | the ideal-knowledge-base release this base follows; the licence of every path |
+| `idealkb.toml`, `REUSE.toml`, `.gitignore` | the ideal-knowledge-base release this base follows; the licence of every path; the table pages kept out of git |
 
-A page in `docs/` or `docs/composed/`, and `OVERVIEW.md`, is never edited by hand: change the rows (or the query), then `tad render && sh bin/compose-pages.sh`, and commit the pages with the change - CI refuses a page that is not what the data writes. A new composed page is a query plus a row: `ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`.
+A page in `docs/composed/`, and `OVERVIEW.md`, is never edited by hand: change the rows (or the query), then `sh bin/compose-pages.sh`, and commit the pages with the change - CI refuses a page that is not what the data writes. A new composed page is a query plus a row: `ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`.
 
 Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q answers`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
 

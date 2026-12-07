@@ -1,5 +1,6 @@
 # This database holds, as tad (creation-guidelines/tad-engine) checks it: every row and every rule, the
-# files in canonical form, and the pages what the data renders to. tad comes from its pinned release
+# files in canonical form, the pages one per table rendering (into a temporary folder: they are made on demand, never
+# committed), and the composed pages exactly what their queries write. tad comes from its pinned release
 # (bin/install-tad.sh: the version there is the pin), its checksum checked.
 name: tad
 on:
@@ -17,12 +18,12 @@ jobs:
         run: TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: every row and every rule
         run: tad check
-      - name: canonical, and the pages fresh - the table pages and the composed ones
+      - name: canonical, the table pages render, and the composed pages fresh
         run: |
           tad engine >/dev/null
-          tad canon && tad render && sh bin/compose-pages.sh
+          tad canon && tad render --docs "$RUNNER_TEMP/pages" && sh bin/compose-pages.sh
           git add --intent-to-add . && git diff --exit-code --stat || {
             git diff | head -80
-            echo "data/ or docs/ is not what tad writes: run tad canon && tad render && sh bin/compose-pages.sh, and commit"; exit 1; }
+            echo "data/ or docs/composed/ is not what the data writes: run tad canon && sh bin/compose-pages.sh, and commit"; exit 1; }
       - name: every tracked file has a licence (REUSE.toml), its text present
         run: sh bin/check-licences.sh
