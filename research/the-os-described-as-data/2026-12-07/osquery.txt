@@ -1,0 +1,10 @@
+# osquery as the read side, on the lab machine, 2026-12-07, read-only
+osqueryi 5.23.1 (Arch extra and cachyos-extra-v3 both 5.23.1); osqueryd runs as osctrl-osqueryd.service, enrolled with the local osctrl (grenudi/osctrl-arch)
+tables registered: 153 (osquery_registry). Owners we need: systemd_units, users, groups, user_groups, kernel_info, kernel_modules, mounts, file, hash, startup_items, processes, listening_ports
+no pacman table in 5.23.1; deb_packages absent too; rpm_packages, portage_packages, npm_packages, python_packages present
+pacman_packages: osquery/osquery PR 9035, merged 2026-08-13, in 5.24.0, 5.24.1 and 5.25.0 (git compare: behind each tag); spec specs/linux/pacman_packages.table:
+  name, version, source, description, url, licenses (comma list), groups (comma list), arch, size, packager, build_time, install_time, install_reason (explicit|dependency), validation, dbpath
+  reads the desc files under /var/lib/pacman/local (pacman's own database format), no libalpm; no depends column, no file list table
+systemd_units columns: id description load_state active_state sub_state unit_file_state following object_path job_id job_type job_path fragment_path user source_path (object_path, job_path: systemd's D-Bus names)
+osqueryi --json "select id, load_state, active_state, sub_state, unit_file_state, fragment_path from systemd_units": 410 rows, 0.69 s wall (process start included)
+Rust SDK: osquery-rust-ng 2.0.0 (withzombies/osquery-rust, last push 2026-01-15, 9 stars, 5 recent downloads); osquery-rust 0.1.4 (polarlabs, last push 2024-05); official SDKs: osquery-go (push 2026-06-30), osquery-python (push 2024-07)

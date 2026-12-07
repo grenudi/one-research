@@ -262,3 +262,24 @@ Rejected
 
 About
 : the-os-described-as-data
+
+---
+
+
+<a id="2026-12-07-osquery-as-the-read-side"></a>
+### osquery weighed as the read side
+
+Entry date
+: 2026-12-07
+
+Done
+: At the Top's ask for the author: read osquery 5.23.1 on the lab machine (153 tables, osctrl-osqueryd running, systemd's 410 units in 0.69 s), found pacman_packages merged upstream on 2026-08-13 and shipped since 5.24.0 while Arch ships 5.23.1, read its spec and the Rust SDKs. Amended the decision: osquery is the first reader; Rust readers only where it lacks. Backlog: systemd-answers-as-a-table re-aimed at osquery, osquery-5-24-on-arch for osctrl-arch.
+
+Considered
+: osquery as the whole read layer; osquery extensions in Rust; a Rust reader per owner first.
+
+Rejected
+: osquery as the join (no references, second SQL); Rust extensions (SDK barely used); Rust readers where osquery answers already; copying osctrl's history into tad.
+
+About
+: the-os-described-as-data

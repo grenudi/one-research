@@ -25,7 +25,7 @@ cited AS (
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM tools WHERE sources IS NOT NULL)),
 -- the order the decision gives: tad-engine's edges first, then the first owner
 ord_of AS (SELECT * FROM (VALUES (1, 'tad-joins-another-owners-answer'), (2, 'tad-reference-in-a-list'), (3, 'tad-pull-and-inbound'), (4, 'tad-declared-views'),
-        (5, 'os-declared-rows-rendered-by-their-owner'), (6, 'systemd-answers-as-a-table'), (7, 'os-drift-is-a-query')) AS o(n, item)),
+        (5, 'os-declared-rows-rendered-by-their-owner'), (6, 'systemd-answers-as-a-table'), (7, 'osquery-5-24-on-arch'), (8, 'os-drift-is-a-query')) AS o(n, item)),
 steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), coalesce((SELECT n FROM ord_of WHERE item = backlog.id), 99), opened, id) AS pos FROM backlog
            WHERE status IN ('open', 'in-progress')
              AND (about = (SELECT id FROM qid) OR id IN (SELECT tracked_by FROM d)))
@@ -57,7 +57,9 @@ UNION ALL SELECT 100, '## 1. The stack' || chr(10) || chr(10)
     || '    decl --> render' || chr(10)
     || '    render --> files["native files<br/>units, drop-ins, sysusers.d,<br/>tmpfiles.d, PKGBUILD, .config"]' || chr(10)
     || '    files --> owners[("the owners<br/>systemd, pacman, the kernel")]' || chr(10)
-    || '    owners -- "D-Bus, varlink, libalpm, /proc, /sys" --> read' || chr(10)
+    || '    owners -- "osquery tables first:<br/>systemd_units, users, kernel, mounts" --> osq[["osqueryi --json<br/>(installed, enrolled via osctrl)"]]' || chr(10)
+    || '    osq --> live' || chr(10)
+    || '    owners -- "where osquery lacks: libalpm,<br/>argenv, kernel .config" --> read' || chr(10)
     || '    read --> live' || chr(10) || '    check -.-> drift' || chr(10)
     || '    classDef edge fill:#fef3c7,stroke:#b45309,color:#111827' || chr(10)
     || '    class live edge' || chr(10)
@@ -110,7 +112,7 @@ UNION ALL SELECT 400 + r.pos, '<details><summary>' || r.brief || '</summary>' ||
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 5: the decision
-UNION ALL SELECT 500, '## 5. The decision' || chr(10) || chr(10) || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
+UNION ALL SELECT 500 + CASE WHEN d.amends IS NULL THEN 0 ELSE 1 + (SELECT count(*) FROM d d2 WHERE d2.amends IS NOT NULL AND d2.id < d.id) END, CASE WHEN d.amends IS NULL THEN '## 5. The decision' ELSE '### Amended: ' || d.amends END || chr(10) || chr(10) || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
     || '*Binds:* ' || coalesce(d.scope, 'not said') || '.' || chr(10) || chr(10)
@@ -124,7 +126,7 @@ UNION ALL SELECT 600, '## 6. Next, and what proves each done' || chr(10) || chr(
                  FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)
-    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'tad-engine%' THEN 'tad-engine' WHEN title LIKE 'lab-tools%' THEN 'lab-tools' ELSE '-' END
+    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'tad-engine%' THEN 'tad-engine' WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'osctrl-arch%' THEN 'osctrl-arch' ELSE '-' END
         || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
     || 'Ask: `tad q next --about the-os-described-as-data`' || chr(10) FROM steps
 

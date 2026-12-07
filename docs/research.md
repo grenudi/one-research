@@ -814,3 +814,38 @@ Found
 
 About
 : the-os-described-as-data
+
+
+<a id="osquery-as-the-read-side-2026-12-07"></a>
+### osquery-as-the-read-side-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: osquery's table-per-owner is the adapter pattern itself: use it as the first reader of systemd, users, kernel and mounts, Rust adapters only where it lacks; pacman_packages is in 5.24, Arch has 5.23.1
+
+Question
+: How can we use osquery, installed and enrolled here through osctrl, as the read side of the OS description?
+
+Found
+: Asked by the author through the Top: how can we use osquery, installed and enrolled here through osctrl (grenudi/osctrl-arch)? Weighed as the read side of decision 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges, on the lab machine, read-only (material osquery.txt).
+
+What it is. One SQLite virtual table per subsystem, declared in a .table spec and filled by a generate() function when a query asks; read-only, point-in-time; scheduled queries run by osqueryd, with differential results (rows added and removed since the last run) sent to osctrl, which keeps the history; extensions add tables as separate processes over Thrift.
+
+What it gives here. 153 tables in osquery 5.23.1, among them the owners the OS description needs first: systemd_units (systemd's own D-Bus names in its columns), users, groups, user_groups, kernel_info, kernel_modules, mounts, file and hash, startup_items. It is already installed, running (osctrl-osqueryd.service) and enrolled. One answer of systemd's 410 units as JSON takes 0.69 s with the process start. Scheduled differential queries give drift over time without our code, kept by osctrl - not in tad.
+
+pacman. The Top's belief was right for this machine and is wrong upstream: osquery merged a pacman_packages table on 2026-08-13 (PR 9035, closing an issue open since 2020) and ships it in 5.24.0, 5.24.1 and 5.25.0; Arch and CachyOS still package 5.23.1, so it is absent here. The table reads pacman's own database files and gives name, version, source, install reason and more, but no dependencies and no file list.
+
+What it costs. (1) It is a runtime beside Rust, in C++; but it holds none of our values - it answers a question and is gone, like systemctl - so the ruling against runtimes beside Rust does not bite. (2) Its own names (systemd_units.id, not unit; lists as comma strings) and no references between rows: our declared shape is written once, in the select that answers a tad table, which is a mapping declared in one place, not a parser. (3) A second SQL (SQLite) beside DuckDB: only as the question a table asks its owner, never as the place questions are joined. (4) A Rust SDK barely lives (osquery-rust-ng, 5 recent downloads); extensions are Go first. (5) Arch's package lags upstream by two releases.
+
+Verdict. Its virtual-table model is exactly the adapter pattern the decision needs - one table per owner, declared, filled when asked, read-only - so it is used, not only learned from: osquery is the first reader. A tad table answered by its owner can name an osqueryi --json select as its answer, so systemd, users, groups, the kernel and mounts are read through osquery with no code of ours, as soon as tad-joins-another-owners-answer lands. A Rust adapter of ours is written only where osquery has no table or not the fact we need: pacman's dependencies and file lists (libalpm), argenv surfaces, a kernel config fragment, and pacman_packages itself until Arch ships osquery 5.24. Not taken: osquery as the place where questions are joined (no references, a second SQL), and osquery extensions in Rust (the SDK is too thin to build on).
+
+Sources
+: osquery-creating-tables,osquery-pr-9035-pacman-packages,osquery-rust-ng,osctrl-arch-readme
+
+About
+: the-os-described-as-data
+
+Material
+: research/the-os-described-as-data/2026-12-07/

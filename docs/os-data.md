@@ -2,13 +2,13 @@
 
 **The question.** A machine's setup is spread over many stores - the package database, systemd's units, the kernel's config, files under /etc - and our own knowledge sits in yet other bases. Each speaks its own shape, so seeing them together means writing translators and parsers between them. The author asked what one way of describing a whole OS as data should be, and its stack: one where configs, live state and ikb's records are read together as a graph of references, not through layers of conversion.
 
-**The answer.** Keep what a person decides about a machine as typed rows in tad, the database our knowledge bases already use: each row has an id and points at others by id, which is the graph. Each owner of a part of the system - systemd, pacman, the kernel - gets one small Rust program that writes its native files from those rows, and reads its live state back as rows when asked, so that state is never copied. Comparing the two is a query. We read 23 formats and engines; each would have added a second language or runtime. tad needs to grow five small abilities - mainly pointing into another database and reading a live answer as a table - not to be replaced.
+**The answer.** Keep what a person decides about a machine as typed rows in tad, the database our knowledge bases already use: each row has an id and points at others by id, which is the graph. Each owner of a part of the system - systemd, pacman, the kernel - gets one small Rust program that writes its native files from those rows. What the machine is doing is read back as rows when asked, never copied: first through osquery, already installed here, which has a table for systemd's units, users, the kernel and mounts; our own Rust reader only where osquery has none. Comparing the two is a query. We read 23 formats and engines; each would have added a second language or runtime. tad needs to grow five small abilities - mainly pointing into another database and reading a live answer as a table - not to be replaced.
 
 **What comes next.** First, tad learns to point a row at a row of another database and to treat an owner's live answer as a table; a prepared test fails until it does. Then a reference may hold a list, and any row can be read with what it points to, or with what points at it. Then one lab machine's systemd units and users are written as rows and turned into real files by a Rust generator, checked against the files they replace.
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, 2026-12-07) - 23 formats and engines in 3 groups, 43 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, 2026-12-07) - 23 formats and engines in 3 groups, 46 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*
 
 ## 1. The stack
 
@@ -33,7 +33,9 @@ flowchart LR
     decl --> render
     render --> files["native files<br/>units, drop-ins, sysusers.d,<br/>tmpfiles.d, PKGBUILD, .config"]
     files --> owners[("the owners<br/>systemd, pacman, the kernel")]
-    owners -- "D-Bus, varlink, libalpm, /proc, /sys" --> read
+    owners -- "osquery tables first:<br/>systemd_units, users, kernel, mounts" --> osq[["osqueryi --json<br/>(installed, enrolled via osctrl)"]]
+    osq --> live
+    owners -- "where osquery lacks: libalpm,<br/>argenv, kernel .config" --> read
     read --> live
     check -.-> drift
     classDef edge fill:#fef3c7,stroke:#b45309,color:#111827
@@ -112,7 +114,7 @@ flowchart LR
 | [Steampipe](https://steampipe.io) | facts or graph | production | v2.5.5, 2026-12-02 (seen 2026-12-07) | APIs as Postgres foreign tables, one plugin per API | **learn**: the adapter pattern again - one plugin per owner, read at query time - on Postgres and Go |
 | TerminusDB | facts or graph |  | v12.0.9 2026-10-28 (seen 2026-12-02) | schema-checked JSON-LD documents in a graph with commits, diff/patch, WOQL datalog | **leave**: same idea as tad plus git but as a server; nothing to embed |
 | XTDB v2 | facts or graph |  | v2.2.1 2026-11-26 (seen 2026-12-02) | SQL rows with system time and valid time, dynamic tables, Arrow storage | **leave**: bitemporality is worth knowing; the runtime does not fit |
-| [osquery](https://github.com/osquery/osquery) | facts or graph | production | 5.24.1 on 2026-10-29 (seen 2026-12-02) | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | **learn**: closest existing thing to tad for live system facts; the table-spec idea transfers |
+| [osquery](https://github.com/osquery/osquery) | facts or graph | production | 5.25.0 of 2026-12-03 upstream; Arch packages 5.23.1; pacman_packages since 5.24.0 (seen 2026-12-07) | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | **adopt**: its table per owner, filled when asked and read-only, is the adapter pattern the OS description needs; used as the first reader of the owners it has tables for, never as the place questions are joined (research osquery-as-the-read-side-2026-12-07) |
 | CUE | format |  | v0.18.0 on 2026-11-24 (seen 2026-12-02) | types and values in one lattice; order-independent unification; converts JSON Schema, OpenAPI, Protobuf | **learn**: strongest merge guarantees, but not native to our Rust tools |
 | [Jsonnet](https://jsonnet.org) | format | stable | v0.22.0, 2026-03-24 (seen 2026-12-07) | JSON with functions, imports and inheritance | **leave**: no gain over Nickel; templates of text-like data, no references |
 | Pkl | format |  | 0.33.1 on 2026-11-18 (seen 2026-12-02) | configuration as code with validation | **leave**: JVM toolchain does not fit our stack |
@@ -124,8 +126,9 @@ Ask: `tad q candidates --family fact-database`, `tad q candidates --family other
 ## 4. What was found
 
 1. **The graph the author wants is a model (identity, references, pull), not a syntax or a store: formats add a language, engines a runtime; tad on DuckDB already has the model**
-2. **tad checks 100k rows in 0.54 s, linear; a desktop declares a few hundred rows and its owners hold ~14k facts, 549k with file lists: declared fits tad, observed stays live**
-3. **tad lacks five edges for one view: references into another base, a table that is its owner's live answer, references in a list, pull and inbound reads, declared views**
+2. **osquery's table-per-owner is the adapter pattern itself: use it as the first reader of systemd, users, kernel and mounts, Rust adapters only where it lacks; pacman_packages is in 5.24, Arch has 5.23.1**
+3. **tad checks 100k rows in 0.54 s, linear; a desktop declares a few hundred rows and its owners hold ~14k facts, 549k with file lists: declared fits tad, observed stays live**
+4. **tad lacks five edges for one view: references into another base, a table that is its owner's live answer, references in a list, pull and inbound reads, declared views**
 
 <details><summary>The graph the author wants is a model (identity, references, pull), not a syntax or a store: formats add a language, engines a runtime; tad on DuckDB already has the model</summary>
 
@@ -144,6 +147,28 @@ What follows: the graph the author wants is a property of the data - identity an
 *Material:* [research/the-os-described-as-data/2026-12-07/](../research/the-os-described-as-data/2026-12-07/)
 
 Ask: `tad q row --id os-description-field-2026-12-07`
+
+</details>
+
+<details><summary>osquery's table-per-owner is the adapter pattern itself: use it as the first reader of systemd, users, kernel and mounts, Rust adapters only where it lacks; pacman_packages is in 5.24, Arch has 5.23.1</summary>
+
+*Asked:* How can we use osquery, installed and enrolled here through osctrl, as the read side of the OS description?
+
+Asked by the author through the Top: how can we use osquery, installed and enrolled here through osctrl (grenudi/osctrl-arch)? Weighed as the read side of decision 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges, on the lab machine, read-only (material osquery.txt).
+
+What it is. One SQLite virtual table per subsystem, declared in a .table spec and filled by a generate() function when a query asks; read-only, point-in-time; scheduled queries run by osqueryd, with differential results (rows added and removed since the last run) sent to osctrl, which keeps the history; extensions add tables as separate processes over Thrift.
+
+What it gives here. 153 tables in osquery 5.23.1, among them the owners the OS description needs first: systemd_units (systemd's own D-Bus names in its columns), users, groups, user_groups, kernel_info, kernel_modules, mounts, file and hash, startup_items. It is already installed, running (osctrl-osqueryd.service) and enrolled. One answer of systemd's 410 units as JSON takes 0.69 s with the process start. Scheduled differential queries give drift over time without our code, kept by osctrl - not in tad.
+
+pacman. The Top's belief was right for this machine and is wrong upstream: osquery merged a pacman_packages table on 2026-08-13 (PR 9035, closing an issue open since 2020) and ships it in 5.24.0, 5.24.1 and 5.25.0; Arch and CachyOS still package 5.23.1, so it is absent here. The table reads pacman's own database files and gives name, version, source, install reason and more, but no dependencies and no file list.
+
+What it costs. (1) It is a runtime beside Rust, in C++; but it holds none of our values - it answers a question and is gone, like systemctl - so the ruling against runtimes beside Rust does not bite. (2) Its own names (systemd_units.id, not unit; lists as comma strings) and no references between rows: our declared shape is written once, in the select that answers a tad table, which is a mapping declared in one place, not a parser. (3) A second SQL (SQLite) beside DuckDB: only as the question a table asks its owner, never as the place questions are joined. (4) A Rust SDK barely lives (osquery-rust-ng, 5 recent downloads); extensions are Go first. (5) Arch's package lags upstream by two releases.
+
+Verdict. Its virtual-table model is exactly the adapter pattern the decision needs - one table per owner, declared, filled when asked, read-only - so it is used, not only learned from: osquery is the first reader. A tad table answered by its owner can name an osqueryi --json select as its answer, so systemd, users, groups, the kernel and mounts are read through osquery with no code of ours, as soon as tad-joins-another-owners-answer lands. A Rust adapter of ours is written only where osquery has no table or not the fact we need: pacman's dependencies and file lists (libalpm), argenv surfaces, a kernel config fragment, and pacman_packages itself until Arch ships osquery 5.24. Not taken: osquery as the place where questions are joined (no references, a second SQL), and osquery extensions in Rust (the SDK is too thin to build on).
+
+*Material:* [research/the-os-described-as-data/2026-12-07/](../research/the-os-described-as-data/2026-12-07/)
+
+Ask: `tad q row --id osquery-as-the-read-side-2026-12-07`
 
 </details>
 
@@ -222,6 +247,26 @@ The OS is described as data in tad, and tad grows - no new format, no Datalog en
 
 *Not now.* A Datalog notation for asking questions over tad, compiled to the same SQL, stays open for later; so do graph patterns (DuckPGQ) and Nickel for defaults and merging. None is a second store, and none is needed for the first steps.
 
+### Amended: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
+
+**The read side starts with osquery where it has the owner's table, answering tad tables with no code of ours; Rust adapters only where it lacks: pacman deps and files, argenv, kernel config** (`2026-12-07-osquery-is-the-first-reader`, 2026-12-07)
+
+The read side starts with osquery, where it has the owner's table. A table answered by its owner (tad-joins-another-owners-answer) may name an osqueryi --json select as its answer: systemd_units, users, groups, user_groups, kernel_info, kernel_modules, mounts, file and hash are read through the osquery already installed and enrolled here through osctrl, with no code of ours. The select is where osquery's names become our declared shape, written once in the table's declaration. Our own Rust adapter, over the owner's interface, is written only where osquery has no table or not the fact needed: pacman's dependencies and file lists (libalpm), argenv surfaces, a kernel config fragment, and pacman's packages until Arch ships osquery 5.24 or later. Questions are still joined in tad on DuckDB, never in osquery. History over time - osquery's scheduled differential queries - stays in osctrl, read when asked, not copied into tad.
+
+This amends the point "Observed: read live through one adapter per owner" only; the rest stands.
+
+*Why.* The author asked how osquery could be used (through the Top, 2026-12-07). Research osquery-as-the-read-side-2026-12-07: its table per owner, filled when asked and read-only, is the adapter pattern itself; 153 tables here, systemd's 410 units in 0.69 s; it holds none of our values, so the ruling against runtimes beside Rust does not bite; pacman_packages exists upstream since 5.24.0 but not in Arch's 5.23.1.
+
+<details><summary>What was weighed and not chosen</summary>
+
+osquery as the place questions are joined: no references between rows, comma strings for lists, and a second SQL beside DuckDB. osquery extensions written in Rust: osquery-rust-ng is alive but barely used (5 recent downloads); the official SDKs are Go and Python. A Rust adapter for every owner first: code for facts osquery already answers. Copying osctrl's differential history into tad: a second owner of it.
+
+</details>
+
+*Binds:* lab-tools (the adapters), osctrl-arch, tad-engine (owner-answered tables).
+
+*Not now.* A Datalog notation for asking questions over tad, compiled to the same SQL, stays open for later; so do graph patterns (DuckPGQ) and Nickel for defaults and merging. None is a second store, and none is needed for the first steps.
+
 ## 6. Next, and what proves each done
 
 ```mermaid
@@ -232,6 +277,7 @@ flowchart LR
     tad_declared_views["tad declared views"]
     os_declared_rows_rendered_by_their_owner["os declared rows rendered by their owner"]
     systemd_answers_as_a_table["systemd answers as a table"]
+    osquery_5_24_on_arch["osquery 5 24 on arch"]
     os_drift_is_a_query["os drift is a query"]
     tad_reference_in_a_list --> tad_pull_and_inbound
     tad_joins_another_owners_answer --> systemd_answers_as_a_table
@@ -247,7 +293,8 @@ flowchart LR
 | tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone | tad-engine | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |
 | tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table | tad-engine | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |
 | lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d) | lab-tools | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |
-| lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored | lab-tools | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by the adapter instead of the recorded file, and tad check there passes |
+| lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored | lab-tools | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes |
+| osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency) | osctrl-arch | on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe / wc -l (262 on 2026-12-07) |
 | lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers | lab-tools | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |
 
 Ask: `tad q next --about the-os-described-as-data`
@@ -282,7 +329,7 @@ In a triple/datom (EAV) representation, that single service map expands into fla
  * [205 :service/deps 108]
 2. Why Ref ..." (`tad q row --id 2026-12-07-os-description-one-way-with-all-data`)
 
-<details><summary>The 43 sources, each with what was taken and the day it was read</summary>
+<details><summary>The 46 sources, each with what was taken and the day it was read</summary>
 
 - [ascent: logic programming in Rust](https://github.com/s-arash/ascent) - read 2026-12-07: Datalog rules as a Rust macro, recursive, stratified negation, aggregation, lattices, parallel; facts set at run time as the program's relation fields before run(); rules fixed when compiled
 - [awesome-lisp-languages](https://github.com/dundalek/awesome-lisp-languages) - Read 2026-12-07 (last push 2026-06-25): the list of Lisp dialects the census started from
@@ -318,7 +365,10 @@ In a triple/datom (EAV) representation, that single service map expands into fla
 - [NixOS Manual (26.05)](https://nixos.org/manual/nixos/stable/) - read 2026-12-02 (first 100k characters only): definitions without a declaration are errors, list definitions merge, mkForce resolves conflicts, nixos-option reports the merged value.
 - [NixOS manual source: Modular Services](https://raw.githubusercontent.com/NixOS/nixpkgs/master/nixos/doc/manual/development/modular-services.md) - read 2026-12-02: status in development since 25.11; system.services.<name> is attrsOf submodule with a portable module (process.argv) and a systemd-specific module; other service managers can declare their own options.
 - [nixpkgs nixos/modules/system/service/README.md (design decision log)](https://raw.githubusercontent.com/NixOS/nixpkgs/master/nixos/modules/system/service/README.md) - read 2026-12-02: records the naming choices, no enable option for now, all process options under a process tree; portable directory holds service.nix and config-data modules.
+- [osctrl-arch: osctrl for Arch Linux](https://github.com/grenudi/osctrl-arch) - read 2026-12-07: osctrl and osquery from a signed pacman repository, one machine watching itself on 127.0.0.1; osqueryd enrolled as osctrl-osqueryd.service
 - [osquery: creating tables and the SDK](https://osquery.readthedocs.io/en/stable/development/creating-tables/) - read 2026-12-07: one table plugin per OS subsystem whose generate() builds rows at query time from the query's constraints; required columns; extensions as separate processes over Thrift; no Rust SDK; read-only, point-in-time, joins but no references
+- [osquery PR 9035: Add a pacman_packages table](https://github.com/osquery/osquery/pull/9035) - read 2026-12-07: merged 2026-08-13, in 5.24.0 and later; reads pacman's local desc files, no libalpm; columns name, version, source, install_reason and others; no depends, no file list. Closes issue 6477 (open since 2020)
+- [osquery-rust-ng: osquery extensions in Rust](https://github.com/withzombies/osquery-rust) - read 2026-12-07: crate 2.0.0, last push 2026-01-15, 9 stars, 5 recent downloads - alive but barely used; the official SDKs are Go (pushed 2026-06-30) and Python (pushed 2024-07)
 - [osquery docs: SDK and extensions](https://osquery.readthedocs.io/en/stable/development/osquery-sdk/) - read 2026-12-02: extensions are separate processes registering tables, config and logger plugins over Thrift on a UNIX socket; Python and Go bindings linked, any Thrift language possible.
 - [osquery repository: specs directory, LICENSE, foundation repository](https://github.com/osquery/osquery/tree/master/specs) - read 2026-12-02: 56 cross-platform, 46 Linux and 57 POSIX .table specs; licence Apache-2.0 OR GPL-2.0-only; AArch64 CI badge; an osquery/foundation repository holds a charter.
 - [r7rs-benchmarks (ecraven)](https://github.com/ecraven/r7rs-benchmarks) - Read 2026-12-07 (last push 2026-02-03): the Scheme implementations benchmarked
