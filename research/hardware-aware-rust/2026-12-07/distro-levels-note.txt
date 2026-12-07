@@ -1,0 +1,4 @@
+Counted 2026-12-07 on the author's desktop (CachyOS) with pacman -Sl REPO | grep -c '[installed': names installed that
+each repository offers. A name is counted in every repository that offers it, so core/extra overlap the -v3 ones.
+The -v3 repositories (cachyos-v3, cachyos-core-v3, cachyos-extra-v3) offer 56 + 154 + 924 = 1134 of the 1821 installed
+names built for x86-64-v3; glibc here comes from cachyos-v3. ld.so says v3 and v2 are supported and searched, v4 not.

@@ -1220,3 +1220,39 @@ Aspect
 
 Says
 : First, measure what the processor already does: one thread writes to a piece of memory, and the processor's own instruction wakes the thread waiting on it. That is MONITORX/MWAITX on this PC, and on an ARM board or phone we hold, WFE. The test is written and fails today. Next, if the author wants a board, a small chip with ARM cores and an FPGA side by side - a PYNQ-Z2, about 129 USD, buildable with open tools - to see whether the FPGA can tell a core of a change by writing into the memory it waits on. A PCIe FPGA board, in a PC or an ARM board, comes only for a named task that crosses once and runs long. A custom JLCPCB board comes only after that board has shown a gain. A phone has no reachable link for an FPGA; there, the core's own WFE is the event hardware. Every board is the author's decision and his purchase.
+
+
+### Row 102
+
+About
+: 2026-12-07-capabilities-are-needs-adapters-asked
+
+Aspect
+: problem
+
+Says
+: The author asked whether a Rust program can be written like a socket with plugs: a core that runs on any computer, small adapters that use the best a given computer has (wider vector units, cipher instructions, a faster network card), and a slower stand-in where something is missing - chosen per machine, even by the program rewriting itself. He asked where that sits from the hardware up through the kernel and the OS, whether going around the OS gets easier, and whether one such program, composed from other programs per machine and per output, could stand on Linux until it replaced it - and whether anyone did. He then asked what the whole chain from source text to the running CPU is called, and whether a Rust program can work on its own layers with what Rust already has.
+
+
+### Row 103
+
+About
+: 2026-12-07-capabilities-are-needs-adapters-asked
+
+Aspect
+: idea
+
+Says
+: Yes for the plugs: Rust picks an adapter when compiling, when loading and while running, and on this desktop the right adapter for one sum was 16.8 times faster than the stand-in - while a default build uses 3 of the 28 processor features available. What nobody has is a list of a program's plugs, the providers of each on this machine and the stand-in, that a tool can ask, and a program that says which it chose and why; that is the one thing to add. The processor's features need no going around the OS - nothing stands between a program and them. Devices do, and going around the kernel takes the device from every other program. No one has a program that stands on Linux and later replaces it; everyone who replaced Linux stopped at drivers (5172 here). So Linux stays. The chain has no single name in the world; we call it the lowering chain, each layer with its binding time. A Rust program reaches its tokens, objects, linking, loader and processor with stable tools; the compiler's middle layers only on nightly.
+
+
+### Row 104
+
+About
+: 2026-12-07-capabilities-are-needs-adapters-asked
+
+Aspect
+: next
+
+Says
+: First, the os-data reader answers which adapters this machine gets for each processor capability, the stand-in always last, and says why (capability-providers-asked, its failing test capability_ports.rs, after providers-of-a-need). Then count how many of our crates ask the processor on their own (cpu-probes-counted), measure whether a build per machine pays beside choosing at run time (per-level-build-measured), and give a-program-composition its name for the chain (lowering-chain-named).

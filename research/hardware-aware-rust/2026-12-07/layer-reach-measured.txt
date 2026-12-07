@@ -1,0 +1,11 @@
+== -Z unpretty=hir without RUSTC_BOOTSTRAP: error: the option `Z` is only accepted on the nightly compiler
+== with RUSTC_BOOTSTRAP=1: 4 lines
+== -Z unpretty=thir-tree without RUSTC_BOOTSTRAP: error: the option `Z` is only accepted on the nightly compiler
+== with RUSTC_BOOTSTRAP=1: 139 lines
+== -Z unpretty=mir without RUSTC_BOOTSTRAP: error: the option `Z` is only accepted on the nightly compiler
+== with RUSTC_BOOTSTRAP=1: 19 lines
+== -Z unpretty=stable-mir without RUSTC_BOOTSTRAP: error: the option `Z` is only accepted on the nightly compiler
+== with RUSTC_BOOTSTRAP=1: 16 lines
+== rustc_private on stable: error: only metadata stub found for `dylib` dependency `rustc_driver` please provide path to the corresponding .rmeta file with full metadata
+== with RUSTC_BOOTSTRAP=1: error: only metadata stub found for `dylib` dependency `rustc_driver` please provide path to the corresponding .rmeta file with full metadata
+15

@@ -1,0 +1,17 @@
+73:[cachyos-v3] 
+76:[cachyos-extra-v3] 
+79:[cachyos-core-v3] 
+82:[cachyos]
+92:[core]
+98:[extra]
+Version         : 2.44+r78+gfcfb867c58ab-1
+Build Date      : Thu 19 Nov 2026 15:12:39 CET
+Repository      : cachyos-v3
+Repository      : core
+cachyos-v3 56
+cachyos-core-v3 154
+cachyos-extra-v3 924
+cachyos 99
+core 225
+extra 1411
+installed-total 1821

@@ -1,0 +1,8 @@
+chosen: avx2 (cpuid says avx2 and fma)
+chosen  avx2     sum=2999997 best_of_50=43.8 us
+adapter sse2     sum=2999997 best_of_50=181.2 us
+fallback scalar  sum=2999997 best_of_50=736.4 us
+native-build: chosen: avx2 (cpuid says avx2 and fma)
+native-build: chosen  avx2     sum=2999997 best_of_50=43.8 us
+native-build: adapter sse2     sum=2999997 best_of_50=183.2 us
+native-build: fallback scalar  sum=2999997 best_of_50=735.0 us

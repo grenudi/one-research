@@ -1022,3 +1022,46 @@ Scope
 
 Tracked by
 : cpu-told-measured
+
+
+<a id="2026-12-07-capabilities-are-needs-adapters-asked"></a>
+### 2026-12-07-capabilities-are-needs-adapters-asked
+
+Date
+: 2026-12-07
+
+Brief
+: A hardware capability is a need with providers; Rust's own mechanisms pick the adapter; we add only the asking and the told choice; a program reaches its layers by stable means; Linux stays
+
+Decision
+: 1. A hardware capability is a need of the tree, and an adapter is a provider of it. The CPU's capabilities stand under run-instructions (compute-in-vectors, cipher-in-hardware, bit-instructions, wait-on-a-write), each with a fallback every machine has. The core of a program is written against the fallback; an adapter is a function or crate for one provider; a missing capability is never a refusal, only a slower provider.
+2. Rust's own mechanisms are taken as they are, nothing beside them: ports as traits, adapters as impls or #[target_feature] functions; the choice at run time by std::arch detection with multiversion or pulp where one function is cloned per target; at compile time by cfg, Cargo features and -C target-cpu where a whole build is made for one machine; at load time by the distro's per-level builds (glibc-hwcaps, CachyOS's v3 repositories). No JIT and no program that recompiles itself: Cranelift and dynasm stay for code that is data (wasm, a query plan), not for our own functions.
+3. The one gap we fill: the ports a program has, the providers each has here, their order and the fallback are asked of their owners - the CPU through cpuid (auxv HWCAP on ARM), the kernel for a device - by the os-data reader, as providers(need) already does for the tree; and the choice is told, with who said the capability is there and why the better ones were passed over (capability-providers-asked; failing test capability_ports.rs). A program declares its ports as needs once, in Rust, as the needs and doors decisions say.
+4. A program reaches its own layers only through what is stable: its tokens (proc_macro), a syntax tree (syn; rust-analyzer's ra_ap_* as rust-ide-one already does), rustc run as a tool for the text of HIR, MIR and LLVM IR (asked, never stored), objects and DWARF (object, gimli), linking (build.rs), what execve handed over (rustix: HWCAP), the loader (libloading), the CPU (std::arch). Nothing of ours depends on rustc_private; MIR as data waits on rustc_public on crates.io (rustc-public-read-on-stable).
+5. Linux stays the floor and is not consumed. An instruction-set extension needs no bypass - no kernel stands between a program and cpuid. A device is taken past the kernel only where a measure asks for it, and then by AF_XDP or io_uring, which keep the kernel's driver and its sharing; never DPDK or VFIO for a shared device. The recipe per machine and per outlet is the os-data rows rendered per target - MirageOS's config.ml shape over mainline Linux and our crates - not one address space holding every program: programs stay actors with their own boundaries.
+6. The words. The whole of a-program-composition's layers is the lowering chain: each layer lowers the one above into a form nearer the machine, down to the CPU lowering instructions into micro-operations; when each is fixed is its binding time (compile, link, load, run). A program acting on its own layers is reflection (reading is introspection, changing is intercession); choosing how its own lower layers are made, per machine, is an open implementation (Kiczales). a-program-composition adopts the lowering chain (lowering-chain-named).
+
+Why
+: Measured on the author's desktop: a default Rust build uses 3 of the 28 CPU features rustc knows here, and the right adapter for one sum is worth 16.8x over the fallback - and must be written, since the compiler may not reorder a float sum (hw-rust-measured-2026-12-07). Rust already chooses at compile, load and run time, and every Rust ecosystem has ports and adapters; what none has is the ports and providers as data that can be asked, and a told choice (rust-hw-ways-2026-12-07) - the same gap the tree of needs found for all needs (2026-12-07-needs-are-rows-providers-are-asked). Nobody stands on Linux until consuming it; everyone who replaced it stopped at drivers (5172 modules here), and bypass takes a device from every other program (os-from-parts-2026-12-07). The layers below syntax are nightly-only as data, and Arch's rustc cannot link rustc_private at all (lowering-chain-2026-12-07). The author's turns 2026-12-07-220615 and 2026-12-07-221112.
+
+Rejected
+: A program that recompiles its own functions per machine at run time (rustc as a library or Cranelift over our own code): no precedent (evcxr and Dioxus subsecond rebuild for a person's edit, not for a machine; subsecond crashes on a changed struct layout), a compiler carried on every machine, and multiversion already gives the same choice with no compiler at run time.
+Depending on rustc_private and rustc_driver for the middle layers: nightly only, internal APIs promised to stay unstable, and the rustc on the author's machine cannot link it.
+One composed program consuming Linux, kernel included: drivers are the wall every Rust kernel stops at (Asterinas: virtio, USB, HID, DRM; moss: AArch64 only, hardening a non-goal), against 5172 driver modules and 605 MB of firmware here; and it contradicts 2026-12-02-one-is-the-join-among-owners (not a new kernel). Asterinas and moss are watched as later targets: our programs stay ordinary Linux binaries so they could move.
+UKL-style linking of our program into the kernel: dormant since 2025-08, carried against every kernel version, and it removes the isolation the actors decision keeps.
+Kernel bypass by DPDK or VFIO: the device leaves every other program and a second driver is carried per device family; AF_XDP and io_uring keep most of the gain.
+All programs as parts of one address space: Theseus showed it can be done and is dormant; it removes the boundaries 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd decided to keep. The recipe is composed from rows and rendered per target instead.
+A table of ports of our own beside each ecosystem's (multiversion's targets, wgpu's Backends): it would be one more list; the ports are needs of the tree, already rows, and the providers are asked of their owners.
+Names rejected: toolchain and compiler pipeline (stop at the linker), IR stack (files, mappings and the CPU are not IRs), reflective tower (its levels are interpreters), composition for the chain (in this question it already means the recipe of parts; one meaning per word), a new coined word (lowering is the world's own word, extended by one step it already fits).
+
+About
+: hardware-aware-rust
+
+Research
+: os-from-parts-2026-12-07
+
+Scope
+: one-research; lab-tools (the os-data reader); rust-ide-one and every Rust tool of ours that dispatches on the CPU; a-program-composition's words
+
+Tracked by
+: capability-providers-asked

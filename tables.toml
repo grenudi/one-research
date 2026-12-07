@@ -2544,3 +2544,130 @@ pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
 name = "checked_on"
 type = "date"
 required = true
+
+# A way a program meets the hardware it runs on (question hardware-aware-rust): one mechanism of Rust's toolchain, one
+# port with adapters, one system that composes a program and its OS per machine, one distro that builds per CPU level,
+# one way around the kernel. layer: where it sits bottom up (hardware, kernel, beside-kernel, distro, link-load,
+# toolchain, program, whole-system); chosen_at: when the adapter is picked (compile, link, load, run, build-of-whole);
+# unit: what one adapter is; fallback: whether a missing capability is stood in for rather than refused; linux: how it
+# stands to the Linux kernel; status: stable, nightly, crate, active, research or dormant, on checked_on.
+[tables.hardware_ways]
+key = ["id"]
+
+[[tables.hardware_ways.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.hardware_ways.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.hardware_ways.fields]]
+name = "family"
+type = "string"
+required = true
+enum = ["rust-mechanism", "rust-port", "system", "distro", "bypass"]
+
+[[tables.hardware_ways.fields]]
+name = "layer"
+type = "string"
+required = true
+enum = ["hardware", "kernel", "beside-kernel", "distro", "link-load", "toolchain", "program", "whole-system"]
+
+[[tables.hardware_ways.fields]]
+name = "chosen_at"
+type = "string"
+required = true
+enum = ["compile", "link", "load", "run", "build-of-whole", "boot"]
+
+[[tables.hardware_ways.fields]]
+name = "unit"
+type = "string"
+required = true
+
+[[tables.hardware_ways.fields]]
+name = "fallback"
+type = "string"
+required = true
+enum = ["yes", "partly", "no"]
+
+[[tables.hardware_ways.fields]]
+name = "linux"
+type = "string"
+required = true
+enum = ["on", "inside", "beside", "replaces", "runs-its-programs", "any"]
+
+[[tables.hardware_ways.fields]]
+name = "status"
+type = "string"
+required = true
+enum = ["stable", "nightly", "crate", "active", "research", "dormant"]
+
+[[tables.hardware_ways.fields]]
+name = "what"
+type = "string"
+required = true
+
+[[tables.hardware_ways.fields]]
+name = "limits"
+type = "string"
+
+[[tables.hardware_ways.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.hardware_ways.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+# How a Rust program reaches one layer of its own composition (question hardware-aware-rust, the author's turn
+# 2026-12-07-221112): one row per layer of a-program-composition's table, as a Rust program itself - reading or acting
+# on that layer with crates and tools that exist. stable: stable (the language or std), crate (a stable crates.io
+# crate, its API its own), unstable-api (published, but its API changes without notice: ra_ap_*, rustc_public),
+# nightly (rustc_private, -Z flags), none (no way for a program). users: who already does it.
+[tables.layer_reach]
+key = ["layer"]
+
+[[tables.layer_reach.fields]]
+name = "layer"
+type = "string"
+required = true
+
+[[tables.layer_reach.fields]]
+name = "how"
+type = "string"
+required = true
+
+[[tables.layer_reach.fields]]
+name = "tools"
+type = "string"
+required = true
+
+[[tables.layer_reach.fields]]
+name = "stable"
+type = "string"
+required = true
+enum = ["stable", "crate", "unstable-api", "nightly", "none"]
+
+[[tables.layer_reach.fields]]
+name = "users"
+type = "string"
+
+[[tables.layer_reach.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.layer_reach.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "layer_reach.layer"
+to = ["layers"]
