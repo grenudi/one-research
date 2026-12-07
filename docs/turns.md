@@ -572,3 +572,41 @@ About
 
 After
 : 2026-12-07-162520-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-172118-idea-koyaanisqatsi"></a>
+### 2026-12-07-172118-idea-koyaanisqatsi
+
+At
+: 2026-12-07T18:21:18+01:00
+
+By
+: author
+
+Text
+: and we havent touched browsers, virtual machines, reinventing the whole concept of operating system, where causes of it all the same, and shared state/memory needed no contract at the seam. and the same problems propagate into browsers ecosystems, showing that vm's and browsers not went around the cause they postponed it and then (many years already) pay of the debdt of not regarding the cause properly, a debdt in form of bigillion veb frameworks, libs, packages and so on, all the same, the same symptoms that propagated from os, where instead of curing the cause people multiplied layers with the same diseese
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-162714-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-172443-idea-koyaanisqatsi"></a>
+### 2026-12-07-172443-idea-koyaanisqatsi
+
+At
+: 2026-12-07T18:24:43+01:00
+
+By
+: author
+
+Text
+: and in some systems like pl composition layers, some layers are natural (when cured with a transparent seam) and a lot of them a bloat diseese, where a layer is added on premise of simplification, abstraction, ease of use, and then in reality it turns out in a delayed debdt, the same bloat, and even more effort required to clean up the mess to bring the clarity than if it was regarded on the layers it occured instead of abstracting away, working around
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-172118-idea-koyaanisqatsi

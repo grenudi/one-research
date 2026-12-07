@@ -1746,6 +1746,70 @@ Material
 : research/idea-koyaanisqatsi/2026-12-07/
 
 
+<a id="browsers-and-vms-moved-the-cause-up-2026-12-07"></a>
+### browsers-and-vms-moved-the-cause-up-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Browsers, VMs, Electron, containers each contracted the seam below and left their own open: the cause moved up; the web platform escaped, npm and bundled runtimes carried it
+
+Question
+: Did browsers, VMs (JVM, CLR), Electron and containers reinvent the OS around its problems and carry the same cause - no contract at the seam - into new layers, so the web now pays the same symptoms?
+
+Found
+: The author's thesis (turn 2026-12-07-172118-idea-koyaanisqatsi): browsers, VMs, Electron and containers each reinvented the OS to go around its problems, kept the same cause - shared state and memory with no contract at the seam - and so postponed the debt, which the web now pays in countless frameworks, libraries and packages: the same disease in more layers.
+
+Tested, it holds once narrowed: each layer made a strong contract at the seam below it and left its own new seam open; the disease moved up a layer, it did not pass through unchanged. Java named OS fragmentation and answered with a contract, portable bytecode - then left the classpath open (JAR hell, shading; log4shell: about 65% of log4j copies in Maven Central were classes copied into other JARs, 30% of those undeclared), contracted only in 2017 by the module system. The CLR named DLL hell exactly and answered with a contract on identity (strong names) - the pain moved to developers. Docker named environment drift and leaned on the one Linux promise that holds (the system call ABI) - then bundled the whole userland in an opaque image. Electron named the cost of three native toolkits and ships one Chromium per app. Netscape and ChromeOS named a market and a platform, not a fault.
+
+One layer up, measured: npm holds about 4.33 million packages (October 2026); an average package trusts 79 others; 16.8% are trivial and is-number alone is downloaded 240 million times a week (week of 2026-11-30); the resolver duplicates where an optimal one would not in 21% of cases; 44% of breaks that hit clients came in minor or patch releases. The median mobile page carries 558 KB of JavaScript (+55% since 2019), 44% of it unused, core-js on 41% of pages and legacy JavaScript on 67%, flat since 2022; polyfill.io, a workaround for platform lag, injected malware into over 100,000 sites in 2024. On the author's machine (2026-12-07, measures-web-layer.txt): eight browser engines on disk - six Chromium (electron42, electron43, claude-desktop, vscodium, winboat, Qt WebEngine), one Gecko, one WebKit; one web frontend (osctrl's) pulls 520 packages in 478 MB with 10 names in two versions; one JDK, one .NET runtime.
+
+The counter-evidence is the web platform itself: HTML, DOM and ECMAScript with 'support existing content' (W3C; flatten renamed flat rather than break MooTools sites) and Interop (29% to 97% passing in every engine in 2025) make one of the strongest compatibility contracts known, the peer of the kernel's userspace rule. So the browser is not a front end with no backend contract: it has a strong contract downward and none sideways, between application packages - no standard library, unchecked semver, no shared identity. The one symptom found in every layer that carried the cause is the bundled copy with no identity: a Chromium per app, shaded log4j, a container's libraries, duplicates in node_modules. WebAssembly's component model (WIT, capabilities, WASI 0.2 in 2024) is the first layer that starts with a contract at its own seam; not yet proven at scale.
+
+Sources
+: sun-java-platform-paper,dotnet-side-by-side,chromeos-2009,electron-docs,docker-what-container,wasi-0-2,socket-npm-count,zimmermann-npm-2019,abdalkareem-trivial-2017,maxnpm-2023,venturini-npm-breaks,web-almanac-2024-js,sansec-polyfill-2024,jep-261-modules,jfrog-log4shell,w3c-html-design-principles,interop-2026-launch,site-isolation-2019
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="a-natural-layer-has-a-transparent-seam-2026-12-07"></a>
+### a-natural-layer-has-a-transparent-seam-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: A layer is natural when its seam can be printed, asked, stepped through and adds a contract; a layer that works around a fault below fails the last and is bloat
+
+Question
+: When is a layer natural and when is it bloat - as a check one can apply to the browser and VM layers and to a program's composition layers - and can the later cost of cleaning up be measured?
+
+Found
+: The author's test (turn 2026-12-07-172443-idea-koyaanisqatsi): some layers are natural, cured with a transparent seam; many are bloat - added to simplify, abstract, ease use - which turn into a delayed debt, and cleaning up later costs more than curing it at the layer where it occurred.
+
+Made a criterion of four checks a layer passes or fails, each something one can do: (1) print - its form can be shown as it is (every layer of a-program-composition has a real output, from tokens to MIR to machine code); (2) ask - it answers questions in a declared shape, not by parsing text; (3) step - one can go down to the layer below and back (spans, debug info, source maps, the dependency below named); (4) add, not hide - it adds a contract at its seam and keeps the contract of the layer below reachable; a layer that works around a fault below leaves the fault there and hides it. A layer passing all four is natural; a layer failing the fourth is bloat however much it simplifies.
+
+Applied: rustc's MIR, LLVM IR, ELF with ld.so, the JVM's bytecode, the CLR's strong names and the web platform pass all four (each printable - -Z unpretty=mir, --emit=llvm-ir, readelf, javap, the devtools; each with a specification; each steppable). npm's package layer fails ask and add (semver unchecked, duplicates, no standard library: is-number); Electron fails add (one runtime per app hides which Chromium and its fixes); a container image passes print but fails add (it freezes the userland's drift instead of curing it); polyfills were natural while the platform lagged and turn bloat once it closes (67% of pages still ship legacy JavaScript); the classpath failed add until the module system. The WebAssembly component model is built to pass all four; not yet measured.
+
+The world's views agree on the line: Spolsky - every abstraction leaks, saving working time but not learning time (step fails where the leak is hidden); Kiczales - the choices clients need belong in a second interface (add, not hide); Gabriel's 'worse is better' - the layer that works around spreads first and its debt comes later; Wirth - features without a cost signal; the end-to-end argument (Saltzer, Reed, Clark 1984) - a function belongs where the knowledge to cure it is, a lower or higher layer only as a performance help; Muratori - the cost hidden by a layer is paid unseen (10-20x).
+
+Cleaning up later, measured: in the world, the kernel's licence boilerplate took reviewed batches from 2017 to replace (1,059 files still hold it on Linux 7.3); Java's classpath took 22 years to get a module system; Android's out-of-tree half took GKI; log4shell sent the world hunting copies nobody had an inventory of. In our own records the one-offs research holds the cases (tad q one-offs; docs/there-is-no-one-offs.md): an organisation setting left by hand cost 54 failed release runs over two days, a watcher restarted by hand nine times in a day, nine of thirteen clones left off main - each a workaround at the wrong layer, paid later by someone else.
+
+Sources
+: spolsky-leaky,kiczales-open-implementation,gabriel-worse-is-better,wirth-lean-software-1995,saltzer-end-to-end-1984,muratori-clean-code-2023,lwn-kernel-spdx-2017,jep-261-modules,android-gki,jfrog-log4shell,web-almanac-2024-js
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
 <a id="idea-koyaanisqatsi-how-it-stands"></a>
 ### idea-koyaanisqatsi-how-it-stands
 
@@ -1753,16 +1817,16 @@ Date
 : 2026-12-07
 
 Brief
-: Decided and twice amended 2026-12-07: a missing contract, the shared view its join; rhizoid ends waiting; 0BSD now as one line, no licences in the vision
+: Decided, amended thrice 2026-12-07: a missing contract; the shared view its join; layers above the OS moved the cause up; a layer only with a transparent seam
 
 Question
 : How does idea-koyaanisqatsi stand?
 
 Found
-: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract, amended by 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default and 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns after the author's five turns. 13 symptoms (tad q symptoms): 8 a missing contract, 3 incentive, 1 ignorance, 1 real need. The split's harm is structural; the shared view is the contracts joined (a-shared-view-across-layers-2026-12-07). linux-phone-oco: 6 layers, 20 places; 8 of 11 landed in our tools, 1 of 34 in the world's; 22 topics carried; 20 unsent wait on the author (linux-phone-oco-as-a-case-2026-12-07). Rhizoid, the present-day tool, eliminates waiting, moves acceptance and review (rhizome-and-the-three-blockers-2026-12-07). The rhizome's own texts read the same cause as identity by name (the-rhizome-reads-the-same-cause-2026-12-07; open: needs-declared-or-computed). Licences: 0BSD now, as one line, because Berne makes code all-rights-reserved; none in the author's vision (rhizome-and-licences-2026-12-07). Next: the-narrowest-gate-is-seen, bundled-copies-are-a-query (failing test bundled_copy_is_drift.rs), what-would-i-duplicate, give-back-measured-against-debian, symptoms-measured-on-a-second-distro. Page: docs/idea-koyaanisqatsi.md.
+: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract, amended by 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default, 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns and 2026-12-07-a-layer-is-made-only-with-a-transparent-seam after the author's seven turns. 13 symptoms (tad q symptoms): 8 a missing contract. The shared view is the contracts joined; linux-phone-oco measured (8 of 11 landed in our tools, 1 of 34 in the world's, 22 carried, 20 waiting on the author). Rhizoid ends waiting; the rhizome reads the cause as identity by name; 0BSD now, no licences in the vision. The layers above the OS - JVM, CLR, containers, Electron, the web - each contracted the seam below and left their own open; the web platform escaped, npm and bundled runtimes carried it (browsers-and-vms-moved-the-cause-up-2026-12-07). A layer is natural only if its seam can be printed, asked, stepped through and adds a contract (a-natural-layer-has-a-transparent-seam-2026-12-07). Next: the-narrowest-gate-is-seen, bundled-copies-are-a-query (widened to runtimes and copied classes; failing test bundled_copy_is_drift.rs), the-four-checks-on-ones-layers, what-would-i-duplicate. Page: docs/idea-koyaanisqatsi.md.
 
 Sources
-: debian-embedded-code-copies,pep-668,parnas-criteria-1972,git-rhizoid-design-log,debian-udd-patches,rhizome-gist,berne-convention-summary
+: debian-embedded-code-copies,pep-668,parnas-criteria-1972,git-rhizoid-design-log,rhizome-gist,berne-convention-summary,w3c-html-design-principles,saltzer-end-to-end-1984
 
 About
 : idea-koyaanisqatsi

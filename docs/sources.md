@@ -12551,3 +12551,298 @@ Author
 
 Takes
 : Read 2026-12-07: in a language that addresses definitions by the hash of their content, a licence is one term at a project's root, beside the definitions as data, not inside each.
+
+
+<a id="sun-java-platform-paper"></a>
+### The Java Platform (white paper)
+
+Url
+: https://sunsite.icm.edu.pl/pub/java/javasoft-docs/papers/JavaPlatform.pdf
+
+Author
+: Douglas Kramer, Sun Microsystems
+
+Year
+: 1996
+
+Takes
+: Read 2026-12-07: software must be compiled separately for each platform; the Java platform is designed for Write Once, Run Anywhere - OS fragmentation named as the cause, portable bytecode the contract.
+
+
+<a id="dotnet-side-by-side"></a>
+### Side-by-side execution in the .NET Framework
+
+Url
+: https://msdn.microsoft.com/en-us/library/8477k21c
+
+Author
+: Microsoft
+
+Takes
+: Read 2026-12-07: before the CLR, type information in a DLL was bound only to a file name, so applications could not tell incompatible versions apart (DLL hell); strong names bind it to a version - a contract on identity; the pain moved to developers (Hanselman, DLL Hell Redux).
+
+
+<a id="chromeos-2009"></a>
+### Introducing the Google Chrome OS
+
+Url
+: https://webarchive.library.unt.edu/web/20130103212855/http://googleblog.blogspot.com/2009/07/introducing-google-chrome-os.html
+
+Author
+: Sundar Pichai, Linus Upson
+
+Year
+: 2009
+
+Takes
+: Read 2026-12-07: for application developers, the web is the platform - the browser made the OS, pitched as a platform, not as the cure of a named fault.
+
+
+<a id="electron-docs"></a>
+### Electron documentation
+
+Url
+: https://electronjs.org/docs/latest
+
+Author
+: Electron
+
+Takes
+: Read 2026-12-07: one JavaScript codebase for Windows, macOS and Linux with no native experience; apps always bundle and ship the exact Electron they were built with - one runtime copy per app.
+
+
+<a id="docker-what-container"></a>
+### What is a container?
+
+Url
+: https://www.docker.com/resources/what-container/
+
+Author
+: Docker
+
+Takes
+: Read 2026-12-07: a container packages code and all its dependencies so it runs reliably from one environment to another - environment drift named as the cause, the whole userland bundled as the answer.
+
+
+<a id="wasi-0-2"></a>
+### WASI 0.2 Launched
+
+Url
+: https://bytecodealliance.org/articles/WASI-0.2
+
+Author
+: Bytecode Alliance
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: WASI 0.2 (January 2024) built on the Component Model with interfaces in WIT and capabilities - the first layer to start with a typed contract at its own seam; not yet proven at scale (The New Stack 2025: no Docker moment). Hykes 2019: had WASM+WASI existed in 2008, Docker would not have been needed.
+
+
+<a id="socket-npm-count"></a>
+### npm registry (glossary)
+
+Url
+: https://socket.dev/glossary/npm-registry.md
+
+Author
+: Socket
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: about 4.33 million installable package names on 2026-10-30 (93.8% of 4,618,847 names live in a sample); npm publishes no official total.
+
+
+<a id="abdalkareem-trivial-2017"></a>
+### Why Do Developers Use Trivial Packages? An Empirical Case Study on npm
+
+Url
+: https://rabeabdalkareem.github.io/files/4-Abdalkareem_FSE2017.pdf
+
+Author
+: Rabe Abdalkareem et al.
+
+Year
+: 2017
+
+Takes
+: Read 2026-12-07: 16.8% of 231,092 npm packages are trivial; 10.9% of 38,807 applications depend on one directly; 57.9% of developers asked see no harm. Downloads that week (api.npmjs.org, 2026-11-30 to 12-06): is-number 240,334,323, left-pad 1,796,713, is-odd 1,709,924.
+
+
+<a id="maxnpm-2023"></a>
+### Flexible and Optimal Dependency Management via Max-SMT (MaxNPM)
+
+Url
+: https://arxiv.org/abs/2203.13737
+
+Author
+: Donald Pinckney et al.
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: npm's greedy resolver duplicates dependencies when not strictly necessary; an optimal solver chose fewer dependencies in 21% of cases.
+
+
+<a id="venturini-npm-breaks"></a>
+### I Depended on You and You Broke Me: An Empirical Study of Manifesting Breaking Changes in Client Packages
+
+Url
+: https://arxiv.org/abs/2301.04563
+
+Author
+: Daniel Venturini et al.
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: 44% of breaking changes that hit clients came in minor or patch releases - semver as a promise nobody checks at npm's package seam.
+
+
+<a id="web-almanac-2024-js"></a>
+### Web Almanac 2024: JavaScript
+
+Url
+: https://almanac.httparchive.org/en/2024/javascript
+
+Author
+: HTTP Archive
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: median JavaScript per mobile page 359 KB (2019) to 558 KB (2024), +55%; 44% of mobile JS bytes unused; core-js on 41% of pages; 67% ship legacy JavaScript, unchanged since 2022.
+
+
+<a id="sansec-polyfill-2024"></a>
+### Polyfill supply chain attack hits 100K+ sites
+
+Url
+: https://sansec.io/research/polyfill-supply-chain-attack
+
+Author
+: Sansec
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: the polyfill.io domain, sold in February 2024, injected malicious code into over 100,000 sites by June 2024 - a workaround for platform lag that outlived the lag.
+
+
+<a id="jep-261-modules"></a>
+### JEP 261: Module System
+
+Url
+: https://openjdk.org/jeps/261
+
+Author
+: OpenJDK
+
+Year
+: 2017
+
+Takes
+: Read 2026-12-07: Java 9's module system for reliable configuration (declared dependences) and strong encapsulation (exports) - a contract made at the classpath seam 22 years after the platform; JSR 376 names the brittle, error-prone class-path.
+
+
+<a id="jfrog-log4shell"></a>
+### Log4Shell: the hidden copies of log4j in Maven Central
+
+Url
+: https://jfrog.com/?p=87311
+
+Author
+: JFrog
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07: about 65% of log4j copies in Maven Central were classes copied into other JARs, about 30% of those missing from the dependency list - the bundled-zlib problem one layer up.
+
+
+<a id="w3c-html-design-principles"></a>
+### HTML Design Principles
+
+Url
+: https://www.w3.org/TR/html-design-principles/
+
+Author
+: W3C
+
+Year
+: 2007
+
+Takes
+: Read 2026-12-07: Support Existing Content (first proposed as Don't Break The Web) - the web platform's back-compat promise, kept to the point of renaming flatten to flat (SmooshGate).
+
+
+<a id="interop-2026-launch"></a>
+### Launching Interop 2026
+
+Url
+: https://hacks.mozilla.org/2026/02/launching-interop-2026/
+
+Author
+: Mozilla
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: Interop 2025 went from 29% to 97% passing in all browsers, each engine 98-99% - the platform seam's contract measured and kept.
+
+
+<a id="site-isolation-2019"></a>
+### Site Isolation: Process Separation for Web Sites within the Browser
+
+Url
+: https://usenix.org/conference/usenixsecurity19/presentation/reis
+
+Author
+: Charles Reis, Alexander Moshchuk, Nasko Oskov
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: one site per renderer process, at 9-13% memory and under 2.25% load latency - the OS's process boundary made the contract between sites.
+
+
+<a id="gabriel-worse-is-better"></a>
+### The Rise of Worse is Better
+
+Url
+: https://www.dreamsongs.com/WorseIsBetter.html
+
+Author
+: Richard P. Gabriel
+
+Year
+: 1989
+
+Takes
+: Read 2026-12-07 (from memory of the essay, page named): simplicity of implementation over correctness and consistency spreads faster - the layer that works around wins first and its debt is paid later.
+
+
+<a id="saltzer-end-to-end-1984"></a>
+### End-to-End Arguments in System Design
+
+Url
+: https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf
+
+Author
+: Jerome Saltzer, David Reed, David Clark
+
+Year
+: 1984
+
+Takes
+: Read 2026-12-07 (from memory of the paper, page named): a function can be completely and correctly implemented only with the knowledge at the ends; putting it in a lower layer is justified only as a performance help - where a function belongs is decided by who has the knowledge to cure it.

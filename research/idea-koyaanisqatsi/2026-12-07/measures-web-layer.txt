@@ -1,0 +1,65 @@
+Read-only counts on the CachyOS lab machine, 2026-12-07T18:22:10+01:00: the layers above the OS - browsers, runtimes, VMs, the web's packages.
+
+== node_modules trees under ~/Projects and the packages in each
+/home/mll/Projects/grenudi/lighthouse/pkg/osctrl/src/osctrl-0.7.1/frontend/node_modules: 520 package.json, 478M
+
+== the same package in more than one version inside that tree (name, versions)
+tslib: 2.8.1 2.9.1
+d3-path: 3.1.0 3.1.1
+magic-string: 0.30.21 1.4.5
+seroval-plugins: 1.6.12 1.8.1
+d3-array: 3.2.1 3.2.5
+@formatjs/icu-messageformat-parser: 3.5.18 3.5.23
+seroval: 1.6.12 1.8.5
+dom-accessibility-api: 0.5.16 0.6.3
+d3-shape: 3.2.0 3.2.1
+@formatjs/icu-skeleton-parser: 2.1.11 2.1.13
+names in more than one version: 10
+
+== ~/.npm cache
+722M	/home/mll/.npm
+917
+
+== JS runtimes and browsers installed (pacman)
+electron42
+electron43
+firefox
+nodejs
+qt6-webengine
+webkit2gtk-4.1
+
+== JVMs and .NET
+dotnet-host
+dotnet-runtime-10.0
+dotnet-sdk-10.0
+dotnet-targeting-pack-10.0
+java-runtime-common
+jdk-openjdk
+default
+default-runtime
+java-27-openjdk
+
+== browser engines on disk: Chromium (chrome_100_percent.pak), Gecko (libxul.so), WebKit (libwebkit*)
+/opt/winboat/chrome_100_percent.pak
+/usr/lib/libwebkit2gtk-4.1.so.0.24.7
+/usr/lib/libQt6WebEngineCore.so.6.140.0
+/usr/share/vscodium/chrome_100_percent.pak
+/usr/lib/claude-desktop/chrome_100_percent.pak
+/usr/lib/electron42/chrome_100_percent.pak
+/usr/lib/electron43/chrome_100_percent.pak
+/usr/lib/firefox/libxul.so
+/usr/lib/webkit2gtk-4.1/injected-bundle/libwebkit2gtkinjectedbundle.so
+
+== containers: images and their sizes
+lpoco-dt-check:2026-11-19 364MB
+lpoco-dt-check:x 364MB
+archlinux:latest 576MB
+mikefarah/yq:4 35.9MB
+mikefarah/yq:latest 35.9MB
+alpine:3.24 28.6MB
+alpine:latest 28.6MB
+debian:trixie 185MB
+fedora:latest 282MB
+ghcr.io/dockur/windows:6.05 797MB
+alpine:edge 28.6MB
+koalaman/shellcheck:stable 20MB

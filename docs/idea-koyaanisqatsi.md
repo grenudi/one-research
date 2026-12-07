@@ -10,7 +10,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 104 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 123 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
 
 ## 1. The split, drawn
 
@@ -363,6 +363,59 @@ The author's vision goes further. He calls these lines his speculations: one sha
 
 *The line between them:* keep 0BSD while the law makes code all-rights-reserved. Keep it as little text as the law allows: one line per file, or one row per base, never boilerplate carried through files. Put nothing inside the content that would have to be taken out once the law allows it.
 
+## 3c. The layers above the OS, and when a layer is natural
+
+The author: browsers and virtual machines reinvented the operating system to get around its problems, and kept the same cause. The web now pays the postponed debt in countless frameworks, libraries and packages: the same disease in more layers. He sharpened it into a test. Some layers are natural, cured with a transparent seam. Many are bloat: added to simplify, they work around a fault below instead of curing it there, and the debt comes later, larger.
+
+```mermaid
+flowchart BT
+    os["the OS: libraries named not identified,<br/>no contract for what a program needs"]
+    jvm["JVM / CLR<br/>contract below: bytecode, strong names"]
+    cont["containers<br/>contract below: the syscall ABI"]
+    web["the web platform<br/>contract: HTML, DOM, ECMAScript;<br/>support existing content; Interop 97%"]
+    el["Electron<br/>contract below: Chromium"]
+    cp[["classpath: JAR hell, shading,<br/>log4shell (65% copied classes)"]]
+    img[["the image: the userland frozen, opaque"]]
+    npm[["npm: 4.33 million packages, no stdlib,<br/>44% of breaks in minor or patch"]]
+    rt[["one Chromium per app<br/>(6 Chromium engines on our machine)"]]
+    os --> jvm --> cp
+    os --> cont --> img
+    os --> web --> npm
+    web --> el --> rt
+    classDef held fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef open fill:#fee2e2,stroke:#b91c1c,color:#111827
+    class jvm,cont,web,el held
+    class cp,img,npm,rt open
+```
+
+*What to see: every layer made a contract at the seam below it (green) and left its own new seam open (red). The disease moved up one layer; it did not pass through unchanged. The one symptom in every red box is the bundled copy with no identity.*
+
+**The four checks.** A layer is *natural* when its seam passes all four. It is *bloat* when it fails the last, however much it simplifies:
+
+1. **Print**: its form can be shown as it is.
+2. **Ask**: it answers in a declared shape, not by parsing text.
+3. **Step**: one can go down to the layer below and back.
+4. **Add, not hide**: it adds a contract at its seam and keeps the one below reachable. A layer that works around a fault below leaves the fault there and hides it.
+
+| Layer | Print | Ask | Step | Add, not hide | Verdict |
+|---|---|---|---|---|---|
+| rustc MIR, LLVM IR ([a program's composition](a-program-composition.md)) | `-Z unpretty=mir`, `--emit=llvm-ir` | rustc_public, LLVM's API | spans, debug info | a typed IR with its reference | natural |
+| ELF and ld.so | readelf, objdump | `LD_DEBUG` | gdb | the psABI | natural |
+| JVM bytecode / CLR strong names | javap, ildasm | reflection | jdb, debuggers | the JVM spec; identity by version | natural |
+| the web platform | devtools | the DOM | devtools, source maps | the standards, back-compat, Interop | natural |
+| the classpath, until 2017 | yes | no | partly | no: copies and shading hide which log4j | bloat, cured late by the module system |
+| npm's package layer | the lockfile | partly (`npm ls`) | partly | no: semver unchecked, duplicates, no stdlib | bloat |
+| polyfills | yes | no | yes | yes while the platform lagged; no once it closed (67% of pages still ship legacy JS) | natural, then bloat |
+| Electron | the app archive | no | partly | no: one runtime per app hides which Chromium and its fixes | bloat |
+| a container image | layer tarballs | partly | partly | no: freezes the userland's drift instead of curing it | bloat at the image, natural at the syscall seam |
+| WebAssembly components (WIT, WASI 0.2) | yes | typed interfaces | yes | a contract at its own seam from the start | natural by design; not yet measured at scale |
+
+*The world agrees on the line.* Spolsky: abstractions save working time, not learning time. Kiczales: the choices clients need belong in the contract. Gabriel's "worse is better": the layer that works around spreads first and pays later. Wirth: no cost signal. The end-to-end argument: a function belongs where the knowledge to cure it is. Muratori: hidden cost is paid unseen.
+
+*Cleaning up later costs more, measured.* In the world: the kernel's licence boilerplate took reviewed batches from 2017, and 1,059 files still hold it. Java's classpath waited 22 years for a module system. Android's out-of-tree half waited for GKI. Log4shell sent everyone hunting copies nobody had listed. In our own records, the one-offs research (`tad q one-offs`, [there is no one-offs](there-is-no-one-offs.md)): a setting left by hand cost 54 failed release runs, a watcher was restarted by hand nine times in a day, nine of thirteen clones were left off main.
+
+*For one itself:* every layer one proposes (tad rows, the owner crates, argenv's doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).
+
 ## 4. One system, preferences as options
 
 The author asks why people who gathered around open software still keep many separate systems, when their tastes could be options of one, like syntaxes over one backend. Where this already exists, it comes at four depths:
@@ -417,6 +470,8 @@ flowchart LR
 7. **Rhizoid, the rhizome's present-day moment, eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences**
 8. **The rhizome's own texts read the same symptoms and name the cause as identity by name: a computed fingerprint is a contract nobody writes; it challenges declared needs**
 9. **Now, code is all-rights-reserved by default and 0BSD is the vision's nearest form; licence lines already shrink to one SPDX line or one row of data; no licences needs the law changed**
+10. **Browsers, VMs, Electron, containers each contracted the seam below and left their own open: the cause moved up; the web platform escaped, npm and bundled runtimes carried it**
+11. **A layer is natural when its seam can be printed, asked, stepped through and adds a contract; a layer that works around a fault below fails the last and is bloat**
 
 <details><summary>13 symptoms with evidence and measures: 8 point to a missing contract, 3 to incentive, 1 to ignorance, 1 to real need; who pays is almost never who chose</summary>
 
@@ -566,6 +621,44 @@ Ask: `tad q row --id rhizome-and-licences-2026-12-07`
 
 </details>
 
+<details><summary>Browsers, VMs, Electron, containers each contracted the seam below and left their own open: the cause moved up; the web platform escaped, npm and bundled runtimes carried it</summary>
+
+*Asked:* Did browsers, VMs (JVM, CLR), Electron and containers reinvent the OS around its problems and carry the same cause - no contract at the seam - into new layers, so the web now pays the same symptoms?
+
+The author's thesis (turn 2026-12-07-172118-idea-koyaanisqatsi): browsers, VMs, Electron and containers each reinvented the OS to go around its problems, kept the same cause - shared state and memory with no contract at the seam - and so postponed the debt, which the web now pays in countless frameworks, libraries and packages: the same disease in more layers.
+
+Tested, it holds once narrowed: each layer made a strong contract at the seam below it and left its own new seam open; the disease moved up a layer, it did not pass through unchanged. Java named OS fragmentation and answered with a contract, portable bytecode - then left the classpath open (JAR hell, shading; log4shell: about 65% of log4j copies in Maven Central were classes copied into other JARs, 30% of those undeclared), contracted only in 2017 by the module system. The CLR named DLL hell exactly and answered with a contract on identity (strong names) - the pain moved to developers. Docker named environment drift and leaned on the one Linux promise that holds (the system call ABI) - then bundled the whole userland in an opaque image. Electron named the cost of three native toolkits and ships one Chromium per app. Netscape and ChromeOS named a market and a platform, not a fault.
+
+One layer up, measured: npm holds about 4.33 million packages (October 2026); an average package trusts 79 others; 16.8% are trivial and is-number alone is downloaded 240 million times a week (week of 2026-11-30); the resolver duplicates where an optimal one would not in 21% of cases; 44% of breaks that hit clients came in minor or patch releases. The median mobile page carries 558 KB of JavaScript (+55% since 2019), 44% of it unused, core-js on 41% of pages and legacy JavaScript on 67%, flat since 2022; polyfill.io, a workaround for platform lag, injected malware into over 100,000 sites in 2024. On the author's machine (2026-12-07, measures-web-layer.txt): eight browser engines on disk - six Chromium (electron42, electron43, claude-desktop, vscodium, winboat, Qt WebEngine), one Gecko, one WebKit; one web frontend (osctrl's) pulls 520 packages in 478 MB with 10 names in two versions; one JDK, one .NET runtime.
+
+The counter-evidence is the web platform itself: HTML, DOM and ECMAScript with 'support existing content' (W3C; flatten renamed flat rather than break MooTools sites) and Interop (29% to 97% passing in every engine in 2025) make one of the strongest compatibility contracts known, the peer of the kernel's userspace rule. So the browser is not a front end with no backend contract: it has a strong contract downward and none sideways, between application packages - no standard library, unchecked semver, no shared identity. The one symptom found in every layer that carried the cause is the bundled copy with no identity: a Chromium per app, shaded log4j, a container's libraries, duplicates in node_modules. WebAssembly's component model (WIT, capabilities, WASI 0.2 in 2024) is the first layer that starts with a contract at its own seam; not yet proven at scale.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id browsers-and-vms-moved-the-cause-up-2026-12-07`
+
+</details>
+
+<details><summary>A layer is natural when its seam can be printed, asked, stepped through and adds a contract; a layer that works around a fault below fails the last and is bloat</summary>
+
+*Asked:* When is a layer natural and when is it bloat - as a check one can apply to the browser and VM layers and to a program's composition layers - and can the later cost of cleaning up be measured?
+
+The author's test (turn 2026-12-07-172443-idea-koyaanisqatsi): some layers are natural, cured with a transparent seam; many are bloat - added to simplify, abstract, ease use - which turn into a delayed debt, and cleaning up later costs more than curing it at the layer where it occurred.
+
+Made a criterion of four checks a layer passes or fails, each something one can do: (1) print - its form can be shown as it is (every layer of a-program-composition has a real output, from tokens to MIR to machine code); (2) ask - it answers questions in a declared shape, not by parsing text; (3) step - one can go down to the layer below and back (spans, debug info, source maps, the dependency below named); (4) add, not hide - it adds a contract at its seam and keeps the contract of the layer below reachable; a layer that works around a fault below leaves the fault there and hides it. A layer passing all four is natural; a layer failing the fourth is bloat however much it simplifies.
+
+Applied: rustc's MIR, LLVM IR, ELF with ld.so, the JVM's bytecode, the CLR's strong names and the web platform pass all four (each printable - -Z unpretty=mir, --emit=llvm-ir, readelf, javap, the devtools; each with a specification; each steppable). npm's package layer fails ask and add (semver unchecked, duplicates, no standard library: is-number); Electron fails add (one runtime per app hides which Chromium and its fixes); a container image passes print but fails add (it freezes the userland's drift instead of curing it); polyfills were natural while the platform lagged and turn bloat once it closes (67% of pages still ship legacy JavaScript); the classpath failed add until the module system. The WebAssembly component model is built to pass all four; not yet measured.
+
+The world's views agree on the line: Spolsky - every abstraction leaks, saving working time but not learning time (step fails where the leak is hidden); Kiczales - the choices clients need belong in a second interface (add, not hide); Gabriel's 'worse is better' - the layer that works around spreads first and its debt comes later; Wirth - features without a cost signal; the end-to-end argument (Saltzer, Reed, Clark 1984) - a function belongs where the knowledge to cure it is, a lower or higher layer only as a performance help; Muratori - the cost hidden by a layer is paid unseen (10-20x).
+
+Cleaning up later, measured: in the world, the kernel's licence boilerplate took reviewed batches from 2017 to replace (1,059 files still hold it on Linux 7.3); Java's classpath took 22 years to get a module system; Android's out-of-tree half took GKI; log4shell sent the world hunting copies nobody had an inventory of. In our own records the one-offs research holds the cases (tad q one-offs; docs/there-is-no-one-offs.md): an organisation setting left by hand cost 54 failed release runs over two days, a watcher restarted by hand nine times in a day, nine of thirteen clones left off main - each a workaround at the wrong layer, paid later by someone else.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id a-natural-layer-has-a-transparent-seam-2026-12-07`
+
+</details>
+
 ## 7. The decision
 
 **The mess is the split without a contract at its seam: keep the division of labour, make each seam declare and answer, tastes as options over one declaration - no distro of ours** (`2026-12-07-the-mess-is-the-split-without-a-contract`, 2026-12-07)
@@ -631,6 +724,26 @@ Dropping licence lines now, as the vision would: under Berne the code would beco
 *Binds:* one-research; the author's vision of the rhizome, kept apart from rhizoid; every base's licence lines.
 
 
+### Amended, 2026-12-07: the layers above the OS, and when a layer is natural
+
+**The layers above the OS moved the cause up; a layer is natural only if its seam can be printed, asked, stepped through and adds a contract - one makes no other** (`2026-12-07-a-layer-is-made-only-with-a-transparent-seam`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
+
+Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turns 2026-12-07-172118 and 2026-12-07-172443-idea-koyaanisqatsi.
+1. The layers above the OS: browsers, the JVM and CLR, Electron and containers each made a strong contract at the seam below and left their own new seam open; the cause moved up, it did not pass through unchanged (browsers-and-vms-moved-the-cause-up-2026-12-07). The web platform escaped - its standards and back-compat are among the strongest contracts known; npm's package seam, one runtime per Electron app, the classpath until 2017 and a container's image carried it. The one symptom in every layer that carried it is the bundled copy with no identity; bundled-copies-are-a-query is widened to find it there too, by content.
+2. A layer is natural when its seam passes four checks - print, ask, step, and add a contract rather than hide one - and bloat when it fails the last, however much it simplifies (a-natural-layer-has-a-transparent-seam-2026-12-07). A fault is cured at the layer where it occurs; a layer that works around it is not made.
+3. One applies the four checks to its own layers before they are built (the-four-checks-on-ones-layers), so that one is not the next layer carrying the disease.
+
+*Why.* Java, the CLR and Docker named an OS fault and contracted that seam, then left their own open (classpath until JPMS; strong names' pain moved to developers; opaque images); npm: 4.33 million packages, 44% of client-hitting breaks in minor or patch releases, duplicates in 21% of resolutions; 558 KB of JavaScript per mobile page, 44% unused; eight browser engines on the author's machine; the web platform's contract held (Interop 97%) - browsers-and-vms-moved-the-cause-up-2026-12-07. The four checks agree with Spolsky, Kiczales, Gabriel, Wirth, the end-to-end argument and Muratori, and the later cleanup is measured in the world (SPDX batches, 22 years to JPMS, GKI, log4shell) and in our one-offs - a-natural-layer-has-a-transparent-seam-2026-12-07. The author's turns 2026-12-07-172118 and 2026-12-07-172443-idea-koyaanisqatsi.
+
+<details><summary>What was weighed and not chosen</summary>
+
+The thesis as first said - the same disease passed through every layer unchanged: each layer cured the seam below with a contract; the disease moved to its own seam, and the web platform is counter-evidence. No layers at all: the composition layers pass all four checks and are what make a program askable. Judging a layer by whether it simplifies: every bloat layer was added to simplify; the check is whether it adds a contract or hides one.
+
+</details>
+
+*Binds:* one-research; every layer one proposes (tad, the owner crates, argenv, the actor view, the os-data reader); lab-tools (bundled-copies-are-a-query widened).
+
+
 ## 8. Next, and what proves each done
 
 ```mermaid
@@ -640,9 +753,10 @@ flowchart LR
     what_would_i_duplicate["what would i duplicate"]
     give_back_measured_against_debian["give back measured against debian"]
     symptoms_measured_on_a_second_distro["symptoms measured on a second distro"]
-    os_drift_is_a_query["os drift is a query"] --> bundled_copies_are_a_query
-    bundled_copies_are_a_query["bundled copies are a query"] --> what_would_i_duplicate
+    the_four_checks_on_ones_layers["the four checks on ones layers"]
     argenv_declares_needs["argenv declares needs"] --> what_would_i_duplicate
+    bundled_copies_are_a_query["bundled copies are a query"] --> what_would_i_duplicate
+    os_drift_is_a_query["os drift is a query"] --> bundled_copies_are_a_query
 ```
 
 | Step | For | Proof |
@@ -652,6 +766,7 @@ flowchart LR
 | argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting | argenv | a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider |
 | Measure give-back as the rhizome makes it default: of the topics carried in our forks, how many are sent and how many landed, each month, beside Debian's 9% forwarded | research | not said |
 | Measure the symptoms beyond one machine: Repology's per-project counts from a network that reaches it, and the same counts on a Debian and a Fedora image | research | not said |
+| Apply the four checks - print, ask, step, add not hide - to every layer one proposes (tad rows, the owner crates that render them, argenv's doors, the actor view, the os-data reader) before it is built; a layer that fails one is redesigned or not made | research | a row per layer of one's design with the four checks answered and evidence; none failing 'add, not hide' |
 
 The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`
 
@@ -667,9 +782,14 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 
 *The author, 2026-12-07T17:27:14+01:00:* "these are my speculations and some relations can be seen from rhizoid gist on my github and other resourses where we have rhizome explained if any" (`tad q row --id 2026-12-07-162714-idea-koyaanisqatsi`)
 
-<details><summary>The 104 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T18:21:18+01:00:* "and we havent touched browsers, virtual machines, reinventing the whole concept of operating system, where causes of it all the same, and shared state/memory needed no contract at the seam. and the same problems propagate into browsers ecosystems, showing that vm's and browsers not went around the cause they postponed it and then (many years already) pay of the debdt of not regarding the cause properly, a debdt in form of bigillion veb frameworks, libs, packages and so on, all the same, the same symptoms that propagated from os, where instead of curing the cause people multiplied layers with the same diseese" (`tad q row --id 2026-12-07-172118-idea-koyaanisqatsi`)
+
+*The author, 2026-12-07T18:24:43+01:00:* "and in some systems like pl composition layers, some layers are natural (when cured with a transparent seam) and a lot of them a bloat diseese, where a layer is added on premise of simplification, abstraction, ease of use, and then in reality it turns out in a delayed debdt, the same bloat, and even more effort required to clean up the mess to bring the clarity than if it was regarded on the layers it occured instead of abstracting away, working around" (`tad q row --id 2026-12-07-172443-idea-koyaanisqatsi`)
+
+<details><summary>The 123 sources, each with what was taken and the day it was read</summary>
 
 - [Dependency Solving Is Still Hard, but We Are Getting Better at It](https://arxiv.org/abs/2011.07851) - Read 2026-12-07: dependency solving is NP-complete; SAT solvers spread, solvers shared across ecosystems mostly did not - partly hard in itself, cured by a declared model and a solver, not by knowledge.
+- [Why Do Developers Use Trivial Packages? An Empirical Case Study on npm](https://rabeabdalkareem.github.io/files/4-Abdalkareem_FSE2017.pdf) - Read 2026-12-07: 16.8% of 231,092 npm packages are trivial; 10.9% of 38,807 applications depend on one directly; 57.9% of developers asked see no harm. Downloads that week (api.npmjs.org, 2026-11-30 to 12-06): is-number 240,334,323, left-pad 1,796,713, is-odd 1,709,924.
 - [Generic Kernel Image (GKI) project](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) - Read 2026-12-07: before GKI up to 50% of device kernel code was out of tree, security backports prohibitively expensive, LTS fixes up to 18 months late; the cure was a stable module interface (KMI) and upstream-first - a contract at the seam, not a view.
 - [AppStream specification](https://www.freedesktop.org/software/appstream/docs/) - Read 2026-12-07: metadata about components, the same across distros, used by GNOME Software, Discover, Flathub.
 - [Arch Linux staff](https://archlinux.org/people/) - Observed 2026-12-07: 22 developers and 70 package maintainers (the lists may overlap).
@@ -680,6 +800,7 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [The Cargo Book: Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html) - Read 2026-12-07: duplicates arise across semver-incompatible versions and cause problems when types cross them; cargo tree -d exists to find them, for build time and binary size.
 - [CC0 1.0 Universal: legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) - Read 2026-12-07: waives rights to the maximum extent permitted, falls back to a permissive licence where a waiver fails, and waives no patent or trademark rights (4a).
 - [No License](https://choosealicense.com/no-permission/) - Read 2026-12-07: without a licence, others have no permission to use, modify or share; GitHub's terms let them only view and fork.
+- [Introducing the Google Chrome OS](https://webarchive.library.unt.edu/web/20130103212855/http://googleblog.blogspot.com/2009/07/introducing-google-chrome-os.html) - Read 2026-12-07: for application developers, the web is the platform - the browser made the OS, pitched as a platform, not as the cure of a named fault.
 - [The Mirroring Hypothesis: Theory, Evidence, and Exceptions](https://dash.harvard.edu/entities/publication/73120379-10f0-6bd4-e053-0100007fdf3b) - Read 2026-12-07: 142 studies; mirroring common in firms, but open collaborative projects break it - shared visible artefacts and modular code coordinate people without an organisational tie: the interface does the coordinating.
 - [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html) - Read 2026-12-07: a system copies the communication structure of the organisation that made it; where people do not talk, the system has no interface either.
 - [CVE-2002-0059: zlib double free](https://nvd.nist.gov/vuln/detail/CVE-2002-0059) - Read 2026-12-07: advisories had to chase packages carrying their own zlib or linking it statically (rsync, rrdtool); no final count of the copies was ever published.
@@ -696,8 +817,11 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Developers: Let distros do their job](https://drewdevault.com/2021/09/27/Let-distros-do-their-job.html) - Read 2026-12-07: upstream ships a tarball, a standard build and release notes; the distro integrates; language managers go around it (with 'Developers shouldn't distribute their own software', 2019).
 - [The Humble Programmer (EWD340)](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html) - Read 2026-12-07: the purpose of abstraction is not to be vague but to make a new level where one can be absolutely precise.
 - [Digging into DistroWatch](https://www.linux-magazine.com/Issues/2024/280/Digging-into-DistroWatch) - Read 2026-12-07: 958 distributions listed, 274 active, 47 dormant, 637 discontinued; 323 active in 2011, 285 in 2014 - the active count falling.
+- [What is a container?](https://www.docker.com/resources/what-container/) - Read 2026-12-07: a container packages code and all its dependencies so it runs reliably from one environment to another - environment drift named as the cause, the whole userland bundled as the answer.
 - [The Purely Functional Software Deployment Model](https://edolstra.github.io/pubs/phd-thesis.pdf) - read 2026-12-03 (chapter 2 passages): builds store paths to dependencies inside the output ('retained dependencies'); Nix finds them by scanning for the hash part of store paths, since file formats are not known in general; builders run with an emptied environment.
+- [Side-by-side execution in the .NET Framework](https://msdn.microsoft.com/en-us/library/8477k21c) - Read 2026-12-07: before the CLR, type information in a DLL was bound only to a file name, so applications could not tell incompatible versions apart (DLL hell); strong names bind it to a version - a contract on identity; the pain moved to developers (Hanselman, DLL Hell Redux).
 - [Problems of the NixOS module system](https://dream2nix.dev/development-roundups/2022-april-problems-of-nixos-module-system/) - Read 2026-12-07: errors found only at evaluation, poor messages, combinations no test matrix covers - the cost of options as one tree.
+- [Electron documentation](https://electronjs.org/docs/latest) - Read 2026-12-07: one JavaScript codebase for Windows, macOS and Linux with no native experience; apps always bundle and ship the exact Electron they were built with - one runtime copy per app.
 - [electron/electron issue #2003: app size](https://github.com/electron/electron/issues/2003) - Read 2026-12-07: a hello-world Electron installer about 48-66 MB on Linux and Windows, 117 MB on macOS - each app carries its own Chromium.
 - [Fedora Packaging Guidelines: bundling and duplication of system libraries](https://docs.fedoraproject.org/en-US/packaging-guidelines/#bundling) - Read 2026-12-07: bundling forbidden about 2006-2009, allowed since FESCo #1483 (2015) when declared as Provides: bundled(...) - declared by the packager, not observed.
 - [Fedora devel: systemd unit files upstream (2010)](https://lists.fedoraproject.org/pipermail/devel/2010-July/139004.html) - Read 2026-12-07: upstream init scripts usually had a different implementation per distribution; generic unit files split from Fedora's and other distros asked to send theirs.
@@ -705,6 +829,7 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Introduction to Flatpak](https://docs.flatpak.org/en/latest/introduction.html) - Read 2026-12-07: the stated reason - each distribution has its own package managers and formats, incompatible with each other.
 - [os-release](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) - Read 2026-12-07: a small declared file every distro fills - thin contracts that ask little spread (with XDG base dirs, Desktop Entry).
 - [Copyleft: Pragmatic Idealism](https://www.gnu.org/philosophy/pragmatic.html) - Read 2026-12-07: since proprietary developers use copyright to stop sharing, cooperators use copyright to give each other an advantage - copyleft as copyright turned around.
+- [The Rise of Worse is Better](https://www.dreamsongs.com/WorseIsBetter.html) - Read 2026-12-07 (from memory of the essay, page named): simplicity of implementation over correctness and consistency spreads faster - the layer that works around wins first and its debt is paid later.
 - [CyberInsecurity: The Cost of Monopoly](https://www.schneier.com/essays/archives/2003/09/cyberinsecurity_the.html) - Read in summary 2026-12-07: one dominant system is one failure mode for all - the case for diversity.
 - [USE flag](https://wiki.gentoo.org/wiki/USE_flag) - Read 2026-12-07: options decided at build; the official binary host (Dec 2023) covers default flags only - combinations do not scale.
 - [German Copyright Act (UrhG), English](https://www.gesetze-im-internet.de/englisch_urhg/) - Read 2026-12-07: copyright cannot be transferred while the author lives (section 29), so a public-domain waiver is doubtful there and moral rights stay.
@@ -714,8 +839,11 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [The Use of Knowledge in Society (Econlib edition)](https://www.econlib.org/library/Essays/hykKnw.html) - read 2026-12-02: The knowledge a society needs exists only dispersed among individuals, much of it of particular time and place; prices pass on just what each needs, as in the tin example.
 - [The problem of distributing applications](https://raphaelhertzog.com/2014/09/04/the-problem-of-distributing-applications/) - Read 2026-12-07: Torvalds at DebConf14 - one cannot build one binary 'for Linux', only one per distro release, since glibc and distros break ABI (Subsurface); the exact words only in the video.
 - [Hyrum's Law](https://www.hyrumslaw.com/) - read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change. Read again 2026-12-07 (there-is-no-one-offs): so a behaviour meant to be temporary gains dependents too.
+- [Launching Interop 2026](https://hacks.mozilla.org/2026/02/launching-interop-2026/) - Read 2026-12-07: Interop 2025 went from 29% to 97% passing in all browsers, each engine 98-99% - the platform seam's contract measured and kept.
 - [Beyond Dependencies: The Role of Copy-Based Reuse in Open Source](https://arxiv.org/abs/2409.04830) - Read 2026-12-07: copying code is common, for several motives; developers said they would use a package manager for copied code if one were offered - vendoring partly works around a missing tool or contract.
 - [Advantages and Disadvantages of a Monolithic Codebase](https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/) - Read in summary 2026-12-07: visibility of all code is engineers' main reason to prefer the monorepo; they read outside their area often; good tools may matter as much as the shape.
+- [JEP 261: Module System](https://openjdk.org/jeps/261) - Read 2026-12-07: Java 9's module system for reliable configuration (declared dependences) and strong encapsulation (exports) - a contract made at the classpath seam 22 years after the platform; JSR 376 names the brittle, error-prone class-path.
+- [Log4Shell: the hidden copies of log4j in Maven Central](https://jfrog.com/?p=87311) - Read 2026-12-07: about 65% of log4j copies in Maven Central were classes copied into other JARs, about 30% of those missing from the dependency list - the bundled-zlib problem one layer up.
 - [Will My Patch Make It? And How Fast?](https://www.turingmachine.org/assets/pdfs/papers/dmg2013_msrPatch.pdf) - Read 2026-12-07: about 33% of patches sent to the kernel reach a release, in 3-6 months; acceptance predicted by the sender's experience and the patch's maturity; review time grows with the number of subsystems touched - crossing layers is slower even with a shared map.
 - [Beyond the Black Box: Open Implementation](https://doi.org/10.1109/52.476287) - Read 2026-12-07 (from summaries): black-box abstraction hides choices clients need to control; a module should offer a second, meta-level interface for them - the decisions that matter made part of the contract.
 - [Do Developers Update Their Library Dependencies?](https://arxiv.org/abs/1709.04621) - Read 2026-12-07: 81.5% of 4,600 projects kept outdated dependencies; 69% of developers asked did not know they had vulnerable ones - ignorance from no signal at the dependency boundary.
@@ -731,6 +859,7 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [SPDX identifiers in the kernel](https://lwn.net/Articles/739183/) - Read 2026-12-07: SPDX tags added to over 12,000 files; removing licence boilerplate a long-term goal, done from 2019 in reviewed batches (Gleixner) at about 11-15 lines a file. Counted on Linux 7.3 the same day: 80,514 of 96,080 files (84%) carry an SPDX line; 1,059 still hold the old text.
 - [Packaging Rust for Fedora](https://lwn.net/Articles/912202) - Read 2026-12-07: Fedora kept one package per crate - the cost of holding the contract against a language's own manager.
 - [In Search of Socio-Technical Congruence: A Large-Scale Longitudinal Study](https://arxiv.org/abs/2105.08198) - Read 2026-12-07: in 25 open projects, coordination matching technical dependencies is not related to bugs or churn in any time window - the benefit of awareness alone is contested (against Cataldo and Herbsleb's findings in firms).
+- [Flexible and Optimal Dependency Management via Max-SMT (MaxNPM)](https://arxiv.org/abs/2203.13737) - Read 2026-12-07: npm's greedy resolver duplicates dependencies when not strictly necessary; an optimal solver chose fewer dependencies in 21% of cases.
 - [An Empirical Study of Build Maintenance Effort](https://rebels.cs.uwaterloo.ca/papers/icse2011src_mcintosh.pdf) - Read 2026-12-07: build upkeep adds up to 27% overhead on source changes and 44% on test changes; projects with dedicated build experts cut it to 22% and 24% - specialising a layer reduced the harm.
 - [Clean Code, Horrible Performance](https://www.computerenhance.com/p/clean-code-horrible-performance) - Read 2026-12-07: textbook polymorphism ran about 10-20x slower than a switch or table on the same problem; with the debate with Robert Martin, the ask is awareness - a working model of one layer down - not mastery of all.
 - [The Thirty-Million-Line Problem](https://caseymuratori.com/blog_0031) - Read 2026-12-07: a simple program stands on about 30 million lines of OS and driver code; his cure is a standard hardware interface - a contract at a lower layer, not universal knowledge.
@@ -754,21 +883,30 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Rhizome: what software could be, if we fixed the thing we got wrong in 1965 (gist, Rhizome-1.md)](https://gist.github.com/grenudi/82dfa243bab78516bee4424096516c94) - Read 2026-12-07 (80 KB, updated 2026-08-01): the same symptoms counted (a private browser engine per app, 80% of it redundant by arithmetic; node_modules per project; Rust build folders; a gigabyte base image per service) and their cause - things identified by name, versions too coarse, boundaries as walls, isolation the default; duplication consciously adopted as the lesser evil after DLL hell. The cure: identity by a fingerprint of structure and everything beneath (Merkle, alpha-equivalence), the closure instead of the package, grafting, changing as diverging, no version numbers; replace a guess with a calculation - what a program needs computed by following actual use, not a declared list. Every piece already exists (Unison, monorepos, josh, Kconfig, rustdoc JSON). It says nothing of licences, DHT or torrents.
 - [Rhizome: manifesto, roadmap and data (rhizome-oco/rhizome, origin/main bfb1da4)](https://github.com/rhizome-oco/rhizome) - read 2026-12-02: software identified by a fingerprint of its structure and everything beneath it; the graph is the source of truth and text a rendering; no files, views instead; values in the graph instead of configuration; one move: replace a guess with a calculation. Status: idea whole and planned (Hypha, 8 phases), nothing built.
 - [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) - Read 2026-12-07: a median of two reviewers per change across firms and open projects, two about optimal - the bottleneck is reviewers' attention.
+- [End-to-End Arguments in System Design](https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf) - Read 2026-12-07 (from memory of the paper, page named): a function can be completely and correctly implemented only with the knowledge at the ends; putting it in a lower layer is justified only as a performance help - where a function belongs is decided by who has the knowledge to cure it.
+- [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) - Read 2026-12-07: the polyfill.io domain, sold in February 2024, injected malicious code into over 100,000 sites by June 2024 - a workaround for platform lag that outlived the lag.
 - [NixOS options search (nixos-unstable)](https://search.nixos.org/options) - Observed 2026-12-07 from its search backend (index latest-53-nixos-unstable): 26,194 options; 25.11 added 1,778 and removed 807 - with RFC 42 (one typed settings per program) because one option per setting grows without end.
 - [Programmers' Build Errors: A Case Study (at Google)](https://research.google/pubs/programmers-build-errors-a-case-study-at-google/) - Read 2026-12-07: dependency errors were the leading cause of build failures (about 53% C++, 65% Java), mostly a use the BUILD file did not declare - visible only because Bazel enforces the declaration.
 - [A Study of Security Vulnerabilities on Docker Hub](https://blog.acolyer.org/2017/04/03/a-study-of-security-vulnerabilities-on-docker-hub/) - Read in summary 2026-12-07: 356,218 community and 3,802 official images (2016); median :latest image 153 (community) and 76 (official) vulnerabilities; children inherit 80+ from parents.
+- [Site Isolation: Process Separation for Web Sites within the Browser](https://usenix.org/conference/usenixsecurity19/presentation/reis) - Read 2026-12-07: one site per renderer process, at 9-13% memory and under 2.25% load latency - the OS's process boundary made the contract between sites.
 - [The Wealth of Nations, Book V ch. 1 part III](https://www.econlib.org/library/Smith/smWN.html) - Read 2026-12-07: division of labour is the source of productivity (Book I), and its own cost - a man on a few simple operations becomes 'as stupid and ignorant as it is possible'; the remedy he gives is general education beside the division, not its end.
+- [npm registry (glossary)](https://socket.dev/glossary/npm-registry.md) - Read 2026-12-07: about 4.33 million installable package names on 2026-10-30 (93.8% of 4,618,847 names live in a sample); npm publishes no official total.
 - [SourceHut Terms of Service](https://man.sr.ht/terms.md) - Read 2026-11-19 by linux-phone-oco (giving-back-by-distro): LLM-written content forbidden since 2026-09-10 - a project's terms, not a licence, closed sxmo's list to our patches.
 - [The Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/) - read 2026-12-03: 'All non-trivial abstractions, to some degree, are leaky'; TCP, virtual memory, SQL and NFS each show the layer below when it fails or slows.
 - [SQLite Copyright](https://www.sqlite.org/copyright.html) - Read 2026-12-07: SQLite is in the public domain and needs no licence; for jurisdictions that do not recognise the public domain, a Warranty of Title is sold - certainty as a paid extra beside the code.
 - [Winding down my Debian involvement](https://michael.stapelberg.ch/posts/2019-03-10-debian-winding-down/) - Read 2026-12-07: slow uploads, many parallel ways to do one thing in the build stack, change too hard - a maintainer worn out by the organising.
 - [Social Barriers Faced by Newcomers Placing Their First Contribution in Open Source Software Projects](https://users.ime.usp.br/~gerosa/papers/CSCW_2015.pdf) - Read 2026-12-07: 58 barriers in 6 categories, 45 technical (orientation, where to start, docs, code, environment) and 13 social (reception) - a shared view answers many of the 45, not the reception.
+- [The Java Platform (white paper)](https://sunsite.icm.edu.pl/pub/java/javasoft-docs/papers/JavaPlatform.pdf) - Read 2026-12-07: software must be compiled separately for each platform; the Java platform is designed for Write Once, Run Anywhere - OS fragmentation named as the cause, portable bytecode the contract.
 - [The Software Heritage License Dataset (2022 Edition)](https://arxiv.org/abs/2308.11258) - Read 2026-12-07: an archive of all public code keeps every licence file as data with its detected SPDX id and origin - in a content-addressed whole, a licence is metadata beside the content, enforced nowhere.
 - [WE DO NOT BREAK USERSPACE (LKML)](https://lkml.org/lkml/2012/12/23/75) - Read 2026-12-07: the kernel's ABI promise - the one stable contract in Linux.
 - [Creating an author and license](https://www.unison-lang.org/docs/tooling/author-license) - Read 2026-12-07: in a language that addresses definitions by the hash of their content, a licence is one term at a project's root, beside the definitions as data, not inside each.
 - [Universal Blue](https://universal-blue.org/) - Read 2026-12-07: Bluefin, Bazzite as OCI images layered on one Fedora Atomic base with bootc - a taste as a thin layer over one backend.
 - [Is curl|bash insecure?](https://sandstorm.io/news/2015-09-24-is-curl-bash-insecure-pgp-verified-install) - Read 2026-12-07: over HTTPS about as trustworthy as npm; the non-security objections granted (no record of what ran, no clean removal); Sandstorm still moved to a PGP-verified install; a server can detect the pipe and serve another script (ShellDetect).
+- [I Depended on You and You Broke Me: An Empirical Study of Manifesting Breaking Changes in Client Packages](https://arxiv.org/abs/2301.04563) - Read 2026-12-07: 44% of breaking changes that hit clients came in minor or patch releases - semver as a promise nobody checks at npm's package seam.
 - [STEPS Toward the Reinvention of Programming, final report](https://www.vpri.org/pdf/tr2012001_steps.pdf) - Read 2026-12-07: a personal computing system from OS to applications in about 20,000 lines through a language per domain; parts reached (Nile, Frank), never an everyday system - the remedy is better languages per layer, not everyone knowing everything.
+- [HTML Design Principles](https://www.w3.org/TR/html-design-principles/) - Read 2026-12-07: Support Existing Content (first proposed as Don't Break The Web) - the web platform's back-compat promise, kept to the point of renaming flatten to flat (SmooshGate).
+- [WASI 0.2 Launched](https://bytecodealliance.org/articles/WASI-0.2) - Read 2026-12-07: WASI 0.2 (January 2024) built on the Component Model with interfaces in WIT and capabilities - the first layer to start with a typed contract at its own seam; not yet proven at scale (The New Stack 2025: no Docker moment). Hykes 2019: had WASM+WASI existed in 2008, Docker would not have been needed.
+- [Web Almanac 2024: JavaScript](https://almanac.httparchive.org/en/2024/javascript) - Read 2026-12-07: median JavaScript per mobile page 359 KB (2019) to 558 KB (2024), +55%; 44% of mobile JS bytes unused; core-js on 41% of pages; 67% ship legacy JavaScript, unchanged since 2022.
 - [A Plea for Lean Software](https://doi.org/10.1109/2.348001) - Read 2026-12-07 (from summaries): software expands to fill memory and slows faster than hardware speeds up (Wirth's law); the cause he names is features without discipline and no cost signal from cheap hardware.
 - [backdoor in upstream xz/liblzma (oss-security)](https://www.openwall.com/lists/oss-security/2024/03/29/4) - Read 2026-12-07: it came in through a distro-specific patch (sshd linked to libsystemd on Debian and Fedora); Arch's unpatched sshd was not open - diversity cut both ways.
 - [An Empirical Study on Configuration Errors in Commercial and Open Source Systems](https://dl.acm.org/doi/10.1145/2043556.2043572) - Read 2026-12-07: 546 real misconfigurations; 12.2-29.7% of parameter mistakes from inconsistent values across parameters; misconfiguration a dominant cause of failure.

@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 887 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 906 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -2690,9 +2690,10 @@ The steps, in order:
 40. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
 41. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
 42. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
-43. linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first
-44. walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
-45. argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting
+43. Apply the four checks - print, ask, step, add not hide - to every layer one proposes (tad rows, the owner crates that render them, argenv's doors, the actor view, the os-data reader) before it is built; a layer that fails one is redesigned or not made
+44. linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first
+45. walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
+46. argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting
 
 ```mermaid
 flowchart TD
@@ -2776,9 +2777,10 @@ flowchart TD
 | 40 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
 | 41 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
 | 42 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
-| 43 | **linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first** (`the-narrowest-gate-is-seen`) | a query in linux-phone-oco's docs base that lists every upstream item and backlog item waiting on the author, oldest first, with what each would unblock; 20 items on 2026-12-07 |  |
-| 44 | **walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change** (`walleye-kernel-has-actor-views`) | the three CONFIG values read from the built config and recorded with the day and the build they came from |  |
-| 45 | **argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting** (`what-would-i-duplicate`) | a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider |  Blocked by: argenv-declares-needs,bundled-copies-are-a-query |
+| 43 | **Apply the four checks - print, ask, step, add not hide - to every layer one proposes (tad rows, the owner crates that render them, argenv's doors, the actor view, the os-data reader) before it is built; a layer that fails one is redesigned or not made** (`the-four-checks-on-ones-layers`) | a row per layer of one's design with the four checks answered and evidence; none failing 'add, not hide' |  |
+| 44 | **linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first** (`the-narrowest-gate-is-seen`) | a query in linux-phone-oco's docs base that lists every upstream item and backlog item waiting on the author, oldest first, with what each would unblock; 20 items on 2026-12-07 |  |
+| 45 | **walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change** (`walleye-kernel-has-actor-views`) | the three CONFIG values read from the built config and recorded with the day and the build they came from |  |
+| 46 | **argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting** (`what-would-i-duplicate`) | a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider |  Blocked by: argenv-declares-needs,bundled-copies-are-a-query |
 
 Ask: `tad q next`
 

@@ -17,3 +17,6 @@ research; their findings are the rows, their sources in tad q row.
 - The rhizome's own texts were read on 2026-12-07 for the fourth turn: the gist Rhizome-1.md (`gh api
   gists/82dfa243bab78516bee4424096516c94`, 80 KB, updated 2026-08-01) and rhizome-oco/rhizome at origin/main bfb1da4;
   they are cited as sources rhizome-gist and rhizome-manifesto, not copied here.
+- `measures-web-layer.txt` - added for the author's browsers and VMs turn: read-only counts of the layers above the OS
+  on the same machine, 2026-12-07 - one web frontend's node_modules (packages, size, names in two versions), the npm
+  cache, JavaScript runtimes and browsers installed, JVMs and .NET, browser engines on disk by kind, container images.
