@@ -17,10 +17,12 @@ jobs:
         run: TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: every row and every rule
         run: tad check
-      - name: canonical, and the pages fresh
+      - name: canonical, and the pages fresh - the table pages and the composed ones
         run: |
-          tad canon && tad render
+          tad engine >/dev/null
+          tad canon && tad render && sh bin/compose-pages.sh
           git add --intent-to-add . && git diff --exit-code --stat || {
-            echo "data/ or docs/ is not what tad writes: run tad canon && tad render, and commit"; exit 1; }
+            git diff | head -80
+            echo "data/ or docs/ is not what tad writes: run tad canon && tad render && sh bin/compose-pages.sh, and commit"; exit 1; }
       - name: every tracked file has a licence (REUSE.toml), its text present
         run: sh bin/check-licences.sh

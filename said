@@ -1,8 +1,0 @@
-records/thing.sql: ideal-knowledge-base 0.33.0's
-records/answer.sql: ideal-knowledge-base 0.33.0's
-queries/unanswered.sql: ideal-knowledge-base 0.33.0's
-data/kinds.json: ideal-knowledge-base 0.33.0's
-data/thing_questions.json: ideal-knowledge-base 0.33.0's
-AGENTS.md: its generic part is ideal-knowledge-base 0.33.0's
-tables.toml: its generic part is ideal-knowledge-base 0.33.0's
-ideal-knowledge-base 0.33.0: 0.31.1 -> 0.33.0

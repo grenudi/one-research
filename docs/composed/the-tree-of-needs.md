@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q the-tree-of-needs`, 2026-12-07) - 77 needs in 11 branches, each provider observed on the author's machine on the day it names, 56 sources each read on the day it names. It is itself the author's second point at work: a representation, composed on demand from the rows; the rows are the data. It builds on [what a script needs](needs.md), [actors](actors.md), [a program's surface](a-programs-surface.md), [a program's composition](a-program-composition.md) and [Koyaanisqatsi](idea-koyaanisqatsi.md).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q the-tree-of-needs`, 2026-12-07) - 81 needs in 11 branches, each provider observed on the author's machine on the day it names, 56 sources each read on the day it names. It is itself the author's second point at work: a representation, composed on demand from the rows; the rows are the data. It builds on [what a script needs](needs.md), [actors](actors.md), [a program's surface](a-programs-surface.md), [a program's composition](a-program-composition.md) and [Koyaanisqatsi](idea-koyaanisqatsi.md).*
 
 ## 1. Every need of a program, as one tree
 
@@ -19,6 +19,10 @@ flowchart LR
     act_on_state["♾️ Act on state<br/><small>1 here</small>"]:::one
     compute["🧮 Compute<br/><small>1 here</small>"]:::one
     run_instructions["⚙️ Run instructions<br/><small>1 here</small>"]:::one
+    compute_in_vectors["🧮 Compute in vectors<br/><small>1 here</small>"]:::one
+    cipher_in_hardware["🔐 Hash, cipher and draw chance in hardware<br/><small>1 here</small>"]:::one
+    bit_instructions["🔢 Count and move bits<br/><small>1 here</small>"]:::one
+    wait_on_a_write["⏰ Sleep until a write<br/><small>2 here</small>"]:::few
     hold_memory["🧠 Hold working memory<br/><small>1 here</small>"]:::one
     run_concurrently["🧵 Run concurrently<br/><small>1 here</small>"]:::one
     know_time["⏱️ Know the time<br/><small>1 here</small>"]:::one
@@ -95,6 +99,10 @@ flowchart LR
     share_state["🔀 Share state with others<br/><small>5 here</small>"]:::many
     act_on_state --> compute
     compute --> run_instructions
+    run_instructions --> compute_in_vectors
+    run_instructions --> cipher_in_hardware
+    run_instructions --> bit_instructions
+    run_instructions --> wait_on_a_write
     compute --> hold_memory
     compute --> run_concurrently
     compute --> know_time
@@ -264,6 +272,7 @@ Each need with more than one provider on the author's desktop (CachyOS, KDE Plas
 | 🔗 To another program here | 3 | unix sockets; dbus-broker (4 buses running); systemd's varlink sockets | D-Bus, varlink, the Wayland protocol - three message systems with three type languages | 2026-12-07, `pgrep -a dbus-broker; ls /run/systemd/io.systemd*` |
 | 🔑 Keep secrets | 3 | kwallet behind the Secret portal | kwallet, keepassxc, libsecret clients; systemd credentials | 2026-12-07, `pacman -Qq / grep -xE (secrets)` |
 | ☕ Keep the machine awake | 3 | systemd-logind inhibitors (6 held); the Inhibit portal; zwp_idle_inhibit_manager_v1 | logind inhibitors, the Inhibit portal, Wayland idle-inhibit - three ways to say one thing | 2026-12-07, `systemd-inhibit --list; wayland-info` |
+| ⏰ Sleep until a write | 2 | the CPU's monitor and mwaitx (MONITORX/MWAITX on AMD); the kernel's futex | futex, a spin loop | 2026-12-07, `grep ^flags /proc/cpuinfo; rustc --print cfg -C target-cpu=native` |
 | 🖥️ On a screen | 2 | nvidia_drm (GTX 1080) -> kwin_wayland, with Xwayland beside it | two display protocols live: Wayland and X11 through Xwayland | 2026-12-07, `lspci -k; pgrep -a kwin_wayland Xwayland` |
 | 🪟 A window among others | 2 | kwin_wayland (xdg-shell), Xwayland for X11 clients | Wayland and X11 | 2026-12-07, `pgrep -a kwin_wayland Xwayland` |
 | 🧱 Buffers on the GPU | 2 | libdrm, GBM and EGL through libglvnd to the nvidia driver | mesa installed beside nvidia-utils; libEGL.so found 14 times on disk | 2026-12-07, `pacman -Q mesa; ls /usr/share/vulkan/icd.d; find -name 'libEGL.so*'` |
@@ -308,7 +317,7 @@ Nothing on a Linux machine answers "what here provides need X". Every index is k
 
 The cost is measured: 61% of professional developers search more than 30 minutes a day, 22% more than an hour (Stack Overflow 2024); half lose more than 10 hours a week to friction (Atlassian 2025); design intent and program behaviour are the needs most deferred (Ko 2007). The duplication the author names is counted in the world on 2026-12-07: 377 static site generators, 218 front-end frameworks in one benchmark, 49 CSS frameworks, 73 CommonMark implementations, 84 document markup languages, 120 to 130 widget toolkits, 7647 crates in crates.io's gui category, 24 JSON implementations for Java alone; 82% of files in non-fork GitHub projects appear in another (Lopes 2017). Whether the duplication is caused by not finding is not measured by anyone found: the studies count copying and searching, not a rebuild that a search would have prevented. The author's claim is therefore a hypothesis with strong circumstantial support, not a measured cause.
 
-*Material:* [research/the-tree-of-needs/2026-12-07/](../research/the-tree-of-needs/2026-12-07/)
+*Material:* [research/the-tree-of-needs/2026-12-07/](../../research/the-tree-of-needs/2026-12-07/)
 
 Ask: `tad q row --id needs-not-findable-2026-12-07`
 
@@ -322,7 +331,7 @@ A program's needs form one tree of 76 nodes under one floor, act on state (state
 
 Measured on the author's CachyOS desktop 2026-12-07 (research/the-tree-of-needs/2026-12-07/measures-cachyos.txt): one kernel answers the floor; above it duplication grows with the need's height. Lay out in 2D has 14 providers (Blink carried 9 times - electron42, electron43, claude-desktop, vscodium, winboat, Steam's CEF, BeamNG's three, beside QtWebEngine - Gecko, WebKitGTK twice, GTK 2, 3 and 4, Qt Widgets and Quick, Pango, groff, md4c); widgets 9 toolkits; sound one server reached 15 ways; images 17 decoder packages under four layers; know the screen 11 ways to ask, know the hardware 12; JSON 11 parsers; TLS 6 and crypto 9 libraries; 5 package managers. 412 copies of 22 common libraries lie on disk (libSDL2 35, libgnutls 30, libssl 29, libfreetype 28, libcairo 28, libsqlite3 24, libharfbuzz 22). Where an owner sits at the seam the count is 1: the kernel, PipeWire's server, kwin's Wayland globals, the portals, systemd, journald.
 
-*Material:* [research/the-tree-of-needs/2026-12-07/](../research/the-tree-of-needs/2026-12-07/)
+*Material:* [research/the-tree-of-needs/2026-12-07/](../../research/the-tree-of-needs/2026-12-07/)
 
 Ask: `tad q row --id needs-tree-2026-12-07`
 
@@ -336,7 +345,7 @@ The author's claim - a representation is composed on demand when someone looks; 
 
 Where the line breaks: when the composing layer is gone or not ours (an old PDF, a foreign site, a letter) the representation is the only data and parsing it is right; when the question is "what was shown" (contracts, evidence, archives) the frozen representation is the record; when nothing composes it (plain text, a Markdown source, a poem) it is the source; and one layer's representation is the next one's data (TeX's DVI, a server's HTML). So representation is a position in a chain, not a kind of thing. The rule, amended: read the composing layer where it can be reached; a stored representation is a rebuildable cache or a record of what was shown, and says which. tad already holds it - rows are data, pages are rendered by queries and never edited; the-cli-claim-tested, 2026-12-02-one-is-the-join-among-owners, systemd-answers-as-a-table and actor-view-is-a-table each say "never parsed from text output". It is half held here today: of the 12 ways to know the hardware, six emit a JSON or key-value form of their own when asked (lsblk, lscpu, fwupdmgr, fastfetch, udevadm, lspci -vmm), each in its own schema, the rest only text; of the 11 ways to know the screen, kscreen-doctor -j emits JSON, xrandr, xdpyinfo, wayland-info and hwinfo text - while their owners (sysfs, udev, wl_registry) answer typed, measured 2026-12-07.
 
-*Material:* [research/the-tree-of-needs/2026-12-07/](../research/the-tree-of-needs/2026-12-07/)
+*Material:* [research/the-tree-of-needs/2026-12-07/](../../research/the-tree-of-needs/2026-12-07/)
 
 Ask: `tad q row --id representation-not-data-2026-12-07`
 

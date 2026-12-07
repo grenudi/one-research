@@ -2671,3 +2671,37 @@ required = true
 [[rules.references]]
 field = "layer_reach.layer"
 to = ["layers"]
+
+# A composed page: a page for people written whole by one query - its md column, in order - beside the pages tad
+# renders one per table. page: where it is written, from the base's top (docs/composed/NAME.md; OVERVIEW.md, the
+# front page, stays at the top); query: the named query that writes it (queries/QUERY.sql); about: the subject it
+# answers; brief: what the page holds, in a line. bin/compose-pages.sh writes every one, and CI fails when a page
+# is not what its query writes (decision 2026-12-07-composed-pages-are-rows-and-checked).
+[tables.composed_pages]
+key = ["page"]
+
+[[tables.composed_pages.fields]]
+name = "page"
+type = "string"
+required = true
+pattern = "^(docs/composed/([a-z0-9]+(-[a-z0-9]+)*|README)\\.md|OVERVIEW\\.md)$"
+
+[[tables.composed_pages.fields]]
+name = "query"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.composed_pages.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.composed_pages.fields]]
+name = "brief"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "composed_pages.about"
+to = ["notions", "candidates", "pains", "questions", "backlog"]

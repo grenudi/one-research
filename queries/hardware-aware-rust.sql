@@ -3,7 +3,7 @@
 -- author's desktop, who composed a program with its OS per machine and how each stands to Linux, the findings, the
 -- decision with what was rejected, the next steps with their proofs, the author's words and every source - each line
 -- made from the rows about question hardware-aware-rust (tables hardware_ways and program_needs). One row per block:
---   tad q hardware-aware-rust --format json | jq -r '.[].md' > docs/hardware-aware-rust.md
+--   tad q hardware-aware-rust --format json | jq -r '.[].md' > docs/composed/hardware-aware-rust.md
 WITH
 qid AS (SELECT 'hardware-aware-rust' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -35,7 +35,7 @@ SELECT 0 AS ord, '# Hardware-aware Rust' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM hardware_ways) || ' ways a program meets its hardware ('
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM hardware_ways) || ' ways a program meets its hardware ('
     || (SELECT count(*) FILTER (WHERE family IN ('rust-mechanism', 'rust-port')) FROM hardware_ways) || ' in Rust, '
     || (SELECT count(*) FILTER (WHERE family IN ('system', 'distro', 'bypass')) FROM hardware_ways) || ' systems, distros and ways around the kernel), '
     || (SELECT count(*) FROM caps) || ' CPU capabilities as needs of the tree, measured on the author''s desktop, '
@@ -111,7 +111,7 @@ UNION ALL SELECT 500, '## 6. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 500 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || replace(r.found, chr(10), chr(10) || chr(10)) || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 6: the decision

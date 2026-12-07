@@ -213,7 +213,7 @@ One port, three adapters (dispatch.rs): a sum of a million floats, chosen at run
 
 The CPU's capabilities were missing from the tree of needs: run-instructions had no children. Four were added, each with its fallback - compute-in-vectors, cipher-in-hardware (aes, sha_ni, pclmulqdq, rdrand, rdseed), bit-instructions (popcnt, lzcnt, bmi1, bmi2, adx), wait-on-a-write (monitor, mwaitx; futex as the fallback).
 
-*Material:* [research/hardware-aware-rust/2026-12-07/](../research/hardware-aware-rust/2026-12-07/)
+*Material:* [research/hardware-aware-rust/2026-12-07/](../../research/hardware-aware-rust/2026-12-07/)
 
 Ask: `tad q row --id hw-rust-measured-2026-12-07`
 
@@ -229,7 +229,7 @@ The reach, layer by layer (table layer_reach, 23 rows). Stable for a Rust progra
 
 A program that rebuilds itself: evcxr calls rustc per snippet and loads the cdylib; Dioxus subsecond recompiles changed functions and swaps a jump table in the running process (a changed struct layout crashes it); cargo-multivers embeds one build per CPU-feature set and runs the matching one. None rebuilds itself for the machine it finds itself on.
 
-*Material:* [research/hardware-aware-rust/2026-12-07/](../research/hardware-aware-rust/2026-12-07/)
+*Material:* [research/hardware-aware-rust/2026-12-07/](../../research/hardware-aware-rust/2026-12-07/)
 
 Ask: `tad q row --id lowering-chain-2026-12-07`
 
@@ -253,7 +253,7 @@ Bypass: DPDK and SPDK over VFIO give one program a device with no kernel on the 
 
 The wall every replacement stops at is drivers: this kernel ships 6593 modules, 5172 of them drivers, beside 4184 firmware files (605 MB) - Asterinas has virtio, one USB controller, HID and a DRM subsystem; none reaches a phone's SoC. An instruction-set extension needs no bypass at all: the CPU answers cpuid and runs the instruction with no kernel between, so the cheapest adapters are the ones that need nothing taken from the OS.
 
-*Material:* [research/hardware-aware-rust/2026-12-07/](../research/hardware-aware-rust/2026-12-07/)
+*Material:* [research/hardware-aware-rust/2026-12-07/](../../research/hardware-aware-rust/2026-12-07/)
 
 Ask: `tad q row --id os-from-parts-2026-12-07`
 
@@ -271,7 +271,7 @@ Ports and adapters over hardware are everywhere in Rust: embedded-hal 1.0 (trait
 
 What nobody gives: a declaration of capability ports as data a tool can ask - each port's providers, what each needs of the hardware, the order, the fallback, when the choice is made - and a word on why a provider was chosen on a run. Each system keeps that list inside its own boundary; every crate probes the CPU on its own.
 
-*Material:* [research/hardware-aware-rust/2026-12-07/](../research/hardware-aware-rust/2026-12-07/)
+*Material:* [research/hardware-aware-rust/2026-12-07/](../../research/hardware-aware-rust/2026-12-07/)
 
 Ask: `tad q row --id rust-hw-ways-2026-12-07`
 

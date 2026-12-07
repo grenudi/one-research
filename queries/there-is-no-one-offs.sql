@@ -3,7 +3,7 @@
 -- where only a practice stood), what the world measured, the claim weighed, the decision with what was rejected, the
 -- next steps with their proofs, the author's words and every source - each line made from the rows about question
 -- there-is-no-one-offs. One row per block, in order:
---   tad q there-is-no-one-offs --format json | jq -r '.[].md' > docs/there-is-no-one-offs.md
+--   tad q there-is-no-one-offs --format json | jq -r '.[].md' > docs/composed/there-is-no-one-offs.md
 WITH
 qid AS (SELECT 'there-is-no-one-offs' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -32,7 +32,7 @@ SELECT 0 AS ord, '# There are no one-offs' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q there-is-no-one-offs`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM o) || ' one-offs read off our own records, '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM o) || ' one-offs read off our own records, '
     || (SELECT count(*) FROM cited) || ' sources each read on the day it names. It leans on [what a script needs](needs.md): a program that declares its needs leaves no setup script behind.*' || chr(10) AS md
 
 -- 1: a one-off's life
@@ -86,7 +86,7 @@ UNION ALL SELECT 300, '## 3. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 300 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 4: the decision
@@ -100,7 +100,7 @@ UNION ALL SELECT 400, '## 4. The decision' || chr(10) || chr(10) || '**' || d.br
 UNION ALL SELECT 500, '## 5. Next, and what proves each done' || chr(10) || chr(10)
     || '| Step | Proof |' || chr(10) || '|---|---|' || chr(10)
     || string_agg('| ' || replace(title, '|', '/') || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
-    || 'The failing test: [one_off_has_an_owner.rs](../research/there-is-no-one-offs/2026-12-07/one_off_has_an_owner.rs). Ask: `tad q next --about there-is-no-one-offs`' || chr(10) FROM steps
+    || 'The failing test: [one_off_has_an_owner.rs](../../research/there-is-no-one-offs/2026-12-07/one_off_has_an_owner.rs). Ask: `tad q next --about there-is-no-one-offs`' || chr(10) FROM steps
 
 -- 6: where it came from
 UNION ALL SELECT 600, '## 6. Where it came from' || chr(10) || chr(10)

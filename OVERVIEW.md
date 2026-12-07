@@ -2716,6 +2716,7 @@ The steps, in order:
 66. walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
 67. argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting
 68. lab-tools: the os-data reader answers who acts on a state now - each open with its mode, each lock and waiter, each watch and mapping of one path, with pid and program, read from /proc/locks and /proc/PID/fd, fdinfo and maps; since and why said not known, never parsed from lsof
+69. ideal-agent: a worktree ends when its change lands - 26 of one-research's, all clean and merged, were left under the worktree home on 2026-12-07
 
 ```mermaid
 flowchart TD
@@ -2730,6 +2731,7 @@ flowchart TD
     s_owners_say_which_questions_they_answer["step 21: owners-say-which-questions-they-answer"] -->|answers| n_q_ask(["How do I ask you?"])
     s_facts_name_their_stage["step 22: facts-name-their-stage"] -->|answers| n_it_answers_or_is_described(["A thing answers for itself, or someone describes it"])
     s_diagrams_checked_on_land["step 32: diagrams-checked-on-land"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
+    s_worktrees_end_on_land["step 69: worktrees-end-on-land"] -->|answers| n_one(["one"])
     s_argenv_declares_offered_doors -.->|must come before| s_accesses_declared
     s_systemd_answers_as_a_table -.->|must come before| s_actor_view_is_a_table
     s_argenv_declares_offered_doors -.->|must come before| s_argenv_renders_its_doors
@@ -2838,6 +2840,7 @@ flowchart TD
 | 66 | **walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change** (`walleye-kernel-has-actor-views`) | the three CONFIG values read from the built config and recorded with the day and the build they came from |  |
 | 67 | **argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting** (`what-would-i-duplicate`) | a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider |  Blocked by: argenv-declares-needs,bundled-copies-are-a-query |
 | 68 | **lab-tools: the os-data reader answers who acts on a state now - each open with its mode, each lock and waiter, each watch and mapping of one path, with pid and program, read from /proc/locks and /proc/PID/fd, fdinfo and maps; since and why said not known, never parsed from lsof** (`who-acts-on`) | research/event-based-model/2026-12-07/who_acts_on.rs |  Blocked by: surfaces-held-is-a-table |
+| 69 | **ideal-agent: a worktree ends when its change lands - 26 of one-research's, all clean and merged, were left under the worktree home on 2026-12-07** (`worktrees-end-on-land`) | after land, git worktree list no longer shows the worktree the change came from | the Top passes it to ideal-agent's builder (land, or the patrol's round) |
 
 Ask: `tad q next`
 
@@ -2947,5 +2950,5 @@ Ask: `tad q questions`
 
 ---
 
-How this stands for those working on it: `tad q about --subject one`. The readers' reports behind the findings, whole: [research/one/2026-12-02/](research/one/2026-12-02/README.md). Every table as a page: [docs/index.md](docs/index.md).
+How this stands for those working on it: `tad q about --subject one`. The readers' reports behind the findings, whole: [research/one/2026-12-02/](research/one/2026-12-02/README.md). The research pages, each composed whole from the rows: [docs/composed/](docs/composed/README.md). Every table as a page: [docs/index.md](docs/index.md).
 

@@ -1,0 +1,7 @@
+-- A composed page: a page written whole by one query's md column, kept fresh by bin/compose-pages.sh and checked in CI (a row of that page is replaced).
+-- --page   string  where it is written: docs/composed/NAME.md (OVERVIEW.md for the front page)
+-- --query  string  the named query that writes it (queries/QUERY.sql)
+-- --about  string  the subject it answers (tad q about lists the subjects)
+-- --brief  string  what the page holds, in a line
+DELETE FROM composed_pages WHERE page = $page;
+INSERT INTO composed_pages (page, query, about, brief) VALUES ($page, $query, $about, $brief);

@@ -4,7 +4,7 @@
 -- with their costs in the decided order, the findings, the decision with what was rejected, the next steps with
 -- their proofs, the author's words and every source - each line made from the rows about question
 -- event-lisps-and-layers (tables lisp_stacks and coprocessor_paths). One row per block, in order:
---   tad q event-lisps-and-layers --format json | jq -r '.[].md' > docs/event-lisps-and-layers.md
+--   tad q event-lisps-and-layers --format json | jq -r '.[].md' > docs/composed/event-lisps-and-layers.md
 WITH
 qid AS (SELECT 'event-lisps-and-layers' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -33,7 +33,7 @@ SELECT 0 AS ord, '# Event Lisps and the shared layers' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q event-lisps-and-layers`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM lisp_stacks) || ' Lisps by event model and by layer, '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM lisp_stacks) || ' Lisps by event model and by layer, '
     || (SELECT count(*) FILTER (WHERE printable IN ('every', 'some')) FROM lisp_stacks) || ' of them compiled on the author''s desktop with every layer printed, '
     || (SELECT count(*) FROM paths) || ' paths to the missing hardware, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names. '
     || 'It builds on [a Lisp for one](lisp.md) (no Lisp for logic; Steel inside crius'' shell the one opening), [a program''s composition](a-program-composition.md) (the layers, measured for Rust) and [the event-based model](event-based-model.md) (a change told by whoever writes it, sharing chosen from a view of all actors).*' || chr(10) AS md
@@ -76,7 +76,7 @@ UNION ALL SELECT 300, '## 3. By layer' || chr(10) || chr(10)
                         WHEN 'bytecode' THEN 'j_byte' WHEN 'host-vm' THEN 'j_vm' ELSE 'j_hw' END AS joins_at_node FROM st)
 UNION ALL SELECT 301, '| Lisp | Its layers, as printed | Joins at | Printed | Output |' || chr(10) || '|---|---|---|:-:|---|' || chr(10)
     || string_agg('| **' || name || '** | ' || replace(layers, '|', '/') || ' | ' || jlabel || ' | ' || printable || ' | '
-        || coalesce('[' || regexp_extract(excerpt, '[^/]+$') || '](../' || excerpt || '/)', '-') || ' |', chr(10) ORDER BY jpos, id) || chr(10) || chr(10)
+        || coalesce('[' || regexp_extract(excerpt, '[^/]+$') || '](../../' || excerpt || '/)', '-') || ' |', chr(10) ORDER BY jpos, id) || chr(10) || chr(10)
     || '*Observed with:* ' || string_agg(DISTINCT CASE WHEN observed_on IS NOT NULL THEN name || ' - ' || observed_from END, '; ' ORDER BY CASE WHEN observed_on IS NOT NULL THEN name || ' - ' || observed_from END) || '.' || chr(10)
     FROM st
 
@@ -114,7 +114,7 @@ UNION ALL SELECT 600, '## 6. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || replace(r.found, chr(10), chr(10) || chr(10)) || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 7: the decision

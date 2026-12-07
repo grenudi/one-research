@@ -1540,7 +1540,7 @@ Status
 : open
 
 Note
-: Seen: session-log 2026-12-07-two-diagrams-unrendered. CI (or make check) parses every mermaid block in docs/ with Mermaid's own parser, offline, and renders each page twice to compare, so a label GitHub refuses or an unordered aggregate stops the change. Look first whether ideal-agent or tad already has a page check to grow, rather than a check of our own.
+: Seen: session-log 2026-12-07-two-diagrams-unrendered. CI (or make check) parses every mermaid block in docs/ with Mermaid's own parser, offline, and renders each page twice to compare, so a label GitHub refuses or an unordered aggregate stops the change. Look first whether ideal-agent or tad already has a page check to grow, rather than a check of our own. 2026-12-07, steward: half of it now runs - CI writes every composed page from its query (bin/compose-pages.sh) and refuses a difference from the committed page, so an unordered aggregate shows as a failing check on some runs; idea-koyaanisqatsi's was found by running each query 6 times and fixed. Still open: parsing each mermaid block, and running the composition twice in CI to compare.
 
 About
 : text-is-a-rendering
@@ -1675,3 +1675,44 @@ Proof
 
 Rank
 : 5
+
+
+<a id="composed-pages-checked"></a>
+### one-research: composed pages in docs/composed/, listed as rows, written by bin/compose-pages.sh and checked by CI
+
+Status
+: done
+
+Note
+: Done by the steward's PR (steward/docs-structure): 14 pages moved and listed, idea-koyaanisqatsi's query made stable, links deepened and checked, README map one row.
+
+About
+: one
+
+Opened
+: 2026-12-07
+
+Proof
+: CI's step 'canonical, and the pages fresh' fails on a composed page that differs from its query
+
+
+<a id="worktrees-end-on-land"></a>
+### ideal-agent: a worktree ends when its change lands - 26 of one-research's, all clean and merged, were left under the worktree home on 2026-12-07
+
+Status
+: open
+
+Note
+: Measured 2026-12-07 with git worktree list and merge-base against origin/main: 26 worktrees, 0 dirty, 0 unmerged; names mix research/X, research-lead/X, research-X and read-N. Not removed by the steward: each belongs to its session. The sign: land reads main back but does not end the worktree it landed from.
+
+Waits
+: the Top passes it to ideal-agent's builder (land, or the patrol's round)
+
+About
+: one
+
+Opened
+: 2026-12-07
+
+Proof
+: after land, git worktree list no longer shows the worktree the change came from

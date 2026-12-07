@@ -3,7 +3,7 @@
 -- group with its ruling), how far each lets an input be swapped (a grid), the findings, the decision with what was
 -- rejected, the next steps as a picture and a table with their proofs, the author's words and every source - each
 -- line made from the rows about question every-program-an-actor-with-declared-inputs. One row per block, in order:
---   tad q actors --format json | jq -r '.[].md' > docs/actors.md
+--   tad q actors --format json | jq -r '.[].md' > docs/composed/actors.md
 WITH
 qid AS (SELECT 'every-program-an-actor-with-declared-inputs' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -33,7 +33,7 @@ SELECT 0 AS ord, '# Every program an actor with declared inputs' || chr(10) || c
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q actors`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM tools) || ' systems in ' || (SELECT count(DISTINCT boundary) FROM tools)
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM tools) || ' systems in ' || (SELECT count(DISTINCT boundary) FROM tools)
     || ' groups, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names. It builds on [what a script needs](needs.md) and [the OS described as data](os-data.md).*' || chr(10) AS md
 
 -- 1: the shape
@@ -67,9 +67,9 @@ UNION ALL SELECT 200, '## 2. The field, by what keeps a program from the others'
     || string_agg('    ' || replace(b.boundary, '-', '_') || '["' || b.label || '<br/>' || (SELECT count(*) FROM tools t WHERE t.boundary = b.boundary) || ' systems<br/><i>'
                   || coalesce((SELECT r.stance FROM rul r WHERE r.dimension = 'boundary' AND r.value = b.boundary), '-') || '</i>"]', chr(10) ORDER BY b.pos) || chr(10)
     || '    classDef adopt fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10) || '    classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827' || chr(10)
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' adopt' FROM rul WHERE dimension = 'boundary' AND stance = 'adopt') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' learn' FROM rul WHERE dimension = 'boundary' AND stance = 'learn') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' leave' FROM rul WHERE dimension = 'boundary' AND stance = 'leave') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' adopt' FROM rul WHERE dimension = 'boundary' AND stance = 'adopt') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' learn' FROM rul WHERE dimension = 'boundary' AND stance = 'learn') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' leave' FROM rul WHERE dimension = 'boundary' AND stance = 'leave') || chr(10), '')
     || '```' || chr(10) FROM bounds b
 
 UNION ALL SELECT 200 + b.pos, '### 2.' || b.pos || ' ' || b.label || ' (' || count(t.id) || ')' || chr(10) || chr(10)
@@ -98,7 +98,7 @@ UNION ALL SELECT 400, '## 4. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 400 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 5: the decision
@@ -112,13 +112,13 @@ UNION ALL SELECT 500, '## 5. The decision' || chr(10) || chr(10) || '**' || d.br
 UNION ALL SELECT 600, '## 6. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
-    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(s.id, '-', '_'), chr(10))
+    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(s.id, '-', '_'), chr(10) ORDER BY '    ' || replace(trim(b), '-', '_') || ' --> ' || replace(s.id, '-', '_'))
                  FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)
     || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' WHEN title LIKE 'walleye%' THEN 'walleye lane' WHEN title LIKE 'tad-engine%' THEN 'tad-engine' ELSE '-' END
         || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
-    || 'The failing test: [actor_view.rs](../research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs). Ask: `tad q next --about every-program-an-actor-with-declared-inputs`' || chr(10) FROM steps
+    || 'The failing test: [actor_view.rs](../../research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs). Ask: `tad q next --about every-program-an-actor-with-declared-inputs`' || chr(10) FROM steps
 
 -- 7: where it came from
 UNION ALL SELECT 700, '## 7. Where it came from' || chr(10) || chr(10)

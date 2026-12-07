@@ -103,7 +103,7 @@ flowchart LR
 | 12 | **Critical dependencies nobody is paid to keep** | About 140 of 150,000+ npm maintainers could halve the ecosystem's risk (Zimmermann 2019); event-stream handed to a stranger (2018); xz (2024) came in through a long-trusted volunteer and a distro-specific patch. | not measured | Everyone downstream | It pays to go around |
 | 13 | **Bundled copies invisible to the tools** | Debian keeps embedded-code-copies by hand; Fedora's Provides: bundled() is declared by the packager, not observed; Debian's Static-Built-Using proposed 2022, not adopted (LWN 2025); osquery has file and package tables but no relation between them. | 0 tools named the three bundled Chromiums; they were found by hand with find | Security teams; distro maintainers | No contract at the seam |
 
-*Measured on the author's machine (CachyOS, 2026-12-07); the commands and their output are in [measures-cachyos.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-cachyos.txt). Ask: `tad q symptoms` (`--root R`).*
+*Measured on the author's machine (CachyOS, 2026-12-07); the commands and their output are in [measures-cachyos.txt](../../research/idea-koyaanisqatsi/2026-12-07/measures-cachyos.txt). Ask: `tad q symptoms` (`--root R`).*
 
 <details><summary>1. Duplicated, vendored and bundled libraries - why no contract at the seam</summary>
 
@@ -346,7 +346,7 @@ flowchart LR
 | **Licences and a project's terms** | leaves them, declared | Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo's list took our 3 patches off; Nura and Gentoo ban AI-made work. | *none: licence lines do nothing in one shared soup and drop out as dead weight* | [SourceHut Terms of Service](https://man.sr.ht/terms.md) |
 | **The cost of review** | moves it; today it waits on us | Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author's word or sign-off. | *not said by the author yet* | [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) |
 
-*So, today:* rhizoid removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project's terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).
+*So, today:* rhizoid removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project's terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).
 
 ## 3b. Rhizoid now, the rhizome as vision, and licences
 
@@ -414,7 +414,7 @@ flowchart BT
 
 *Cleaning up later costs more, measured.* In the world: the kernel's licence boilerplate took reviewed batches from 2017, and 1,059 files still hold it. Java's classpath waited 22 years for a module system. Android's out-of-tree half waited for GKI. Log4shell sent everyone hunting copies nobody had listed. In our own records, the one-offs research (`tad q one-offs`, [there is no one-offs](there-is-no-one-offs.md)): a setting left by hand cost 54 failed release runs, a watcher was restarted by hand nine times in a day, nine of thirteen clones were left off main.
 
-*For one itself:* every layer one proposes (tad rows, the owner crates, argenv's doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).
+*For one itself:* every layer one proposes (tad rows, the owner crates, argenv's doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).
 
 ## 3d. The floor, sending by default, and the flow
 
@@ -525,7 +525,7 @@ flowchart LR
 
 Thirteen symptoms, each a row (tad q symptoms) with its evidence, a measure on the author's CachyOS machine where one could be taken (2026-12-07), its cost, who pays, and the cause its evidence points to, read per symptom: 8 point to a missing contract between layers (duplicated libraries, language managers beside the distro, containers around it, version drift, config formats, init scripts per distro, one program packaged N ways, copies invisible to tools), 3 to incentive (curl | sh, size growth, unowned critical dependencies), 1 to ignorance of the ground (one-off scripts writing /usr), 1 to a real need (the number of distributions: tastes and experiments are real; the waste is that each brings its own contract). In most symptoms the people who go around the distro know the ground well - Torvalds, PEP 668's distro authors, Flatpak's, Go's and Rust's - and go around it on purpose because no contract holds steady. The machine shows it plainly: five Chromium copies (two the distro's electron42 and electron43, three carried by applications, 335 to 933 MB each), 828 crates in 1,197 versions in one cargo registry (syn in 11), serde compiled 17 times across 47 target trees of 13 GB, nine config syntaxes in /etc plus 213 files with no extension, 662 systemd units against 1 init script - the one place a contract removed the duplication. Who pays is almost never who chose: security teams and users pay for copies and drift, distro maintainers for unbundling and N-way packaging, application developers for N targets. Not known yet: Repology's per-project counts (unreachable that day), the disk cost of duplicated Flatpak runtimes, a count of make install damage, the exact number of init scripts per daemon before systemd.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id symptoms-of-the-mess-2026-12-07`
 
@@ -543,7 +543,7 @@ Where the author is right: knowing nothing of the ground, and being praised for 
 
 Verdict: the cause is the split without a contract at its seam - between a program and the OS or distro nothing declares what the program needs, which files it writes, which services, users and sockets it makes, which config it reads, and nothing refuses it when it does not. Not knowing the ground is how that gap shows. Who pays: without contracts, users, operators and distro packagers (who reverse-engineer what was never declared), the app developer least; with every developer knowing every layer, the developers; with declared contracts, the layer's owner once and forever (Hyrum), each developer a small declaration. Not known yet: no study measures developers' knowledge of Linux, packaging or services, nor ties a developer's breadth to packaging quality; Blow's thesis is untested in software.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id the-split-or-the-missing-contract-2026-12-07`
 
@@ -559,7 +559,7 @@ One system with preferences as options exists at four depths: NixOS modules (26,
 
 The case for diversity is real: one dominant system is one failure mode for all (Geer et al. 2003); experiments fed back (the Arch Wiki read by all, ChromeOS built with Portage, Clear Linux's tuning living on in CachyOS); a fork is how a community leaves when governance fails (LibreOffice, Devuan). The xz backdoor cut both ways: it came in through a distro-specific patch, and Arch's unpatched sshd was not open. The duplicated effort is real too: about 1,000 uploading Debian Developers, 22 Arch developers and 70 package maintainers (observed 2026-12-07), each team repackaging much the same upstreams. Resolution: diversity of tastes is worth keeping as options and experiments; diversity of contracts is the waste - the skins over one semantics of a-program-composition, at the scale of distros.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id one-system-with-options-and-who-tried-2026-12-07`
 
@@ -573,7 +573,7 @@ A distro speaks today mostly to those who already know where to ask: Debian's UD
 
 one already decided the pieces, and this question joins them rather than redoing them: a program declares its needs once, in Rust (2026-12-07-needs-declared-once-made-true-by-their-owners); each is made true by its owner and every need bound to a provider (2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd); the OS's own state is read live from its owners, first through osquery, and drift is a named query (2026-12-07-the-os-is-described-in-tad-which-grows-five-edges, item os-drift-is-a-query); a program's doors are declared with their semantics (2026-12-07-a-surface-is-declared-doors-transport-a-binding). A distro speaks for itself when these answer a developer: the needs the program declares, the provider the distro has for each, and the copies it carries of what the distro provides - the first symptom asked as a query. Measured on the author's machine (CachyOS, 2026-12-07): five Chromium copies, two of them the distro's electron42 and electron43, three carried by claude-desktop, vscodium and winboat (335 MB to 933 MB each).
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id a-distro-that-speaks-for-itself-2026-12-07`
 
@@ -591,7 +591,7 @@ But a view alone did not make work flow back by default anywhere outside one own
 
 Verdict on the sharpened thesis: right that the view is missing and that its absence is structural, not cultural - knowledge of the ground is unequally held because nothing holds it in one place, and the first-order need people state is the view. And the view and the contract are one thing seen twice: a contract says what crosses one seam; the view is all the contracts and owners joined, so anyone can ask any seam. What the view does not give is acceptance into another's whole: that stays at the owner's gate - review attention, trust in the sender, one owner and one licence on both sides.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id a-shared-view-across-layers-2026-12-07`
 
@@ -607,7 +607,7 @@ What accumulated where. Into the base: everything, by default - each step a reco
 
 So the measured case says: a shared view did let the work cross six layers and twenty places, and did make accumulation the default - inside the commons that shares the view. Toward projects outside it, accumulation is still opt-in at their gate, and the gate that holds most of our work today is our own: a person's sign-off.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id linux-phone-oco-as-a-case-2026-12-07`
 
@@ -627,7 +627,7 @@ Review - moved, and today it waits on us. Topics are small reviewable units, rev
 
 So rhizoid eliminates waiting, and makes give-back a tracked default rather than a forgotten one (every carried topic an item with a state and an end); it moves acceptance and review to where they can be done in their own time; it leaves licences and terms, declared instead of discovered late. "Contributes by default" holds inside the commons; toward the world it becomes "offered by default, accepted at the owner's gate".
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id rhizome-and-the-three-blockers-2026-12-07`
 
@@ -643,7 +643,7 @@ The rhizome reads the same symptoms this research counted - a private browser en
 
 Against this research's verdict: it agrees that the people who duplicate are not ignorant - they chose duplication because sharing had no safe identity. It sharpens "a missing contract" into "a missing identity": a content fingerprint is a contract nobody has to write or keep, because it is computed. It also challenges one of one's own decisions: needs declared once (2026-12-07-needs-declared-once-made-true-by-their-owners) is, in the rhizome's table, a guess from a declared list, where the rhizome computes what a thing needs by following actual use. The two meet where a declaration can be checked against the computed use - the declared need as the contract with the distro, the computed closure as its proof - and that meeting is open, not settled here.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id the-rhizome-reads-the-same-cause-2026-12-07`
 
@@ -661,7 +661,7 @@ Licence lines as weight - the author's point, measured: the kernel replaced lice
 
 The vision would need: the default turned round in law (no jurisdiction found moving there - Berne binds 181 states); patents and trademarks waived or gone (no copyright instrument touches them); moral rights, which droit d'auteur countries do not let anyone waive. The rhizome's own texts (gist, manifesto) say nothing of licences; nothing in them needs one, and nothing in them removes the law around them.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id rhizome-and-licences-2026-12-07`
 
@@ -679,7 +679,7 @@ One layer up, measured: npm holds about 4.33 million packages (October 2026); an
 
 The counter-evidence is the web platform itself: HTML, DOM and ECMAScript with 'support existing content' (W3C; flatten renamed flat rather than break MooTools sites) and Interop (29% to 97% passing in every engine in 2025) make one of the strongest compatibility contracts known, the peer of the kernel's userspace rule. So the browser is not a front end with no backend contract: it has a strong contract downward and none sideways, between application packages - no standard library, unchecked semver, no shared identity. The one symptom found in every layer that carried the cause is the bundled copy with no identity: a Chromium per app, shaded log4j, a container's libraries, duplicates in node_modules. WebAssembly's component model (WIT, capabilities, WASI 0.2 in 2024) is the first layer that starts with a contract at its own seam; not yet proven at scale.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id browsers-and-vms-moved-the-cause-up-2026-12-07`
 
@@ -699,7 +699,7 @@ The world's views agree on the line: Spolsky - every abstraction leaks, saving w
 
 Cleaning up later, measured: in the world, the kernel's licence boilerplate took reviewed batches from 2017 to replace (1,059 files still hold it on Linux 7.3); Java's classpath took 22 years to get a module system; Android's out-of-tree half took GKI; log4shell sent the world hunting copies nobody had an inventory of. In our own records the one-offs research holds the cases (tad q one-offs; docs/there-is-no-one-offs.md): an organisation setting left by hand cost 54 failed release runs over two days, a watcher restarted by hand nine times in a day, nine of thirteen clones left off main - each a workaround at the wrong layer, paid later by someone else.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id a-natural-layer-has-a-transparent-seam-2026-12-07`
 
@@ -715,7 +715,7 @@ It holds as one of two equivalent floors. Turing 1936: a configuration (state an
 
 For one, state and action is the fitting floor: one is the machine as one typed system of related data - the rows are state, programs are actions over them. Gurevich gives the layering: each layer of a-program-composition is a state machine at its own level, refining the one above, down to the CPU's own. The idea parts map onto it: procedure is the action (held nowhere as a row today), instance and part are the state, specification and invariant the predicate on states, the test a check of a behaviour; realised-by links the action to the Rust that performs it.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id state-and-action-is-the-floor-2026-12-07`
 
@@ -733,7 +733,7 @@ The flow against what exists. Navigate needs and see a gap: Nix closures, nix wh
 
 What one already holds: 14 tad bases on the author's machine, 11 with upstream, needs or idea tables (counted 2026-12-07); the idea layer (20 parts, 29 relations) with realised-by-rust-checked open; needs declared once and what-would-i-duplicate; os-data's live read; rhizoid's carried topics, each an upstream item. The narrowest gap that joins the existing parts: trust attached to a content identity - one record saying this content hash was reviewed by this key with this verdict, readable by Nix's substituter trust and by tad. With it, the graph, the review and the branch join without anything new beneath. Beside it, the smallest test of the opt-out claim needs nothing new: make every topic carried in our forks an upstream item unless marked local, and measure what lands.
 
-*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id communication-opt-in-and-the-flow-2026-12-07`
 
@@ -857,8 +857,8 @@ flowchart LR
     symptoms_measured_on_a_second_distro["symptoms measured on a second distro"]
     the_four_checks_on_ones_layers["the four checks on ones layers"]
     argenv_declares_needs["argenv declares needs"] --> what_would_i_duplicate
-    give_back_measured_against_debian["give back measured against debian"] --> forwarding_is_the_default_in_our_forks
     bundled_copies_are_a_query["bundled copies are a query"] --> what_would_i_duplicate
+    give_back_measured_against_debian["give back measured against debian"] --> forwarding_is_the_default_in_our_forks
     os_drift_is_a_query["os drift is a query"] --> bundled_copies_are_a_query
 ```
 
@@ -873,7 +873,7 @@ flowchart LR
 | Measure the symptoms beyond one machine: Repology's per-project counts from a network that reaches it, and the same counts on a Debian and a Fedora image | research | not said |
 | Apply the four checks - print, ask, step, add not hide - to every layer one proposes (tad rows, the owner crates that render them, argenv's doors, the actor view, the os-data reader) before it is built; a layer that fails one is redesigned or not made | research | a row per layer of one's design with the four checks answered and evidence; none failing 'add, not hide' |
 
-The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`
+The failing test: [bundled_copy_is_drift.rs](../../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`
 
 ## 9. Where it came from
 

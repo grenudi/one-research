@@ -824,3 +824,19 @@ About
 
 After
 : 2026-12-07-221112
+
+
+<a id="2026-12-07-215013"></a>
+### 2026-12-07-215013
+
+At
+: 2026-12-07T21:50:13Z
+
+By
+: author
+
+Text
+: can someone look at docs folder structure in https://github.com/grenudi/one-research meanwhile, like ikb and steward ? can we organize and consolidate the structure to represent composed docs, and look around at the rest of the repo structure, to make sure its all stays well organized
+
+About
+: 2026-12-07-composed-pages-are-rows-and-checked

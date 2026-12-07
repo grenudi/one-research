@@ -208,8 +208,8 @@ flowchart BT
     clipboard["clipboard and drag-and-drop<br/><i>convention</i>"] --> wayland
     classDef schema fill:#dcfce7,stroke:#15803d,color:#111827
     classDef bare fill:#f3f4f6,stroke:#6b7280,color:#111827
-    class dbus,varlink,wayland,x11,pipewire,desktop_services schema
-    class regular_files,fuse,unix_sockets,ioctl,terminal,journald_syslog,sd_notify,clipboard,fd_passing,peer_credentials bare
+    class dbus,desktop_services,pipewire,varlink,wayland,x11 schema
+    class clipboard,fd_passing,fuse,ioctl,journald_syslog,peer_credentials,regular_files,sd_notify,terminal,unix_sockets bare
 ```
 
 *What to see: green has a schema that can be asked, grey has none. The schemas are all above the line; the transports under them carry bytes nobody declared.*
@@ -220,7 +220,7 @@ flowchart BT
 
 On the author's machine (CachyOS, kernel 7.3.7, systemd 262.2), 637 processes, the user's own readable: 7,341 descriptors - 1,715 sockets, 730 pipes, 672 memfds, 166 in /dev/shm (133 already unlinked, alive only by the descriptor), 849 device nodes, 454 eventfds, 118 pidfds, 21 io_urings; 3,635 shared mappings (1,341 memfd). Contracts that can be asked: 172 well-known D-Bus names (introspection), 30 varlink sockets and a 24-entry varlink registry. The author is right that the region is already the common case and that most of it is uncontracted; root's daemons and what flows through each socket were not counted.
 
-The counts and the commands: [measure.txt](../research/a-programs-surface/2026-12-07/measure.txt). Ask: `tad q row --id a-desktop-holds-regions-uncontracted`
+The counts and the commands: [measure.txt](../../research/a-programs-surface/2026-12-07/measure.txt). Ask: `tad q row --id a-desktop-holds-regions-uncontracted`
 
 ## 5. The thesis tested, dimension by dimension
 
@@ -339,7 +339,7 @@ The author's second point: putting arguments and environment first is a remnant 
 
 History right on the form: Unix was written when 150 baud was fast and terminals used paper, in 24K bytes of core (Ritchie, Pike & Kernighan); Snover: the text model reflects the technology of its time. Cause not all weakness: pipes, 'expect the output to become another program's input' and 'don't insist on interactive input' (McIlroy 1978) were design for composition, and hold on fast machines. What the CLI gives today: composition, automation, a record a command line is, thin remote links, CI and containers, and agents (Claude Code: CLIs are the most context-efficient; Scale 2026: frontier agents about equal through CLI or MCP, CLI 20-40% slower). Where it rubs, with evidence: printed text becomes a contract nobody signed (Hyrum, Snover), so machine twins get bolted on (git --porcelain, --json, jc's 200 parsers, libxo); precedence of flags, env and files re-coded by every program (clig.dev); secrets visible in ps and /proc; ARG_MAX; one sealed value at start, so no streams, live state or capabilities. Measured here: 4,002 executables, 39% without a man page, 87% without completion, none with a checkable declaration. Verdict: right that the CLI must not be first, wrong that it is friction to remove - the friction is its being the only declared contract.
 
-**Measured: of 4,002 executables, 39% have no man page and 87% no completion, none declares its command line checkably; the typed surfaces (253 D-Bus, 24 varlink) are few and declared** The counts: [measure-cli.txt](../research/a-programs-surface/2026-12-07/measure-cli.txt).
+**Measured: of 4,002 executables, 39% have no man page and 87% no completion, none declares its command line checkably; the typed surfaces (253 D-Bus, 24 varlink) are few and declared** The counts: [measure-cli.txt](../../research/a-programs-surface/2026-12-07/measure-cli.txt).
 
 ```mermaid
 flowchart LR
@@ -388,7 +388,7 @@ Ask: `tad q rulings --question a-programs-surface`, `tad q candidates --family i
 
 On the author's machine (CachyOS, kernel 7.3.7, systemd 262.2), 637 processes, the user's own readable: 7,341 descriptors - 1,715 sockets, 730 pipes, 672 memfds, 166 in /dev/shm (133 already unlinked, alive only by the descriptor), 849 device nodes, 454 eventfds, 118 pidfds, 21 io_urings; 3,635 shared mappings (1,341 memfd). Contracts that can be asked: 172 well-known D-Bus names (introspection), 30 varlink sockets and a 24-entry varlink registry. The author is right that the region is already the common case and that most of it is uncontracted; root's daemons and what flows through each socket were not counted.
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id a-desktop-holds-regions-uncontracted`
 
@@ -400,7 +400,7 @@ Ask: `tad q row --id a-desktop-holds-regions-uncontracted`
 
 On the author's machine (1,798 packages): 4,002 executables in /usr/bin; 2,430 with a man page in sections 1 or 8, 1,572 (39%) with none; 525 (13%) with a completion for bash, zsh or fish, 12 of 295 bash completions naming a command not installed; none ships a checkable declaration of its arguments. Typed surfaces: 253 D-Bus interface descriptions, 108 activatable D-Bus services, 24 varlink interfaces, 202 desktop entries (14 with actions), 3 language servers. Not measured: drift between --help and the man page per program.
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id a-machines-cli-is-undeclared`
 
@@ -412,7 +412,7 @@ Ask: `tad q row --id a-machines-cli-is-undeclared`
 
 argenv's input has a transport-free key and doors (Arg, Env; Cfg designed), and keeps locating and parsing in adapters - the author's 'memory is the adapter, transport the plug' at the scale of argv and env. Grown: each door gets a direction (given or offered), a kind (value, stream, capability) and semantics (order, failure, release, authority), emitted in the same contract document. Served by what exists: zlink emits varlink IDL from Rust and serves it; the memfd crate seals a region; iceoryx2 types shared-memory services by Rust payloads; zenoh carries values local or remote. Hardest: layout and evolution together (zero-copy layouts have no evolution, evolvable formats want an IDL first), a live region's life and trust, one naming rule across the transports.
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id argenv-is-the-thesis-in-small`
 
@@ -424,7 +424,7 @@ Ask: `tad q row --id argenv-is-the-thesis-in-small`
 
 Recorded as 62 rows of the surfaces table (families merged), each with what crosses, when, who mediates it, reach, how its shape is declared today and whether a region plus a schema describes it. Presented on two axes, what crosses by when, because each surface lands in about one cell and the cells say what can be bound before start (birth) and what needs another kind of check (events, rights, context, code); a second view by layer shows that schema lives almost only in userspace protocols (D-Bus, varlink, Wayland, netlink YAML, AIDL) riding on few kernel transports. Of 62: contract none 15, convention 15, abi 24 (a kernel C struct, fixed but not askable), schema 8 - argv, env, files, pipes, sockets and shared memory have none.
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id surfaces-of-a-linux-program`
 
@@ -436,7 +436,7 @@ Ask: `tad q row --id surfaces-of-a-linux-program`
 
 Recorded as candidates (family ipc-and-transport, and the fields passes, contract, transport on those already here), ruled by group. Nearest: Zenoh with iceoryx2 (one API, no schema), Fuchsia (FIDL + VMOs; Overnet could not carry VMOs, replaced by FDomain), Arrow (schema travels with the bytes; metadata and body by separate transports, a draft), Android Binder + FMQ (typed call sets up a shared ring; local), Singularity (typed channels, zero-copy by single ownership; local). Lessons: a remote end must be explicit with its errors (Waldo, CORBA, FDomain); shared memory with untrusted peers is TOCTOU unless sealed or remapped (Varda, MMCaps); zero-copy wants self-contained layouts (ROS 2); transparency came with total trust (Qnet, Erlang); brokers cost 1.4-2.1 ms a call (Dapr).
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id systems-that-tried-the-surface`
 
@@ -448,7 +448,7 @@ Ask: `tad q row --id systems-that-tried-the-surface`
 
 History right on the form: Unix was written when 150 baud was fast and terminals used paper, in 24K bytes of core (Ritchie, Pike & Kernighan); Snover: the text model reflects the technology of its time. Cause not all weakness: pipes, 'expect the output to become another program's input' and 'don't insist on interactive input' (McIlroy 1978) were design for composition, and hold on fast machines. What the CLI gives today: composition, automation, a record a command line is, thin remote links, CI and containers, and agents (Claude Code: CLIs are the most context-efficient; Scale 2026: frontier agents about equal through CLI or MCP, CLI 20-40% slower). Where it rubs, with evidence: printed text becomes a contract nobody signed (Hyrum, Snover), so machine twins get bolted on (git --porcelain, --json, jc's 200 parsers, libxo); precedence of flags, env and files re-coded by every program (clig.dev); secrets visible in ps and /proc; ARG_MAX; one sealed value at start, so no streams, live state or capabilities. Measured here: 4,002 executables, 39% without a man page, 87% without completion, none with a checkable declaration. Verdict: right that the CLI must not be first, wrong that it is friction to remove - the friction is its being the only declared contract.
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id the-cli-claim-tested`
 
@@ -460,7 +460,7 @@ Ask: `tad q row --id the-cli-claim-tested`
 
 Holds: the kernel moves buffers (splice, sendfile); the descriptor is already the uniform handle; transport has been an OS plug (Plan 9, QNX Qnet, Mach netmsgserver, Amoeba, Erlang) and is being pulled out of programs now (socket activation, kTLS, sidecars, Dapr); the end-to-end argument favours a dumb transport. Breaks, by dimension: order (a region has none), latency (3-6 orders; fixes change the interface), partial failure (decisive: mmap over NFS gives SIGBUS, Overnet lost its errors), backpressure (streams need it), authority (a descriptor is a capability only on one machine), lifetime (who releases), value vs stream, mutability (torn reads, TOCTOU), evolution. Already so, uncontracted: partly - contracts exist for D-Bus, varlink, gRPC, AsyncAPI, WIT, Wayland, not only HTTP; what lacks them is argv, env, files, pipes and shared memory, and what nearly every contract lacks is failure, order, lifetime and authority. Survives: a surface is a value, a stream or a capability, each with a schema and declared semantics; transport is a plug for what keeps those semantics; local made to behave like remote, never the reverse.
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id the-region-thesis-tested`
 
@@ -472,7 +472,7 @@ Ask: `tad q row --id the-region-thesis-tested`
 
 Three patterns. (a) CLI first survives at the boundary between programs that know nothing of each other, and for agents, because it is cheap to discover lazily. (b) Typed surface first, CLI rendered: systemd's resolvectl, udevadm, networkctl moved onto their own varlink (261-263), PowerShell renders its parameters from the cmdlet's .NET type, Genera's CLIM generated its command line from typed commands also invoked by menu or click, Apple's App Intents are Swift types rendered by Shortcuts and Siri, the AWS CLI is generated from service models. (c) No CLI - Smalltalk images, Genera as a whole, notebooks - worked only in one closed world and lost text and reproducibility (about 4% of notebooks reproduce); each added a command line back. Lessons: a generated CLI is complete but not humane, so hand-written verbs go on top (AWS s3 over s3api); a typed surface declared beside the code drifts (AppleScript dictionaries); a typed surface loses for agents only when loaded all at once - lazily read, door by door, it wins (Anthropic code execution: 150k to 2k tokens).
 
-*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+*Material:* [research/a-programs-surface/2026-12-07/](../../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id typed-surface-first-cli-rendered`
 
@@ -553,8 +553,8 @@ flowchart LR
     our_programs_surfaces_counted["our programs surfaces counted"]
     remote_door_measured["remote door measured"]
     argenv_declares_offered_doors --> argenv_renders_its_doors
-    our_programs_surfaces_counted --> remote_door_measured
     argenv_declares_offered_doors --> remote_door_measured
+    our_programs_surfaces_counted --> remote_door_measured
 ```
 
 | Step | For | Proof |
@@ -565,7 +565,7 @@ flowchart LR
 | Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine | one-research | a measures row: counts by kind and by reach, read from the programs' code and their running descriptors |
 | Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say | one-research | a measures row for both, and a decision choosing the remote binding or none |
 
-The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/surface_doors.rs). Ask: `tad q next --about a-programs-surface`
+The failing test: [surface_doors.rs](../../research/a-programs-surface/2026-12-07/surface_doors.rs). Ask: `tad q next --about a-programs-surface`
 
 ## 11. Where it came from
 

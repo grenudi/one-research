@@ -1,0 +1,25 @@
+# The composed pages
+
+*Each page here is the answer of one query, written down whole from the rows of this base - never by hand. The pages tad renders one per table are beside this folder: [docs/index.md](../index.md). The front page for any reader is [OVERVIEW.md](../../OVERVIEW.md).*
+
+| Page | What it holds | Subject | Query |
+|---|---|---|---|
+| [OVERVIEW](../../OVERVIEW.md) | The whole probing as one document for any reader - plain words and the world first, details folded, diagrams | `one` | `tad q overview` |
+| [a-program-composition](a-program-composition.md) | A program's composition: one Rust function through 21 layers to the CPU, 18 languages by the layer they join, syntax as a view, the idea layers above | `a-program-composition` | `tad q a-program-composition` |
+| [a-programs-surface](a-programs-surface.md) | A program's surface: 62 surfaces by what crosses and when, how each is contracted, 32 systems that tried, the decision and its failing tests | `a-programs-surface` | `tad q a-programs-surface` |
+| [actors](actors.md) | Every program an actor with declared inputs: 25 systems by what isolates a program and when an input is swapped, the decision and its failing test | `every-program-an-actor-with-declared-inputs` | `tad q actors` |
+| [event-based-model](event-based-model.md) | The event-based model: a change told to all it affects with who, when and why; 40 ways a change reaches others, the decision as amended | `event-based-model` | `tad q event-based-model` |
+| [event-lisps-and-layers](event-lisps-and-layers.md) | Event Lisps and the shared layers: 14 Lisps by how deep their events go and which layer they share, 16 paths to the missing hardware | `event-lisps-and-layers` | `tad q event-lisps-and-layers` |
+| [hardware-aware-rust](hardware-aware-rust.md) | Hardware-aware Rust: ports and adapters over hardware capabilities, 33 ways a program meets its hardware, the lowering chain, the decision | `hardware-aware-rust` | `tad q hardware-aware-rust` |
+| [idea-koyaanisqatsi](idea-koyaanisqatsi.md) | Koyaanisqatsi, software out of balance: 13 symptoms of bloat with evidence and a measure here, the thesis and counter-thesis, the decision amended | `idea-koyaanisqatsi` | `tad q idea-koyaanisqatsi` |
+| [lisp](lisp.md) | A Lisp for one: the field of Lisps by group, how the nearest would sit beside Rust, the decision (not yet) and its measure | `a-lisp-for-one` | `tad q lisp` |
+| [needs](needs.md) | What a script needs: 136 tools by who makes a need true, the decision (declared once in Rust, made true by each fact's owner) | `a-script-that-declares-its-needs` | `tad q needs` |
+| [os-data](os-data.md) | The OS described as data: tad rows, one Rust crate per owner (render, read live, check), drift a query, the field of formats and engines | `the-os-described-as-data` | `tad q os-data` |
+| [the-tree-of-needs](the-tree-of-needs.md) | The tree of needs: every need a program has as one tree, what provides each here and how many duplicate it, the decision and its failing test | `the-tree-of-needs` | `tad q the-tree-of-needs` |
+| [there-is-no-one-offs](there-is-no-one-offs.md) | There are no one-offs: 27 of ours with what each cost later and who paid, the world's debt and drift, the decision and its failing test | `there-is-no-one-offs` | `tad q there-is-no-one-offs` |
+| [ways](ways.md) | The six findings proposed for the ways agents and people learn from, each change with the text now beside the text proposed | `one` | `tad q ways` |
+
+## How a page is made and kept
+
+A composed page is a row of `composed_pages` (`ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`) and a named query, `queries/NAME.sql`, whose `md` column is the page in order. `sh bin/compose-pages.sh` writes every page from its query; CI runs it after `tad render` and fails when a page is not what its query writes, so a page is renewed in the same change as the rows it is made of. How the pages are laid out and why: decision `2026-12-07-composed-pages-are-rows-and-checked` (`tad q row --id 2026-12-07-composed-pages-are-rows-and-checked`).
+
