@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-07) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 128 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-07) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 128 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
 
 ## 1. The thesis, and what survives of it
 
@@ -169,7 +169,7 @@ fn main() {
 }
 ```
 
-*The first 11 of 11 lines of [00-sum.rs](../research/a-program-composition/2026-12-07/layers/00-sum.rs).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-source-text`
+*The first 11 of 11 lines of [00-sum.rs](../../research/a-program-composition/2026-12-07/layers/00-sum.rs).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-source-text`
 
 </details>
 
@@ -210,7 +210,7 @@ Group Brace
   Group Parenthesis
 ```
 
-*The first 28 of 28 lines of [01-tokens.txt](../research/a-program-composition/2026-12-07/layers/01-tokens.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-tokens`
+*The first 28 of 28 lines of [01-tokens.txt](../../research/a-program-composition/2026-12-07/layers/01-tokens.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-tokens`
 
 </details>
 
@@ -263,7 +263,7 @@ Group Brace
                                                                             args: None,
 ```
 
-*The first 40 of 140 lines of [02-ast-tree-excerpt.txt](../research/a-program-composition/2026-12-07/layers/02-ast-tree-excerpt.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-ast`
+*The first 40 of 140 lines of [02-ast-tree-excerpt.txt](../../research/a-program-composition/2026-12-07/layers/02-ast-tree-excerpt.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-ast`
 
 </details>
 
@@ -293,7 +293,7 @@ fn main() {
 }
 ```
 
-*The first 17 of 17 lines of [03-expanded.rs](../research/a-program-composition/2026-12-07/layers/03-expanded.rs).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-expanded`
+*The first 17 of 17 lines of [03-expanded.rs](../../research/a-program-composition/2026-12-07/layers/03-expanded.rs).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-expanded`
 
 </details>
 
@@ -321,7 +321,7 @@ fn main() {
 }
 ```
 
-*The first 15 of 15 lines of [04-hir.rs](../research/a-program-composition/2026-12-07/layers/04-hir.rs).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-hir`
+*The first 15 of 15 lines of [04-hir.rs](../../research/a-program-composition/2026-12-07/layers/04-hir.rs).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-hir`
 
 </details>
 
@@ -374,7 +374,7 @@ body:
                         span: sum.rs:3:38: 5:2 (#0)
 ```
 
-*The first 40 of 160 lines of [05-thir-tree-excerpt.txt](../research/a-program-composition/2026-12-07/layers/05-thir-tree-excerpt.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-thir`
+*The first 40 of 160 lines of [05-thir-tree-excerpt.txt](../../research/a-program-composition/2026-12-07/layers/05-thir-tree-excerpt.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-thir`
 
 </details>
 
@@ -427,7 +427,7 @@ fn sum_of_squares::{closure#0}(_1: &mut {closure@sum.rs:4:19: 4:22}, _2: &u32) -
 fn main() -> () {
 ```
 
-*The first 40 of 123 lines of [06-mir-built.txt](../research/a-program-composition/2026-12-07/layers/06-mir-built.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-mir-built`
+*The first 40 of 123 lines of [06-mir-built.txt](../../research/a-program-composition/2026-12-07/layers/06-mir-built.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-mir-built`
 
 </details>
 
@@ -480,7 +480,7 @@ fn sum_of_squares(_1: &[u32]) -> u32 {
     }
 ```
 
-*The first 40 of 306 lines of [07-mir-optimised.txt](../research/a-program-composition/2026-12-07/layers/07-mir-optimised.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-mir-optimised`
+*The first 40 of 306 lines of [07-mir-optimised.txt](../../research/a-program-composition/2026-12-07/layers/07-mir-optimised.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id rust-mir-optimised`
 
 </details>
 
@@ -533,7 +533,7 @@ bb5:                                              ; preds = %bb3
 bb4:                                              ; preds = %bb3
 ```
 
-*The first 40 of 204 lines of [08-llvm-ir-before-passes.ll](../research/a-program-composition/2026-12-07/layers/08-llvm-ir-before-passes.ll).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id llvm-ir-unoptimised`
+*The first 40 of 204 lines of [08-llvm-ir-before-passes.ll](../../research/a-program-composition/2026-12-07/layers/08-llvm-ir-before-passes.ll).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id llvm-ir-unoptimised`
 
 </details>
 
@@ -571,7 +571,7 @@ bb4:                                              ; preds = %bb3
       1 CorrelatedValuePropagationPass
 ```
 
-*The first 25 of 25 lines of [09-llvm-passes-that-changed-it.txt](../research/a-program-composition/2026-12-07/layers/09-llvm-passes-that-changed-it.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id llvm-passes`
+*The first 25 of 25 lines of [09-llvm-passes-that-changed-it.txt](../../research/a-program-composition/2026-12-07/layers/09-llvm-passes-that-changed-it.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id llvm-passes`
 
 </details>
 
@@ -624,7 +624,7 @@ bb8.i.preheader3:                                 ; preds = %bb8.i.preheader, %m
 
 ```
 
-*The first 40 of 55 lines of [10-llvm-ir-optimised.ll](../research/a-program-composition/2026-12-07/layers/10-llvm-ir-optimised.ll).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id llvm-ir-optimised`
+*The first 40 of 55 lines of [10-llvm-ir-optimised.ll](../../research/a-program-composition/2026-12-07/layers/10-llvm-ir-optimised.ll).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id llvm-ir-optimised`
 
 </details>
 
@@ -677,7 +677,7 @@ bb8.i.preheader3:                                 ; preds = %bb8.i.preheader, %m
   middle.block:                                     ; preds = %vector.body
 ```
 
-*The first 40 of 304 lines of [11-globalisel-irtranslator.mir](../research/a-program-composition/2026-12-07/layers/11-globalisel-irtranslator.mir).* *Seen on:* LLVM 23.1.5 llc on grig, 2026-12-07. Ask: `tad q row --id llvm-globalisel`
+*The first 40 of 304 lines of [11-globalisel-irtranslator.mir](../../research/a-program-composition/2026-12-07/layers/11-globalisel-irtranslator.mir).* *Seen on:* LLVM 23.1.5 llc on grig, 2026-12-07. Ask: `tad q row --id llvm-globalisel`
 
 </details>
 
@@ -730,7 +730,7 @@ bb8.i.preheader3:                                 ; preds = %bb8.i.preheader, %m
   middle.block:                                     ; preds = %vector.body
 ```
 
-*The first 40 of 299 lines of [12-machineinstr-after-selectiondag.mir](../research/a-program-composition/2026-12-07/layers/12-machineinstr-after-selectiondag.mir).* *Seen on:* LLVM 23.1.5 llc on grig, 2026-12-07. Ask: `tad q row --id llvm-selectiondag`
+*The first 40 of 299 lines of [12-machineinstr-after-selectiondag.mir](../../research/a-program-composition/2026-12-07/layers/12-machineinstr-after-selectiondag.mir).* *Seen on:* LLVM 23.1.5 llc on grig, 2026-12-07. Ask: `tad q row --id llvm-selectiondag`
 
 </details>
 
@@ -783,7 +783,7 @@ bb8.i.preheader3:                                 ; preds = %bb8.i.preheader, %m
   middle.block:                                     ; preds = %vector.body
 ```
 
-*The first 40 of 253 lines of [13-machineinstr-after-regalloc.mir](../research/a-program-composition/2026-12-07/layers/13-machineinstr-after-regalloc.mir).* *Seen on:* LLVM 23.1.5 llc on grig, 2026-12-07. Ask: `tad q row --id llvm-machineinstr`
+*The first 40 of 253 lines of [13-machineinstr-after-regalloc.mir](../../research/a-program-composition/2026-12-07/layers/13-machineinstr-after-regalloc.mir).* *Seen on:* LLVM 23.1.5 llc on grig, 2026-12-07. Ask: `tad q row --id llvm-machineinstr`
 
 </details>
 
@@ -831,7 +831,7 @@ bb8.i.preheader3:                                 ; preds = %bb8.i.preheader, %m
 	retq                                    # encoding: [0xc3]
 ```
 
-*The first 35 of 35 lines of [14-mc-inst-encoding.s](../research/a-program-composition/2026-12-07/layers/14-mc-inst-encoding.s).* *Seen on:* LLVM 23.1.5 on grig, 2026-12-07. Ask: `tad q row --id llvm-mc`
+*The first 35 of 35 lines of [14-mc-inst-encoding.s](../../research/a-program-composition/2026-12-07/layers/14-mc-inst-encoding.s).* *Seen on:* LLVM 23.1.5 on grig, 2026-12-07. Ask: `tad q row --id llvm-mc`
 
 </details>
 
@@ -884,7 +884,7 @@ Relocation section '.rela.text._RINvNtCs3v1L0gP5ODY_3std2rt10lang_startuECs3ffa2
     Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
 ```
 
-*The first 40 of 131 lines of [16-object-file.txt](../research/a-program-composition/2026-12-07/layers/16-object-file.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id elf-object`
+*The first 40 of 131 lines of [16-object-file.txt](../../research/a-program-composition/2026-12-07/layers/16-object-file.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id elf-object`
 
 </details>
 
@@ -937,7 +937,7 @@ VSLANG="1033"
 "-fuse-ld=lld"
 ```
 
-*The first 40 of 51 lines of [17-link-command.txt](../research/a-program-composition/2026-12-07/layers/17-link-command.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id link`
+*The first 40 of 51 lines of [17-link-command.txt](../../research/a-program-composition/2026-12-07/layers/17-link-command.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id link`
 
 </details>
 
@@ -990,7 +990,7 @@ Program Headers:
   NOTE           0x0002fc 0x00000000000002fc 0x00000000000002fc 0x000044 0x000044 R   0x4
 ```
 
-*The first 40 of 91 lines of [18-elf.txt](../research/a-program-composition/2026-12-07/layers/18-elf.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id elf-executable`
+*The first 40 of 91 lines of [18-elf.txt](../../research/a-program-composition/2026-12-07/layers/18-elf.txt).* *Seen on:* rustc 1.100.1 (LLVM 23.1.5) on grig, x86_64 znver2, Linux 7.3.7, 2026-12-07. Ask: `tad q row --id elf-executable`
 
 </details>
 
@@ -1043,7 +1043,7 @@ AT_RSEQ_ALIGN:        64
    1045672:	
 ```
 
-*The first 40 of 71 lines of [19-loader.txt](../research/a-program-composition/2026-12-07/layers/19-loader.txt).* *Seen on:* Linux 7.3.7-cachyos on grig, 2026-12-07. Ask: `tad q row --id kernel-exec`
+*The first 40 of 71 lines of [19-loader.txt](../../research/a-program-composition/2026-12-07/layers/19-loader.txt).* *Seen on:* Linux 7.3.7-cachyos on grig, 2026-12-07. Ask: `tad q row --id kernel-exec`
 
 </details>
 
@@ -1096,7 +1096,7 @@ AT_RSEQ_ALIGN:        64
    1045672:	
 ```
 
-*The first 40 of 71 lines of [19-loader.txt](../research/a-program-composition/2026-12-07/layers/19-loader.txt).* *Seen on:* glibc on grig, 2026-12-07. Ask: `tad q row --id dynamic-loader`
+*The first 40 of 71 lines of [19-loader.txt](../../research/a-program-composition/2026-12-07/layers/19-loader.txt).* *Seen on:* glibc on grig, 2026-12-07. Ask: `tad q row --id dynamic-loader`
 
 </details>
 
@@ -1149,7 +1149,7 @@ Start Addr         End Addr           Size               Offset             Perm
 0x00007ffff7f6c000 0x00007ffff7f70000 0x4000             0x30000            r--p  /usr/lib/libgcc_s.so.1 
 ```
 
-*The first 40 of 55 lines of [20-cpu-gdb.txt](../research/a-program-composition/2026-12-07/layers/20-cpu-gdb.txt).* *Seen on:* AMD znver2 on grig, 2026-12-07. Ask: `tad q row --id cpu`
+*The first 40 of 55 lines of [20-cpu-gdb.txt](../../research/a-program-composition/2026-12-07/layers/20-cpu-gdb.txt).* *Seen on:* AMD znver2 on grig, 2026-12-07. Ask: `tad q row --id cpu`
 
 </details>
 
@@ -1296,7 +1296,7 @@ flowchart LR
     j_mlir --> j_llvm_ir
     classDef join fill:#dcfce7,stroke:#15803d,color:#111827
     classDef own fill:#f3f4f6,stroke:#6b7280,color:#111827
-    class j_llvm_ir,j_mlir,j_gcc,j_bytecode,j_wasm join
+    class j_bytecode,j_gcc,j_llvm_ir,j_mlir,j_wasm join
     class j_none own
 ```
 
@@ -1555,8 +1555,8 @@ flowchart TB
     classDef partly fill:#fef3c7,stroke:#b45309,color:#111827
     classDef no fill:#fee2e2,stroke:#b91c1c,color:#111827
     class p_assumption,p_procedure,p_consequence no
-    class p_question,p_concept,p_definition,p_instance,p_evidence,p_decision,p_analogy yes
     class p_purpose,p_claim,p_reason,p_criterion,p_option,p_objection,p_agent,p_part,p_specification,p_test partly
+    class p_question,p_concept,p_definition,p_instance,p_evidence,p_decision,p_analogy yes
     linkStyle 2,6,8,20,23,24,27 stroke:#b91c1c,stroke-width:2px
 ```
 
@@ -1680,8 +1680,8 @@ flowchart LR
     r_ideas_as_structure_systems["research:<br/>ideas as structure systems"] -->|evidence for| q
     r_the_parts_of_an_idea["research:<br/>the parts of an idea"] -->|evidence for| q
     r_the_base_as_idea_layers["research:<br/>the base as idea layers"] -->|evidence for| q
-    r_the_front_end_thesis_tested ==>|supports| d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured
     r_the_base_as_idea_layers ==>|supports| d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked
+    r_the_front_end_thesis_tested ==>|supports| d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured
     d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured{{"decision:<br/>a program is held at its lossless tree a skin is measured"}}
     d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked{{"decision:<br/>an idea is held as typed rows realised by code checked"}}
     d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked -->|amends| d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured
@@ -1695,14 +1695,14 @@ flowchart LR
     b_ideas_encoded_measured["work:<br/>ideas encoded measured"]
     b_realised_by_rust_checked["work:<br/>realised by rust checked"]
     b_idea_gaps_proposed_to_idealkb["work:<br/>idea gaps proposed to idealkb"]
-    b_skin_round_trip_measured -.->|before| b_layer_views_asked_of_rustc
     b_ideas_encoded_measured -.->|before| b_idea_gaps_proposed_to_idealkb
-    b_skin_round_trip_measured -->|proved by| f_skin_round_trip[["test:<br/>skin_round_trip.rs"]]
+    b_skin_round_trip_measured -.->|before| b_layer_views_asked_of_rustc
     b_realised_by_rust_checked -->|proved by| f_idea_realised_by[["test:<br/>idea_realised_by.rs"]]
+    b_skin_round_trip_measured -->|proved by| f_skin_round_trip[["test:<br/>skin_round_trip.rs"]]
     classDef dec fill:#dbeafe,stroke:#1d4ed8,color:#111827
     classDef tst fill:#fee2e2,stroke:#b91c1c,color:#111827
     class d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured,d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked dec
-    class f_skin_round_trip,f_idea_realised_by tst
+    class f_idea_realised_by,f_skin_round_trip tst
 ```
 
 *What to see: every edge here is a field of a row (turns.about and after, decisions.research, amends and tracked_by, questions.answered_by, backlog.blocked_by and proof). The red tests fail today - the leaves still to be realised.*
@@ -1778,7 +1778,7 @@ flowchart TB
 
 Run 2026-12-07 on grig (rustc 1.100.1, LLVM 23.1.5, x86_64 znver2) on sum_of_squares(xs: &[u32]) -> u32 { xs.iter().map(|x| x * x).sum() }; every artifact is in the material (layers/00 to 21). Front (rustc's own): tokens (28 token trees; no rustc flag prints them, a 15-line proc macro did), AST (755 lines of tree), expanded (vec! became box_assume_init_into_vec_unsafe(...)), HIR (desugared, lifetimes explicit, 1260 lines), THIR (each expression typed, methods resolved to one function, 908 lines). Middle: MIR built (105 lines of basic blocks; borrow checking here), MIR optimised (293: iter, map, sum inlined into one fold), then monomorphisation. Back (LLVM, shared): LLVM IR keeps the name (v0-mangled) and what references promise (noalias, readonly, a range on the length) but not Rust's types; default<O3> ran 1626 passes, 176 changed the IR, LoopVectorize made two <4 x i32> multiplies per step; SelectionDAG picked PMULUDQ+PSHUFD (SSE2 has no 32-bit vector multiply); GlobalISel shows the same as G_MUL <4 x s32>; 203 machine passes; MC encodes movl (%rdi,%rcx,4),%edx as 8b 14 8f. Object: 5,104 bytes, 28 relocations. Link: rustc runs cc with std's rlibs static and libc dynamic: 438,600 bytes, 1,079 symbols (334,000 and none when stripped). Load: execve maps 4 LOAD segments and ld.so (auxv); ld.so does 221+578 relocations in 68,763 cycles. Run: gdb shows rdi at the heap holding 1 2 3 4, rsi = 4, exit 30. Without black_box the whole program folded to mov $30,%edi; call exit - the heap allocation removed. Comments are in no tree: the pretty-printer re-reads them by position and put one on the wrong line. Cranelift and rustc_codegen_gcc were not run: Arch's rustc has neither (no codegen-backends folder; no libgccjit).
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id rust-to-bytes-followed`
 
@@ -1790,7 +1790,7 @@ Ask: `tad q row --id rust-to-bytes-followed`
 
 Laid side by side (tad q languages): each language keeps its own front layers - Swift's SIL, Zig's ZIR and AIR, Julia's typed IR, Kotlin's FIR, GHC's Core, STG and Cmm, OCaml's Lambda and Cmm - and joins a shared layer at some height. LLVM IR: Rust, C/C++, Swift, Zig (release), Julia, Kotlin/Native; measured 2026-12-07, clang -O2 on the same loop in C gave the same IR as Rust (mul <4 x i32>, llvm.vector.reduce.add) and near-identical x86. MLIR above LLVM IR: Flang (HLFIR, FIR) and now ClangIR - because one low IR loses each language's meaning (Lattner's 'one IR is not enough'). GCC's GENERIC and GIMPLE: C, C++, Fortran, Ada, Go (gccgo), D, Modula-2, COBOL (GCC 15), Rust (gccrs, rustc_codegen_gcc). A VM's bytecode: JVM and CLR languages, then a JIT. Wasm: any toolchain, then an engine (often Cranelift or LLVM again). None: Go (own SSA, assembler, linker; the same loop was one scalar imull per element, no vectorising), GHC by default (laziness, tail calls, its own stack and GC), OCaml (uniform values for its GC), and Rust through Cranelift. Leaving the shared backend buys compile speed (Go, Zig's 918 ms to 275 ms, Cranelift) or control of the runtime (GHC, Go); staying buys optimisation depth and targets.
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id languages-by-where-they-join`
 
@@ -1802,7 +1802,7 @@ Ask: `tad q row --id languages-by-where-they-join`
 
 Holds: below each language's own layers there are shared structures, and they are real - LLVM IR, GIMPLE, JVM bytecode, Wasm; C and Rust were measured making the same IR for the same loop. Breaks, where the shared layer sits: it is below the language's meaning. Ownership and borrows are checked in MIR and reach LLVM only as noalias; laziness, tail calls, green threads and precise GC kept GHC, Go and OCaml off LLVM; Swift, Flang and ClangIR each added a layer above LLVM IR because the low one lost what they needed (MLIR's answer: share the infrastructure, not one IR). Lost going down, layer by layer (tad q layers, keeps and loses): comments at tokens (no tree holds them), macros at expansion, sugar at HIR, inference at THIR, expression trees at MIR, types, traits and generics at LLVM IR, names at strip. Reversible: exactly only at source, tokens with trivia, and a lossless syntax tree (Roslyn, rowan); partly from AST to MIR (a readable program, not the one written); not from LLVM IR down - decompilers (rev.ng, Ghidra) give C, never the program. So the author's two claims part: 'a language is a front end' is how compilers are built; 'syntax is a switchable view of one coherent program' can only live at the top, inside one semantics, where nothing has been lost yet.
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id the-front-end-thesis-tested`
 
@@ -1814,7 +1814,7 @@ Ask: `tad q row --id the-front-end-thesis-tested`
 
 Read 2026-12-07 (tad q candidates --family syntax-view and neighbours; rulings by views). Proven, round-trip, over ONE semantics: Reason over OCaml's Parsetree (refmt), camlp5's revised syntax, Scala 3's braces and indentation, Lean 4 notations with a delaborator, MPS's notations over a typed model, Enso's text and node views. One-way, many surfaces into one core: Racket's #lang, Rhombus, decompilers. Names and layout as metadata: Unison (1.0, Nov 2025), Lamdu. Exact text to tree to text: Roslyn, rowan (rust-analyzer), tree-sitter. Laws for an honest view: Boomerang's lenses. Read-only, across languages: Babelfish UAST, GitHub Semantic (archived 2025-04-01), Truffle, WIT - the semantics did not line up. The exact idea as a product: Intentional Programming (never shipped, absorbed by Microsoft 2017), Isomorf (~2017, gone), Dion Systems (demo); ProjecturEd is new (Sep 2026). Obstacles named by those who tried: a skin grows its own semantics and its own community (ReScript left Reason and dropped it in v11; Scala argued over two layouts); off-text tooling costs too much (Darklang called its editor bad and disjointed, half the code; Fleet ended Dec 2025; MPS diffs only in MPS); keeping views in sync is buggy (Enso); comments and layout get lost (camlp5, Scala rewrites); errors and macros must speak each view. Not shown anywhere: a Rust-like, a Haskell-like and a Lisp-like view of one program, all editable - because those are different semantics (ownership, laziness and purity, macros), not notations.
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id syntax-as-a-view-systems`
 
@@ -1826,7 +1826,7 @@ Ask: `tad q row --id syntax-as-a-view-systems`
 
 Read 2026-12-07 (tad q candidates --family idea-model). Reasoning: IBIS (issue, position, argument), Toulmin (claim, data, warrant, backing, qualifier, rebuttal), AIF (statements joined only through typed inference, conflict and preference nodes - every relation a node), Argdown (text to maps), Kialo. Rationale: QOC, DRL, ADRs and MADR. Goals: KAOS (refinement, obstacles, agents, operations), i* (standard unfinished), GSN (goal to strategy to evidence - our failing-test convention). Meaning: concept maps, conceptual graphs, OWL and BFO, AMR (one graph for sentences that mean the same, one sentence at a time), FrameNet, RST. Down to code: literate programming and org-babel hold code inside one-order prose; traceability (OSLC RM's implementedBy, validatedBy; ReqIF; SysML v2; Sphinx-Needs and StrictDoc markers) links code but only checks the link exists; the Lean blueprints (leanblueprint 2020, Verso Blueprint, LeanArchitect 2026) keep a graph of statements with uses edges, each realised by a Lean declaration that the checker confirms, sorry marking not done, rendered as prose, PDF, an interactive graph and a progress page - and LeanArchitect now works the edges out of the code because writing them twice drifted. Renderings: Victor's explorable explanations make an idea something to move. Obstacles named by those who tried: capture costs now and pays later (Burge; Buckingham Shum and Hammond), decisions vaporise unrecorded (Jansen and Bosch), what is written twice diverges (LeanArchitect), formality fights adoption (iStar, Formal Abstracts, AMR's cost, RST's disagreement).
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id ideas-as-structure-systems`
 
@@ -1838,7 +1838,7 @@ Ask: `tad q row --id ideas-as-structure-systems`
 
 Read 2026-12-07 across philosophy (Aristotle's four causes, Peirce's abduction-deduction-induction, Hempel), argument (Toulmin, Walton, AIF), knowledge representation (frames, conceptual graphs, OWL, AMR and PropBank, FrameNet, Schank, RST), learning (Bloom's knowledge types, Novak), design (Polya, IBIS, QOC, KAOS, Alexander's pattern form) and mathematics (definition, statement, proof, Hoare's specification). The 20 parts (tad q idea-parts): why - question, purpose, consequence; what - concept, definition, instance, part, analogy; whether - claim, reason, evidence, assumption, criterion, option, objection, decision; how - procedure, agent, specification, test. The 29 relations (tad q idea-relations): answers, supports, licenses, attacks, is preferred to, assesses, must hold for, is refined into, achieves, answers for, obstructs, resolves, is an instance of, is a kind of, defines, uses, is part of, verifies, is tested by, causes, is a perspective on, replaces, was said by, waits on - and, leaving the idea, is realised by (code) and is lowered to (bytes). Four rules recur: a relation is itself a thing that can be backed or attacked (AIF; Toulmin's warrant is a statement); status (hypothesis, proved, probable) is a property, not a part (Toulmin's qualifier, Peirce's modes, the blueprint's colours); purpose is disputed as an explanation (Aristotle's final cause against Hempel's laws); and no tradition gives the whole - each covers one side, so the set stays open, with Novak's free linking phrase as the fallback. The author's four - reasonings, purposes, concepts, algorithms - are reason, purpose, concept and procedure here; the traditions add sixteen.
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id the-parts-of-an-idea`
 
@@ -1850,7 +1850,7 @@ Ask: `tad q row --id the-parts-of-an-idea`
 
 Counted 2026-12-07 from idea_parts.held and idea_relations.held (tad q idea-parts, tad q idea-relations). Rows of their own: question (questions), concept and definition (notions), instance (examples), evidence (sources, measures, material), decision (decisions), analogy (teachings) and more. Inside other records' text only: purpose (turns, plain), claim (a research's brief holds one, found the rest), reason (decisions.why), criterion (rulings), option (candidates; decisions.rejected), objection (pains, risks), agent (decisions.scope), part, specification and test (backlog.proof names a test). Nowhere: assumption, procedure, consequence. Relations carried by a field: decisions.research (supports), questions.answered_by (answers), examples.notion (instance of), teachings.feeds (perspective on), decisions.supersedes and amends (replaces), turns.about (was said by), backlog.blocked_by (waits on), decisions.tracked_by (achieves, in part), pains.root (causes). Missing: assumes, is a kind of, uses, is part of - and the downward link, is realised by code. The base's own stages table already names the idea layer - stage 1, 'a wish, and an understanding in someone's head' (Naur's theory building) - and says what source text drops: the reasons, the ways rejected, what was taken for granted. So one drawing from idea to bytes can be drawn honestly only with its seams marked: idea to code is many-to-many and made by people (held nowhere today, checkable only as the blueprints check it); code to bytes is computed (the 21 layers); and below source text the idea does not travel - only names (as symbols, until stripped) and the code's own structure, never the reasons.
 
-*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+*Material:* [research/a-program-composition/2026-12-07/](../../research/a-program-composition/2026-12-07/)
 
 Ask: `tad q row --id the-base-as-idea-layers`
 
@@ -1897,8 +1897,8 @@ flowchart LR
     ideas_encoded_measured["ideas encoded measured"]
     realised_by_rust_checked["realised by rust checked"]
     idea_gaps_proposed_to_idealkb["idea gaps proposed to idealkb"]
-    skin_round_trip_measured --> layer_views_asked_of_rustc
     ideas_encoded_measured --> idea_gaps_proposed_to_idealkb
+    skin_round_trip_measured --> layer_views_asked_of_rustc
 ```
 
 | Step | For | Waits on | Proof |
@@ -1911,7 +1911,7 @@ flowchart LR
 | A blueprint for Rust: an idea row names the Rust items that realise it; a check through rust-analyzer says each exists and is done (no todo!, unimplemented!), and works out which ideas use which from the calls between their items | tad or rust-ide-one | - | research/a-program-composition/2026-12-07/idea_realised_by.rs passes |
 | Propose to ideal-knowledge-base the idea parts its standing tables lack - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - sized by the encoding measure | one-research | the author's word on the proposal, and idealkb's owner | a proposal row with its changes, approved or refused by the author |
 
-The failing tests: [skin_round_trip.rs](../research/a-program-composition/2026-12-07/skin_round_trip.rs), [idea_realised_by.rs](../research/a-program-composition/2026-12-07/idea_realised_by.rs). Ask: `tad q next --about a-program-composition`
+The failing tests: [skin_round_trip.rs](../../research/a-program-composition/2026-12-07/skin_round_trip.rs), [idea_realised_by.rs](../../research/a-program-composition/2026-12-07/idea_realised_by.rs). Ask: `tad q next --about a-program-composition`
 
 ## 13. Where it came from
 

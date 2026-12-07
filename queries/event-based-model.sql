@@ -4,7 +4,7 @@
 -- decision and its amendment with what was rejected, what is open, the next steps with their proofs, the author's words and every source - each
 -- line made from the rows about question event-based-model.
 -- One row per block, in order:
---   tad q event-based-model --format json | jq -r '.[].md' > docs/event-based-model.md
+--   tad q event-based-model --format json | jq -r '.[].md' > docs/composed/event-based-model.md
 WITH
 qid AS (SELECT 'event-based-model' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -38,7 +38,7 @@ SELECT 0 AS ord, '# The event-based model' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q event-based-model`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM change_channels) || ' ways a change reaches others, '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM change_channels) || ' ways a change reaches others, '
     || (SELECT count(*) FROM res) || ' findings, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names, and read-only counts on the author''s desktop. '
     || 'It builds on [a program''s surface](a-programs-surface.md) (doors), [Koyaanisqatsi](idea-koyaanisqatsi.md) (state and action, sending by default, the missing contract at a seam), '
     || '[no one-offs](there-is-no-one-offs.md) (killing a process is one) and [the tree of needs](the-tree-of-needs.md), where sharing state is now a need of its own.*' || chr(10) AS md
@@ -120,7 +120,7 @@ UNION ALL SELECT 500, '## 5. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 500 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || replace(r.found, chr(10), chr(10) || chr(10)) || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 6: the decision, then each amendment after it

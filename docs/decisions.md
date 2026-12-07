@@ -1106,3 +1106,34 @@ Scope
 
 Tracked by
 : oxur-weighed
+
+
+<a id="2026-12-07-composed-pages-are-rows-and-checked"></a>
+### 2026-12-07-composed-pages-are-rows-and-checked
+
+Date
+: 2026-12-07
+
+Brief
+: Composed pages live in docs/composed/, each a row of composed_pages, written by bin/compose-pages.sh and refused by CI when stale; table pages stay where tad renders them
+
+Decision
+: A page written whole by one query is a composed page: it lives in docs/composed/NAME.md (OVERVIEW.md, the front page, stays at the top), is a row of composed_pages (page, query, about, brief; ikb composed-page), and bin/compose-pages.sh writes every one. CI runs it after tad render, and the diff check refuses a page that is not what its query writes. docs/composed/README.md is itself a composed page, the index of the others. The pages tad renders one per table stay in docs/, as ikb renders them. A composed query must give the same page on every run (every string_agg ordered). The README's map names the folder, not each page.
+
+Why
+: The author, 2026-12-07: organise docs/ so its structure shows the composed docs, and keep the whole repository well organised. Measured (one-research-structure): the two kinds lay flat, told apart by the case of a name; 3 of 14 composed pages were stale on main and one query was unstable, because the README renewed them by hand and no check read them. Generated pages elsewhere (tfplugindocs, Kubernetes hack/verify) sit apart, are listed by their generator and are diffed in CI.
+
+Rejected
+: Table pages moved to docs/tables/ with the composed pages at docs/: ikb runs tad render into docs/ after every record, so it would change ikb's convention for one base, and every table-page link in rows and pages would move. Keeping the pages flat and telling them apart by name case: the sign the author named. The list kept in the README or a plain file: a second hand-kept copy of what is a row; as a row tad renders it and the index is a query. A pages section in ikb for every base: one-research is the only base with composed pages today; it stays ours until a second base has one - put to ikb's owner on 2026-12-07, its answer awaited. Stubs at the old paths: clutter that keeps two homes; nothing outside the repository links to them, and the dated rows keep the paths of their day.
+
+About
+: one
+
+Research
+: one-research-structure
+
+Scope
+: one-research: every research lead that adds a composed page; the steward; CI
+
+Tracked by
+: composed-pages-checked

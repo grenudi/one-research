@@ -31,8 +31,8 @@ flowchart LR
     classDef adopt fill:#dcfce7,stroke:#15803d,color:#111827
     classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827
     classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827
-    class distro_package,checks_only,reads_only adopt
-    class own_store,distro_manager,container_or_image learn
+    class checks_only,distro_package,reads_only adopt
+    class container_or_image,distro_manager,own_store learn
 ```
 
 *What to see: only the ways that end in the distro's own database keep one owner of "is X installed". A store of its own makes a script feel at home - by making a second owner.*
@@ -269,7 +269,7 @@ What the whole field shows:
 
 Ruled by group: distro-package, checks-only and reads-only adopted; own-store, distro-manager and container-or-image learned. Not read: dcli's and cfgd's scope, cdist's primary repository, release dates of the RPM, Debian policy and preseed manuals; whether any tool maps one command or library to every distro's package (Repology not tried).
 
-*Material:* [research/scripts-and-os-state/2026-12-07/](../research/scripts-and-os-state/2026-12-07/)
+*Material:* [research/scripts-and-os-state/2026-12-07/](../../research/scripts-and-os-state/2026-12-07/)
 
 Ask: `tad q row --id needs-field-2026-12-07`
 
@@ -281,7 +281,7 @@ Ask: `tad q row --id needs-field-2026-12-07`
 
 world.md. No. Cargo's own script support is still nightly (cargo#12207, rust#148051 open) and declares crates only; a 2019 internals thread asking for system dependencies in Cargo.toml closed with no outcome. Around cargo: system-deps checks libraries through pkg-config and can build or download one, never calling apt, dnf or pacman; cargo-dist installs apt, Homebrew or Chocolatey packages, but on CI build machines; cargo-deb and cargo-generate-rpm turn the crate into a distro package whose dependencies the distro satisfies (cargo-deb also carries units, sysusers and tmpfiles). Programs that do install declared state - comtrya (Rust), metapac (Rust), Ansible - write each package name per distro by hand: Ansible's docs say it 'will not translate them'. Scripts are truly at home only where a store owns their programs: Nix and Guix shebangs, pkgx, pixi, Homebrew - each a second owner of programs beside the distro. The distro itself can resolve a need by capability (dnf5: binaries, files, pkgconfig(); apt-get satisfy; Gentoo virtuals; PackageKit WhatProvides; AppStream provides; pacman -Qo/-F), but no published table maps a command or library to each distro's package. Five ways, by who makes the need true: an own store, the distro's manager driven by name, a distro package built from the declaration, a container or image, or a check alone. Arch will not enable or set up anything at install ('does not add automation features').
 
-*Material:* [research/scripts-and-os-state/2026-12-07/](../research/scripts-and-os-state/2026-12-07/)
+*Material:* [research/scripts-and-os-state/2026-12-07/](../../research/scripts-and-os-state/2026-12-07/)
 
 Ask: `tad q row --id nobody-made-cargo-an-os-package-manager`
 
@@ -293,7 +293,7 @@ Ask: `tad q row --id nobody-made-cargo-an-os-package-manager`
 
 ours.md and measures.md. osctrl's first start on main is eleven hand-run commands (Arch sets nothing up at install); this is where Guile slipped in. Its open PR #6 turns each step into a systemd oneshot that asks the fact's owner whether it is done (ConditionPathExists on PG_VERSION; ExecCondition asking osctrl-cli-db) and acts only if not, with osctrl.target as one switch - declared state, no script, no new language; the checks are still CLI exit codes. The conveyor's init-repo is a plan-check-apply engine written in Rust for one purpose; the lab machine's setup is idempotent scripts and lab.toml. Three reconcilers by hand. argenv declares what a program is given (arguments, environment), not what it needs (commands, libraries, users, files, services). Measured on the lab machine: cargo script refused on stable cargo 1.100.1; rust-script 0.36 accepted a declared system need and ignored it; pacman, the owner of installed files, named the package for 8 of 9 of osctrl's needs (pacman -Qo), the ninth unanswerable without the files database, which needs root to fetch.
 
-*Material:* [research/scripts-and-os-state/2026-12-07/](../research/scripts-and-os-state/2026-12-07/)
+*Material:* [research/scripts-and-os-state/2026-12-07/](../../research/scripts-and-os-state/2026-12-07/)
 
 Ask: `tad q row --id our-setup-reinvents-the-reconciler`
 

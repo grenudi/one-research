@@ -3,12 +3,13 @@
 # Index
 
 - [Answers](answers.md): 77
-- [Backlog](backlog.md): 70
+- [Backlog](backlog.md): 72
 - [Boundaries](boundaries.md): 13
 - [Candidates](candidates.md): 429
 - [Change Channels](change_channels.md): 40
+- [Composed Pages](composed_pages.md): 15
 - [Coprocessor Paths](coprocessor_paths.md): 16
-- [Decisions](decisions.md): 30
+- [Decisions](decisions.md): 31
 - [Examples](examples.md): 18
 - [Hardware](hardware.md): 0
 - [Hardware Ways](hardware_ways.md): 33
@@ -29,9 +30,9 @@
 - [Proposal Changes](proposal_changes.md): 18
 - [Proposals](proposals.md): 6
 - [Questions](questions.md): 33
-- [Research](research.md): 91
+- [Research](research.md): 92
 - [Rulings](rulings.md): 52
-- [Session Log](session_log.md): 32
+- [Session Log](session_log.md): 33
 - [Sources](sources.md): 1185
 - [Stages](stages.md): 16
 - [Summaries](summaries.md): 13
@@ -41,6 +42,6 @@
 - [Thing Answers](thing_answers.md): 0
 - [Thing Questions](thing_questions.md): 11
 - [Things](things.md): 0
-- [Turns](turns.md): 44
+- [Turns](turns.md): 45
 - [Upstream Items](upstream_items.md): 0
 - [Upstreams](upstreams.md): 0

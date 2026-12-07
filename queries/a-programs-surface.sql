@@ -4,7 +4,7 @@
 -- a running desktop holds, the systems that tried (by where the network lives and what crosses) with their rulings,
 -- the findings, the decision with what was rejected, the next steps with their proofs, the author's words and every
 -- source - each line made from the rows about question a-programs-surface. One row per block, in order:
---   tad q a-programs-surface --format json | jq -r '.[].md' > docs/a-programs-surface.md
+--   tad q a-programs-surface --format json | jq -r '.[].md' > docs/composed/a-programs-surface.md
 WITH
 qid AS (SELECT 'a-programs-surface' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -44,7 +44,7 @@ SELECT 0 AS ord, '# A program''s surface' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-programs-surface`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM s) || ' surfaces, ' || (SELECT count(*) FROM candidates WHERE transport IS NOT NULL OR cli IS NOT NULL) || ' systems, '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM s) || ' surfaces, ' || (SELECT count(*) FROM candidates WHERE transport IS NOT NULL OR cli IS NOT NULL) || ' systems, '
     || (SELECT count(*) FROM cited) || ' sources, each read on the day it names. It builds on [what a script needs](needs.md), [the OS described as data](os-data.md) and [every program an actor](actors.md).*' || chr(10) AS md
 
 -- 1: the thesis drawn
@@ -112,8 +112,8 @@ UNION ALL SELECT 300, '## 3. Few transports, many protocols - and where the sche
     || string_agg('    ' || replace(x.id, '-', '_') || '["' || x.name || '<br/><i>' || x.contract || '</i>"] --> ' || replace(x.rides_on, '-', '_'), chr(10) ORDER BY x.rides_on, x.id) || chr(10)
     || '    classDef schema fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10)
     || '    classDef bare fill:#f3f4f6,stroke:#6b7280,color:#111827' || chr(10)
-    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',') || ' schema' FROM s WHERE contract = 'schema' AND (rides_on IS NOT NULL OR id IN (SELECT rides_on FROM s))) || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',') || ' bare' FROM s WHERE contract <> 'schema' AND (rides_on IS NOT NULL OR id IN (SELECT rides_on FROM s))) || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',' ORDER BY replace(id, '-', '_')) || ' schema' FROM s WHERE contract = 'schema' AND (rides_on IS NOT NULL OR id IN (SELECT rides_on FROM s))) || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',' ORDER BY replace(id, '-', '_')) || ' bare' FROM s WHERE contract <> 'schema' AND (rides_on IS NOT NULL OR id IN (SELECT rides_on FROM s))) || chr(10), '')
     || '```' || chr(10) || chr(10)
     || '*What to see: green has a schema that can be asked, grey has none. The schemas are all above the line; the transports under them carry bytes nobody declared.*' || chr(10)
     FROM s x WHERE x.rides_on IS NOT NULL
@@ -121,7 +121,7 @@ UNION ALL SELECT 300, '## 3. Few transports, many protocols - and where the sche
 -- 4: what a desktop holds
 UNION ALL SELECT 400, '## 4. What a running machine holds' || chr(10) || chr(10)
     || '**' || r.brief || '**' || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || 'The counts and the commands: [measure.txt](../' || r.material || 'measure.txt). Ask: `tad q row --id ' || r.id || '`' || chr(10)
+    || 'The counts and the commands: [measure.txt](../../' || r.material || 'measure.txt). Ask: `tad q row --id ' || r.id || '`' || chr(10)
     FROM research r WHERE r.id = 'a-desktop-holds-regions-uncontracted'
 
 -- 5: the thesis tested
@@ -165,7 +165,7 @@ UNION ALL SELECT 600 + t.pos, '<details><summary><b>' || t.label || '</b> (' || 
 UNION ALL SELECT 650, '## 7. The command line: the first door, or a rendering?' || chr(10) || chr(10)
     || 'The author''s second point: putting arguments and environment first is a remnant of weak computers, and adds more friction than it gives. Tested the same way.' || chr(10) || chr(10)
     || '**' || r.brief || '**' || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || '**' || (SELECT m.brief FROM research m WHERE m.id = 'a-machines-cli-is-undeclared') || '** The counts: [measure-cli.txt](../' || r.material || 'measure-cli.txt).' || chr(10) || chr(10)
+    || '**' || (SELECT m.brief FROM research m WHERE m.id = 'a-machines-cli-is-undeclared') || '** The counts: [measure-cli.txt](../../' || r.material || 'measure-cli.txt).' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || '    decl[("one declaration, in Rust<br/>key · type · domain · doors · semantics")]' || chr(10)
     || '    decl --> argv["argument and variable<br/>--help · man · completion"]' || chr(10)
@@ -193,7 +193,7 @@ UNION ALL SELECT 700, '## 8. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 700 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 8: the decisions - the first, then each that amends it
@@ -210,13 +210,13 @@ UNION ALL SELECT 800 + row_number() OVER (ORDER BY (d.amends IS NOT NULL), d.dat
 UNION ALL SELECT 900, '## 10. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
-    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'), chr(10))
+    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'), chr(10) ORDER BY '    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'))
                  FROM steps st, unnest(string_split(st.blocked_by, ',')) AS u(b) WHERE st.blocked_by IS NOT NULL), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)
     || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' WHEN needs = 'research' THEN 'one-research' ELSE '-' END
         || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
-    || 'The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/surface_doors.rs). Ask: `tad q next --about a-programs-surface`' || chr(10) FROM steps
+    || 'The failing test: [surface_doors.rs](../../research/a-programs-surface/2026-12-07/surface_doors.rs). Ask: `tad q next --about a-programs-surface`' || chr(10) FROM steps
 
 -- 10: where it came from
 UNION ALL SELECT 1000, '## 11. Where it came from' || chr(10) || chr(10)

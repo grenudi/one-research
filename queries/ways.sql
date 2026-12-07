@@ -2,7 +2,7 @@
 -- from the rows (proposals, proposal_changes, plain, examples): summary first, then per proposal the idea in the
 -- world's words, our case, what changes tomorrow, an everyday example, and - folded - each exact change with the text
 -- now beside the text proposed. One row per block, in order; the document is the md column, top to bottom:
---   tad q ways --format json | jq -r '.[].md' > WAYS.md
+--   tad q ways --format json | jq -r '.[].md' > docs/composed/ways.md
 WITH
 fence AS (SELECT chr(96) || chr(96) || chr(96) AS f),
 changes AS (

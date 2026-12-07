@@ -2485,3 +2485,25 @@ Sources
 
 About
 : hardware-aware-rust
+
+
+<a id="one-research-structure"></a>
+### one-research-structure
+
+Date
+: 2026-12-07
+
+Brief
+: Composed pages sat flat beside table pages, hand-renewed: 3 of 14 stale, one query unstable; others list generated pages and fail CI on a diff
+
+Question
+: How is one-research laid out, does docs/ show its composed research pages, and how do others keep generated pages beside authored ones?
+
+Found
+: On main e2683ad docs/ held 43 table pages (tad render) and 12 composed pages (one query's md column each) flat, told apart only by the case of their names; OVERVIEW.md and WAYS.md were two more at the top. The README renewed the 14 by hand, unchecked: 3 were stale (actors, the-tree-of-needs - 77 needs said where 81 are held - idea-koyaanisqatsi) and idea-koyaanisqatsi's query gave 4 pages in 6 runs (an unordered string_agg). said was a stray of the pin job. GitHub held only main; locally 26 worktrees, all clean and merged, never ended. Others (tfplugindocs, Kubernetes hack/verify) keep generated pages apart, listed by the generator, regenerated and diffed in CI. Material: structure-review.md.
+
+About
+: one
+
+Material
+: research/one/2026-12-07/

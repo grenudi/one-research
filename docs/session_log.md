@@ -661,3 +661,18 @@ Rejected
 
 About
 : hardware-aware-rust
+
+---
+
+
+<a id="2026-12-07-the-composed-pages-get-their-own-folder-rows-and"></a>
+### The composed pages get their own folder, rows and a check
+
+Entry date
+: 2026-12-07
+
+Done
+: Steward's structure review (research one-research-structure): 12 composed pages and WAYS.md moved to docs/composed/, listed as rows of composed_pages, written by bin/compose-pages.sh and checked by CI; docs/composed/README.md their index; idea-koyaanisqatsi's query made stable; 3 stale pages renewed; links deepened and checked; README map one row for the folder; summaries point at the new paths; said removed (its words in 4bafd23's message). Follow-up for ideal-agent: worktrees-end-on-land.
+
+About
+: one

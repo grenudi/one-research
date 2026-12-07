@@ -4,7 +4,7 @@
 -- options" costs, what makes a distro speak for itself, the decision with what was rejected, the next steps with
 -- their proofs, the author's words and every source - each line made from the rows about question
 -- idea-koyaanisqatsi. One row per block, in order:
---   tad q idea-koyaanisqatsi --format json | jq -r '.[].md' > docs/idea-koyaanisqatsi.md
+--   tad q idea-koyaanisqatsi --format json | jq -r '.[].md' > docs/composed/idea-koyaanisqatsi.md
 WITH
 qid AS (SELECT 'idea-koyaanisqatsi' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -57,7 +57,7 @@ SELECT 0 AS ord, '# Koyaanisqatsi: software out of balance' || chr(10) || chr(10
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM sy) || ' symptoms, each with the cause its evidence points to, '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM sy) || ' symptoms, each with the cause its evidence points to, '
     || (SELECT count(*) FROM cited) || ' sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), '
     || '[every program an actor](actors.md), [a program''s surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program''s composition](a-program-composition.md).*' || chr(10) AS md
 
@@ -100,7 +100,7 @@ UNION ALL SELECT 200, '## 2. The symptoms, each to the cause its evidence points
     || (SELECT string_agg('| ' || pos || ' | **' || replace(name, '|', '/') || '** | ' || replace(evidence, '|', '/') || ' | '
         || replace(coalesce(regexp_replace(measured_here, ' - CachyOS lab machine.*$', ''), 'not measured'), '|', '/') || ' | ' || replace(who_pays, '|', '/') || ' | '
         || (SELECT label FROM roots WHERE roots.root = sy.root) || ' |', chr(10) ORDER BY pos) FROM sy) || chr(10) || chr(10)
-    || '*Measured on the author''s machine (CachyOS, ' || (SELECT CAST(max(checked_on) AS VARCHAR) FROM sy) || '); the commands and their output are in [measures-cachyos.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-cachyos.txt). Ask: `tad q symptoms` (`--root R`).*' || chr(10)
+    || '*Measured on the author''s machine (CachyOS, ' || (SELECT CAST(max(checked_on) AS VARCHAR) FROM sy) || '); the commands and their output are in [measures-cachyos.txt](../../research/idea-koyaanisqatsi/2026-12-07/measures-cachyos.txt). Ask: `tad q symptoms` (`--root R`).*' || chr(10)
     FROM roots r
 UNION ALL SELECT 200 + s.pos, '<details><summary>' || s.pos || '. ' || s.name || ' - why ' || lower((SELECT label FROM roots WHERE roots.root = s.root)) || '</summary>' || chr(10) || chr(10)
     || s.explained || chr(10) || chr(10) || '*What it costs:* ' || s.cost || '. *Who pays:* ' || s.who_pays || '.' || chr(10) || chr(10)
@@ -145,7 +145,7 @@ UNION ALL SELECT 350, '## 3a. Sharpened: one shared view; rhizoid today, the rhi
     || '| Blocker | What rhizoid does today | Measured | In the rhizome, the author''s vision | Source |' || chr(10) || '|---|---|---|---|---|' || chr(10)
     || (SELECT string_agg('| **' || b.blocker || '** | ' || b.does || ' | ' || b.measured || ' | *' || b.vision || '* | [' || so.title || '](' || so.url || ') |', chr(10) ORDER BY b.n)
         FROM blockers b JOIN sources so ON so.id = b.src) || chr(10) || chr(10)
-    || '*So, today:* rhizoid removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project''s terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).' || chr(10)
+    || '*So, today:* rhizoid removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project''s terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).' || chr(10)
 
 -- 3b: the rhizome, rhizoid, and licences - now beside the vision
 UNION ALL SELECT 360, '## 3b. Rhizoid now, the rhizome as vision, and licences' || chr(10) || chr(10)
@@ -192,7 +192,7 @@ UNION ALL SELECT 370, '## 3c. The layers above the OS, and when a layer is natur
     || '| WebAssembly components (WIT, WASI 0.2) | yes | typed interfaces | yes | a contract at its own seam from the start | natural by design; not yet measured at scale |' || chr(10) || chr(10)
     || '*The world agrees on the line.* Spolsky: abstractions save working time, not learning time. Kiczales: the choices clients need belong in the contract. Gabriel''s "worse is better": the layer that works around spreads first and pays later. Wirth: no cost signal. The end-to-end argument: a function belongs where the knowledge to cure it is. Muratori: hidden cost is paid unseen.' || chr(10) || chr(10)
     || '*Cleaning up later costs more, measured.* In the world: the kernel''s licence boilerplate took reviewed batches from 2017, and 1,059 files still hold it. Java''s classpath waited 22 years for a module system. Android''s out-of-tree half waited for GKI. Log4shell sent everyone hunting copies nobody had listed. In our own records, the one-offs research (`tad q one-offs`, [there is no one-offs](there-is-no-one-offs.md)): a setting left by hand cost 54 failed release runs, a watcher was restarted by hand nine times in a day, nine of thirteen clones were left off main.' || chr(10) || chr(10)
-    || '*For one itself:* every layer one proposes (tad rows, the owner crates, argenv''s doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).' || chr(10)
+    || '*For one itself:* every layer one proposes (tad rows, the owner crates, argenv''s doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).' || chr(10)
 
 -- 3d: the floor (state and action), the cause in two halves, and the author's pictured flow against what exists
 UNION ALL SELECT 380, '## 3d. The floor, sending by default, and the flow' || chr(10) || chr(10)
@@ -261,7 +261,7 @@ UNION ALL SELECT 600, '## 6. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || replace(r.found, chr(10) || chr(10), chr(10) || chr(10)) || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 7: the decision
@@ -278,13 +278,13 @@ UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL
 UNION ALL SELECT 800, '## 8. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
-    || coalesce((SELECT string_agg(DISTINCT '    ' || replace(trim(b), '-', '_') || '["' || replace(trim(b), '-', ' ') || '"] --> ' || replace(s.id, '-', '_'), chr(10))
-                 FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL AND s.blocked_by <> 'none'), '') || chr(10)
+    || coalesce((SELECT string_agg(e, chr(10) ORDER BY e) FROM (SELECT DISTINCT '    ' || replace(trim(b), '-', '_') || '["' || replace(trim(b), '-', ' ') || '"] --> ' || replace(s.id, '-', '_') AS e
+                 FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL AND s.blocked_by <> 'none')), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)
     || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' WHEN title LIKE 'linux-phone-oco%' THEN 'linux-phone-oco' WHEN title LIKE 'tad-engine%' THEN 'tad-engine or ikb' ELSE coalesce(needs, '-') END
         || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
-    || 'The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`' || chr(10) FROM steps
+    || 'The failing test: [bundled_copy_is_drift.rs](../../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`' || chr(10) FROM steps
 
 -- 9: where it came from
 UNION ALL SELECT 900, '## 9. Where it came from' || chr(10) || chr(10)

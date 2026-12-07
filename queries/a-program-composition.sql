@@ -4,7 +4,7 @@
 -- languages by the layer where they join a shared one, what each layer keeps and loses, the systems that made syntax
 -- a view, the findings, the decision with what was rejected, the next steps with their proofs, the author's words
 -- and every source - each line made from the rows about question a-program-composition. One row per block, in order:
---   tad q a-program-composition --format json | jq -r '.[].md' > docs/a-program-composition.md
+--   tad q a-program-composition --format json | jq -r '.[].md' > docs/composed/a-program-composition.md
 WITH
 qid AS (SELECT 'a-program-composition' AS id),
 da AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -64,8 +64,8 @@ SELECT 0 AS ord, '# A program''s composition' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM layers) || ' layers, ' || (SELECT count(*) FROM langs) || ' languages, '
-    || (SELECT count(*) FROM tools) || ' entries of systems that made syntax a view (some name a family), ' || (SELECT count(*) FROM cited) || ' sources, each read on the day it names; every code block is the real output of a run kept in [the material](../research/a-program-composition/2026-12-07/). '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM layers) || ' layers, ' || (SELECT count(*) FROM langs) || ' languages, '
+    || (SELECT count(*) FROM tools) || ' entries of systems that made syntax a view (some name a family), ' || (SELECT count(*) FROM cited) || ' sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). '
     || 'It is the pair of [a program''s surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*' || chr(10) AS md
 
 -- 1: the thesis drawn
@@ -106,7 +106,7 @@ UNION ALL SELECT 200, '## 2. From text to the CPU: one function, every layer' ||
     || '    classDef yes fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10)
     || '    classDef partly fill:#fef3c7,stroke:#b45309,color:#111827' || chr(10)
     || '    classDef no fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
-    || (SELECT string_agg('    class ' || ids || ' ' || reverse, chr(10)) FROM (SELECT reverse, string_agg(nid, ',' ORDER BY pos) AS ids FROM l GROUP BY reverse)) || chr(10)
+    || (SELECT string_agg('    class ' || ids || ' ' || reverse, chr(10) ORDER BY '    class ' || ids || ' ' || reverse) FROM (SELECT reverse, string_agg(nid, ',' ORDER BY pos) AS ids FROM l GROUP BY reverse)) || chr(10)
     || '```' || chr(10) || chr(10)
     || '*What to see: green gives the program back exactly, amber gives a readable program but not the one written, red gives nothing back. Only the text itself is green. Red first appears at macro expansion - what was written as a macro cannot be had back - and holds from the hand-over to LLVM down to machine code; the object file and below are amber again only because a disassembler reads instructions back. GlobalISel (dashed) is the other way to select instructions; x86 takes the SelectionDAG.*' || chr(10) || chr(10)
     || '| # | Layer | What it looks like for this function | Made and shown by | Defined in | Back up? |' || chr(10)
@@ -120,7 +120,7 @@ UNION ALL SELECT 210 + m.pos, '<details><summary><b>' || m.pos || '. ' || m.name
     || coalesce('```' || CASE WHEN m.excerpt LIKE '%.rs' THEN 'rust' WHEN m.excerpt LIKE '%.ll' THEN 'llvm' WHEN m.excerpt LIKE '%.s' THEN 'asm' ELSE 'text' END || chr(10)
         || array_to_string(list_slice(e.lines, 1, 40), chr(10)) || chr(10) || '```' || chr(10) || chr(10)
         || '*The first ' || least(40, len(e.lines)) || ' of ' || len(e.lines)
-        || ' lines of [' || regexp_extract(m.excerpt, '[^/]+$') || '](../' || m.excerpt || ').* ', '')
+        || ' lines of [' || regexp_extract(m.excerpt, '[^/]+$') || '](../../' || m.excerpt || ').* ', '')
     || '*Seen on:* ' || coalesce(m.observed, 'not said') || '. Ask: `tad q row --id ' || m.id || '`' || chr(10) || chr(10) || '</details>' || chr(10)
     FROM main m LEFT JOIN ex e ON e.filename = m.excerpt
 
@@ -156,7 +156,7 @@ UNION ALL SELECT 500, '## 5. Languages by the layer where they join a shared one
     || '    j_mlir --> j_llvm_ir' || chr(10)
     || '    classDef join fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10)
     || '    classDef own fill:#f3f4f6,stroke:#6b7280,color:#111827' || chr(10)
-    || '    class ' || (SELECT string_agg('j_' || replace(joins_at, '-', '_'), ',') FROM joins WHERE joins_at <> 'none') || ' join' || chr(10)
+    || '    class ' || (SELECT string_agg('j_' || replace(joins_at, '-', '_'), ',' ORDER BY 'j_' || replace(joins_at, '-', '_')) FROM joins WHERE joins_at <> 'none') || ' join' || chr(10)
     || '    class j_none own' || chr(10)
     || '```' || chr(10) || chr(10)
     || '*What to see: most compiled languages now meet at LLVM IR; the ones that stay out (Go, GHC, OCaml, Cranelift) do it for compile speed or for a runtime LLVM cannot express; and the newest arrivals (Flang, ClangIR) put a layer of their own on top, because LLVM IR alone lost what they needed.*' || chr(10) || chr(10)
@@ -219,8 +219,8 @@ UNION ALL SELECT 800, '## 8. Above the text: the idea layers' || chr(10) || chr(
     || '    classDef yes fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10)
     || '    classDef partly fill:#fef3c7,stroke:#b45309,color:#111827' || chr(10)
     || '    classDef no fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
-    || (SELECT string_agg('    class ' || ids || ' ' || held, chr(10)) FROM (SELECT held, string_agg(nid, ',' ORDER BY pos) AS ids FROM parts GROUP BY held)) || chr(10)
-    || '    linkStyle ' || (SELECT string_agg(CAST(k - 1 AS VARCHAR), ',') FROM (SELECT id, held, row_number() OVER (ORDER BY id) AS k FROM rels) WHERE held = 'no') || ' stroke:#b91c1c,stroke-width:2px' || chr(10)
+    || (SELECT string_agg('    class ' || ids || ' ' || held, chr(10) ORDER BY '    class ' || ids || ' ' || held) FROM (SELECT held, string_agg(nid, ',' ORDER BY pos) AS ids FROM parts GROUP BY held)) || chr(10)
+    || '    linkStyle ' || (SELECT string_agg(CAST(k - 1 AS VARCHAR), ',' ORDER BY k) FROM (SELECT id, held, row_number() OVER (ORDER BY id) AS k FROM rels) WHERE held = 'no') || ' stroke:#b91c1c,stroke-width:2px' || chr(10)
     || '```' || chr(10) || chr(10)
     || '*What to see: ' || (SELECT count(*) FROM parts WHERE held = 'yes') || ' of ' || (SELECT count(*) FROM parts) || ' parts are rows here already, ' || (SELECT count(*) FROM parts WHERE held = 'partly') || ' live inside other records'' text, ' || (SELECT count(*) FROM parts WHERE held = 'no') || ' nowhere (' || (SELECT string_agg(lower(name), '; ' ORDER BY pos) FROM parts WHERE held = 'no') || '). '
     || (SELECT count(*) FROM rels WHERE held = 'yes') || ' of ' || (SELECT count(*) FROM rels) || ' relations are carried by a field. The red edges into code are the gap that matters most: nothing links an idea down to what realises it.*' || chr(10) || chr(10)
@@ -249,19 +249,19 @@ UNION ALL SELECT 820, '### This research, as an idea graph' || chr(10) || chr(10
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || '    q(("question:<br/>' || (SELECT id FROM qid) || '"))' || chr(10)
     || (SELECT string_agg('    t_' || replace(t.id, '-', '_') || '[/"the author, ' || substr(CAST(t."at" AS VARCHAR), 12, 5) || '"/] -->|asks| q', chr(10) ORDER BY t."at") FROM turns t WHERE t.about = (SELECT id FROM qid)) || chr(10)
-    || coalesce((SELECT string_agg('    t_' || replace(t.after, '-', '_') || ' -.->|then| t_' || replace(t.id, '-', '_'), chr(10)) FROM turns t WHERE t.about = (SELECT id FROM qid) AND t.after IS NOT NULL), '') || chr(10)
+    || coalesce((SELECT string_agg('    t_' || replace(t.after, '-', '_') || ' -.->|then| t_' || replace(t.id, '-', '_'), chr(10) ORDER BY '    t_' || replace(t.after, '-', '_') || ' -.->|then| t_' || replace(t.id, '-', '_')) FROM turns t WHERE t.about = (SELECT id FROM qid) AND t.after IS NOT NULL), '') || chr(10)
     || (SELECT string_agg('    r_' || replace(r.id, '-', '_') || '["research:<br/>' || replace(r.id, '-', ' ') || '"] -->|evidence for| q', chr(10) ORDER BY r.pos) FROM res r) || chr(10)
-    || (SELECT string_agg('    r_' || replace(x.research, '-', '_') || ' ==>|supports| d_' || replace(x.id, '-', '_'), chr(10)) FROM da x WHERE x.research IS NOT NULL) || chr(10)
-    || (SELECT string_agg('    d_' || replace(x.id, '-', '_') || '{{"decision:<br/>' || replace(substr(x.id, 12), '-', ' ') || '"}}', chr(10)) FROM da x) || chr(10)
-    || coalesce((SELECT string_agg('    d_' || replace(x.id, '-', '_') || ' -->|amends| d_' || replace(x.amends, '-', '_'), chr(10)) FROM da x WHERE x.amends IS NOT NULL), '') || chr(10)
+    || (SELECT string_agg('    r_' || replace(x.research, '-', '_') || ' ==>|supports| d_' || replace(x.id, '-', '_'), chr(10) ORDER BY '    r_' || replace(x.research, '-', '_') || ' ==>|supports| d_' || replace(x.id, '-', '_')) FROM da x WHERE x.research IS NOT NULL) || chr(10)
+    || (SELECT string_agg('    d_' || replace(x.id, '-', '_') || '{{"decision:<br/>' || replace(substr(x.id, 12), '-', ' ') || '"}}', chr(10) ORDER BY '    d_' || replace(x.id, '-', '_') || '{{"decision:<br/>' || replace(substr(x.id, 12), '-', ' ') || '"}}') FROM da x) || chr(10)
+    || coalesce((SELECT string_agg('    d_' || replace(x.id, '-', '_') || ' -->|amends| d_' || replace(x.amends, '-', '_'), chr(10) ORDER BY '    d_' || replace(x.id, '-', '_') || ' -->|amends| d_' || replace(x.amends, '-', '_')) FROM da x WHERE x.amends IS NOT NULL), '') || chr(10)
     || coalesce((SELECT '    d_' || replace(answered_by, '-', '_') || ' ==>|answers| q' FROM questions WHERE id = (SELECT id FROM qid) AND answered_by IS NOT NULL), '') || chr(10)
-    || (SELECT string_agg('    d_' || replace(x.id, '-', '_') || ' -->|carried out by| b_' || replace(x.tracked_by, '-', '_'), chr(10)) FROM da x WHERE x.tracked_by IS NOT NULL) || chr(10)
+    || (SELECT string_agg('    d_' || replace(x.id, '-', '_') || ' -->|carried out by| b_' || replace(x.tracked_by, '-', '_'), chr(10) ORDER BY '    d_' || replace(x.id, '-', '_') || ' -->|carried out by| b_' || replace(x.tracked_by, '-', '_')) FROM da x WHERE x.tracked_by IS NOT NULL) || chr(10)
     || (SELECT string_agg('    b_' || replace(st.id, '-', '_') || '["work:<br/>' || replace(st.id, '-', ' ') || '"]', chr(10) ORDER BY st.pos) FROM steps st) || chr(10)
-    || coalesce((SELECT string_agg('    b_' || replace(trim(b), '-', '_') || ' -.->|before| b_' || replace(st.id, '-', '_'), chr(10)) FROM steps st, unnest(string_split(st.blocked_by, ',')) AS u(b) WHERE st.blocked_by IS NOT NULL), '') || chr(10)
-    || coalesce((SELECT string_agg('    b_' || replace(st.id, '-', '_') || ' -->|proved by| f_' || replace(regexp_extract(st.proof, '([a-z_]+)\.rs', 1), '-', '_') || '[["test:<br/>' || regexp_extract(st.proof, '([a-z_]+\.rs)', 1) || '"]]', chr(10)) FROM steps st WHERE st.proof LIKE '%.rs%'), '') || chr(10)
+    || coalesce((SELECT string_agg('    b_' || replace(trim(b), '-', '_') || ' -.->|before| b_' || replace(st.id, '-', '_'), chr(10) ORDER BY '    b_' || replace(trim(b), '-', '_') || ' -.->|before| b_' || replace(st.id, '-', '_')) FROM steps st, unnest(string_split(st.blocked_by, ',')) AS u(b) WHERE st.blocked_by IS NOT NULL), '') || chr(10)
+    || coalesce((SELECT string_agg('    b_' || replace(st.id, '-', '_') || ' -->|proved by| f_' || replace(regexp_extract(st.proof, '([a-z_]+)\.rs', 1), '-', '_') || '[["test:<br/>' || regexp_extract(st.proof, '([a-z_]+\.rs)', 1) || '"]]', chr(10) ORDER BY '    b_' || replace(st.id, '-', '_') || ' -->|proved by| f_' || replace(regexp_extract(st.proof, '([a-z_]+)\.rs', 1), '-', '_') || '[["test:<br/>' || regexp_extract(st.proof, '([a-z_]+\.rs)', 1) || '"]]') FROM steps st WHERE st.proof LIKE '%.rs%'), '') || chr(10)
     || '    classDef dec fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    classDef tst fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
-    || '    class ' || (SELECT string_agg('d_' || replace(id, '-', '_'), ',') FROM da) || ' dec' || chr(10)
-    || coalesce('    class ' || (SELECT string_agg('f_' || regexp_extract(proof, '([a-z_]+)\.rs', 1), ',') FROM steps WHERE proof LIKE '%.rs%') || ' tst' || chr(10), '')
+    || '    class ' || (SELECT string_agg('d_' || replace(id, '-', '_'), ',' ORDER BY 'd_' || replace(id, '-', '_')) FROM da) || ' dec' || chr(10)
+    || coalesce('    class ' || (SELECT string_agg('f_' || regexp_extract(proof, '([a-z_]+)\.rs', 1), ',' ORDER BY 'f_' || regexp_extract(proof, '([a-z_]+)\.rs', 1)) FROM steps WHERE proof LIKE '%.rs%') || ' tst' || chr(10), '')
     || '```' || chr(10) || chr(10)
     || '*What to see: every edge here is a field of a row (turns.about and after, decisions.research, amends and tracked_by, questions.answered_by, backlog.blocked_by and proof). The red tests fail today - the leaves still to be realised.*' || chr(10)
 
@@ -290,7 +290,7 @@ UNION ALL SELECT 1050, '## 10. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 1050 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 9: the decision
@@ -303,13 +303,13 @@ UNION ALL SELECT 1100 + CASE WHEN d.amends IS NULL THEN 0 ELSE 1 END, CASE WHEN 
 UNION ALL SELECT 1200, '## 12. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
-    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'), chr(10))
+    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'), chr(10) ORDER BY '    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'))
                  FROM steps st, unnest(string_split(st.blocked_by, ',')) AS u(b) WHERE st.blocked_by IS NOT NULL), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Waits on | Proof |' || chr(10) || '|---|---|---|---|' || chr(10)
     || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'rust-ide-one%' THEN 'rust-ide-one' WHEN title LIKE 'A blueprint%' THEN 'tad or rust-ide-one' WHEN needs = 'research' THEN 'one-research' ELSE 'its builder' END
         || ' | ' || replace(coalesce(waits, '-'), '|', '/') || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
-    || 'The failing tests: [skin_round_trip.rs](../research/a-program-composition/2026-12-07/skin_round_trip.rs), [idea_realised_by.rs](../research/a-program-composition/2026-12-07/idea_realised_by.rs). Ask: `tad q next --about a-program-composition`' || chr(10) FROM steps
+    || 'The failing tests: [skin_round_trip.rs](../../research/a-program-composition/2026-12-07/skin_round_trip.rs), [idea_realised_by.rs](../../research/a-program-composition/2026-12-07/idea_realised_by.rs). Ask: `tad q next --about a-program-composition`' || chr(10) FROM steps
 
 -- 11: where it came from
 UNION ALL SELECT 1300, '## 13. Where it came from' || chr(10) || chr(10)

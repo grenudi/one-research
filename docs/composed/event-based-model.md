@@ -157,7 +157,7 @@ What is wrong: it is not an event model, and nothing is turned inside out. It is
 
 The better words: a static exclusion proof (aliasing XOR mutation, ownership). Its run-time twin across parties is ownership passed with a message - Singularity's exchange heap and channel contracts (2006), session types - which is the form one can carry across processes.
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id borrow-checker-is-a-proof-2026-12-07`
 
@@ -175,7 +175,7 @@ And what tells still drops: every queue overflows (IN_Q_OVERFLOW, FAN_Q_OVERFLOW
 
 On this desktop: 64 inotify instances with 192 watches among the user's processes, 0 fanotify, audit inactive (measures-cachyos.txt).
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id changes-told-who-why-lost-2026-12-07`
 
@@ -193,7 +193,7 @@ Who, when, why: who only as a bus address (the PCIe requester id) or a line's ow
 
 So: hardware tells where receiving is cheap and asks where volume is high - the same rule the base already decided for sending (2026-12-07-state-and-action-the-floor-sending-the-default). Who and why are software's to add.
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id hardware-tells-on-clocks-2026-12-07`
 
@@ -213,7 +213,7 @@ Measured on the author's desktop (measures-cachyos.txt, read-only): 77 file lock
 
 What replaced locks moved them, not removed them: RCU readers never block but writers still lock among themselves; MVCC keeps who as transaction ids (xmin, xmax) and makes writers retry on conflict (40001); STM aborts and re-runs; CRDTs converge without coordination only for types designed to merge; Go moves ownership by convention and still advises a mutex in places; lock-free structures rest on compare-and-swap (Herlihy 1991), coordination done in hardware.
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id locks-know-who-never-why-2026-12-07`
 
@@ -227,7 +227,7 @@ It holds in part. Where one owner holds a state and every change goes through it
 
 Our own work measures it (our-own-case.md). Practice 47 - one owner per fact, others ask it - and the keeper role - the only session that changes a shared resource, serving its queue under a lease, enforced by a guard hook - are the actor model applied to agents: across many sessions on one device and one base there is no lock between sessions, a lease names who holds the queue and until when, and nothing bypasses it. Our records as a log: 32 of 33 commits on main carry Landed-by, with time and a message saying why; 12 of 24 decisions are changed only by later decisions (1 superseded, 11 amended) - event sourcing for decisions; 35 turns are appended, 20 linked to the one before. Where we are weaker: an owner's change is not told to those who depend on it - they ask again, and git, which carries who, when and why on every change, is fetched, not pushed; backlog rows are replaced in place (8 earlier versions gone but in git).
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id one-owner-moves-the-lock-2026-12-07`
 
@@ -247,7 +247,7 @@ Ownership also has reasons other than not seeing: local reasoning keeps proofs s
 
 The condition: the choice needs a protocol every actor follows - Raft, coherence, the priority ceiling, the time-triggered guardian that cuts off a node sending outside its slot. That protocol is the 'one sharing system nobody bypasses' he asked for. It holds fully in a closed world: one host we control, where the kernel sees every process and knows when one dies, so FLP's premise fails there. Across machines FLP (consensus may not terminate), CAP and Byzantine faults bound it; and roles must be known in advance - choreographies handle failures and newcomers poorly (Scalas and Yoshida 2019; Graversen et al.).
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id sharing-chosen-from-all-2026-12-07`
 
@@ -263,7 +263,7 @@ But the evidence does not point only at who decides. Each attempt to give one co
 
 Not tested here: that developers are excused from syscalls and locks and so write unstable software, and that containers are a workaround for sharing. Containers isolate a file tree and a set of processes; whether that is chosen to avoid sharing state is not known yet.
 
-*Material:* [research/event-based-model/2026-12-07/](../research/event-based-model/2026-12-07/)
+*Material:* [research/event-based-model/2026-12-07/](../../research/event-based-model/2026-12-07/)
 
 Ask: `tad q row --id the-split-at-sharing-2026-12-07`
 

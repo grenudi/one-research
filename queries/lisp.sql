@@ -3,7 +3,7 @@
 -- nearest would sit beside Rust, what they take in practice, the declared OS value weighed against live values,
 -- the decision with what was rejected, the next steps with their proofs, and every source with the day it was
 -- read - each line made from the rows about question a-lisp-for-one. One row per block, in order:
---   tad q lisp --format json | jq -r '.[].md' > docs/lisp.md
+--   tad q lisp --format json | jq -r '.[].md' > docs/composed/lisp.md
 WITH
 d AS (SELECT * FROM decisions WHERE about = 'a-lisp-for-one' AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
 pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id),
@@ -39,7 +39,7 @@ SELECT 0 AS ord, '# A Lisp for one' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q lisp`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM lisps) || ' Lisps and Lisp-like systems in '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM lisps) || ' Lisps and Lisp-like systems in '
     || (SELECT count(DISTINCT memory) FROM lisps WHERE memory IS NOT NULL) || ' groups, ' || (SELECT count(*) FROM cited)
     || ' sources each read on the day it names. The evidence is folded under lines you can open. The scripts question that grew out of this one has its own page: [what a script needs](needs.md).*' || chr(10) AS md
 
@@ -90,9 +90,9 @@ UNION ALL SELECT 300, '## 2. The nearest, and how they would sit beside Rust' ||
             || '    rust ' || CASE h.with_rust WHEN 'inside' THEN '=== ' WHEN 'through-c' THEN '-. C ABI, values rebuilt .- ' ELSE '-. a process boundary .- ' END || replace(h.with_rust, '-', '_'), chr(10) ORDER BY h.pos)
         FROM holds h WHERE EXISTS (SELECT 1 FROM weighed w WHERE w.with_rust = h.with_rust)) || chr(10)
     || '    classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827' || chr(10) || '    classDef unknown fill:#fef9c3,stroke:#a16207,color:#111827' || chr(10)
-    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',') || ' learn' FROM weighed WHERE stance = 'learn') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',') || ' leave' FROM weighed WHERE stance = 'leave') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',') || ' unknown' FROM weighed WHERE stance = 'unknown') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',' ORDER BY replace(id, '-', '_')) || ' learn' FROM weighed WHERE stance = 'learn') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',' ORDER BY replace(id, '-', '_')) || ' leave' FROM weighed WHERE stance = 'leave') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(id, '-', '_'), ',' ORDER BY replace(id, '-', '_')) || ' unknown' FROM weighed WHERE stance = 'unknown') || chr(10), '')
     || '```' || chr(10) || chr(10)
     || '| Lisp | How it runs | Beside Rust | Alive (as seen) | Stance | Why |' || chr(10) || '|---|---|---|---|---|---|' || chr(10)
     || (SELECT string_agg('| **' || name || '** | ' || replace(coalesce(runtime, ''), '|', '/') || ' | ' || with_rust || ' | ' || replace(coalesce(activity, 'not read'), '|', '/')
@@ -125,7 +125,7 @@ UNION ALL SELECT 500, '## 4. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 500 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 6: the decision, with what was rejected

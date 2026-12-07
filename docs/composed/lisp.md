@@ -232,8 +232,8 @@ flowchart LR
     classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827
     classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827
     classDef unknown fill:#fef9c3,stroke:#a16207,color:#111827
-    class carp,metacarp,steel,clojure_edn,sbcl_coalton learn
-    class rust_small_lisps,janet,guile,racket,edn leave
+    class carp,clojure_edn,metacarp,sbcl_coalton,steel learn
+    class edn,guile,janet,racket,rust_small_lisps leave
     class prescheme unknown
 ```
 
@@ -304,7 +304,7 @@ flowchart LR
 
 Guix and NixOS make the whole OS one declared value, evaluated once and built into a store; crius would make the running machine's data live typed values passed between programs. They are two halves: what should be, and what is - and between them a reconciler that asks each owner what is, and acts only where it differs from what should be. Our osctrl units already do this by hand (a condition asked of the fact's owner, an action only when it says no). Guix and Nix put the declared half in one language and make their store the single owner of programs and configuration; the live half - /var, databases, running services - they leave to imperative steps (stateVersion, pg upgrades, herd restart: their own docs). One's direction is a join among owners over mainline Linux: the distro keeps owning packages, systemd the units, each program its data. The strongest case for a Lisp in one is therefore Guile as the language of a Guix-owned system - and it comes only with adopting Guix as the owner, which the join rejects (phone drivers through nonguix, Shepherd instead of systemd, slow pulls; and Nix as owner brings experimental flakes and unsettled governance). Rust-native attempts at the model (Snix, Tvix, Organist, system-manager) are unfinished or still configured in Nix. The declared half can be Rust values checked at compile time (argenv's way), data files read by Rust (lab.toml, conveyor.toml) or systemd drop-ins; the composition Guix does in Scheme is ordinary Rust. What Rust lacks is a live prompt to ask and try the declared value - crius' REPL again. What would overturn it: one choosing to own the whole system as one value, an OS of its own instead of a join; then Guix's model, and its Lisp, is the strongest prior art.
 
-*Material:* [research/lisp/2026-12-07/](../research/lisp/2026-12-07/)
+*Material:* [research/lisp/2026-12-07/](../../research/lisp/2026-12-07/)
 
 Ask: `tad q row --id declared-value-and-live-values`
 
@@ -331,7 +331,7 @@ What the whole field shows, beyond the ten weighed before:
 
 Ruled by group: gc-native, host-runtime, own-vm and interpreter left (a second runtime owning our values, or a foreign dependency for one feature); no-gc learned. By purpose: embedded-in-host, configuration-and-os, data-and-facts, systems, proof-and-types learned; general, scripting, teaching-and-research left. Not read today: Scopes, Cakelisp and newLISP (sites did not answer), Stalin, Genera, AutoLISP, SKILL; licences left empty were not read.
 
-*Material:* [research/lisp/2026-12-07/](../research/lisp/2026-12-07/)
+*Material:* [research/lisp/2026-12-07/](../../research/lisp/2026-12-07/)
 
 Ask: `tad q row --id lisp-field-2026-12-07`
 
@@ -343,7 +343,7 @@ Ask: `tad q row --id lisp-field-2026-12-07`
 
 practice.md. Steel: its main user is Helix PR #8675, open since 2023-10-31 (338 comments) and waiting for a Helix release that has not come since 2025-07-18; beyond it gantz and a few small crates (32 reverse dependencies). No sandbox yet; Rust values cross by clone; the dylib path rests on abi_stable, quiet since 2023. Carp: no production user (Svedäng, 2022: no finished game); commits per year 36, 3, 3, 3, 98 (2022-2026); an ownership-checker hole open since 2020. Metacarp was written for phases as libraries and a fast persistent session, not because the old compiler failed. Guix: run by HPC clusters (UTHSC, Inria); its survey's leavers name maintenance time, missing drivers, slow guix pull, and a core not reliable enough for servers. NixOS: Replit, Mercury, MSF; flakes still experimental upstream, governance shaken three times in two years (core team disbanded 2026-08-07), forks (Lix, Determinate). Datomic at Nubank is the one large production Lisp-family fact store (2,300 databases in 2020; Jepsen 2024: safety holds, in-transaction operations act concurrently). Coalton: a small part of a quantum compiler. Every declared-OS model hands /var - databases, users' data - back to imperative steps.
 
-*Material:* [research/lisp/2026-12-07/](../research/lisp/2026-12-07/)
+*Material:* [research/lisp/2026-12-07/](../../research/lisp/2026-12-07/)
 
 Ask: `tad q row --id lisp-in-practice-2026-12-07`
 
@@ -355,7 +355,7 @@ Ask: `tad q row --id lisp-in-practice-2026-12-07`
 
 Ten Lisps read on 2026-12-07 (landscape.md). By how a Rust program would hold them: inside the Rust process - Steel (alive: steel-core 0.8.3, last push 2026-11-21; its Helix plugin PR open, not merged) and small interpreters (tulisp, scheme-rs alive but little used; Ketos, rust_lisp, glisp dormant). Through C - Carp (no GC, inferred static types, ownership tracking; v0.6.0 2026-03-28 after four years without a release; its README: a research project, not for anything important yet), Metacarp (Carp's self-hosting compiler in Carp, ~42,000 lines, v0.0.3, one author, Veit Heller; it answers its model as data: --annotate types, --ownership plan as JSON), Pre-Scheme (state not known), Janet and Guile (each a GC runtime in C). Beside, as a runtime of its own - Clojure (JVM), Babashka, jank (alpha), Racket, SBCL with Coalton (static types, pre-1.0). The author's lead, Carp, is the closest to Rust's ground but the farthest from Rust's process: every typed value crossing into it goes through a C ABI and is rebuilt, which is the copy crius exists to remove. Only an embedded Lisp keeps one runtime and one owner of each value.
 
-*Material:* [research/lisp/2026-12-07/](../research/lisp/2026-12-07/)
+*Material:* [research/lisp/2026-12-07/](../../research/lisp/2026-12-07/)
 
 Ask: `tad q row --id lisp-landscape-2026-12-07`
 
@@ -367,7 +367,7 @@ Ask: `tad q row --id lisp-landscape-2026-12-07`
 
 checks.md, twelve claims. True: Carp compiles to C with no GC, inferred types, ownership tracking; Metacarp exists, self-hosts, ~42,000 lines, split into phase libraries; Gentoo ~19k packages with official binaries since 2023-12; Clojure has no guaranteed tail calls, recur loops; no mainstream Lisp-native version control. Partly: Metacarp is Veit Heller's (407 of ~430 commits), Erik Svedäng is not among its contributors; Nix compresses (not truncates, per its manual) SHA-256 to 160 bits in 32 Nix32 characters; ecosyste.ms now shows 19.06M packages and 204.2M versions, not 16.08M/191.8M. False, too low: Guix ~20k (Repology 33,659), Nixpkgs ~80k (151,193). The talk is a fair map of the ground; its numbers age, and it adds people.
 
-*Material:* [research/lisp/2026-12-07/](../research/lisp/2026-12-07/)
+*Material:* [research/lisp/2026-12-07/](../../research/lisp/2026-12-07/)
 
 Ask: `tad q row --id lisp-pasted-claims-checked`
 
@@ -379,7 +379,7 @@ Ask: `tad q row --id lisp-pasted-claims-checked`
 
 themes.md. Code as data and asking code without grep: a Lisp makes the shape of code data, but what a name means, its type, who refers to it and what owns what only the compiler knows - even Metacarp answers those through its compiler as JSON. For Rust that model is rust-analyzer, asked through rust-ide-one; argenv already makes one Rust declaration its own contract. A store of facts instead of an ORM, and references between records: the Datomic model (datoms, Datalog, pull) is about the store, not the language; tad keeps our knowledge as typed tables with keys and named queries, and in Rust ascent and differential-dataflow are alive (Cozo dormant since 2024-12, Mentat archived). Versioning by structure: no maintained s-expression VCS exists; Unison stores code by the hash of its tree, difftastic diffs trees, our rows diff per fact. Ids: a content hash for immutable values (Nix: SHA-256 compressed to 160 bits; Unison: SHA3-512), a sequence or chosen key for an entity that stays itself while it changes. A REPL over live values is the one theme where a Lisp is strongest and Rust weakest; in one it belongs to crius' shell, and there an embedded Lisp (Steel) or a typed shell language in Rust (Nushell's model) are the two ways.
 
-*Material:* [research/lisp/2026-12-07/](../research/lisp/2026-12-07/)
+*Material:* [research/lisp/2026-12-07/](../../research/lisp/2026-12-07/)
 
 Ask: `tad q row --id lisp-themes-answered`
 

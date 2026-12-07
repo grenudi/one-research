@@ -3,7 +3,7 @@
 -- then one table per group with its ruling), the findings, the decision with what was rejected, the next steps as
 -- a picture and a table with their proofs, the author's words and every source - each line made from the rows
 -- about question the-os-described-as-data. One row per block, in order:
---   tad q os-data --format json | jq -r '.[].md' > docs/os-data.md
+--   tad q os-data --format json | jq -r '.[].md' > docs/composed/os-data.md
 WITH
 qid AS (SELECT 'the-os-described-as-data' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -36,7 +36,7 @@ SELECT 0 AS ord, '# The OS described as data' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM tools) || ' formats and engines in ' || (SELECT count(DISTINCT with_rust) FROM tools)
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM tools) || ' formats and engines in ' || (SELECT count(DISTINCT with_rust) FROM tools)
     || ' groups, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*' || chr(10) AS md
 
 -- 1: the stack, as a picture
@@ -86,9 +86,9 @@ UNION ALL SELECT 300, '## 3. The field, by how a Rust program would hold it' || 
     || string_agg('    ' || replace(h.with_rust, '-', '_') || '["' || h.label || '<br/>' || (SELECT count(*) FROM tools t WHERE t.with_rust = h.with_rust) || ' formats and engines<br/><i>'
                   || coalesce((SELECT r.stance FROM rul r WHERE r.dimension = 'with_rust' AND r.value = h.with_rust), '-') || '</i>"]', chr(10) ORDER BY h.pos) || chr(10)
     || '    classDef adopt fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10) || '    classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827' || chr(10)
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' adopt' FROM rul WHERE dimension = 'with_rust' AND stance = 'adopt') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' learn' FROM rul WHERE dimension = 'with_rust' AND stance = 'learn') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' leave' FROM rul WHERE dimension = 'with_rust' AND stance = 'leave') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' adopt' FROM rul WHERE dimension = 'with_rust' AND stance = 'adopt') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' learn' FROM rul WHERE dimension = 'with_rust' AND stance = 'learn') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' leave' FROM rul WHERE dimension = 'with_rust' AND stance = 'leave') || chr(10), '')
     || '```' || chr(10) FROM holds h
 
 UNION ALL SELECT 300 + h.pos, '### ' || h.pos || '. ' || h.label || ' (' || count(t.id) || ')' || chr(10) || chr(10)
@@ -108,7 +108,7 @@ UNION ALL SELECT 400, '## 4. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 400 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 5: the decision
@@ -122,7 +122,7 @@ UNION ALL SELECT 500 + CASE WHEN d.amends IS NULL THEN 0 ELSE 1 + (SELECT count(
 UNION ALL SELECT 600, '## 6. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
-    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(s.id, '-', '_'), chr(10))
+    || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(s.id, '-', '_'), chr(10) ORDER BY '    ' || replace(trim(b), '-', '_') || ' --> ' || replace(s.id, '-', '_'))
                  FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)

@@ -4,7 +4,7 @@
 -- machine finds a need, representation and data), the decision with what was rejected, the next steps with their
 -- proofs, the author's words and every source - each line made from the rows about question the-tree-of-needs.
 -- One row per block, in order:
---   tad q the-tree-of-needs --format json | jq -r '.[].md' > docs/the-tree-of-needs.md
+--   tad q the-tree-of-needs --format json | jq -r '.[].md' > docs/composed/the-tree-of-needs.md
 WITH RECURSIVE
 qid AS (SELECT 'the-tree-of-needs' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -46,7 +46,7 @@ SELECT 0 AS ord, '# The tree of needs' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q the-tree-of-needs`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM program_needs) || ' needs in ' || (SELECT count(*) FROM t WHERE depth = 1)
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM program_needs) || ' needs in ' || (SELECT count(*) FROM t WHERE depth = 1)
     || ' branches, each provider observed on the author''s machine on the day it names, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names. '
     || 'It is itself the author''s second point at work: a representation, composed on demand from the rows; the rows are the data. '
     || 'It builds on [what a script needs](needs.md), [actors](actors.md), [a program''s surface](a-programs-surface.md), [a program''s composition](a-program-composition.md) and [Koyaanisqatsi](idea-koyaanisqatsi.md).*' || chr(10) AS md
@@ -105,7 +105,7 @@ UNION ALL SELECT 500, '## 5. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 500 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || replace(r.found, chr(10), chr(10) || chr(10)) || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 6: representation and data, drawn

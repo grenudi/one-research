@@ -144,7 +144,7 @@ What the author was shown (an entity with an id, attributes, references by id, t
 
 What follows: the graph the author wants is a property of the data - identity and declared references - not of the query language. tad rows already are entities (a row's key is its id, its fields its attributes, a reference rule makes a field a typed edge), and DuckDB under tad already walks them recursively (WITH RECURSIVE, USING KEY). What is missing is not a store or a syntax but four abilities at the edges of one base: refer into another base, read an owner's answer as a table, hold references in a list, and read nested or backwards along declared references.
 
-*Material:* [research/the-os-described-as-data/2026-12-07/](../research/the-os-described-as-data/2026-12-07/)
+*Material:* [research/the-os-described-as-data/2026-12-07/](../../research/the-os-described-as-data/2026-12-07/)
 
 Ask: `tad q row --id os-description-field-2026-12-07`
 
@@ -166,7 +166,7 @@ What it costs. (1) It is a runtime beside Rust, in C++; but it holds none of our
 
 Verdict. Its virtual-table model is exactly the adapter pattern the decision needs - one table per owner, declared, filled when asked, read-only - so it is used, not only learned from: osquery is the first reader. A tad table answered by its owner can name an osqueryi --json select as its answer, so systemd, users, groups, the kernel and mounts are read through osquery with no code of ours, as soon as tad-joins-another-owners-answer lands. A Rust adapter of ours is written only where osquery has no table or not the fact we need: pacman's dependencies and file lists (libalpm), argenv surfaces, a kernel config fragment, and pacman_packages itself until Arch ships osquery 5.24. Not taken: osquery as the place where questions are joined (no references, a second SQL), and osquery extensions in Rust (the SDK is too thin to build on).
 
-*Material:* [research/the-os-described-as-data/2026-12-07/](../research/the-os-described-as-data/2026-12-07/)
+*Material:* [research/the-os-described-as-data/2026-12-07/](../../research/the-os-described-as-data/2026-12-07/)
 
 Ask: `tad q row --id osquery-as-the-read-side-2026-12-07`
 
@@ -182,7 +182,7 @@ How many facts a desktop has, counted read-only on the lab machine (Arch, system
 
 So the Top's guess holds in direction and is generous in size: what is declared is hundreds to a few thousand rows, where tad checks in tens of milliseconds; what is observed is about 14k facts without file lists, not 50k, and over half a million with them. Copying observed state into tad would cost 3 s a check and 3.7 s a write at the file-list size, and every copy would be stale the moment the owner changes - the second owner one-owner-per-fact forbids. Read live, it costs nothing at rest.
 
-*Material:* [research/the-os-described-as-data/2026-12-07/](../research/the-os-described-as-data/2026-12-07/)
+*Material:* [research/the-os-described-as-data/2026-12-07/](../../research/the-os-described-as-data/2026-12-07/)
 
 Ask: `tad q row --id tad-scale-and-a-desktops-facts-2026-12-07`
 
@@ -202,7 +202,7 @@ Read in tad-engine's source (tad/src/lib.rs, check_rules) and tried in two probe
 
 Recursion itself is not missing: DuckDB's recursive queries run under tad today, and ascent can run fixed rules over rows read from tad in Rust. So the answer is to grow tad at these five edges rather than put a Datalog engine under it: the store, the checks, the git history and ikb's records all stay, and each addition pays on its first use. Items 1 and 2 are the open backlog item tad-joins-another-owners-answer; 3 to 5 are new.
 
-*Material:* [research/the-os-described-as-data/2026-12-07/](../research/the-os-described-as-data/2026-12-07/)
+*Material:* [research/the-os-described-as-data/2026-12-07/](../../research/the-os-described-as-data/2026-12-07/)
 
 Ask: `tad q row --id what-tad-lacks-for-one-view-2026-12-07`
 
@@ -279,11 +279,11 @@ flowchart LR
     systemd_answers_as_a_table["systemd answers as a table"]
     osquery_5_24_on_arch["osquery 5 24 on arch"]
     os_drift_is_a_query["os drift is a query"]
-    tad_reference_in_a_list --> tad_pull_and_inbound
-    tad_joins_another_owners_answer --> systemd_answers_as_a_table
-    systemd_answers_as_a_table --> os_drift_is_a_query
     os_declared_rows_rendered_by_their_owner --> os_drift_is_a_query
+    systemd_answers_as_a_table --> os_drift_is_a_query
     tad_joins_another_owners_answer --> os_drift_is_a_query
+    tad_joins_another_owners_answer --> systemd_answers_as_a_table
+    tad_reference_in_a_list --> tad_pull_and_inbound
 ```
 
 | Step | For | Proof |

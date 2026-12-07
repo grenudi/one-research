@@ -3,7 +3,7 @@
 -- table per group with its ruling), our own cases, the shape decided, the decision with what was rejected, the
 -- next steps with their proofs, and every source with the day it was read - each line made from the rows about
 -- question a-script-that-declares-its-needs. One row per block, in order:
---   tad q needs --format json | jq -r '.[].md' > docs/needs.md
+--   tad q needs --format json | jq -r '.[].md' > docs/composed/needs.md
 WITH
 qid AS (SELECT 'a-script-that-declares-its-needs' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
@@ -32,7 +32,7 @@ SELECT 0 AS ord, '# What a script needs' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q needs`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM tools) || ' tools in ' || (SELECT count(DISTINCT satisfied_by) FROM tools)
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM tools) || ' tools in ' || (SELECT count(DISTINCT satisfied_by) FROM tools)
     || ' groups, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names. It grew out of [a Lisp for one](lisp.md).*' || chr(10) AS md
 
 -- 1: the ways, as a picture
@@ -45,9 +45,9 @@ UNION ALL SELECT 100, '## 1. Who makes a need true' || chr(10) || chr(10)
     || '    own_store -. "a second owner of programs" .- distro[("the distro''s<br/>package database")]' || chr(10)
     || '    distro_manager --> distro' || chr(10) || '    distro_package --> distro' || chr(10) || '    checks_only -. asks .-> distro' || chr(10) || '    reads_only -. asks .-> distro' || chr(10)
     || '    classDef adopt fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10) || '    classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827' || chr(10)
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' adopt' FROM rul WHERE dimension = 'satisfied_by' AND stance = 'adopt') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' learn' FROM rul WHERE dimension = 'satisfied_by' AND stance = 'learn') || chr(10), '')
-    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',') || ' leave' FROM rul WHERE dimension = 'satisfied_by' AND stance = 'leave') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' adopt' FROM rul WHERE dimension = 'satisfied_by' AND stance = 'adopt') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' learn' FROM rul WHERE dimension = 'satisfied_by' AND stance = 'learn') || chr(10), '')
+    || coalesce((SELECT '    class ' || string_agg(replace(value, '-', '_'), ',' ORDER BY replace(value, '-', '_')) || ' leave' FROM rul WHERE dimension = 'satisfied_by' AND stance = 'leave') || chr(10), '')
     || '```' || chr(10) || chr(10)
     || '*What to see: only the ways that end in the distro''s own database keep one owner of "is X installed". A store of its own makes a script feel at home - by making a second owner.*' || chr(10) FROM ways w
 
@@ -83,7 +83,7 @@ UNION ALL SELECT 400, '## 3. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 400 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
-    || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
+    || coalesce('*Material:* [' || r.material || '](../../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 5: the decision

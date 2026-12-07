@@ -62,7 +62,7 @@ SELECT 0 AS ord, '# Toward one' || chr(10) || chr(10)
     || '**What we do next.** ' || (SELECT says FROM plain WHERE about = 'one' AND aspect = 'next') || chr(10) AS md
 UNION ALL SELECT 1, '---' || chr(10) || chr(10) || '*How to read this. Every part opens in plain words, with the world''s experience first and ours as the live example. '
     || 'The evidence follows, folded under a line you can open: ' || totals.pains || ' troubles of our own, ' || totals.candidates || ' systems of the world, ' || totals.sources
-    || ' sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, ' || CAST(current_date AS VARCHAR) || ').*' || chr(10) || chr(10)
+    || ' sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, ' || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ').*' || chr(10) || chr(10)
     || '[1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)' || chr(10) FROM totals
 
 -- 1: the problems, the world's phenomenon first, ours as the example, the pains folded
@@ -283,6 +283,6 @@ UNION ALL SELECT 700, '## 10. What is still open' || chr(10) || chr(10) || (SELE
     || string_agg('- ' || q.question || coalesce(' *(about: ' || (SELECT lower(name) FROM notions n WHERE n.id = q.about) || ')*', ''), chr(10) ORDER BY q.asked, q.id) || chr(10) || chr(10)
     || 'Ask: `tad q questions`' || chr(10)
     FROM questions q WHERE q.status = 'open'
-UNION ALL SELECT 800, '---' || chr(10) || chr(10) || 'How this stands for those working on it: `tad q about --subject one`. The readers'' reports behind the findings, whole: [research/one/2026-12-02/](research/one/2026-12-02/README.md). Every table as a page: [docs/index.md](docs/index.md).' || chr(10)
+UNION ALL SELECT 800, '---' || chr(10) || chr(10) || 'How this stands for those working on it: `tad q about --subject one`. The readers'' reports behind the findings, whole: [research/one/2026-12-02/](research/one/2026-12-02/README.md). The research pages, each composed whole from the rows: [docs/composed/](docs/composed/README.md). Every table as a page: [docs/index.md](docs/index.md).' || chr(10)
 )
 SELECT ord, md FROM blocks ORDER BY ord;

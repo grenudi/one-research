@@ -57,8 +57,8 @@ flowchart TB
     classDef learn fill:#dbeafe,stroke:#1d4ed8,color:#111827
     classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827
     class linux_namespaces adopt
-    class own_kernel,policy_only,language_runtime learn
-    class vm,none leave
+    class language_runtime,own_kernel,policy_only learn
+    class none,vm leave
 ```
 
 ### 2.1 A virtual machine per program (2)
@@ -76,10 +76,10 @@ flowchart TB
 
 | Name | What it isolates and relates | Where needs are declared | Swap | Cost | Where it broke | Stance |
 |---|---|---|---|---|---|---|
-| Fuchsia component framework and FIDL | component manifests with typed capabilities routed by use/offer/expose along an instance tree; FIDL typed IPC with generated bindings incl. Rust | a component manifest (CML): use, offer, expose of typed capabilities - protocols, directories, services - routed by the parent along the instance tree | in tests only | own kernel and driver framework; single-vendor direction | every program is rewritten as a component; Linux programs come in through Starnix; on a running product the routes are fixed in manifests, so a mock or another version means a rebuild - Realm Builder swaps them only inside a test | **learn** best documented vocabulary for manifests, capability routing and typed IPC |
+| Fuchsia component framework and FIDL | component manifests with typed capabilities routed by use/offer/expose along an instance tree; FIDL typed IPC with generated bindings incl. Rust | a component manifest (CML): use, offer, expose of typed capabilities - protocols, directories, services - routed by the parent along the instance tree | in tests only | own kernel and driver framework; single-vendor direction | Overnet proxied channels over QUIC but could not carry VMOs; errors collapsed to PEER_CLOSED; replaced by FDomain, an explicit remote endpoint with rich errors (fuchsia-fdomain) | **learn** best documented vocabulary for manifests, capability routing and typed IPC |
 | GNU Hurd translators | a user-space server (translator) attached to any node of the tree, by its owner, while others use it | settrans on a node names the program that answers it | live | not measured | after decades, still not a daily system; drivers and hardware lag | **learn** per-node providers swapped live by an ordinary user: a mock filesystem is one settrans away (from the known record, not re-read) |
-| Genode and Sculpt OS | component tree with parent-routed sessions; system configuration as one tree (XML until 26.11, now HID format) | each component asks for sessions by service name; its parent routes every session to a provider in the deploy configuration | on restart | own driver ports per SoC; C++; not Rust | every program is ported to Genode; few machines run it (PinePhone, no Qualcomm); editing a route restarts the child that holds it | **learn** only component system verified on a real ARM64 phone; method of reusing Linux drivers is instructive; porting to Qualcomm would duplicate mainline work |
-| Plan 9 / 9front | per-process namespaces of file trees over 9P; content is bytes with per-file conventions, no type system | nothing: the parent or the profile builds the namespace with bind and mount | live | untyped by its own papers | never left research; Linux took per-process mount namespaces, but setting one up stays a privileged act, so ordinary programs never got their own view | **learn** namespaces as per-program views |
+| Genode and Sculpt OS | component tree with parent-routed sessions; system configuration as one tree (XML until 26.11, now HID format) | each component asks for sessions by service name; its parent routes every session to a provider in the deploy configuration | on restart | own driver ports per SoC; C++; not Rust | Local only; shared memory is a quota-bounded session resource (genode-core-26-05) | **learn** only component system verified on a real ARM64 phone; method of reusing Linux drivers is instructive; porting to Qualcomm would duplicate mainline work |
+| Plan 9 / 9front | per-process namespaces of file trees over 9P; content is bytes with per-file conventions, no type system | nothing: the parent or the profile builds the namespace with bind and mount | live | untyped by its own papers | 9P moves bytes, never maps memory; file formats are each service's convention; dropped links needed aan(8); on slow links users ran their work on the CPU server (plan9-net, plan9-aan) | **learn** namespaces as per-program views |
 
 ### 2.3 Its own view of Linux (12)
 
@@ -87,7 +87,7 @@ flowchart TB
 
 | Name | What it isolates and relates | Where needs are declared | Swap | Cost | Where it broke | Stance |
 |---|---|---|---|---|---|---|
-| [Dapr](https://dapr.io) | a sidecar beside each service offering state, pub-sub and bindings through one API; the backing store is a component chosen by config | component YAML: which store or broker answers each building block | on restart | not measured | another runtime beside every service; the API is the lowest common denominator of its backends | **leave** declared inputs swapped by config - a real store, an in-memory one for tests - but for cloud services in containers, through a sidecar of its own (from the known record, not re-read) |
+| [Dapr](https://dapr.io) | a sidecar beside each service offering state, pub-sub and bindings through one API; the backing store is a component chosen by config | component YAML: which store or broker answers each building block | on restart | not measured | The sidecar adds about 1.4 ms p90, 2.1 ms p99 (dapr-perf); meshes up to 185% latency (mesh-overheads) | **leave** declared inputs swapped by config - a real store, an in-memory one for tests - but for cloud services in containers, through a sidecar of its own (from the known record, not re-read) |
 | [Flatpak (manifests, runtimes)](https://github.com/flatpak/flatpak) | Manifest declares runtime, SDK, modules and finish-args permissions; for desktop apps, not system state | finish-args in the manifest (filesystems, sockets, D-Bus names) and portals asked at run time | on restart | not measured | many apps ask for the whole home or host, so the sandbox is nominal; portals cover only what was designed for; a flatpak override or a pinned runtime commit takes effect on the next start | **learn** by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit |
 | Nix buildFHSEnv | a program sees an ordinary FHS built by bubblewrap from a Nix closure: every library at the version the lock pins | a Nix expression listing the packages; a flake lock pins them | on rebuild | not measured | a store beside the distro; a change of version is a rebuild; used mostly to run binaries that expect FHS on NixOS | **learn** the nearest to the author's picture - ordinary FHS, pinned versions per program - but Nix is the second owner of programs our needs decision rejected (from the known record, not re-read) |
 | NixOS declarative containers | nspawn containers declared as NixOS options, sharing the host's store read-only | containers.NAME in the system configuration: binds, network, the config inside | on restart | not measured | weak isolation by default (shared store, privileged); only on NixOS | **learn** the whole-OS declaration reaching each container; a swap is a rebuild-switch that restarts it (from the known record, not re-read) |
@@ -126,7 +126,7 @@ flowchart TB
 |---|---|---|---|---|---|---|
 | Fedora Silverblue (and Atomic desktops) | the OS as one image (ostree), apps outside it in Flatpak and Toolbox containers | the image's package list; apps their Flatpak manifests | on rebuild | not measured | layering a package means a new image and a reboot; two worlds - host and toolbox - to keep apart | **learn** splits the OS from apps and rolls the whole image back, but each app gets no declared inputs of its own (from the known record, not re-read) |
 | [GoboLinux Recipes / Dependencies](https://github.com/gobolinux/Scripts) | Recipes carry a Dependencies file per program version in /Programs; a separate distro, little release activity | a Dependencies file per program version | on restart | not measured | no isolation: versions sit side by side in /Programs and a symlink chooses the current one for everyone | **adopt** by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
-| systemd Varlink interfaces (io.systemd.*) | IDL-described methods and typed JSON; 52 interface definitions; introspection with varlinkctl; enums in io.systemd.Unit since 261 | an interface definition per service, typed methods and errors | on restart | only on systemd images; D-Bus still present beside it; unit files remain INI text | nothing here: another service answering the same interface at the same socket is a mock or another version, picked up when the caller next connects | **adopt** ready typed query surface on our Debian and systemd images, usable from Rust as JSON over a socket |
+| systemd Varlink interfaces (io.systemd.*) | IDL-described methods and typed JSON; 52 interface definitions; introspection with varlinkctl; enums in io.systemd.Unit since 261 | an interface definition per service, typed methods and errors | on restart | only on systemd images; D-Bus still present beside it; unit files remain INI text | Same call local or over ssh: addresses, but descriptors - and so shared memory - pass on unix sockets only (varlink-push-fd) | **adopt** ready typed query surface on our Debian and systemd images, usable from Rust as JSON over a socket |
 
 ## 3. Can an input be swapped - and when?
 
@@ -162,7 +162,7 @@ Counted on the lab machine 2026-12-07 (measure.txt): systemd 262, bubblewrap 0.1
 
 walleye (Snapdragon 835, 4 GB): a VM per actor is out - memory, and Qualcomm's hypervisor holds EL2 on Snapdragon platforms (Qualcomm's guide and an HN report; not measured on walleye). Namespaces and Landlock cost the same few milliseconds where the kernel has them; whether our walleye kernel config enables user namespaces and Landlock is not known yet - a read for the walleye lane, no device change. Android on the same phone ran every app isolated, so the hardware is not the limit.
 
-*Material:* [research/every-program-an-actor-with-declared-inputs/2026-12-07/](../research/every-program-an-actor-with-declared-inputs/2026-12-07/)
+*Material:* [research/every-program-an-actor-with-declared-inputs/2026-12-07/](../../research/every-program-an-actor-with-declared-inputs/2026-12-07/)
 
 Ask: `tad q row --id actors-cost-arch-walleye-2026-12-07`
 
@@ -184,7 +184,7 @@ Not as one system. The field splits two ways.
 
 **Where it broke.** Rewriting the world (Fuchsia, Genode, Sandstorm); a second store with its own update policy (Snap's forced refresh, Flatpak's runtimes, Nix); declarations widened until nominal (Flatpak apps asking for the whole home); memory (Qubes: 6 GB official, 8 GB poor); and directives nobody uses (29 of 57 units UNSAFE on the lab machine).
 
-*Material:* [research/every-program-an-actor-with-declared-inputs/2026-12-07/](../research/every-program-an-actor-with-declared-inputs/2026-12-07/)
+*Material:* [research/every-program-an-actor-with-declared-inputs/2026-12-07/](../../research/every-program-an-actor-with-declared-inputs/2026-12-07/)
 
 Ask: `tad q row --id actors-field-2026-12-07`
 
@@ -241,11 +241,11 @@ flowchart LR
     needs_bound_to_providers["needs bound to providers"]
     systemd_renders_the_actor_view["systemd renders the actor view"]
     walleye_kernel_has_actor_views["walleye kernel has actor views"]
-    systemd_answers_as_a_table --> actor_view_is_a_table
-    argenv_declares_needs --> needs_bound_to_providers
-    os_declared_rows_rendered_by_their_owner --> systemd_renders_the_actor_view
-    needs_bound_to_providers --> systemd_renders_the_actor_view
     actor_view_is_a_table --> systemd_renders_the_actor_view
+    argenv_declares_needs --> needs_bound_to_providers
+    needs_bound_to_providers --> systemd_renders_the_actor_view
+    os_declared_rows_rendered_by_their_owner --> systemd_renders_the_actor_view
+    systemd_answers_as_a_table --> actor_view_is_a_table
 ```
 
 | Step | For | Proof |
@@ -255,7 +255,7 @@ flowchart LR
 | lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind | lab-tools | research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs passes on the lab machine, run by its keeper as root: a need rebound while the actor runs changes what it sees, same PID |
 | walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change | walleye lane | the three CONFIG values read from the built config and recorded with the day and the build they came from |
 
-The failing test: [actor_view.rs](../research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs). Ask: `tad q next --about every-program-an-actor-with-declared-inputs`
+The failing test: [actor_view.rs](../../research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs). Ask: `tad q next --about every-program-an-actor-with-declared-inputs`
 
 ## 7. Where it came from
 
