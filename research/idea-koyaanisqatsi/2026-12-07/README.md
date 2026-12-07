@@ -10,3 +10,7 @@ research; their findings are the rows, their sources in tad q row.
 - `bundled_copy_is_drift.rs` - the failing test: the os-data reader names each copy a program carries of what a
   distro package provides, with carrier, provider and how it is known; the Chromium carried by claude-desktop beside
   the distro's electron packages must be named. It fails today: no `os_data::drift::bundled_copies`.
+- `linux-phone-oco-upstreaming.txt` - added after the author's later turns: linux-phone-oco's memory (repository docs
+  at origin/main 053404b), read through its own queries on 2026-12-07 - upstreaming counts per upstream, the
+  upstreams and their forks, items by state for our tools and for the world's projects, the carried topics, what
+  each unsent item waits on, and its records on giving back by distro and on licences. Read-only; nothing edited.

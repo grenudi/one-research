@@ -430,3 +430,24 @@ Rejected
 
 About
 : idea-koyaanisqatsi
+
+---
+
+
+<a id="2026-12-07-idea-koyaanisqatsi-amended-the-shared-view-and"></a>
+### idea-koyaanisqatsi amended: the shared view and the rhizome
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's two later turns (16:10:54Z, 17:17:26+01:00); a read-only world survey of shared views across layers and of the three blockers; linux-phone-oco's memory read through its own queries (upstreaming-counts, carried, waits) and git-rhizoid's concepts and decisions; 3 research rows, 16 sources, an amending decision, 2 backlog items; the page gains section 3a and the amended decision.
+
+Considered
+: Superseding the first decision whole - the symptoms, the contract and the failing test stand, so an amendment; recording the blockers as rows of a table - three rows read once, kept in the page's query beside their sources.
+
+Rejected
+: Taking 'the rhizome eliminates all three' as given: measured, it eliminates waiting only; keeping 'a culture claim, not a structural cause': the author's sharpening holds.
+
+About
+: idea-koyaanisqatsi

@@ -2,15 +2,15 @@
 
 *Koyaanisqatsi* is Hopi for "life out of balance", the title of Godfrey Reggio's 1982 film. Here it names the bloat and mess of software on a Linux machine, and asks where it comes from.
 
-**The question.** Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it all comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath, and so messes it up. Is that the cause, and what would cure it?
+**The question.** Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath. Sharpened: nobody need write it all, but 'no one can hold it all' is only a sign that nothing holds it in one place - with one shared view of all the knowledge and its relations, anyone could see the others' needs, move across layers, and their work would add to the whole by default. Is that the cause, and does the rhizome - changes carried as topics in owned forks - remove what stops work flowing back?
 
-**The answer.** Partly. The split is real and needed - nobody can know thirty million lines - and praising ignorance does harm. But in 8 of 13 symptoms the people who go around the system know it well and go around it on purpose, because the seam between a program and the OS has no contract: nothing declares what a program needs, writes or starts, and nothing answers or refuses. Every cure that worked was such a contract made checkable - systemd units ended per-distro init scripts, PEP 668 ended pip breaking the distro. So: keep the division of labour, make each seam declare and answer, and let tastes be options over one declaration, not distributions with contracts of their own.
+**The answer.** Mostly yes, with one correction. In 8 of 13 symptoms the people who go around the system know it well; they go around it because the seam between a program and the OS has no contract - nothing declares what a program needs, writes or starts. And the shared view the author asks for is those contracts joined: every seam's owner and promise, askable from one place. That is structural, not a matter of attitude. Inside a commons that shares the view, work does add up by default - in the author's phone project 8 of 11 changes to our own tools landed. Toward other projects the rhizome removes the waiting - 22 changes are carried and the phone is built from them - but acceptance and review still happen at the owner's gate, and licences and a project's terms stay. The default becomes: every change offered, none forgotten.
 
-**What comes next.** First, make the first symptom a question the machine answers: which copies does the software here carry of what the distro already provides - five Chromiums were found by hand on the author's machine, and no tool names them. Then let a developer ask the same before acting: for each thing my program needs, who here provides it, and what would I duplicate. Then measure the symptoms beyond one machine.
+**What comes next.** First, make the narrowest gate seen: 20 of the phone project's 31 unsent changes wait on one person's word or sign-off. Then make the first symptom a question the machine answers - which copies the software here carries of what the distro provides - and let a developer ask the same before acting. Then measure give-back over time against Debian's 9% of patches forwarded, and the symptoms beyond one machine.
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 75 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 91 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
 
 ## 1. The split, drawn
 
@@ -315,6 +315,39 @@ flowchart LR
 
 **Verdict.** Both hold, at different places. The split is real, and it is needed: nobody holds thirty million lines. Praising ignorance of the ground does harm, because it removes the people who would notice what is missing. But the mess comes from the split *without a contract at its seam*. The test: every cure found was a contract made checkable, not a teaching campaign. Even the author's allies, Muratori, Kay and Wirth, cure by contract or by discipline. What can fairly be asked of a developer is one layer down, well enough to read what leaks, and better still to ask it rather than memorise it.
 
+**Amended after the author's sharpening (section 3a).** The harm is not only a matter of culture. That no one can hold the whole is a sign that nothing holds it in one place, and the contract and the shared view are one thing seen twice: the view is every seam's contract and owner, joined.
+
+## 3a. Sharpened: one shared view, and the rhizome
+
+The author answered the counter-thesis. Nobody should have to write it all. But that no one can hold it all is only a sign that nothing holds it in one place. With one shared view of all the knowledge and its relations, anyone sees the others' needs and responsibilities, moves across layers, and their work adds to the whole by default, not as an opt-in. Asked what stops that (upstream acceptance, licences, the cost of review), he answered: the rhizome's concept. Both were tested. His own phone project, linux-phone-oco, is the measured case.
+
+```mermaid
+flowchart LR
+    seams["every seam's contract and owner<br/>(needs, doors, units, packages, MAINTAINERS)"]
+    view[("one shared view:<br/>the contracts joined,<br/>askable from anywhere")]
+    seams --> view
+    view --> cross["an actor moves across layers<br/>linux-phone-oco: 6 layers, 20 places"]
+    cross --> topic["the change, a topic in an owned fork<br/>22 carried; nothing waits"]
+    topic --> inside["inside the commons: accumulates by default<br/>8 of 11 landed in our tools"]
+    topic --> offered["toward the world: offered by default,<br/>an upstream item with a state and an end"]
+    offered --> gate{{"the owner's gate:<br/>acceptance, review, terms<br/>1 of 34 landed"}}
+    sign["our own gate: the author's sign-off<br/>20 of 31 unsent wait here"] -.-> offered
+    classDef good fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef gap fill:#fef3c7,stroke:#b45309,color:#111827
+    class view,inside good
+    class gate,sign gap
+```
+
+*What to see: the shared view is not a dashboard beside the contracts. It is the contracts joined. Inside the commons that shares it, work adds up by default. Toward other projects it is offered by default and accepted at their gate. The narrowest gate measured today is our own.*
+
+| Blocker | What the rhizome does | Measured | Source |
+|---|---|---|---|
+| **Upstream acceptance** | eliminates the waiting; moves the acceptance | 22 topics carried in linux-phone-oco's forks; the phone is built from them, nothing waits. 1 of 34 outside items landed; each carried topic costs at every rebase, lowered by assemble and rerere. | [Generic Kernel Image (GKI) project](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) |
+| **Licences and a project's terms** | leaves them, declared | Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo's list took our 3 patches off; Nura and Gentoo ban AI-made work. | [SourceHut Terms of Service](https://man.sr.ht/terms.md) |
+| **The cost of review** | moves it; today it waits on us | Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author's word or sign-off. | [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) |
+
+*So:* the rhizome removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project's terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).
+
 ## 4. One system, preferences as options
 
 The author asks why people who gathered around open software still keep many separate systems, when their tastes could be options of one, like syntaxes over one backend. Where this already exists, it comes at four depths:
@@ -364,6 +397,9 @@ flowchart LR
 2. **The split of responsibilities is real but not the root: abstraction fails where the seam has no checked contract; every cure that worked was a contract, not teaching**
 3. **Many saw it: whole systems (Nix, Guix, Plan 9, systemd) and contracts (Debian Policy, os-release); thin contracts spread, the LSB died; options of one base cost upkeep**
 4. **A distro answers by SQL and APIs to those who know where to ask, and in prose to developers; nobody answers what a program would duplicate - one's needs, bindings and drift join into it**
+5. **A shared view is the need people name first and lets work cross layers; it made work flow back by default only under one owner - elsewhere acceptance stays at the owner's gate**
+6. **linux-phone-oco: one base let work cross six layers and twenty places; 8 of 11 items landed in our tools, 1 of 34 in the world's; 20 unsent wait on the author**
+7. **The rhizome eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences and terms, declared**
 
 <details><summary>13 symptoms with evidence and measures: 8 point to a missing contract, 3 to incentive, 1 to ignorance, 1 to real need; who pays is almost never who chose</summary>
 
@@ -425,6 +461,60 @@ Ask: `tad q row --id a-distro-that-speaks-for-itself-2026-12-07`
 
 </details>
 
+<details><summary>A shared view is the need people name first and lets work cross layers; it made work flow back by default only under one owner - elsewhere acceptance stays at the owner's gate</summary>
+
+*Asked:* Is 'no one can hold it all' a sign of a missing shared view of the whole and its relations; who built one, and did it let people move across layers and make their work accumulate into the whole by default?
+
+The author's sharpened thesis (turn 2026-12-07-161054-idea-koyaanisqatsi): "no one can hold it all" is a sign of a missing shared view - one console of the whole knowledge and its relations - with which every actor sees the others' needs and responsibilities, moves across layers, and whose work along the way accumulates into the whole by default. Tested against those who built such a view.
+
+The need is real and it is mostly about people: 1,000 Microsoft engineers asked for who the engineers of a feature are (83%), an expert (67%), where another team's code lives (64%), who their change affects (57%) (Codebook 2010); 45 of the 58 barriers newcomers meet are about finding their way - orientation, where to start, docs, environment - and 13 about how they are received (Steinmacher 2015). A view answers the 45. Views exist at scale: Google's one repository read by all (2 billion lines, visibility its users' main reason to prefer it), the kernel's MAINTAINERS (2,116 maintainers, 145 areas orphaned) with lore and Elixir, Debian's whole source searchable with each patch's forwarding status in UDD, nixpkgs as one repository for every ecosystem (83,527 pull requests merged in 2025), Software Heritage's graph of 27 billion files.
+
+But a view alone did not make work flow back by default anywhere outside one owner. Google does it with one owner, one licence, one test system and global approvers who may skip a team's review. Debian, with its whole source one view, forwarded 9% of its 72,279 patches (64% not forwarded). Kernel acceptance is about a third, predicted by the sender's track record, slower the more subsystems a patch crosses (Jiang 2013). Awareness of dependencies helped coordination in firms but showed no relation to bugs or churn in 25 open projects (Mauerer 2021). Where accumulation was made the default - Wikipedia - the gate moved to reverting after the fact, and rejection drove newcomers away (Halfaker 2013). The jump in kernel newcomers (613 in 7.2) came with LLMs, not with a new view. Android's out-of-tree half of device kernels was cured by a contract at the seam (GKI's stable module interface) and upstream-first, not by visibility.
+
+Verdict on the sharpened thesis: right that the view is missing and that its absence is structural, not cultural - knowledge of the ground is unequally held because nothing holds it in one place, and the first-order need people state is the view. And the view and the contract are one thing seen twice: a contract says what crosses one seam; the view is all the contracts and owners joined, so anyone can ask any seam. What the view does not give is acceptance into another's whole: that stays at the owner's gate - review attention, trust in the sender, one owner and one licence on both sides.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id a-shared-view-across-layers-2026-12-07`
+
+</details>
+
+<details><summary>linux-phone-oco: one base let work cross six layers and twenty places; 8 of 11 items landed in our tools, 1 of 34 in the world's; 20 unsent wait on the author</summary>
+
+*Asked:* In the author's own case, linux-phone-oco, how many outside projects did the work touch, what accumulated back, what is carried, and what does the rest wait on?
+
+linux-phone-oco, read through its own memory (repository docs, queries upstreaming-counts, upstreams, carried, at origin/main 053404b, 2026-12-07; material linux-phone-oco-upstreaming.txt). The case the author names: the goal is a working phone, and on the way the work touched 20 places - 9 kernel lists and trees (linux-arm-msm, dri-devel, linux-input, linux-pm, linux-scsi, linux-sound, linux-watchdog, sm7150-mainline, and the fork that carries them), alsa-ucm-conf, Alpine's aports, Nura's pmaports, kmscon, sxmo, and our own tools (ideal-agent, idealkb, git-rhizoid, device-template). Six layers: device tree and drivers in the kernel, sound configuration, distro packaging, the console, the phone shell, and the tools that hold it all. One base holds every record of every place, each upstream with its address and how it takes contributions, each item with what it waits on - a shared view of the whole, and agents did cross layers through it.
+
+What accumulated where. Into the base: everything, by default - each step a record. Into our own tools: 8 of 11 items landed (ideal-agent, idealkb), where the review is ours and the view is shared. Into the world's projects: of 34 items, 2 were sent - one landed in sxmo-utils (2026-11-17), one is under review in kmscon (sent 2026-12-02); 26 are drafts never sent, 2 held, 3 withdrawn, 1 superseded. 22 topics are carried in our forks (fork-linux 18, fork-sxmo-utils 3, one held) and the phone is built from them: nothing waits on an upstream to work. What the unsent wait on: 20 of 31 name the author - his word, his authorship and sign-off, his go - and most of the rest a proven tag on the device. The closed doors are not technical: SourceHut's terms forbid LLM-written content since 2026-09-10, so sxmo's list took the 3 withdrawn patches off; Nura (postmarketOS until 2026-09-27) and Gentoo ban AI-made contributions; the kernel, Debian, Fedora and nixpkgs take AI-assisted work under a human's sign-off (giving-back-by-distro, 2026-11-19). Licences were decided once and are declared per path (2026-11-19-licences-for-our-repositories: code MIT OR Apache-2.0, device trees GPL-2.0-only OR BSD-2-Clause, data CC-BY-SA-4.0, third-party code its own).
+
+So the measured case says: a shared view did let the work cross six layers and twenty places, and did make accumulation the default - inside the commons that shares the view. Toward projects outside it, accumulation is still opt-in at their gate, and the gate that holds most of our work today is our own: a person's sign-off.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id linux-phone-oco-as-a-case-2026-12-07`
+
+</details>
+
+<details><summary>The rhizome eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences and terms, declared</summary>
+
+*Asked:* Does the rhizome's concept - topics carried in owned forks, tags, following upstream - eliminate, move or leave the blockers of contributing by default: upstream acceptance, licences, the cost of review?
+
+The author's answer to the three blockers of contributing by default (turn 2026-12-07-161726-idea-koyaanisqatsi): the rhizome's concept eliminates them. Read from git-rhizoid's own base and measured on linux-phone-oco, each blocker plainly:
+
+Upstream acceptance - eliminated as a wait, moved as a cost. A cutting is an owned fork; our changes are topics assembled onto each new base (rhizoid assemble, rerere shared), a topic upstream rejected stays carried and names its item, and the patch branch against the tracking branch is a clean patch any upstream can take (git-rhizoid design log; the author's 2026-12-03 turn in rust-ide-one: "why do we need to wait on anything?"). Measured: 22 topics carried in linux-phone-oco's forks and the phone is built from them; nothing waits on an upstream to work. What does not go away: the work reaches the world's whole only when the upstream takes it (1 of 34 so far), and each carried topic costs at every rebase - Android's device kernels carried up to half their code out of tree with fixes up to 18 months late until a stable interface and upstream-first cured it (GKI); Desaulniers 2023 models the cost as rebases times conflict. Rhizoid lowers that cost (assemble, rerere, carried apart from on-its-way in status), it does not remove it.
+
+Licences - left, made declared. A licence travels with the code; carrying it changes nothing (Pfeiffer 2022: incompatibilities 2.3% of Cargo to 20.8% of PyPI). What linux-phone-oco did is declare them once per path (2026-11-19-licences-for-our-repositories) and per upstream how it takes work. The walls actually met were not licences but terms: SourceHut forbids LLM-written content since 2026-09-10, so sxmo's list took our 3 patches off; Nura and Gentoo ban AI-made work; the kernel, Debian, Fedora and nixpkgs take it under a human's sign-off. A fork carries such work for us; it does not make it the whole's.
+
+Review - moved, and today it waits on us. Topics are small reviewable units, reviewed once and carried; within the commons that shares the view and the review (ideal-agent, idealkb) 8 of 11 items landed. Toward the world, review is done twice - ours, then the upstream's (Rigby and Bird 2013: about two reviewers a change; the kernel's about 1.3 responses a patch). Measured: 20 of the 31 unsent items in linux-phone-oco wait on the author's word, authorship or sign-off - the Developer Certificate of Origin and the AI policies put one human in the loop of every give-back, and that human is the narrowest gate.
+
+So the rhizome eliminates waiting, and makes give-back a tracked default rather than a forgotten one (every carried topic an item with a state and an end); it moves acceptance and review to where they can be done in their own time; it leaves licences and terms, declared instead of discovered late. "Contributes by default" holds inside the commons; toward the world it becomes "offered by default, accepted at the owner's gate".
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id rhizome-and-the-three-blockers-2026-12-07`
+
+</details>
+
 ## 7. The decision
 
 **The mess is the split without a contract at its seam: keep the division of labour, make each seam declare and answer, tastes as options over one declaration - no distro of ours** (`2026-12-07-the-mess-is-the-split-without-a-contract`, 2026-12-07)
@@ -449,12 +539,35 @@ Every developer learns every layer (the author's thesis read literally): not fea
 
 *Plainly.* Picture a city where every shop brings its own water pipes, because the city never published where its mains run or what pressure they hold. The fault is not that shopkeepers are not plumbers; it is that the city does not say.
 
+### Amended: 2026-12-07, after the author's later turns
+
+**The split's harm is structural: the cure is one shared view of every seam's contract and owner; the rhizome eliminates waiting, moves acceptance and review, leaves licences** (`2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
+
+Amends 2026-12-07-the-mess-is-the-split-without-a-contract after the author's two later turns (2026-12-07-161054 and 2026-12-07-161726-idea-koyaanisqatsi).
+1. The verdict changes: the split's harm is structural, not only a matter of culture. That no one can hold the whole is a sign that nothing holds it in one place; the view people ask for first is who owns what, who needs what, where things live (a-shared-view-across-layers-2026-12-07). The contract and the view are one thing seen twice: a contract says what crosses one seam; the shared view is every seam's contract and owner joined, askable from anywhere - one as the join among owners (2026-12-02-one-is-the-join-among-owners), now named as the cure of the split. The division of labour stays; moving across it becomes cheap.
+2. Contributing by default: inside the commons that shares the view and the review, work accumulates by default - every step a record, every change a topic - and it worked (8 of 11 items landed in our own tools). Toward the world, the default is that every change is offered: carried as a topic in an owned fork with an upstream item, a state and an end, never forgotten - and accepted at the owner's gate.
+3. The rhizome against the three blockers (rhizome-and-the-three-blockers-2026-12-07): it eliminates waiting on upstream (22 topics carried, the phone built from them); it moves acceptance and review to their own time, at the cost of every rebase (lowered by assemble and rerere, not removed); it leaves licences and a project's terms (SourceHut's and Nura's bans on AI-made work), declared once instead of discovered late.
+4. The narrowest gate measured is ours: 20 of 31 unsent items wait on the author's word or sign-off (linux-phone-oco-as-a-case-2026-12-07). It is made seen first (the-narrowest-gate-is-seen); give-back is measured against Debian's 9% forwarded (give-back-measured-against-debian).
+
+*Why.* Views people ask for are about owners and needs (Codebook: 83% who, 64% where); a view made work flow back by default only under one owner (Google) and not where the owner's gate stays (Debian 9% forwarded, kernel about a third accepted, Wikipedia's reverts) - a-shared-view-across-layers-2026-12-07. In the author's own case one base let work cross six layers and twenty places; 8 of 11 landed in our tools, 1 of 34 in the world's; 22 topics carried; 20 unsent wait on the author - linux-phone-oco-as-a-case-2026-12-07. Each blocker read against git-rhizoid's concepts and measured - rhizome-and-the-three-blockers-2026-12-07. The author's turns 2026-12-07-161054 and 2026-12-07-161726-idea-koyaanisqatsi.
+
+<details><summary>What was weighed and not chosen</summary>
+
+Keeping the verdict 'a culture claim, not a structural cause': the author's sharpening holds - the missing view is structural, and the contract and the view are one. 'The rhizome eliminates all three': it eliminates waiting, not acceptance, review or licences; a carried topic costs at every rebase (Android's out-of-tree half until GKI), and a project's terms closed sxmo to us whatever we carry. Making accumulation into others' projects the default: Wikipedia shows the gate moves to reverting after the fact and drives newcomers away; offered by default, accepted at the owner's gate. A view alone as the cure: awareness showed no relation to bugs or churn in 25 open projects (Mauerer 2021); the view is the contracts joined, not a dashboard beside them.
+
+</details>
+
+*Binds:* one-research; linux-phone-oco (its upstream items and the author's gate, offered through the Top); git-rhizoid (carried topics); the author's thesis.
+
+
 ## 8. Next, and what proves each done
 
 ```mermaid
 flowchart LR
+    the_narrowest_gate_is_seen["the narrowest gate is seen"]
     bundled_copies_are_a_query["bundled copies are a query"]
     what_would_i_duplicate["what would i duplicate"]
+    give_back_measured_against_debian["give back measured against debian"]
     symptoms_measured_on_a_second_distro["symptoms measured on a second distro"]
     bundled_copies_are_a_query["bundled copies are a query"] --> what_would_i_duplicate
     argenv_declares_needs["argenv declares needs"] --> what_would_i_duplicate
@@ -463,8 +576,10 @@ flowchart LR
 
 | Step | For | Proof |
 |---|---|---|
+| linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first | linux-phone-oco | a query in linux-phone-oco's docs base that lists every upstream item and backlog item waiting on the author, oldest first, with what each would unblock; 20 items on 2026-12-07 |
 | lab-tools: bundled copies are a drift query - each copy a program carries of what a distro package provides, with carrier, provider and how it is known (soname, identical content, a packager's bundled()), observed, never kept by hand | lab-tools | research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs |
 | argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting | argenv | a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider |
+| Measure give-back as the rhizome makes it default: of the topics carried in our forks, how many are sent and how many landed, each month, beside Debian's 9% forwarded | research | not said |
 | Measure the symptoms beyond one machine: Repology's per-project counts from a network that reaches it, and the same counts on a Debian and a Fedora image | research | not said |
 
 The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`
@@ -473,11 +588,17 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 
 *The author, 2026-12-07T16:01:05+00:00:* "two more composed researches: there-is-no-on-offs one offs are destructive habit of shooting yourself and others in a foot in near future. i think we have inough experience of our own to build this upon, but looking around in world could be informative too. and another idea-koyaniskatsy-symptoms-and-the-cause (discord as a koyaniskatsy, if im putting it right. or idea-koyaniskatsy is even better) , the point is that most of the software bloat, hurdles all that mess that we see and deal with comes from one split in the brainset of people - separation of responsibilities, where kernel people deal with kernel, compilators and pl's with them, and developers are considered ok without understanding distributions, operating systems, where its "nice to have, but not necessary" and it results in devs not understanding environment they work in and with, messing around os, kernel , package managment, daemons, units and so on responsibilities, because it is considered allowed and even praised for a dev abstracting away from the grounds that his software, idea is stands upon, starting from being ok not understanding the pl's stack and praised to jump right into coding something , and it results in the wholedeal mess of enourmous amount of duplicating libraries, one off scripts and routines that mess up the environment, duplicating packages, versions, drifts and the whole ordeal that we have seen and keep seing (the whole list should be research and presented, explained) . basically discoordination, misscommunication between people and systems. where people understood and gathered on open software but still hasnt understood that they dont need begillion different oses, that their tastes and prefferences could be options of the same one system like different interchangable syntaxes over the same backend , and should be , otherwise they keep shooting themselves in their foots, devs keep producing bloat, and poor distro maintainers drawn trying to organize and make sense of it, spending little to no effort of making distro selfspeaking for devs so that there could be less bloat.   what do you think ?" (`tad q row --id 2026-12-07-160105-idea-koyaanisqatsi`)
 
-<details><summary>The 75 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T16:10:54+00:00:* "id push too "Splitting work up is also how anything this complex gets built at all: no one person can hold the kernel, compilers and a distro in their head." with current tools, representations, the way things are - no, no one can, but its only a sign to have such one console of iformation, all of this is information and relations between it. im not pushing that one persone should write it all, one wouldnt be able to in forseible time, im pushing that all actors can have the same shared view on the whole knowledge, information, system, and their relations, so that one person better understands needs and responsibilities of another, and so that actors could easily move on the responsibilities, doing a bit of kernel, a bit of process managment and his outlet that does something speciffic that he needs, but his work along the way accumulates, clarifies, helps the whole system as default not as opt in, like what we have in linux-phone-oco, where the goal is a working smartphone but along the way we touch many systems and we had to set the whole flow of how to contribute to them, of how they work, where knowledge is, where nothing tecnically prevents people of having that as a default of the whole - one and rhizome" (`tad q row --id 2026-12-07-161054-idea-koyaanisqatsi`)
+
+*The author, 2026-12-07T17:17:26+01:00:* ""upstream acceptance, licences, the cost of review." and how rhizome's concept eliminates all that bullshit" (`tad q row --id 2026-12-07-161726-idea-koyaanisqatsi`)
+
+<details><summary>The 91 sources, each with what was taken and the day it was read</summary>
 
 - [Dependency Solving Is Still Hard, but We Are Getting Better at It](https://arxiv.org/abs/2011.07851) - Read 2026-12-07: dependency solving is NP-complete; SAT solvers spread, solvers shared across ecosystems mostly did not - partly hard in itself, cured by a declared model and a solver, not by knowledge.
+- [Generic Kernel Image (GKI) project](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) - Read 2026-12-07: before GKI up to 50% of device kernel code was out of tree, security backports prohibitively expensive, LTS fixes up to 18 months late; the cure was a stable module interface (KMI) and upstream-first - a contract at the seam, not a view.
 - [AppStream specification](https://www.freedesktop.org/software/appstream/docs/) - Read 2026-12-07: metadata about components, the same across distros, used by GNOME Software, Discover, Flathub.
 - [Arch Linux staff](https://archlinux.org/people/) - Observed 2026-12-07: 22 developers and 70 package maintainers (the lists may overlap).
+- [Codebook: Discovering and Exploiting Relationships in Software Repositories](https://thomas-zimmermann.com/publications/files/begel-icse-2010.pdf) - Read 2026-12-07: one graph of people, code, work items, bugs; 1,000 engineers asked: who the engineers for a feature are 83%, an expert 67%, where another team's code lives 64%, who my change affects 57% - the need for a shared view of needs and responsibilities is real; no measured effect published.
 - [Preventing the Collapse of Civilization](https://www.youtube.com/watch?v=ZSRHeXYDLko) - Read in summary 2026-12-07: knowledge is lost across generations when tools hide it; each generation forgets the layers below until none can keep them - the strongest support for the author's thesis, argued from history, not measured.
 - [No Silver Bullet: Essence and Accident in Software Engineering](https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf) - Read 2026-12-07: essential complexity cannot be removed, accidental can; with The Mythical Man-Month's conceptual integrity from one or a few minds - the design owned whole, the work beneath it divided.
 - [The Cargo Book: Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html) - Read 2026-12-07: duplicates arise across semver-incompatible versions and cause problems when types cross them; cargo tree -d exists to find them, for build time and binary size.
@@ -490,7 +611,9 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Debian New Members statistics](https://nm.debian.org/public/stats/) - Observed 2026-12-07: 1,000 uploading Debian Developers, 46 non-uploading, 220 Debian Maintainers.
 - [Debian Policy Manual](https://www.debian.org/doc/debian-policy/) - Read 2026-12-07: the contract every package meets - FHS (ch. 9), maintainer scripts (ch. 6), embedded code copies (4.13): use the system's copy; written, versioned, at the cost of bending each upstream.
 - [Ultimate Debian Database](https://wiki.debian.org/UltimateDebianDatabase) - Read 2026-12-07: packages, bugs, uploads, popcon in one public PostgreSQL to ask by SQL - a distro that answers, for those who know to ask.
+- [UDD patches by forwarding status](https://udd.debian.org/patches.cgi) - Counted 2026-12-07 on sid: 72,279 patches in 21,933 packages; Forwarded no 46,080 (64%), not-needed 18,241 (25%), yes 6,383 (9%) - the distro whose whole source is one view mostly does not send its patches back.
 - [UpstreamGuide](https://wiki.debian.org/UpstreamGuide) - Read 2026-12-07: a distro's prose for upstream developers - how to be easy to package; prose, not a contract a tool checks.
+- [Forking is not free: the hidden costs](https://nickdesaulniers.github.io/blog/2023/02/01/forking-is-not-free-the-hidden-costs) - Read 2026-12-07: a carried patch costs at every rebase - lost expertise, downstream changes times upstream changes times conflict; a model, not data.
 - [How to make your downstream users happy](https://drewdevault.com/2021/02/09/How-to-make-your-downstreams-happy.html) - Read 2026-12-07: the same advice from an upstream's side - again prose.
 - [Developers: Let distros do their job](https://drewdevault.com/2021/09/27/Let-distros-do-their-job.html) - Read 2026-12-07: upstream ships a tarball, a standard build and release notes; the distro integrates; language managers go around it (with 'Developers shouldn't distribute their own software', 2019).
 - [The Humble Programmer (EWD340)](https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html) - Read 2026-12-07: the purpose of abstraction is not to be vague but to make a new level where one can be absolutely precise.
@@ -505,20 +628,27 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [os-release](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) - Read 2026-12-07: a small declared file every distro fills - thin contracts that ask little spread (with XDG base dirs, Desktop Entry).
 - [CyberInsecurity: The Cost of Monopoly](https://www.schneier.com/essays/archives/2003/09/cyberinsecurity_the.html) - Read in summary 2026-12-07: one dominant system is one failure mode for all - the case for diversity.
 - [USE flag](https://wiki.gentoo.org/wiki/USE_flag) - Read 2026-12-07: options decided at build; the official binary host (Dec 2023) covers default flags only - combinations do not scale.
+- [git-rhizoid design log (concepts and decisions)](https://git-rhizoid.github.io/) - Read 2026-12-07 from its base: a cutting is an owned fork; the tracking branch only fast-forwards, our changes are topics on a patch branch; assemble merges a named list of topics onto a fresh base with rerere and tags it; a topic upstream rejected stays carried, naming its upstream item; the patch branch against the tracking branch is a clean patch upstream can take without knowing rhizoid; an integration cutting carries its topics onto each new release by itself.
 - [The Full-Source Bootstrap: Building from source all the way down](https://guix.gnu.org/en/blog/2023/the-full-source-bootstrap-building-from-source-all-the-way-down/) - Read 2026-12-07: the whole distribution built from a seed of a few hundred bytes - trust and reproducibility as properties of the whole graph.
+- [The Rise and Decline of an Open Collaboration System](https://meta.wikimedia.org/wiki/Research:The_Rise_and_Decline) - Read 2026-12-07: good-faith newcomers did not change, but their edits were rejected more often and that predicts the fall in retention - when work accumulates by default, the gate moves to reverting after the fact.
 - [The Use of Knowledge in Society (Econlib edition)](https://www.econlib.org/library/Essays/hykKnw.html) - read 2026-12-02: The knowledge a society needs exists only dispersed among individuals, much of it of particular time and place; prices pass on just what each needs, as in the tin example.
 - [The problem of distributing applications](https://raphaelhertzog.com/2014/09/04/the-problem-of-distributing-applications/) - Read 2026-12-07: Torvalds at DebConf14 - one cannot build one binary 'for Linux', only one per distro release, since glibc and distros break ABI (Subsurface); the exact words only in the video.
 - [Hyrum's Law](https://www.hyrumslaw.com/) - read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change. Read again 2026-12-07 (there-is-no-one-offs): so a behaviour meant to be temporary gains dependents too.
 - [Beyond Dependencies: The Role of Copy-Based Reuse in Open Source](https://arxiv.org/abs/2409.04830) - Read 2026-12-07: copying code is common, for several motives; developers said they would use a package manager for copied code if one were offered - vendoring partly works around a missing tool or contract.
+- [Advantages and Disadvantages of a Monolithic Codebase](https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/) - Read in summary 2026-12-07: visibility of all code is engineers' main reason to prefer the monorepo; they read outside their area often; good tools may matter as much as the shape.
+- [Will My Patch Make It? And How Fast?](https://www.turingmachine.org/assets/pdfs/papers/dmg2013_msrPatch.pdf) - Read 2026-12-07: about 33% of patches sent to the kernel reach a release, in 3-6 months; acceptance predicted by the sender's experience and the patch's maturity; review time grows with the number of subsystems touched - crossing layers is slower even with a shared map.
 - [Beyond the Black Box: Open Implementation](https://doi.org/10.1109/52.476287) - Read 2026-12-07 (from summaries): black-box abstraction hides choices clients need to control; a module should offer a second, meta-level interface for them - the decisions that matter made part of the contract.
 - [Do Developers Update Their Library Dependencies?](https://arxiv.org/abs/1709.04621) - Read 2026-12-07: 81.5% of 4,600 projects kept outdated dependencies; 69% of developers asked did not know they had vulnerable ones - ignorance from no signal at the dependency boundary.
 - [How one developer just broke Node, Babel and thousands of projects (left-pad)](https://www.infoq.com/news/2016/03/npm) - Read 2026-12-07: an 11-line package unpublished on 22 March 2016 broke thousands of dependents, Babel and React Native among them; restored the next day.
 - [Programs, Life Cycles, and Laws of Software Evolution](https://doi.org/10.1109/PROC.1980.11805) - Read 2026-12-07 (from summaries): complexity grows unless work is done to reduce it - mess is the default with or without specialists; the question is who pays the upkeep.
+- [Linux MAINTAINERS (torvalds/master)](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/MAINTAINERS) - Counted 2026-12-07: 31,011 lines, 2,116 maintainer addresses; Maintained 2,285, Supported 822, Orphan 145, Odd Fixes 105 - a shared map of who owns what.
 - [Linux Standard Base](https://en.wikipedia.org/wiki/Linux_Standard_Base) - Read 2026-12-07: certified binary compatibility around RPM; Debian dropped it 2015 (LWN 658809), last release 2015, called abandoned 2023 - a thick contract nobody shipped against dies.
+- [Development statistics for 7.2](https://lwn.net/Articles/1088776/) - Read 2026-12-07: 613 first-time contributors of 2,652 developers (335 in 6.12, 530 in 7.1); Corbet names LLMs as letting new people write kernel patches - the jump came without a new shared view.
 - [APT Rust requirement raises questions](https://lwn.net/Articles/1046841/) - Read 2026-12-07: Debian 13 notes its infrastructure cannot rebuild packages that link statically, so Go and Rust get limited security support; sqv pulls more than 40 crates; Static-Built-Using proposed 2022, not adopted.
 - [Debian discusses vendoring - again](https://lwn.net/Articles/842580) - Read 2026-12-07: the same fight on Debian's side; the Rust team turns each crate into a package (debcargo), vendoring a last resort.
 - [Vendoring Go packages by default in Fedora](https://lwn.net/Articles/1005655) - Read 2026-12-07: the Go SIG asked relief from one package per module; F43 'Golang packages vendored by default' - a distro giving up its contract to a language's.
 - [Packaging Rust for Fedora](https://lwn.net/Articles/912202) - Read 2026-12-07: Fedora kept one package per crate - the cost of holding the contract against a language's own manager.
+- [In Search of Socio-Technical Congruence: A Large-Scale Longitudinal Study](https://arxiv.org/abs/2105.08198) - Read 2026-12-07: in 25 open projects, coordination matching technical dependencies is not related to bugs or churn in any time window - the benefit of awareness alone is contested (against Cataldo and Herbsleb's findings in firms).
 - [An Empirical Study of Build Maintenance Effort](https://rebels.cs.uwaterloo.ca/papers/icse2011src_mcintosh.pdf) - Read 2026-12-07: build upkeep adds up to 27% overhead on source changes and 44% on test changes; projects with dedicated build experts cut it to 22% and 24% - specialising a layer reduced the harm.
 - [Clean Code, Horrible Performance](https://www.computerenhance.com/p/clean-code-horrible-performance) - Read 2026-12-07: textbook polymorphism ran about 10-20x slower than a switch or table on the same problem; with the debate with Robert Martin, the ask is awareness - a working model of one layer down - not mastery of all.
 - [The Thirty-Million-Line Problem](https://caseymuratori.com/blog_0031) - Read 2026-12-07: a simple program stands on about 30 million lines of OS and driver code; his cure is a standard hardware interface - a contract at a lower layer, not universal knowledge.
@@ -530,18 +660,23 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [A Philosophy of Software Design](https://web.stanford.edu/~ouster/cgi-bin/book.php) - Read 2026-12-07 (from summaries): deep modules - a simple interface over much function - against shallow ones whose interface costs nearly what it hides.
 - [On the Criteria To Be Used in Decomposing Systems into Modules](https://dl.acm.org/doi/10.1145/361598.361623) - Read 2026-12-07: each module hides one decision likely to change, behind an exactly specified interface - abstraction as a contract with something hidden behind it, never hiding without the specification.
 - [PEP 668: Marking Python base environments as externally managed](https://peps.python.org/pep-0668/) - Read 2026-12-07: the distro declares its environment its own and pip refuses to write into it - a mess between language and OS ended by a declared boundary, not by teaching developers.
+- [License Incompatibilities in Software Ecosystems](https://arxiv.org/abs/2203.01634) - Read 2026-12-07: direct licence incompatibilities per registry: Cargo 2.3%, npm 5.2%, Maven 9.1%, PyPI 20.8% - a licence travels with the code; carrying it changes nothing.
 - [Plan 9 from Bell Labs](https://9p.io/sys/doc/9.html) - Read 2026-12-07: everything a file over 9P, per-process namespaces - one coherent design; stopped by no ecosystem of applications or drivers.
 - [The Biggest Myths](https://0pointer.net/blog/projects/the-biggest-myths.html) - Read 2026-12-07: systemd as a common plumbing layer that removes needless differences between distros; the backlash: Debian's init votes (2014, 2019), the Devuan fork.
+- [Why Google Stores Billions of Lines of Code in a Single Repository](https://research.google/pubs/pub45424/) - Read 2026-12-07: one repository anyone in the company reads - 2 billion lines, 9 million files, about 40,000 commits a workday (Jan 2015); large changes split per owner by Rosie, some bulk-approved by global approvers (SWE at Google ch. 22) - flow back by default under one owner, one licence, one test system.
 - [Project Oberon (New Edition 2013) index](https://people.inf.ethz.ch/wirth/ProjectOberon/index.html) - read 2026-12-02: index of book PDFs, module sources and RISC5 Verilog files; no descriptive text on the page.
 - [Software disenchantment](https://tonsky.me/blog/disenchantment/) - Read 2026-12-07: Windows 95 30 MB, Windows 10 4 GB; an Android with no apps nearly 6 GB; a keyboard app 150 MB - growth paid by users, invisible to the maker.
 - [Repology API](https://repology.org/api) - read 2026-12-02: /api/v1/project and /projects return per-package repo, srcname, binname, version, status, licenses, maintainers; one request per second; bulk users should use the database dump; stability not guaranteed.
 - [RFC 9413: Maintaining Robust Protocols](https://www.rfc-editor.org/rfc/rfc9413) - Read 2026-12-07: being liberal in what you accept lets bugs harden into a de facto specification; strict checking and active upkeep instead - tolerance where a contract should be is a cause of mess.
+- [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) - Read 2026-12-07: a median of two reviewers per change across firms and open projects, two about optimal - the bottleneck is reviewers' attention.
 - [NixOS options search (nixos-unstable)](https://search.nixos.org/options) - Observed 2026-12-07 from its search backend (index latest-53-nixos-unstable): 26,194 options; 25.11 added 1,778 and removed 807 - with RFC 42 (one typed settings per program) because one option per setting grows without end.
 - [Programmers' Build Errors: A Case Study (at Google)](https://research.google/pubs/programmers-build-errors-a-case-study-at-google/) - Read 2026-12-07: dependency errors were the leading cause of build failures (about 53% C++, 65% Java), mostly a use the BUILD file did not declare - visible only because Bazel enforces the declaration.
 - [A Study of Security Vulnerabilities on Docker Hub](https://blog.acolyer.org/2017/04/03/a-study-of-security-vulnerabilities-on-docker-hub/) - Read in summary 2026-12-07: 356,218 community and 3,802 official images (2016); median :latest image 153 (community) and 76 (official) vulnerabilities; children inherit 80+ from parents.
 - [The Wealth of Nations, Book V ch. 1 part III](https://www.econlib.org/library/Smith/smWN.html) - Read 2026-12-07: division of labour is the source of productivity (Book I), and its own cost - a man on a few simple operations becomes 'as stupid and ignorant as it is possible'; the remedy he gives is general education beside the division, not its end.
+- [SourceHut Terms of Service](https://man.sr.ht/terms.md) - Read 2026-11-19 by linux-phone-oco (giving-back-by-distro): LLM-written content forbidden since 2026-09-10 - a project's terms, not a licence, closed sxmo's list to our patches.
 - [The Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/) - read 2026-12-03: 'All non-trivial abstractions, to some degree, are leaky'; TCP, virtual memory, SQL and NFS each show the layer below when it fails or slows.
 - [Winding down my Debian involvement](https://michael.stapelberg.ch/posts/2019-03-10-debian-winding-down/) - Read 2026-12-07: slow uploads, many parallel ways to do one thing in the build stack, change too hard - a maintainer worn out by the organising.
+- [Social Barriers Faced by Newcomers Placing Their First Contribution in Open Source Software Projects](https://users.ime.usp.br/~gerosa/papers/CSCW_2015.pdf) - Read 2026-12-07: 58 barriers in 6 categories, 45 technical (orientation, where to start, docs, code, environment) and 13 social (reception) - a shared view answers many of the 45, not the reception.
 - [WE DO NOT BREAK USERSPACE (LKML)](https://lkml.org/lkml/2012/12/23/75) - Read 2026-12-07: the kernel's ABI promise - the one stable contract in Linux.
 - [Universal Blue](https://universal-blue.org/) - Read 2026-12-07: Bluefin, Bazzite as OCI images layered on one Fedora Atomic base with bootc - a taste as a thin layer over one backend.
 - [Is curl|bash insecure?](https://sandstorm.io/news/2015-09-24-is-curl-bash-insecure-pgp-verified-install) - Read 2026-12-07: over HTTPS about as trustworthy as npm; the non-security objections granted (no record of what ran, no clean removal); Sandstorm still moved to a PGP-verified install; a server can detect the pipe and serve another script (ShellDetect).

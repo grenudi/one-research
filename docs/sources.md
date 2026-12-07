@@ -12136,3 +12136,244 @@ Year
 
 Takes
 : Read 2026-12-07: an average npm package implicitly trusts 79 packages and 39 maintainers; up to 40% depend on code with a known vulnerability; about 140 of 150,000+ maintainers could halve the risk.
+
+
+<a id="potvin-google-monorepo-2016"></a>
+### Why Google Stores Billions of Lines of Code in a Single Repository
+
+Url
+: https://research.google/pubs/pub45424/
+
+Author
+: Rachel Potvin, Josh Levenberg
+
+Year
+: 2016
+
+Takes
+: Read 2026-12-07: one repository anyone in the company reads - 2 billion lines, 9 million files, about 40,000 commits a workday (Jan 2015); large changes split per owner by Rosie, some bulk-approved by global approvers (SWE at Google ch. 22) - flow back by default under one owner, one licence, one test system.
+
+
+<a id="jaspan-monorepo-2018"></a>
+### Advantages and Disadvantages of a Monolithic Codebase
+
+Url
+: https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/
+
+Author
+: Ciera Jaspan et al.
+
+Year
+: 2018
+
+Takes
+: Read in summary 2026-12-07: visibility of all code is engineers' main reason to prefer the monorepo; they read outside their area often; good tools may matter as much as the shape.
+
+
+<a id="begel-codebook-2010"></a>
+### Codebook: Discovering and Exploiting Relationships in Software Repositories
+
+Url
+: https://thomas-zimmermann.com/publications/files/begel-icse-2010.pdf
+
+Author
+: Andrew Begel, Yit Phang Khoo, Thomas Zimmermann
+
+Year
+: 2010
+
+Takes
+: Read 2026-12-07: one graph of people, code, work items, bugs; 1,000 engineers asked: who the engineers for a feature are 83%, an expert 67%, where another team's code lives 64%, who my change affects 57% - the need for a shared view of needs and responsibilities is real; no measured effect published.
+
+
+<a id="mauerer-stc-2021"></a>
+### In Search of Socio-Technical Congruence: A Large-Scale Longitudinal Study
+
+Url
+: https://arxiv.org/abs/2105.08198
+
+Author
+: Wolfgang Mauerer et al.
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07: in 25 open projects, coordination matching technical dependencies is not related to bugs or churn in any time window - the benefit of awareness alone is contested (against Cataldo and Herbsleb's findings in firms).
+
+
+<a id="jiang-will-my-patch-2013"></a>
+### Will My Patch Make It? And How Fast?
+
+Url
+: https://www.turingmachine.org/assets/pdfs/papers/dmg2013_msrPatch.pdf
+
+Author
+: Yujuan Jiang, Bram Adams, Daniel German
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07: about 33% of patches sent to the kernel reach a release, in 3-6 months; acceptance predicted by the sender's experience and the patch's maturity; review time grows with the number of subsystems touched - crossing layers is slower even with a shared map.
+
+
+<a id="linux-maintainers-file"></a>
+### Linux MAINTAINERS (torvalds/master)
+
+Url
+: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/MAINTAINERS
+
+Author
+: Linux kernel
+
+Takes
+: Counted 2026-12-07: 31,011 lines, 2,116 maintainer addresses; Maintained 2,285, Supported 822, Orphan 145, Odd Fixes 105 - a shared map of who owns what.
+
+
+<a id="lwn-7-2-stats"></a>
+### Development statistics for 7.2
+
+Url
+: https://lwn.net/Articles/1088776/
+
+Author
+: Jonathan Corbet, LWN
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 613 first-time contributors of 2,652 developers (335 in 6.12, 530 in 7.1); Corbet names LLMs as letting new people write kernel patches - the jump came without a new shared view.
+
+
+<a id="android-gki"></a>
+### Generic Kernel Image (GKI) project
+
+Url
+: https://source.android.com/docs/core/architecture/kernel/generic-kernel-image
+
+Author
+: Android
+
+Takes
+: Read 2026-12-07: before GKI up to 50% of device kernel code was out of tree, security backports prohibitively expensive, LTS fixes up to 18 months late; the cure was a stable module interface (KMI) and upstream-first - a contract at the seam, not a view.
+
+
+<a id="debian-udd-patches"></a>
+### UDD patches by forwarding status
+
+Url
+: https://udd.debian.org/patches.cgi
+
+Author
+: Debian
+
+Takes
+: Counted 2026-12-07 on sid: 72,279 patches in 21,933 packages; Forwarded no 46,080 (64%), not-needed 18,241 (25%), yes 6,383 (9%) - the distro whose whole source is one view mostly does not send its patches back.
+
+
+<a id="halfaker-rise-decline-2013"></a>
+### The Rise and Decline of an Open Collaboration System
+
+Url
+: https://meta.wikimedia.org/wiki/Research:The_Rise_and_Decline
+
+Author
+: Aaron Halfaker, R. Stuart Geiger, Jonathan Morgan, John Riedl
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07: good-faith newcomers did not change, but their edits were rejected more often and that predicts the fall in retention - when work accumulates by default, the gate moves to reverting after the fact.
+
+
+<a id="steinmacher-barriers-2015"></a>
+### Social Barriers Faced by Newcomers Placing Their First Contribution in Open Source Software Projects
+
+Url
+: https://users.ime.usp.br/~gerosa/papers/CSCW_2015.pdf
+
+Author
+: Igor Steinmacher et al.
+
+Year
+: 2015
+
+Takes
+: Read 2026-12-07: 58 barriers in 6 categories, 45 technical (orientation, where to start, docs, code, environment) and 13 social (reception) - a shared view answers many of the 45, not the reception.
+
+
+<a id="desaulniers-forking-not-free-2023"></a>
+### Forking is not free: the hidden costs
+
+Url
+: https://nickdesaulniers.github.io/blog/2023/02/01/forking-is-not-free-the-hidden-costs
+
+Author
+: Nick Desaulniers
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: a carried patch costs at every rebase - lost expertise, downstream changes times upstream changes times conflict; a model, not data.
+
+
+<a id="rigby-bird-review-2013"></a>
+### Convergent Contemporary Software Peer Review Practices
+
+Url
+: https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/
+
+Author
+: Peter Rigby, Christian Bird
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07: a median of two reviewers per change across firms and open projects, two about optimal - the bottleneck is reviewers' attention.
+
+
+<a id="pfeiffer-licence-incompat-2022"></a>
+### License Incompatibilities in Software Ecosystems
+
+Url
+: https://arxiv.org/abs/2203.01634
+
+Author
+: Rolf-Helge Pfeiffer
+
+Year
+: 2022
+
+Takes
+: Read 2026-12-07: direct licence incompatibilities per registry: Cargo 2.3%, npm 5.2%, Maven 9.1%, PyPI 20.8% - a licence travels with the code; carrying it changes nothing.
+
+
+<a id="sourcehut-terms"></a>
+### SourceHut Terms of Service
+
+Url
+: https://man.sr.ht/terms.md
+
+Author
+: SourceHut
+
+Takes
+: Read 2026-11-19 by linux-phone-oco (giving-back-by-distro): LLM-written content forbidden since 2026-09-10 - a project's terms, not a licence, closed sxmo's list to our patches.
+
+
+<a id="git-rhizoid-design-log"></a>
+### git-rhizoid design log (concepts and decisions)
+
+Url
+: https://git-rhizoid.github.io/
+
+Author
+: git-rhizoid
+
+Takes
+: Read 2026-12-07 from its base: a cutting is an owned fork; the tracking branch only fast-forwards, our changes are topics on a patch branch; assemble merges a named list of topics onto a fresh base with rerere and tags it; a topic upstream rejected stays carried, naming its upstream item; the patch branch against the tracking branch is a clean patch upstream can take without knowing rhizoid; an integration cutting carries its topics onto each new release by itself.
