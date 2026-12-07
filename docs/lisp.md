@@ -153,15 +153,12 @@ flowchart TD
     dec(["decision: not yet"])
     dec --> s1["The measure that decides a Lisp: in crius' first shell, a REPL over a typed value received..."]
     s1 -.- w1(["waits: crius' first Rust shell (crius is the author's direction for..."])
-    dec --> s2["Record the author's crius turns of 2026-12-03 and 2026-12-04 here, verbatim, as turns abou..."]
-    s2 -.- w2(["waits: the Top coordinator, which holds the transcript"])
-    dec --> s3["Look at the Lisps again by 2027-06: Metacarp as Carp's compiler, Steel at 1.0 or in Helix,..."]
+    dec --> s2["Look at the Lisps again by 2027-06: Metacarp as Carp's compiler, Steel at 1.0 or in Helix,..."]
 ```
 
 | Step | Waits on | Proof |
 |---|---|---|
 | The measure that decides a Lisp: in crius' first shell, a REPL over a typed value received live from another program - Steel embedded vs a typed command language in Rust | crius' first Rust shell (crius is the author's direction for later; it starts on his word) | test still to write, in crius' repository, in Rust: a typed value sent by one running program is read and changed from the shell's REPL and handed on, with no text in between; run once with Steel embedded and once with a typed command language in Rust; fails until the shell exists |
-| Record the author's crius turns of 2026-12-03 and 2026-12-04 here, verbatim, as turns about the notion crius | the Top coordinator, which holds the transcript | tad q about --subject crius shows his turns of 2026-12-03 and 2026-12-04 |
 | Look at the Lisps again by 2027-06: Metacarp as Carp's compiler, Steel at 1.0 or in Helix, Pre-Scheme's state | - | a new landscape research row about a-lisp-for-one that supersedes lisp-landscape-2026-12-07, with its sources read that day |
 
 No test is written yet: the measure needs crius' first shell, which does not exist; its test is the first step's proof. Ask: `tad q next --about a-lisp-for-one`

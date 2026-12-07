@@ -232,3 +232,38 @@ Text
 
 About
 : a-lisp-for-one
+
+
+<a id="2026-12-03-225521"></a>
+### 2026-12-03-225521
+
+At
+: 2026-12-03T22:55:21Z
+
+By
+: author
+
+Text
+: another note of direction for later. looking at shells, they are basically cross process, cross runtimes communication, and that communication is currently reliant on presentation as state or as data, even with recent movements toward json, json is still not data, not whats actually stored or gets operated upon on the hardware, its a presentation, a render into text that looses relations and superficially describes them with text, and inefficient because each interop between pipelines is parse and reparse and serialize and deserialize text into what machine really needs. so i've been thinking, maybe we can research such an atomic unit of real hardware low level data, that is easily workable for programms, programming languages like rust, and assembly, i mean basically its: can we cut out a piece of runtime memory from running rust program and pass it into another running program so it integrates into it as if it was written in this program as a structure it understands, and it could be workable by this cross-runtime-info-unit-shell (not a final name just to call it something for now, crius shorthand) where it would be able to ulternate it change inside data if needed and present it in different ways and shapes (where we dont focus on presentation being the data unit like its currently done by making text (that is a presentation) a unit of info on a machine, when it is actually alien and uncomfortable for the machine and extra work, because we only want to present something in the end as output not in between in the pipeline forcing every program to do this parsing and reparsing) . its maybe a wheel reimplemented as im still grasping all of these intersystems of hardware, kernel, processes, programms, daemons, services and so on. so just a though to probe. that basic unit of info could be some custom speciffic type that could be used like argenv, it would be a successor to argenv, and that unit could carry the matrix of 7-11 kinds and questions that we outlined, or something even more fitting that may present itself with a research. what do you think ?
+
+About
+: crius
+
+
+<a id="2026-12-03-231118"></a>
+### 2026-12-03-231118
+
+At
+: 2026-12-03T23:11:18Z
+
+By
+: author
+
+Text
+: "Change over time: how a unit made by an older program stays readable by a newer one." it doesnt need to, as its a shell like bash , or basically alternative to the whole posix nonsense text shenanigans. its a shell and intercommunication protocol between running programms, runtimes, processes, or how do we name them. its like one piece of a idea for ONE , how processes can stay separate and yet communicate where needed as if they all were one program, and how something can be done inbetween that communication and after, like presenting it into a table in console or into gui view, that shell could be basically a backbone for making guis, generating files and doing any work that is currently scattered into different systems, apps, layers, protocols, conventions and so on. and the shell itself could actually be a rust program, and that way its not detached from all of this like shells are, its a way to write programms that communicate with other programms (i mean, when we use a compiled program like currently its wrapped into  unreliable drifting text structures and called cli) in a most efficient and reliable way for machine, for a program, and making it into a text, a file, a window draw is just an output, possible render but not carrying structure and source of truth that needs to be discovered from text relations and parsed and reparsed from text structures.
+
+About
+: crius
+
+After
+: 2026-12-03-225521
