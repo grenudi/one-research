@@ -1048,10 +1048,10 @@ About
 : 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default
 
 Aspect
-: problem
+: next
 
 Says
-: Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath. Sharpened: nobody need write it all, but 'no one can hold it all' is only a sign that nothing holds it in one place - with one shared view of all the knowledge and its relations, anyone could see the others' needs, move across layers, and their work would add to the whole by default. Is that the cause, and does the rhizome - changes carried as topics in owned forks - remove what stops work flowing back?
+: First, make the narrowest gate seen: 20 of the phone project's 31 unsent changes wait on one person's word or sign-off. Then make the first symptom a question the machine answers - which copies the software here carries of what the distro provides - and let a developer ask the same before acting. Then measure give-back over time against Debian's 9% of patches forwarded, and the symptoms beyond one machine.
 
 
 ### Row 88
@@ -1060,10 +1060,10 @@ About
 : 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default
 
 Aspect
-: idea
+: problem
 
 Says
-: Mostly yes, with one correction. In 8 of 13 symptoms the people who go around the system know it well; they go around it because the seam between a program and the OS has no contract - nothing declares what a program needs, writes or starts. And the shared view the author asks for is those contracts joined: every seam's owner and promise, askable from one place. That is structural, not a matter of attitude. Inside a commons that shares the view, work does add up by default - in the author's phone project 8 of 11 changes to our own tools landed. Toward other projects the rhizome removes the waiting - 22 changes are carried and the phone is built from them - but acceptance and review still happen at the owner's gate, and licences and a project's terms stay. The default becomes: every change offered, none forgotten.
+: Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath. Sharpened: nobody need write it all, but 'no one can hold it all' is only a sign that nothing holds it in one place - with one shared view of all the knowledge and its relations, anyone could see the others' needs, move across layers, and their work would add to the whole by default. Is that the cause, and does the rhizome remove what stops work flowing back - starting with rhizoid, the present-day tool that carries changes as topics in owned forks?
 
 
 ### Row 89
@@ -1072,7 +1072,7 @@ About
 : 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default
 
 Aspect
-: next
+: idea
 
 Says
-: First, make the narrowest gate seen: 20 of the phone project's 31 unsent changes wait on one person's word or sign-off. Then make the first symptom a question the machine answers - which copies the software here carries of what the distro provides - and let a developer ask the same before acting. Then measure give-back over time against Debian's 9% of patches forwarded, and the symptoms beyond one machine.
+: Mostly yes, with one correction. In 8 of 13 symptoms the people who go around the system know it well; they go around it because the seam between a program and the OS has no contract - nothing declares what a program needs, writes or starts. And the shared view the author asks for is those contracts joined: every seam's owner and promise, askable from one place. That is structural, not a matter of attitude. Inside a commons that shares the view, work does add up by default - in the author's phone project 8 of 11 changes to our own tools landed. Toward other projects rhizoid, the rhizome's present-day moment, removes the waiting - 22 changes are carried and the phone is built from them - but acceptance and review still happen at the owner's gate, and licences and a project's terms stay. The default becomes: every change offered, none forgotten.

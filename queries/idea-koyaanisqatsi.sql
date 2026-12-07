@@ -10,12 +10,12 @@ qid AS (SELECT 'idea-koyaanisqatsi' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
 -- Plain words: per aspect, those of the latest decision that has them (an amendment renews the question and answer).
 pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id QUALIFY row_number() OVER (PARTITION BY p.aspect ORDER BY d.date DESC, (d.amends IS NOT NULL) DESC) = 1),
--- The three blockers of contributing by default, and what the rhizome does to each (rhizome-and-the-three-blockers-2026-12-07).
+-- The three blockers of contributing by default, and what rhizoid does to each today, and the rhizome in the author's vision (rhizome-and-the-three-blockers-2026-12-07).
 blockers AS (SELECT * FROM (VALUES
-        (1, 'Upstream acceptance', 'eliminates the waiting; moves the acceptance', '22 topics carried in linux-phone-oco''s forks; the phone is built from them, nothing waits. 1 of 34 outside items landed; each carried topic costs at every rebase, lowered by assemble and rerere.', 'android-gki'),
-        (2, 'Licences and a project''s terms', 'leaves them, declared', 'Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo''s list took our 3 patches off; Nura and Gentoo ban AI-made work.', 'sourcehut-terms'),
-        (3, 'The cost of review', 'moves it; today it waits on us', 'Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author''s word or sign-off.', 'rigby-bird-review-2013')
-        ) AS b(n, blocker, does, measured, src)),
+        (1, 'Upstream acceptance', 'eliminates the waiting; moves the acceptance', '22 topics carried in linux-phone-oco''s forks; the phone is built from them, nothing waits. 1 of 34 outside items landed; each carried topic costs at every rebase, lowered by assemble and rerere.', 'none to accept: any snapshot merges with any other on demand', 'android-gki'),
+        (2, 'Licences and a project''s terms', 'leaves them, declared', 'Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo''s list took our 3 patches off; Nura and Gentoo ban AI-made work.', 'none: licence lines do nothing in one shared soup and drop out as dead weight', 'sourcehut-terms'),
+        (3, 'The cost of review', 'moves it; today it waits on us', 'Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author''s word or sign-off.', 'not said by the author yet', 'rigby-bird-review-2013')
+        ) AS b(n, blocker, does, measured, vision, src)),
 sy AS (SELECT * FROM symptoms),
 roots AS (SELECT * FROM (VALUES
         ('no-contract', 1, 'No contract at the seam', 'nothing declares what crosses between the layers, so each side guesses or goes around'),
@@ -41,7 +41,7 @@ sides AS (SELECT * FROM (VALUES
         ) AS s(n, thesis, thesis_src, counter, counter_src)),
 res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'symptoms-of-the-mess-2026-12-07' THEN 1 WHEN 'the-split-or-the-missing-contract-2026-12-07' THEN 2
                                                       WHEN 'one-system-with-options-and-who-tried-2026-12-07' THEN 3 WHEN 'a-distro-that-speaks-for-itself-2026-12-07' THEN 4
-                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 ELSE 7 END, id) AS pos
+                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 WHEN 'rhizome-and-the-three-blockers-2026-12-07' THEN 7 WHEN 'the-rhizome-reads-the-same-cause-2026-12-07' THEN 8 WHEN 'rhizome-and-licences-2026-12-07' THEN 9 ELSE 10 END, id) AS pos
         FROM research WHERE about = (SELECT id FROM qid) AND id NOT LIKE '%-how-it-stands'),
 cited AS (
     SELECT DISTINCT trim(s) AS sid FROM (
@@ -125,9 +125,9 @@ UNION ALL SELECT 300, '## 3. The cause: the author''s thesis beside the counter-
     || '**Verdict.** Both hold, at different places. The split is real, and it is needed: nobody holds thirty million lines. Praising ignorance of the ground does harm, because it removes the people who would notice what is missing. But the mess comes from the split *without a contract at its seam*. The test: every cure found was a contract made checkable, not a teaching campaign. Even the author''s allies, Muratori, Kay and Wirth, cure by contract or by discipline. What can fairly be asked of a developer is one layer down, well enough to read what leaks, and better still to ask it rather than memorise it.' || chr(10) || chr(10) || '**Amended after the author''s sharpening (section 3a).** The harm is not only a matter of culture. That no one can hold the whole is a sign that nothing holds it in one place, and the contract and the shared view are one thing seen twice: the view is every seam''s contract and owner, joined.' || chr(10)
     FROM sides s JOIN sources t ON t.id = s.thesis_src JOIN sources c ON c.id = s.counter_src
 
--- 3a: the author's sharpening - a shared view, and the rhizome against the three blockers
-UNION ALL SELECT 350, '## 3a. Sharpened: one shared view, and the rhizome' || chr(10) || chr(10)
-    || 'The author answered the counter-thesis. Nobody should have to write it all. But that no one can hold it all is only a sign that nothing holds it in one place. With one shared view of all the knowledge and its relations, anyone sees the others'' needs and responsibilities, moves across layers, and their work adds to the whole by default, not as an opt-in. Asked what stops that (upstream acceptance, licences, the cost of review), he answered: the rhizome''s concept. Both were tested. His own phone project, linux-phone-oco, is the measured case.' || chr(10) || chr(10)
+-- 3a: the author's sharpening - a shared view; rhizoid today and the rhizome as his vision against the three blockers
+UNION ALL SELECT 350, '## 3a. Sharpened: one shared view; rhizoid today, the rhizome as vision' || chr(10) || chr(10)
+    || 'The author answered the counter-thesis. Nobody should have to write it all. But that no one can hold it all is only a sign that nothing holds it in one place. With one shared view of all the knowledge and its relations, anyone sees the others'' needs and responsibilities, moves across layers, and their work adds to the whole by default, not as an opt-in. Asked what stops that (upstream acceptance, licences, the cost of review), he answered: the rhizome''s concept. Then he set the two apart. **Rhizoid** is the git tool that carries changes as topics in owned forks today, a lesser, present-day moment of the rhizome. **The rhizome** is his vision: one shared, mergeable soup of nodes inside ONE, shared over DHT or torrent, a living organism with no labels on it. Rhizoid was measured; the vision is set beside it. His own phone project, linux-phone-oco, is the measured case.' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || '    seams["every seam''s contract and owner<br/>(needs, doors, units, packages, MAINTAINERS)"]' || chr(10)
     || '    view[("one shared view:<br/>the contracts joined,<br/>askable from anywhere")]' || chr(10)
@@ -142,10 +142,21 @@ UNION ALL SELECT 350, '## 3a. Sharpened: one shared view, and the rhizome' || ch
     || '    class view,inside good' || chr(10) || '    class gate,sign gap' || chr(10)
     || '```' || chr(10) || chr(10)
     || '*What to see: the shared view is not a dashboard beside the contracts. It is the contracts joined. Inside the commons that shares it, work adds up by default. Toward other projects it is offered by default and accepted at their gate. The narrowest gate measured today is our own.*' || chr(10) || chr(10)
-    || '| Blocker | What the rhizome does | Measured | Source |' || chr(10) || '|---|---|---|---|' || chr(10)
-    || (SELECT string_agg('| **' || b.blocker || '** | ' || b.does || ' | ' || b.measured || ' | [' || so.title || '](' || so.url || ') |', chr(10) ORDER BY b.n)
+    || '| Blocker | What rhizoid does today | Measured | In the rhizome, the author''s vision | Source |' || chr(10) || '|---|---|---|---|---|' || chr(10)
+    || (SELECT string_agg('| **' || b.blocker || '** | ' || b.does || ' | ' || b.measured || ' | *' || b.vision || '* | [' || so.title || '](' || so.url || ') |', chr(10) ORDER BY b.n)
         FROM blockers b JOIN sources so ON so.id = b.src) || chr(10) || chr(10)
-    || '*So:* the rhizome removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project''s terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).' || chr(10)
+    || '*So, today:* rhizoid removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project''s terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).' || chr(10)
+
+-- 3b: the rhizome, rhizoid, and licences - now beside the vision
+UNION ALL SELECT 360, '## 3b. Rhizoid now, the rhizome as vision, and licences' || chr(10) || chr(10)
+    || '**Rhizoid** is the git tool that carries changes as topics in owned forks today. Its own base calls it "resembles a rhizome, simpler". **The rhizome** is what its own texts say: [the author''s gist](https://gist.github.com/grenudi/82dfa243bab78516bee4424096516c94) and [rhizome-oco/rhizome](https://github.com/rhizome-oco/rhizome). It reads the same symptoms counted here: a private browser engine per app, a dependency folder per project, a base image per service. Its cause is that *things are identified by name*, and its cure is to *replace a guess with a calculation*, with identity as a fingerprint of a thing''s structure and everything beneath it. A computed fingerprint is a contract nobody has to write or keep. It also asks whether a program''s needs should be declared, as one decided, or computed from what the program uses. That stays open (`tad q row --id needs-declared-or-computed`).' || chr(10) || chr(10)
+    || 'The author''s vision goes further. He calls these lines his speculations: one shared, mergeable soup of nodes, shared over DHT or torrent inside ONE, with no licences, because licence lines would do nothing there and drop out as dead weight. It is set here beside what stands today, not argued away:' || chr(10) || chr(10)
+    || '| | Now | The vision (the author''s speculation) |' || chr(10) || '|---|---|---|' || chr(10)
+    || '| The default | Under the Berne Convention, code is all-rights-reserved the moment it is written. Without a licence, others may only look. | Nothing to reserve: one shared system, any snapshot merged with any other on demand. |' || chr(10)
+    || '| What we carry | **0BSD**: a grant with no conditions that waives nothing, so it holds in every country. It is the vision''s nearest present-day form, and the reason the author chose it. | No licence, no mention of one. |' || chr(10)
+    || '| The licence text | Already shrinking. The kernel replaced 11-15 lines of boilerplate per file with one SPDX line (84% of Linux 7.3''s files). Software Heritage and Unison hold a licence as data beside the content. | Gone: a line that does nothing is dropped as dead weight. |' || chr(10)
+    || '| What it would take | | The law''s default turned round in 181 Berne states; patents, trademarks and moral rights waived or gone. No country was found moving there. |' || chr(10) || chr(10)
+    || '*The line between them:* keep 0BSD while the law makes code all-rights-reserved. Keep it as little text as the law allows: one line per file, or one row per base, never boilerplate carried through files. Put nothing inside the content that would have to be taken out once the law allows it.' || chr(10)
 
 -- 4: one system, preferences as options
 UNION ALL SELECT 400, '## 4. One system, preferences as options' || chr(10) || chr(10)
@@ -189,7 +200,7 @@ UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' ||
 
 -- 7: the decision
 UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL), d.id),
-    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended: ' || CAST(d.date AS VARCHAR) || ', after the author''s later turns' END || chr(10) || chr(10)
+    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended, ' || CAST(d.date AS VARCHAR) || ': ' || CASE WHEN d.id LIKE '%rhizoid-now%' THEN 'rhizoid apart from the rhizome, and licences' ELSE 'the shared view, and rhizoid against the three blockers' END END || chr(10) || chr(10)
     || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || coalesce(', amends `' || d.amends || '`', '') || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
