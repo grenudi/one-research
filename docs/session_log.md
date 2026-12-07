@@ -241,3 +241,24 @@ Rejected
 
 About
 : a-lisp-for-one
+
+---
+
+
+<a id="2026-12-07-the-os-described-as-data"></a>
+### The OS described as data: field, scale, probes, decision
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's two turns (moments are when the Top wrote its note, 07:14 +01:00; the pasted Gemini passage kept inside his words). Surveyed 23 formats and engines (one read-only researcher; sources by day), ruled by how Rust holds them. Timed tad 0.8.0 at 1k-500k rows and counted this desktop's declared and observed facts read-only. Read tad-engine's check_rules and wrote two probe bases that fail today. Decided, with backlog for tad-engine and lab-tools, and a page from the base (tad q os-data).
+
+Considered
+: A Datalog engine under tad (CozoDB); ascent as the query layer; EDN or Nickel as the source; DuckPGQ for graph patterns; copying observed state into tad.
+
+Rejected
+: Each, with why, in the decision's rejected. Also, in this work: ikb candidate replaced whole rows of the same id (edn, cue, nickel, dhall, pkl, mgmt, osquery's purpose) - caught on the regenerated Lisp page and restored from main; only the new fields were then set. A family data-format was added and taken back: the existing families hold them. Seen, not refined here: candidates rust-datalog and rust-datalog-macros are one nature under two rows.
+
+About
+: the-os-described-as-data

@@ -1,0 +1,16 @@
+# Probe: a reference held in a list must name a row, element by element. `tad check` here must refuse
+# 'u-missing'; tad 0.8.0 compares the list's whole text instead, so a well-formed list is refused and an
+# element naming nothing would be refused only by accident. The expected outcome: exit 1, one problem, naming u-missing.
+[tables.units]
+key = ["id"]
+[[tables.units.fields]]
+name = "id"
+type = "string"
+required = true
+[[tables.units.fields]]
+name = "wants"
+type = "list"
+
+[[rules.references]]
+field = "units.wants"
+to = ["units"]

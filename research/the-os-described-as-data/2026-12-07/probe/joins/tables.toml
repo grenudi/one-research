@@ -1,0 +1,73 @@
+# Probe: what the OS description needs of tad that tad 0.8.0 lacks. `tad check` here must say "all is well";
+# today it does not. Three needs, each one rule below: a reference into ANOTHER base (units.decided_by), a
+# table that is ANOTHER OWNER'S ANSWER read live and never copied (running, answered by a command), and a
+# reference held in a LIST (units.wants). The syntax of [bases] and of `answer` is a proposal for tad-engine's
+# owner, not a decision: the test is the outcome, not the spelling.
+
+# Where the other bases are, by name (the name a reference uses before its colon).
+[bases.one-research]
+path = "../../../../.."
+
+[tables.nodes]
+key = ["id"]
+[[tables.nodes.fields]]
+name = "id"
+type = "string"
+required = true
+[[tables.nodes.fields]]
+name = "arch"
+type = "string"
+required = true
+enum = ["arm64", "x86_64"]
+
+# What is declared: a unit, the node it runs on, the units it wants, the decision it carries out (in another
+# base), and the name under which its owner (systemd) reports it.
+[tables.units]
+key = ["id"]
+[[tables.units.fields]]
+name = "id"
+type = "string"
+required = true
+[[tables.units.fields]]
+name = "host"
+type = "string"
+required = true
+[[tables.units.fields]]
+name = "wants"
+type = "list"
+[[tables.units.fields]]
+name = "decided_by"
+type = "string"
+[[tables.units.fields]]
+name = "observed_as"
+type = "string"
+
+# What is observed: systemd's own answer, read when asked through one adapter (here a recorded answer of
+# `systemctl list-units --output=json`, so the probe runs anywhere); no data/running.json is ever written.
+[tables.running]
+key = ["unit"]
+answer = ["cat", "observed/running.json"]
+[[tables.running.fields]]
+name = "unit"
+type = "string"
+required = true
+[[tables.running.fields]]
+name = "active"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "units.host"
+to = ["nodes"]
+
+[[rules.references]]
+field = "units.wants"
+to = ["units"]
+
+[[rules.references]]
+field = "units.decided_by"
+to = ["one-research:decisions"]
+
+[[rules.references]]
+field = "units.observed_as"
+to = ["running"]

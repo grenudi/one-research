@@ -1,0 +1,2 @@
+{"id":"sshd","host":"walleye","wants":["network-online"],"decided_by":"2026-12-02-one-is-the-join-among-owners","observed_as":"sshd.service"}
+{"id":"network-online","host":"walleye","wants":[],"decided_by":null,"observed_as":"network-online.target"}

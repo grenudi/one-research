@@ -1007,6 +1007,9 @@ Checked on
 Runtime
 : Nix
 
+With rust
+: beside
+
 Purpose
 : configuration-and-os
 
@@ -1135,6 +1138,9 @@ Checked on
 
 Runtime
 : Guile Scheme
+
+With rust
+: beside
 
 Purpose
 : configuration-and-os
@@ -1579,6 +1585,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: beside
+
+Purpose
+: configuration-and-os
+
 
 <a id="nickel"></a>
 ### Nickel
@@ -1615,6 +1627,12 @@ Sources
 
 Checked on
 : 2026-12-02
+
+With rust
+: inside
+
+Purpose
+: configuration-and-os
 
 
 <a id="kcl"></a>
@@ -1690,6 +1708,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: inside
+
+Purpose
+: configuration-and-os
+
 
 <a id="pkl"></a>
 ### Pkl
@@ -1729,6 +1753,12 @@ Sources
 
 Checked on
 : 2026-12-02
+
+With rust
+: beside
+
+Purpose
+: configuration-and-os
 
 
 <a id="s6-rc"></a>
@@ -2037,6 +2067,9 @@ Checked on
 
 Runtime
 : C++
+
+With rust
+: beside
 
 Purpose
 : systems
@@ -2549,6 +2582,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: beside
+
+Purpose
+: data-and-facts
+
 
 <a id="jujutsu"></a>
 ### Jujutsu (jj)
@@ -2623,6 +2662,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: beside
+
+Purpose
+: data-and-facts
+
 
 <a id="xtdb"></a>
 ### XTDB v2
@@ -2660,6 +2705,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: beside
+
+Purpose
+: data-and-facts
+
 
 <a id="cozo"></a>
 ### CozoDB
@@ -2680,7 +2731,7 @@ Governance
 : cozodb project
 
 Activity
-: last release v0.7.6 2023-12-11, last push 2024-12-04 (seen 2026-12-02)
+: last release 0.7.6 2023-12-11, last commit 2024-12-04; issues 309, 310 and 312 unanswered (seen 2026-12-07)
 
 Cost
 : no stability or storage-compatibility promise before 1.0; quiet for two years
@@ -2695,7 +2746,13 @@ Sources
 : code-data-gh-readmes, code-data-crates-io, code-data-gh-metadata
 
 Checked on
-: 2026-12-02
+: 2026-12-07
+
+With rust
+: inside
+
+Purpose
+: data-and-facts
 
 
 <a id="rust-datalog-macros"></a>
@@ -2734,6 +2791,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: inside
+
+Purpose
+: data-and-facts
+
 
 <a id="ddlog-souffle-egglog-mangle"></a>
 ### DDlog, Souffle, egglog, Mangle
@@ -2771,6 +2834,12 @@ Sources
 Checked on
 : 2026-12-02
 
+With rust
+: through-c
+
+Purpose
+: data-and-facts
+
 
 <a id="oxigraph"></a>
 ### Oxigraph
@@ -2807,6 +2876,12 @@ Sources
 
 Checked on
 : 2026-12-02
+
+With rust
+: inside
+
+Purpose
+: data-and-facts
 
 
 <a id="typedb"></a>
@@ -2881,6 +2956,12 @@ Sources
 
 Checked on
 : 2026-12-02
+
+With rust
+: inside
+
+Purpose
+: data-and-facts
 
 
 <a id="salsa"></a>
@@ -8060,6 +8141,9 @@ Checked on
 
 Runtime
 : data notation, read by many languages
+
+With rust
+: inside
 
 Lineage
 : clojure
@@ -14825,6 +14909,9 @@ Checked on
 Runtime
 : Go (mcl)
 
+With rust
+: beside
+
 Purpose
 : configuration-and-os
 
@@ -15165,3 +15252,227 @@ Home
 
 Satisfied by
 : checks-only
+
+
+<a id="kdl"></a>
+### KDL
+
+Family
+: other
+
+Types
+: node trees with arguments and properties; no references, no types
+
+Licence
+: spec own; kdl-rs Apache-2.0
+
+Activity
+: spec 2.0.0, 2024-12; kdl crate 6.7.1, 2026-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: a nicer syntax, not a model: nothing of references, rules or owners
+
+Sources
+: gh-api-2026-12-07,crates-io-2026-12-07
+
+Checked on
+: 2026-12-07
+
+Runtime
+: a text format
+
+With rust
+: inside
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Users
+: Zellij (prior knowledge)
+
+Home
+: https://kdl.dev
+
+
+<a id="jsonnet"></a>
+### Jsonnet
+
+Family
+: other
+
+Types
+: JSON with functions, imports and inheritance
+
+Licence
+: Apache-2.0
+
+Activity
+: v0.22.0, 2026-03-24 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: no gain over Nickel; templates of text-like data, no references
+
+Sources
+: gh-api-2026-12-07
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++ or Go; jrsonnet in Rust
+
+With rust
+: beside
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://jsonnet.org
+
+
+<a id="duckpgq"></a>
+### DuckPGQ
+
+Family
+: fact-database
+
+Types
+: SQL/PGQ property graphs declared over existing tables: vertex and edge tables, path patterns
+
+Licence
+: MIT
+
+Activity
+: commit 2026-12-03, no tagged release; built for DuckDB 1.5.5 to 2.0.1 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: the graph reading the author asks for, over tad's own tables with no copy - but research-grade; revisit when a path pattern is needed that a recursive query cannot say plainly
+
+Sources
+: duckpgq-extension,gh-api-2026-12-07
+
+Checked on
+: 2026-12-07
+
+Runtime
+: a DuckDB extension in C++
+
+With rust
+: through-c
+
+Purpose
+: data-and-facts
+
+Maturity
+: young
+
+Users
+: CWI
+
+Home
+: https://github.com/cwida/duckpgq-extension
+
+
+<a id="steampipe"></a>
+### Steampipe
+
+Family
+: fact-database
+
+Types
+: APIs as Postgres foreign tables, one plugin per API
+
+Licence
+: AGPL-3.0
+
+Activity
+: v2.5.5, 2026-12-02 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: the adapter pattern again - one plugin per owner, read at query time - on Postgres and Go
+
+Sources
+: gh-api-2026-12-07
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go plugins in Postgres
+
+With rust
+: beside
+
+Purpose
+: data-and-facts
+
+Maturity
+: production
+
+Users
+: Turbot
+
+Home
+: https://steampipe.io
+
+
+<a id="indradb"></a>
+### IndraDB
+
+Family
+: fact-database
+
+Types
+: property graph of vertices and edges with UUIDs; traversal, no rules
+
+Licence
+: MPL-2.0
+
+Activity
+: 5.0.0, 2025-08-16; quiet (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: a second store with less than tad already has: no rules, no schema of fields
+
+Sources
+: gh-api-2026-12-07
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+With rust
+: inside
+
+Purpose
+: data-and-facts
+
+Maturity
+: stable
+
+Home
+: https://github.com/indradb/indradb

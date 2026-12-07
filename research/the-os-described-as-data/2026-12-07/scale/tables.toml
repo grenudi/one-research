@@ -1,0 +1,61 @@
+# Scale probe: a desktop OS's declared rows - nodes, packages, units that name their host, package and the unit they want.
+[tables.nodes]
+key = ["id"]
+[[tables.nodes.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+[[tables.nodes.fields]]
+name = "arch"
+type = "string"
+required = true
+enum = ["arm64", "x86_64"]
+
+[tables.packages]
+key = ["id"]
+[[tables.packages.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+[[tables.packages.fields]]
+name = "repo"
+type = "string"
+required = true
+enum = ["core", "extra", "ours"]
+
+[tables.units]
+key = ["id"]
+[[tables.units.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+[[tables.units.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["service", "socket", "timer", "target"]
+[[tables.units.fields]]
+name = "host"
+type = "string"
+required = true
+[[tables.units.fields]]
+name = "package"
+type = "string"
+[[tables.units.fields]]
+name = "wants"
+type = "string"
+
+[[rules.references]]
+field = "units.host"
+to = ["nodes"]
+
+[[rules.references]]
+field = "units.package"
+to = ["packages"]
+
+[[rules.references]]
+field = "units.wants"
+to = ["units"]

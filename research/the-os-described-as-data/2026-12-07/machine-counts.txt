@@ -1,0 +1,13 @@
+# This desktop (the lab machine), 2026-12-07, read-only. Declared = what a person chose; observed = what the owner holds.
+explicit packages (pacman -Qqe)                 262   declared
+enabled unit files (systemctl list-unit-files --state=enabled)  33   declared
+files under /etc/systemd (overrides, drop-ins)  15    declared
+all packages (pacman -Qq)                       1798  observed
+package files (pacman -Qlq)                     549241 observed
+unit files (systemctl list-unit-files)          650   observed
+units loaded (systemctl list-units --all)       415   observed
+sysusers.d lines from packages (u/g/m)          113   observed
+tmpfiles.d lines from packages                  219   observed
+users (getent passwd)                           50    observed
+kernel config symbols set (/proc/config.gz)     9905  observed (the declared part is a fragment: not counted)
+files under /etc                                1229  observed

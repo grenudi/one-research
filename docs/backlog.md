@@ -52,7 +52,7 @@ Needs
 : build
 
 Proof
-: in tad-engine's suite: a query joins a base's rows to a declared command's JSON answer with no file parsed; a reference to an id absent from the other base is refused by tad check
+: research/the-os-described-as-data/2026-12-07/probe/joins: tad check says all is well there (2026-12-07 with tad 0.8.0: 5 problems - decided_by names nothing in one-research:decisions, observed_as names nothing in running); the probe belongs in tad-engine's suite as a fixture
 
 Rank
 : 2
@@ -455,3 +455,144 @@ Proof
 
 Rank
 : 3
+
+
+<a id="tad-reference-in-a-list"></a>
+### tad-engine: a reference rule over a list field checks each element and names the one that names nothing
+
+Status
+: open
+
+Note
+: For tad-engine, passed by the Top. Today check_rules compares a list's JSON text with the target keys, so a good list is refused and a bad element is never named (research what-tad-lacks-for-one-view-2026-12-07). Multi-valued references are how a unit wants several units, a package depends on several, a service runs on several nodes; without this they become link tables or unchecked comma strings (the base's own world_sources field is one).
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass
+
+
+<a id="tad-pull-and-inbound"></a>
+### tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
+
+Status
+: open
+
+Note
+: For tad-engine, passed by the Top. The author's 'assemble nested views only on read' and 'traverse forward and backward': tad knows every edge from rules.references, so both reads are generic - no hand-written joins per question. JSON out, the same shape as Datomic's pull; across bases once tad-joins-another-owners-answer lands.
+
+Blocked by
+: tad-reference-in-a-list
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either
+
+
+<a id="tad-declared-views"></a>
+### tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
+
+Status
+: open
+
+Note
+: For tad-engine, passed by the Top. The rule of Datalog without a second language: a view is defined once and every question builds on it, instead of each named query repeating its recursion. DuckDB runs it (WITH RECURSIVE, USING KEY); timed at 0.63 s over 100k rows (research tad-scale-and-a-desktops-facts-2026-12-07).
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails
+
+
+<a id="os-declared-rows-rendered-by-their-owner"></a>
+### lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
+
+Status
+: open
+
+Note
+: For the lab-tools lane (osfact holds the init adapter), passed by the Top. One owner, three faces in one Rust crate: render (declared rows to the owner's native files), read (the owner's live answer as rows, the adapter), and its fixed checks (ascent where a fixpoint is needed). Rows first for systemd, then pacman (explicit packages), then a kernel config fragment, then argenv surfaces. Few: this desktop declares a few hundred rows (research tad-scale-and-a-desktops-facts-2026-12-07).
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it
+
+
+<a id="systemd-answers-as-a-table"></a>
+### lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored
+
+Status
+: open
+
+Note
+: For the lab-tools lane, passed by the Top. osquery's table plugin, made typed and referable: the adapter answers when asked, read-only, point-in-time; its age is the moment of the answer. pacman's next, through libalpm, not pacman -Q text.
+
+Blocked by
+: tad-joins-another-owners-answer
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by the adapter instead of the recorded file, and tad check there passes
+
+
+<a id="os-drift-is-a-query"></a>
+### lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
+
+Status
+: open
+
+Note
+: For the lab-tools lane, passed by the Top. The check that asks the owners: no copy of state, no second owner; ascent only where a rule needs a fixpoint SQL says badly.
+
+Blocked by
+: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand

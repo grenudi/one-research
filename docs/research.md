@@ -706,3 +706,111 @@ About
 
 Material
 : research/scripts-and-os-state/2026-12-07/
+
+
+<a id="os-description-field-2026-12-07"></a>
+### os-description-field-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: The graph the author wants is a model (identity, references, pull), not a syntax or a store: formats add a language, engines a runtime; tad on DuckDB already has the model
+
+Question
+: Which formats and fact or graph engines fit a whole OS described as data, read as one graph with ikb's data, from Rust?
+
+Found
+: What the author was shown (an entity with an id, attributes, references by id, the map unfolded into datoms, nested only when read) is one model with four names: entity-attribute-value (EAV) or datoms for the facts, a reference for an attribute whose value is another entity's id, Datalog for the rules and questions over them, pull for the nested read. The world holds it in three families, and none is a syntax question:
+
+- Formats (EDN, CUE, Nickel, Dhall, Pkl, KDL, Jsonnet): ways to write values down. EDN has no references beyond convention; CUE, Nickel and Pkl check and merge values but know nothing of owners or live state; KDL is syntax only. Only Nickel and KDL live inside Rust. Each would be a second language over rows tad already declares and checks.
+- Facts and rules (Datomic, XTDB, DataScript, Datahike, CozoDB, Souffle, DDlog, ascent, crepe, datafrog): Datomic is the reference model but JVM and closed source; XTDB, DataScript and Datahike are JVM or Clojure; CozoDB is the right shape in Rust but has had no commit since 2024-12-04 and its issues go unanswered; DDlog is archived. ascent and crepe take facts at run time but rules only at compile time: good for fixed checks written by an owner, not for asking new questions.
+- Graphs (Oxigraph/RDF, TerminusDB, IndraDB, DuckPGQ): RDF needs a URI and an ontology per thing (NEPOMUK's lesson); TerminusDB is a server; IndraDB has less than tad; DuckPGQ puts SQL/PGQ graph patterns over existing DuckDB tables, but is research-grade.
+- Live state (osquery, Steampipe, mgmt, Puppet's Facter): every working system keeps observed state with its owner and reads it at query time, one adapter (table plugin, foreign table) per owner. osquery is the nearest: one table per subsystem filled by generate() when asked, read-only, point-in-time, joins but no references, no Rust SDK.
+- Whole-OS models (NixOS modules, Guix System): the best prior art for a typed declaration of a whole system, each bringing its own language and store.
+
+What follows: the graph the author wants is a property of the data - identity and declared references - not of the query language. tad rows already are entities (a row's key is its id, its fields its attributes, a reference rule makes a field a typed edge), and DuckDB under tad already walks them recursively (WITH RECURSIVE, USING KEY). What is missing is not a store or a syntax but four abilities at the edges of one base: refer into another base, read an owner's answer as a table, hold references in a list, and read nested or backwards along declared references.
+
+Sources
+: gh-api-2026-12-07,crates-io-2026-12-07,duckpgq-extension,duckdb-using-key,ascent-readme,crepe-readme,osquery-creating-tables,datomic-pro-releases,mgmt-home,guix-1-5-release,config-lang-readmes
+
+About
+: the-os-described-as-data
+
+Material
+: research/the-os-described-as-data/2026-12-07/
+
+
+<a id="tad-scale-and-a-desktops-facts-2026-12-07"></a>
+### tad-scale-and-a-desktops-facts-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: tad checks 100k rows in 0.54 s, linear; a desktop declares a few hundred rows and its owners hold ~14k facts, 549k with file lists: declared fits tad, observed stays live
+
+Question
+: Does tad hold a whole OS's description, and how many facts does a desktop declare and observe?
+
+Found
+: tad 0.8.0 (DuckDB 1.5.5) was timed on one declaration - nodes, packages, units naming their host, package and the unit they want - at five sizes, three runs each (material scale/times.txt): tad check 0.01 s at 1k rows, 0.06 s at 10k, 0.27 s at 50k, 0.54 s and 54 MB at 100k, 2.75 s and 260 MB at 500k - linear, about 5.4 microseconds a row. A named recursive query (every unit that wants a unit, through others, joined to host and package) takes 0.05, 0.10, 0.33, 0.63 and 2.6 s: mostly loading the JSON. tad set of one row rewrites the table: 0.75 s at 100k, 3.7 s at 500k. A dangling reference among 100k rows is found and named. The data is 5.5 MB at 100k rows, 29 MB at 500k.
+
+How many facts a desktop has, counted read-only on the lab machine (Arch, systemd 262; material machine-counts.txt). Declared by a person: 262 explicit packages, 33 enabled unit files, 15 files under /etc/systemd - a few hundred rows, plus a kernel config fragment not counted. Held by owners: 1798 packages, 650 unit files, 415 loaded units, 113 sysusers lines, 219 tmpfiles lines, 50 users, 9905 kernel config symbols, 1229 files under /etc - about 14k facts; and 549241 package files.
+
+So the Top's guess holds in direction and is generous in size: what is declared is hundreds to a few thousand rows, where tad checks in tens of milliseconds; what is observed is about 14k facts without file lists, not 50k, and over half a million with them. Copying observed state into tad would cost 3 s a check and 3.7 s a write at the file-list size, and every copy would be stale the moment the owner changes - the second owner one-owner-per-fact forbids. Read live, it costs nothing at rest.
+
+About
+: the-os-described-as-data
+
+Material
+: research/the-os-described-as-data/2026-12-07/
+
+
+<a id="what-tad-lacks-for-one-view-2026-12-07"></a>
+### what-tad-lacks-for-one-view-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: tad lacks five edges for one view: references into another base, a table that is its owner's live answer, references in a list, pull and inbound reads, declared views
+
+Question
+: What must tad grow to hold the OS description and ikb's data as one graph, and is a Datalog engine under it needed?
+
+Found
+: Read in tad-engine's source (tad/src/lib.rs, check_rules) and tried in two probe bases (material probe/). A reference rule today names tables of the same base, compares one field's text with the target's key, and is checked by tad check. What an OS description joined with ikb's data needs, and how tad 0.8.0 answers:
+
+1. A reference into another base (a unit carrying out a decision of one-research): to = ["one-research:decisions"] is read as a table of this base that does not exist, so every value "names nothing". Not supported.
+2. A table that is its owner's answer, read when asked and never stored (systemd's units, pacman's packages): an unknown key in a table's declaration is ignored without a word, and the table reads as empty. Not supported, and not refused either.
+3. A reference held in a list (a unit wants several units): the field's type list is accepted, but the rule compares the whole list's JSON text, so ["network-online"] and even [] are refused while an element naming nothing is never named. Wrong today.
+4. Reading along references: a named query can walk them (WITH RECURSIVE runs, timed in research tad-scale-and-a-desktops-facts-2026-12-07), but each query writes its joins by hand; nothing reads a row nested with what it refers to (pull), or lists what refers to a row (the inbound edges), although tad knows every reference from its rules. Not supported generically.
+5. A view other queries and references can use (a declared, named, possibly recursive view, like a Datalog rule): a named query cannot be used by another. Not supported.
+
+Recursion itself is not missing: DuckDB's recursive queries run under tad today, and ascent can run fixed rules over rows read from tad in Rust. So the answer is to grow tad at these five edges rather than put a Datalog engine under it: the store, the checks, the git history and ikb's records all stay, and each addition pays on its first use. Items 1 and 2 are the open backlog item tad-joins-another-owners-answer; 3 to 5 are new.
+
+About
+: the-os-described-as-data
+
+Material
+: research/the-os-described-as-data/2026-12-07/
+
+
+<a id="the-os-described-as-data-how-it-stands"></a>
+### the-os-described-as-data-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: The OS described as data stands decided: tad rows, one Rust crate per owner (render, read live, check), drift a query; tad-engine's two edges first, with failing probes
+
+Question
+: How does the question of the OS described as data stand, for whoever takes it next?
+
+Found
+: Hand-over, 2026-12-07. Decided: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges - declared state as tad rows; one Rust crate per owner that renders the owner's native files, reads its live state as rows (never copied) and holds its fixed checks; drift a query; tad grows five edges instead of a new format or a Datalog engine. Resting on: os-description-field-2026-12-07 (23 formats and engines as candidate rows, ruled by how Rust holds them: `tad q rulings --question the-os-described-as-data`), tad-scale-and-a-desktops-facts-2026-12-07 (tad linear, 0.54 s at 100k rows; a desktop declares a few hundred rows, owners hold ~14k facts, 549k with file lists), what-tad-lacks-for-one-view-2026-12-07 (the five edges, read in tad-engine's source and tried). The page: docs/os-data.md, `tad q os-data`. The failing tests: research/the-os-described-as-data/2026-12-07/probe/joins and probe/dangling-list (`tad check` in each; their expected outcome is written at the top of each tables.toml). Next, in order, each for its owner and passed by the Top Coordinator: tad-joins-another-owners-answer, tad-reference-in-a-list, tad-pull-and-inbound, tad-declared-views (tad-engine); os-declared-rows-rendered-by-their-owner, systemd-answers-as-a-table, os-drift-is-a-query (lab-tools). Not known yet: how many rows a kernel config fragment and argenv surfaces add; whether DuckDB 2.x (tad pins 1.5.5) changes the timings.
+
+About
+: the-os-described-as-data

@@ -341,3 +341,55 @@ Scope
 
 Tracked by
 : argenv-declares-needs
+
+
+<a id="2026-12-07-the-os-is-described-in-tad-which-grows-five-edges"></a>
+### 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
+
+Date
+: 2026-12-07
+
+Brief
+: The OS is described in tad rows, rendered by one Rust generator per owner, observed live through one adapter per owner, drift a query; tad grows five edges, no new format or engine
+
+Decision
+: The OS is described as data in tad, and tad grows - no new format, no Datalog engine under it, no copy of observed state. The Top's proposal holds, with its gaps named:
+
+- **Declared: typed rows in tad.** What a person chooses about a machine - units, users, folders, explicit packages, a kernel config fragment, argenv surfaces - are rows with ids, fields and reference rules, in git, checked by tad check. A row is an entity, its fields its attributes, a reference rule a typed edge: the model the author was shown in EDN, without a second syntax. A desktop declares a few hundred rows; tad checks 100k in 0.54 s.
+- **Rendered: one Rust generator per owner.** The rows become the owner's native files (systemd units, drop-ins, presets, sysusers.d, tmpfiles.d; PKGBUILD; kernel config fragments; argenv surfaces). Files are renderings, never read back to learn what the system is (decision 2026-12-02-one-is-the-join-among-owners).
+- **Observed: read live through one adapter per owner, never copied.** systemd, pacman and the kernel keep their state; a Rust adapter per owner answers it as rows in a declared shape, over the owner's own interface (D-Bus or varlink, libalpm, /proc and /sys), never by parsing its text output. To tad it is a table that is its owner's answer.
+- **Checked: drift is a query.** Declared joined with observed, both ways; ascent (Rust, rules fixed at compile time, facts at run time) only where a check needs a fixpoint SQL says badly.
+- **One crate per owner, three faces:** render, read, check - the same owner answers for its files, its live state and its rules.
+
+**One view across all data.** ikb's bases, the OS description and later stores become one graph by references between bases and tables answered by their owners, read along declared references: nested (pull) and backwards (inbound). tad must grow five edges for this (research what-tad-lacks-for-one-view-2026-12-07), carried by tad-engine's backlog in this order: tad-joins-another-owners-answer (references into another base; a table that is an owner's answer), tad-reference-in-a-list, tad-pull-and-inbound, tad-declared-views. Recursion is already there (DuckDB WITH RECURSIVE, USING KEY).
+
+**The failing tests.** research/the-os-described-as-data/2026-12-07/probe/joins (tad check must say all is well; 5 problems today) and probe/dangling-list (must refuse exactly u-missing; today it refuses the wrong thing). They are the proofs of the first two items, for tad-engine's suite.
+
+**For the author's question of names.** What he called the "graph databases, EDN, Lisp thingies" are entity-attribute-value facts (datoms), references by identity, Datalog rules and pull reads. The graph is a property of the data - stable ids and declared references - not of the query language: tad's rows have it, and SQL over them is only the way a question is spelled. A Datalog notation over tad stays open for later as a way of writing questions, compiled to the same SQL - never a second store.
+
+Why
+: The author's turns of 2026-12-07 (2026-12-07-os-description-what-to-settle-on, 2026-12-07-os-description-one-way-with-all-data): one way of working across ikb, configs, OS state and future stores, as graphs and references, without translators or reparsers. The field (research os-description-field-2026-12-07, 23 candidates with rulings by how Rust holds them): every format adds a language, every engine beside Rust adds a runtime, the one Rust Datalog store is dormant, and every live-state system keeps state with its owner. The measure (research tad-scale-and-a-desktops-facts-2026-12-07): declared rows are few and tad is fast enough by two orders; observed facts are many and change by themselves. The probe (research what-tad-lacks-for-one-view-2026-12-07): what is missing is five edges of tad, not a store. It rests on this base's decisions of 2026-12-02 (one is the join among owners) and 2026-12-07 (no Lisp for logic; needs declared once and made true by their owners).
+
+Rejected
+: - **EDN, KDL, Jsonnet as the source format**: a second syntax for the same rows, nothing of owners or live state; EDN's references are a convention; to keep both is the translator the author wants gone.
+- **CUE, Pkl** (Go, JVM) and **Dhall** (crate behind its spec): checkers of declared values in a second language and runtime; tad's declaration already checks. **Nickel**: learned, the one Rust-native choice if rows ever need Nix-style defaults and merging - not now.
+- **NixOS modules, Guix System as the model**: the best prior art for a typed whole system, each with its own language and store - a second owner of what is installed (research of a-script-that-declares-its-needs). Their typed options and service graph are learned.
+- **A Datalog engine under tad - CozoDB**: the right shape in Rust, but no commit since 2024-12-04 and unanswered issues; a second store for data tad and git already hold. **Souffle**: C++, through C; **DDlog**: archived.
+- **ascent or crepe as the query layer**: rules are fixed at compile time, so a new question needs a rebuild; kept for owners' fixed checks only.
+- **Datomic, XTDB, DataScript, Datahike**: the reference model, on the JVM or ClojureScript - beside Rust (ruling with_rust beside).
+- **RDF with Oxigraph, TerminusDB**: a URI and an ontology per thing (NEPOMUK's lesson), or a server to run.
+- **DuckPGQ** for graph patterns: research-grade; learned, for when a path pattern says what a recursive view cannot.
+- **Copying observed state into tad** (snapshots of systemd, pacman, the file lists): 14k facts, 549k with file lists, 3 s a check and 3.7 s a write at that size, stale the moment the owner changes - a second owner.
+- **osquery or Steampipe as the adapter layer**: the right pattern (a table per owner, filled when asked) on C++ with Thrift and no Rust SDK, or on Postgres under AGPL; no references between rows.
+
+About
+: the-os-described-as-data
+
+Research
+: os-description-field-2026-12-07
+
+Scope
+: tad-engine (four backlog items), lab-tools (generator, adapter, drift), one-research, the Top Coordinator who passes them
+
+Tracked by
+: tad-joins-another-owners-answer

@@ -399,3 +399,66 @@ Why
 
 Decided
 : 2026-12-07
+
+
+### Row 20
+
+Question
+: the-os-described-as-data
+
+Dimension
+: with_rust
+
+Value
+: inside
+
+Stance
+: adopt
+
+Why
+: the only group whose values stay Rust's own, in our process, with no second runtime: the stack is chosen from here - tad on DuckDB for rows and queries, ascent for the fixed recursive checks; within it, a dormant engine (CozoDB) or a second store (IndraDB, Oxigraph) is still left by its own row
+
+Decided
+: 2026-12-07
+
+
+### Row 21
+
+Question
+: the-os-described-as-data
+
+Dimension
+: with_rust
+
+Value
+: beside
+
+Stance
+: leave
+
+Why
+: a JVM, a Go runtime, a server or another language's evaluator owns the values beside Rust's, so every fact crosses a boundary and gets a second shape - the translator the author wants gone (the same reason as the Lisp decision). Their ideas are taken without the runtime: Datomic's facts and pull, Nix's typed options, Guix's service graph, osquery's table per owner, mgmt's watching
+
+Decided
+: 2026-12-07
+
+
+### Row 22
+
+Question
+: the-os-described-as-data
+
+Dimension
+: with_rust
+
+Value
+: through-c
+
+Stance
+: learn
+
+Why
+: held through C inside DuckDB or linked in: DuckPGQ would give graph patterns over tad's own tables, Souffle full Datalog; both wait until a question needs them that a recursive query or ascent cannot answer plainly
+
+Decided
+: 2026-12-07
