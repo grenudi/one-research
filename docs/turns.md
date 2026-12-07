@@ -610,3 +610,22 @@ About
 
 After
 : 2026-12-07-172118-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-174755-idea-koyaanisqatsi"></a>
+### 2026-12-07-174755-idea-koyaanisqatsi
+
+At
+: 2026-12-07T18:47:55+01:00
+
+By
+: author
+
+Text
+: and another point. all computing comes down to state and action, action alters state, state contains next action, and that basically what first turing complete theorised machine was. thats the bottom floors of all of this. and all these misscommunications and resulting bloats come from communication being opt in, instead of being default with ability to opt out, imagine if we had rhizome, a person would navigate needs in the states of rhizome, see a gap of his own need, see how it could be composed, but than have an option one click away to look up other people rhizomes and elastic/fuzzy search similar needs, and seing the graph of similar need from idea layer down to bites option to review it, see who else use it, see a pgp signature of the owner and others who use it, absorb it in his own rhizome, tweak a bit, perfect on the same idea and what bellongs to the scope of original author can be one click away served so the original author and other people could see it, and specific tweaks of this person have their own added reasons, needs and so on and form another branch in the graph that reuses shared base and adds what really differs, and again servable for others who may need it
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-172443-idea-koyaanisqatsi

@@ -1173,3 +1173,50 @@ Needs
 
 Proof
 : a row per layer of one's design with the four checks answered and evidence; none failing 'add, not hide'
+
+
+<a id="a-review-is-keyed-by-content"></a>
+### tad-engine or ikb: a review is a row keyed by a content identity - a git tree or blob id, a Nix store path or NAR hash - with the reviewer's key, the verdict and a transparency-log entry; one table every base can hold and Nix's substituter trust can read
+
+Status
+: open
+
+Note
+: The narrowest join of the author's pictured flow (communication-opt-in-and-the-flow-2026-12-07): search, graph and trust exist apart under different identities; trust on content joins them. Learn from cargo-crev's proofs and sigstore's Rekor before choosing a format.
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a test: a review row naming a git tree id and signed by a key is read back by tad and checked against the signature; a row naming a name and not a hash is refused
+
+
+<a id="forwarding-is-the-default-in-our-forks"></a>
+### linux-phone-oco: every topic carried in our forks is an upstream item unless it is marked local, with the reason - forwarding the default, staying local the declared exception; then measure what is sent and what lands
+
+Status
+: open
+
+Note
+: The smallest test of the author's opt-out claim (communication-opt-in-and-the-flow-2026-12-07); needs nothing new. Offered to linux-phone-oco through the Top.
+
+Blocked by
+: give-back-measured-against-debian
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a query in linux-phone-oco's base: carried topics with no upstream item and no local mark is zero; the give-back measure before and after

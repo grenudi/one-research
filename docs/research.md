@@ -1810,6 +1810,66 @@ Material
 : research/idea-koyaanisqatsi/2026-12-07/
 
 
+<a id="state-and-action-is-the-floor-2026-12-07"></a>
+### state-and-action-is-the-floor-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: State and action is one of two equivalent floors (Turing, actors, Lamport, Gurevich; lambda calculus the other) and the fitting one for one: rows are state, programs actions
+
+Question
+: Is all computing state and action - an action alters state, state holds the next action, as in Turing's machine - the floor of everything above, and how does it tie to the composition and idea layers?
+
+Found
+: The author's claim (turn 2026-12-07-174755-idea-koyaanisqatsi): all computing comes down to state and action - an action alters state, state contains the next action - as in Turing's first machine; that is the bottom floor of all of it.
+
+It holds as one of two equivalent floors. Turing 1936: a configuration (state and scanned symbol) is mapped by the table to an action and the next state; strictly the table holds the next action, and 'state holds the next action' is true of the universal machine and every stored-program computer, where the table is on the tape. The finite case is Mealy and Moore machines; the actor model (Hewitt 1973) says it in the author's own form - a message is an action and an actor's reply includes the behaviour it takes next. Lamport (2008) argues every programming language describes a state machine and TLA+ writes a behaviour as a sequence of states and an action as a relation between one and the next; Schneider (1990) makes it engineering - the same commands in the same order give the same state; Gurevich (2000) proves every sequential algorithm at any level of abstraction is an abstract state machine. Event sourcing stores the actions and derives the state as their fold; Elm and Redux build interfaces directly on (state, action) to state. The other floor is Church's lambda calculus - reduction with no state - which computes the same functions (Church-Turing), and each floor can describe the other (Plotkin: reduction is a transition system). What neither single machine says is who sends what to whom: the actor and process models add it, and for one that is the seams.
+
+For one, state and action is the fitting floor: one is the machine as one typed system of related data - the rows are state, programs are actions over them. Gurevich gives the layering: each layer of a-program-composition is a state machine at its own level, refining the one above, down to the CPU's own. The idea parts map onto it: procedure is the action (held nowhere as a row today), instance and part are the state, specification and invariant the predicate on states, the test a check of a behaviour; realised-by links the action to the Rust that performs it.
+
+Sources
+: turing-1936,hewitt-actors-1973,lamport-clocks,schneider-state-machine-1990,lamport-computation-state-machines-2008,gurevich-asm-2000,fowler-event-sourcing,elm-architecture,church-1936
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="communication-opt-in-and-the-flow-2026-12-07"></a>
+### communication-opt-in-and-the-flow-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Defaults decide what is sent, not what lands: the cause is a seam without a contract crossed opt-in; of the author's flow, trust on a content hash is the narrowest missing join
+
+Question
+: Is opt-in communication, rather than default with opt-out, a cause of the mess; and which steps of the author's pictured flow - need, search, graph, review, absorb, serve back, branch - exist, joined or apart, and which is the narrowest gap?
+
+Found
+: The author's restated cause (turn 2026-12-07-174755-idea-koyaanisqatsi): the miscommunication and bloat come from communication being opt-in instead of the default with an opt-out. And his picture of the cure in the rhizome (his picture, as before): navigate one's needs as states and see a gap; one step away, fuzzy-search others' rhizomes for a similar need; see that need's graph from the idea layer down to bytes; review it, see who uses it and their signatures; absorb it and tweak it; serve back what belongs to the original's scope; what differs becomes a branch on the shared base, servable in turn.
+
+Defaults decide what is sent. Opt-out consent was 82% against 42% opt-in in Johnson and Goldstein's experiment (2003); automatic enrolment raised pension participation and people kept the default rate (Madrian and Shea 2001). In software: Debian makes the Forwarded field optional (DEP-3) and 9% of its 72,279 patches are marked forwarded; popularity-contest defaults to no; Go's module mirror and checksum database share every public fetch by default and held; nixpkgs' update bot and the Debian Janitor open changes unasked; upstream-first policies make forwarding the rule. The rhizome's own gist says it in its words: connection should be the default, isolation the declared exception. But defaults move what is sent more than what lands - donations rose much less than consent (Johnson and Goldstein's follow-up); a send-by-default with no gate on the receiving side swamps or poisons it (Hacktoberfest's spam pull requests, 2020; the SKS keyservers, where anyone could append and nothing could be removed, poisoned in 2019); an opt-out of collecting draws backlash (Go's telemetry went opt-in, 2023). So the cause restated is two halves of one: the seam has no contract, and crossing it is opt-in. Sending by default works where receiving is cheap - one owner, or a content-addressed graph where an offer never taken costs nothing to keep.
+
+The flow against what exists. Navigate needs and see a gap: Nix closures, nix why-depends; one's own what-would-i-duplicate (open) - a typed view of needs, not packages, is built nowhere. Search for a similar need: by name (crates.io, libraries.io), by text (Sourcegraph, grep.app), by content hash (Software Heritage), by type - a need stated formally - in one language (Hoogle, Loogle, Unison's find); across ecosystems by declared need, nowhere. The graph from idea to bytes: in pieces with different identities - deps.dev by package and version, Software Heritage's Merkle graph, Nix's derivation to store path, Unison's definition hash, Lean blueprints idea to code; one graph from idea to bytes, nowhere. Review, users, signatures: deps.dev and GitHub's used-by; sigstore signs digests into a transparency log, cargo-crev publishes signed reviews with a web of trust, cargo-vet shares audits by name; the PGP web of trust declined after the SKS poisoning; trust on a unit smaller than an artifact, nowhere. Absorb and tweak: Unison pull by hash, Nix overlays, cargo's [patch]. Serve back the original's scope: pull requests, patches, the update bots - telling what is in the original's scope from what is local, only a structural diff comes near. A branch on the shared base, servable: Unison branches share every unchanged hash, Git forks share objects, Nix substituters serve any path signed by a trusted key. Joined today: absorb and branch inside Unison; bytes, branch and trust inside Nix; review inside sigstore or crev. Apart: search, graph and trust, each under its own identity - a name, a version, a SWHID, a store path, a hash.
+
+What one already holds: 14 tad bases on the author's machine, 11 with upstream, needs or idea tables (counted 2026-12-07); the idea layer (20 parts, 29 relations) with realised-by-rust-checked open; needs declared once and what-would-i-duplicate; os-data's live read; rhizoid's carried topics, each an upstream item. The narrowest gap that joins the existing parts: trust attached to a content identity - one record saying this content hash was reviewed by this key with this verdict, readable by Nix's substituter trust and by tad. With it, the graph, the review and the branch join without anything new beneath. Beside it, the smallest test of the opt-out claim needs nothing new: make every topic carried in our forks an upstream item unless marked local, and measure what lands.
+
+Sources
+: johnson-goldstein-defaults-2003,madrian-shea-2001,debian-dep3,debian-udd-patches,debian-popcon-default,cox-telemetry-opt-in-2023,sks-poisoning-2019,rhizome-gist,deps-dev,cargo-crev,cargo-vet,sigstore-docs,unison-pull,hoogle,nix-trusted-keys,swh-license-dataset-2023,halfaker-rise-decline-2013
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
 <a id="idea-koyaanisqatsi-how-it-stands"></a>
 ### idea-koyaanisqatsi-how-it-stands
 
@@ -1817,16 +1877,16 @@ Date
 : 2026-12-07
 
 Brief
-: Decided, amended thrice 2026-12-07: a missing contract; the shared view its join; layers above the OS moved the cause up; a layer only with a transparent seam
+: Decided, amended four times 2026-12-07: a seam without a contract crossed opt-in; the shared view its join; a layer only with a transparent seam; trust keyed by content next
 
 Question
 : How does idea-koyaanisqatsi stand?
 
 Found
-: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract, amended by 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default, 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns and 2026-12-07-a-layer-is-made-only-with-a-transparent-seam after the author's seven turns. 13 symptoms (tad q symptoms): 8 a missing contract. The shared view is the contracts joined; linux-phone-oco measured (8 of 11 landed in our tools, 1 of 34 in the world's, 22 carried, 20 waiting on the author). Rhizoid ends waiting; the rhizome reads the cause as identity by name; 0BSD now, no licences in the vision. The layers above the OS - JVM, CLR, containers, Electron, the web - each contracted the seam below and left their own open; the web platform escaped, npm and bundled runtimes carried it (browsers-and-vms-moved-the-cause-up-2026-12-07). A layer is natural only if its seam can be printed, asked, stepped through and adds a contract (a-natural-layer-has-a-transparent-seam-2026-12-07). Next: the-narrowest-gate-is-seen, bundled-copies-are-a-query (widened to runtimes and copied classes; failing test bundled_copy_is_drift.rs), the-four-checks-on-ones-layers, what-would-i-duplicate. Page: docs/idea-koyaanisqatsi.md.
+: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract, amended by 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default, 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns, 2026-12-07-a-layer-is-made-only-with-a-transparent-seam and 2026-12-07-state-and-action-the-floor-sending-the-default after the author's eight turns. 13 symptoms (tad q symptoms), 8 a missing contract. The shared view is the contracts joined (measured on linux-phone-oco). Rhizoid ends waiting; 0BSD now, no licences in the vision. The layers above the OS moved the cause up; a layer only with a transparent seam. State and action is one's floor (state-and-action-is-the-floor-2026-12-07); the cause in two halves - a seam without a contract, crossed opt-in; defaults decide what is sent, not what lands; of the author's pictured flow, trust keyed by content is the narrowest join (communication-opt-in-and-the-flow-2026-12-07). Next: the-narrowest-gate-is-seen, bundled-copies-are-a-query (failing test bundled_copy_is_drift.rs), a-review-is-keyed-by-content, forwarding-is-the-default-in-our-forks, the-four-checks-on-ones-layers, what-would-i-duplicate. Page: docs/idea-koyaanisqatsi.md.
 
 Sources
-: debian-embedded-code-copies,pep-668,parnas-criteria-1972,git-rhizoid-design-log,rhizome-gist,berne-convention-summary,w3c-html-design-principles,saltzer-end-to-end-1984
+: debian-embedded-code-copies,pep-668,parnas-criteria-1972,git-rhizoid-design-log,rhizome-gist,berne-convention-summary,w3c-html-design-principles,turing-1936,johnson-goldstein-defaults-2003
 
 About
 : idea-koyaanisqatsi

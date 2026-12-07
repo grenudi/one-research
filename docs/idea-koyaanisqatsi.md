@@ -10,7 +10,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 123 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 145 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
 
 ## 1. The split, drawn
 
@@ -416,6 +416,50 @@ flowchart BT
 
 *For one itself:* every layer one proposes (tad rows, the owner crates, argenv's doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).
 
+## 3d. The floor, sending by default, and the flow
+
+**The floor.** The author: all computing comes down to state and action. An action alters state, and state holds the next action, as in Turing's first machine. That holds as one of two equivalent floors. Turing's machine, Hewitt's actors (a message is an action, and the reply holds the next behaviour), Lamport's state machines and TLA+, and Gurevich's proof that every sequential algorithm is an abstract state machine stand on it. Church's lambda calculus, reduction with no state, computes the same, and each floor describes the other. One takes state and action because it fits a typed system of related data: the rows are state, programs are actions over them, and each layer of [a program's composition](a-program-composition.md) is a state machine refining the one above, down to the CPU's own. In the idea layer, *procedure* is the action, and it is held nowhere as a row yet.
+
+**The cause, in two halves of one.** The author: the miscommunication comes from communication being opt-in instead of the default with an opt-out. Defaults do decide what is *sent*: 82% consent under opt-out against 42% under opt-in (Johnson and Goldstein). Debian makes "Forwarded" optional, and 9% of its 72,279 patches are marked forwarded. Go's module mirror shares every public fetch by default, and that held. But defaults do not decide what *lands*: donations rose far less than consent. A send-by-default with no gate on the receiving side swamps or poisons it, as the SKS keyservers (2019) and Hacktoberfest's spam (2020) showed. So: *the seam has no contract, and crossing it is opt-in.* Sending is made the default where receiving is cheap. The gate stays where the receiver's attention is.
+
+**The author's picture of the cure** (his picture, as before), drawn against what exists:
+
+```mermaid
+flowchart LR
+    n["1. navigate needs as states,<br/>see a gap"]
+    s["2. search others for a similar need"]
+    g["3. that need's graph,<br/>idea down to bytes"]
+    r["4. review: who uses it,<br/>their signatures"]
+    a["5. absorb it, tweak it"]
+    b["6. serve back the original's scope"]
+    br["7. what differs: a branch on the shared base,<br/>servable in turn"]
+    n --> s --> g --> r --> a --> b
+    a --> br
+    trust{{"trust keyed by content:<br/>this hash, reviewed by this key"}}
+    g -.- trust -.- r
+    trust -.- br
+    classDef apart fill:#fef3c7,stroke:#b45309,color:#111827
+    classDef none fill:#fee2e2,stroke:#b91c1c,color:#111827
+    classDef joined fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef gap fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    class n,g none
+    class s,r,b apart
+    class a,br joined
+    class trust gap
+```
+
+| Step | What exists | Missing |
+|---|---|---|
+| 1. needs as states, a gap | Nix closures, `nix why-depends`; one's needs declared once and `what-would-i-duplicate` | a typed view of *needs*, not packages |
+| 2. search for a similar need | by name (crates.io), by text (Sourcegraph), by hash (Software Heritage), by type in one language (Hoogle, Unison's find) | search by declared need across ecosystems |
+| 3. the graph, idea to bytes | in pieces: deps.dev, Software Heritage's Merkle graph, Nix's store paths, Unison hashes; idea to code in Lean blueprints and one's idea rows | one graph from idea to bytes under one identity |
+| 4. review, users, signatures | deps.dev and used-by; sigstore and Rekor sign digests; cargo-crev's signed reviews; cargo-vet by name; the PGP web of trust declined after SKS | trust on a unit smaller than an artifact, readable by all |
+| 5. absorb, tweak | Unison `pull` by hash, Nix overlays, cargo `[patch]` | - (exists, each in its ecosystem) |
+| 6. serve back the original's scope | pull requests, patches, update bots; rhizoid's carried topics as upstream items | telling the original's scope from what is local |
+| 7. a branch on the shared base | Unison branches, Git's fork network, Nix substituters under trusted keys | - (exists, each in its ecosystem) |
+
+*What to see: steps 5 and 7 are joined today, within Unison or Nix. Steps 2, 4 and 6 exist apart, each under its own identity (a name, a version, a SWHID, a store path, a hash). Steps 1 and 3 exist nowhere whole. The narrowest join is the blue one: a review keyed by a content hash, readable by tad and by Nix's substituter trust (`a-review-is-keyed-by-content`). With it, graph, review and branch join with nothing new beneath. The smallest test of the opt-out claim needs nothing new: forwarding as the default in our own forks (`forwarding-is-the-default-in-our-forks`). One already holds 14 tad bases here, 11 with upstream, needs or idea tables.*
+
 ## 4. One system, preferences as options
 
 The author asks why people who gathered around open software still keep many separate systems, when their tastes could be options of one, like syntaxes over one backend. Where this already exists, it comes at four depths:
@@ -472,6 +516,8 @@ flowchart LR
 9. **Now, code is all-rights-reserved by default and 0BSD is the vision's nearest form; licence lines already shrink to one SPDX line or one row of data; no licences needs the law changed**
 10. **Browsers, VMs, Electron, containers each contracted the seam below and left their own open: the cause moved up; the web platform escaped, npm and bundled runtimes carried it**
 11. **A layer is natural when its seam can be printed, asked, stepped through and adds a contract; a layer that works around a fault below fails the last and is bloat**
+12. **State and action is one of two equivalent floors (Turing, actors, Lamport, Gurevich; lambda calculus the other) and the fitting one for one: rows are state, programs actions**
+13. **Defaults decide what is sent, not what lands: the cause is a seam without a contract crossed opt-in; of the author's flow, trust on a content hash is the narrowest missing join**
 
 <details><summary>13 symptoms with evidence and measures: 8 point to a missing contract, 3 to incentive, 1 to ignorance, 1 to real need; who pays is almost never who chose</summary>
 
@@ -659,6 +705,40 @@ Ask: `tad q row --id a-natural-layer-has-a-transparent-seam-2026-12-07`
 
 </details>
 
+<details><summary>State and action is one of two equivalent floors (Turing, actors, Lamport, Gurevich; lambda calculus the other) and the fitting one for one: rows are state, programs actions</summary>
+
+*Asked:* Is all computing state and action - an action alters state, state holds the next action, as in Turing's machine - the floor of everything above, and how does it tie to the composition and idea layers?
+
+The author's claim (turn 2026-12-07-174755-idea-koyaanisqatsi): all computing comes down to state and action - an action alters state, state contains the next action - as in Turing's first machine; that is the bottom floor of all of it.
+
+It holds as one of two equivalent floors. Turing 1936: a configuration (state and scanned symbol) is mapped by the table to an action and the next state; strictly the table holds the next action, and 'state holds the next action' is true of the universal machine and every stored-program computer, where the table is on the tape. The finite case is Mealy and Moore machines; the actor model (Hewitt 1973) says it in the author's own form - a message is an action and an actor's reply includes the behaviour it takes next. Lamport (2008) argues every programming language describes a state machine and TLA+ writes a behaviour as a sequence of states and an action as a relation between one and the next; Schneider (1990) makes it engineering - the same commands in the same order give the same state; Gurevich (2000) proves every sequential algorithm at any level of abstraction is an abstract state machine. Event sourcing stores the actions and derives the state as their fold; Elm and Redux build interfaces directly on (state, action) to state. The other floor is Church's lambda calculus - reduction with no state - which computes the same functions (Church-Turing), and each floor can describe the other (Plotkin: reduction is a transition system). What neither single machine says is who sends what to whom: the actor and process models add it, and for one that is the seams.
+
+For one, state and action is the fitting floor: one is the machine as one typed system of related data - the rows are state, programs are actions over them. Gurevich gives the layering: each layer of a-program-composition is a state machine at its own level, refining the one above, down to the CPU's own. The idea parts map onto it: procedure is the action (held nowhere as a row today), instance and part are the state, specification and invariant the predicate on states, the test a check of a behaviour; realised-by links the action to the Rust that performs it.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id state-and-action-is-the-floor-2026-12-07`
+
+</details>
+
+<details><summary>Defaults decide what is sent, not what lands: the cause is a seam without a contract crossed opt-in; of the author's flow, trust on a content hash is the narrowest missing join</summary>
+
+*Asked:* Is opt-in communication, rather than default with opt-out, a cause of the mess; and which steps of the author's pictured flow - need, search, graph, review, absorb, serve back, branch - exist, joined or apart, and which is the narrowest gap?
+
+The author's restated cause (turn 2026-12-07-174755-idea-koyaanisqatsi): the miscommunication and bloat come from communication being opt-in instead of the default with an opt-out. And his picture of the cure in the rhizome (his picture, as before): navigate one's needs as states and see a gap; one step away, fuzzy-search others' rhizomes for a similar need; see that need's graph from the idea layer down to bytes; review it, see who uses it and their signatures; absorb it and tweak it; serve back what belongs to the original's scope; what differs becomes a branch on the shared base, servable in turn.
+
+Defaults decide what is sent. Opt-out consent was 82% against 42% opt-in in Johnson and Goldstein's experiment (2003); automatic enrolment raised pension participation and people kept the default rate (Madrian and Shea 2001). In software: Debian makes the Forwarded field optional (DEP-3) and 9% of its 72,279 patches are marked forwarded; popularity-contest defaults to no; Go's module mirror and checksum database share every public fetch by default and held; nixpkgs' update bot and the Debian Janitor open changes unasked; upstream-first policies make forwarding the rule. The rhizome's own gist says it in its words: connection should be the default, isolation the declared exception. But defaults move what is sent more than what lands - donations rose much less than consent (Johnson and Goldstein's follow-up); a send-by-default with no gate on the receiving side swamps or poisons it (Hacktoberfest's spam pull requests, 2020; the SKS keyservers, where anyone could append and nothing could be removed, poisoned in 2019); an opt-out of collecting draws backlash (Go's telemetry went opt-in, 2023). So the cause restated is two halves of one: the seam has no contract, and crossing it is opt-in. Sending by default works where receiving is cheap - one owner, or a content-addressed graph where an offer never taken costs nothing to keep.
+
+The flow against what exists. Navigate needs and see a gap: Nix closures, nix why-depends; one's own what-would-i-duplicate (open) - a typed view of needs, not packages, is built nowhere. Search for a similar need: by name (crates.io, libraries.io), by text (Sourcegraph, grep.app), by content hash (Software Heritage), by type - a need stated formally - in one language (Hoogle, Loogle, Unison's find); across ecosystems by declared need, nowhere. The graph from idea to bytes: in pieces with different identities - deps.dev by package and version, Software Heritage's Merkle graph, Nix's derivation to store path, Unison's definition hash, Lean blueprints idea to code; one graph from idea to bytes, nowhere. Review, users, signatures: deps.dev and GitHub's used-by; sigstore signs digests into a transparency log, cargo-crev publishes signed reviews with a web of trust, cargo-vet shares audits by name; the PGP web of trust declined after the SKS poisoning; trust on a unit smaller than an artifact, nowhere. Absorb and tweak: Unison pull by hash, Nix overlays, cargo's [patch]. Serve back the original's scope: pull requests, patches, the update bots - telling what is in the original's scope from what is local, only a structural diff comes near. A branch on the shared base, servable: Unison branches share every unchanged hash, Git forks share objects, Nix substituters serve any path signed by a trusted key. Joined today: absorb and branch inside Unison; bytes, branch and trust inside Nix; review inside sigstore or crev. Apart: search, graph and trust, each under its own identity - a name, a version, a SWHID, a store path, a hash.
+
+What one already holds: 14 tad bases on the author's machine, 11 with upstream, needs or idea tables (counted 2026-12-07); the idea layer (20 parts, 29 relations) with realised-by-rust-checked open; needs declared once and what-would-i-duplicate; os-data's live read; rhizoid's carried topics, each an upstream item. The narrowest gap that joins the existing parts: trust attached to a content identity - one record saying this content hash was reviewed by this key with this verdict, readable by Nix's substituter trust and by tad. With it, the graph, the review and the branch join without anything new beneath. Beside it, the smallest test of the opt-out claim needs nothing new: make every topic carried in our forks an upstream item unless marked local, and measure what lands.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id communication-opt-in-and-the-flow-2026-12-07`
+
+</details>
+
 ## 7. The decision
 
 **The mess is the split without a contract at its seam: keep the division of labour, make each seam declare and answer, tastes as options over one declaration - no distro of ours** (`2026-12-07-the-mess-is-the-split-without-a-contract`, 2026-12-07)
@@ -744,17 +824,40 @@ The thesis as first said - the same disease passed through every layer unchanged
 *Binds:* one-research; every layer one proposes (tad, the owner crates, argenv, the actor view, the os-data reader); lab-tools (bundled-copies-are-a-query widened).
 
 
+### Amended, 2026-12-07: state and action, and sending by default
+
+**State and action is one's floor; the cause is a seam without a contract crossed opt-in; sending the default where receiving is cheap; first join: trust keyed by content** (`2026-12-07-state-and-action-the-floor-sending-the-default`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
+
+Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turn 2026-12-07-174755-idea-koyaanisqatsi.
+1. The floor: one takes state and action as its floor - rows are state, programs are actions over them, each layer a state machine refining the one above (Gurevich), down to the CPU's. It is one of two equivalent floors (the lambda calculus the other); one chooses it because it fits a typed system of related data (state-and-action-is-the-floor-2026-12-07). The idea part procedure is the action and is held nowhere as a row yet.
+2. The cause, restated in two halves of one: the seam has no contract, and crossing it is opt-in. Defaults decide what is sent, not what lands (communication-opt-in-and-the-flow-2026-12-07). One makes sending the default where receiving is cheap - inside one's commons, and toward the world as an offer that costs nothing to keep untaken - and leaves the gate where the receiver's attention is.
+3. The author's pictured flow exists in pieces under different identities; the narrowest join is trust attached to a content identity (a-review-is-keyed-by-content). The smallest test of opt-out needs nothing new: forwarding the default in our forks (forwarding-is-the-default-in-our-forks).
+
+*Why.* Turing, actors, Lamport, Gurevich, event sourcing (state-and-action-is-the-floor-2026-12-07); defaults raise what is sent (82% against 42%; automatic enrolment), not what lands (donations; SKS poisoned; Hacktoberfest); Debian's optional Forwarded field and 9%; Go's module mirror shared by default and held; of the author's flow, search, graph and trust exist apart under different identities, and trust on content joins them (communication-opt-in-and-the-flow-2026-12-07). The author's turn 2026-12-07-174755-idea-koyaanisqatsi.
+
+<details><summary>What was weighed and not chosen</summary>
+
+State and action as the only floor: the lambda calculus computes the same and each describes the other; chosen as fitting, not as the one truth. Opt-in as the whole cause: defaults raise sending, and with no gate on receiving it swamps or poisons (SKS, Hacktoberfest); it is half the cause, beside the missing contract. Building the whole flow: each step exists somewhere; one joins, it does not rebuild. Fuzzy search by embeddings first: search by type and declared need comes first, and whether embeddings add to it is not known yet.
+
+</details>
+
+*Binds:* one-research; tad-engine or ikb (a review keyed by content); linux-phone-oco (forwarding by default, offered through the Top); the idea layer (procedure as a row).
+
+
 ## 8. Next, and what proves each done
 
 ```mermaid
 flowchart LR
     the_narrowest_gate_is_seen["the narrowest gate is seen"]
     bundled_copies_are_a_query["bundled copies are a query"]
+    a_review_is_keyed_by_content["a review is keyed by content"]
+    forwarding_is_the_default_in_our_forks["forwarding is the default in our forks"]
     what_would_i_duplicate["what would i duplicate"]
     give_back_measured_against_debian["give back measured against debian"]
     symptoms_measured_on_a_second_distro["symptoms measured on a second distro"]
     the_four_checks_on_ones_layers["the four checks on ones layers"]
     argenv_declares_needs["argenv declares needs"] --> what_would_i_duplicate
+    give_back_measured_against_debian["give back measured against debian"] --> forwarding_is_the_default_in_our_forks
     bundled_copies_are_a_query["bundled copies are a query"] --> what_would_i_duplicate
     os_drift_is_a_query["os drift is a query"] --> bundled_copies_are_a_query
 ```
@@ -763,6 +866,8 @@ flowchart LR
 |---|---|---|
 | linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first | linux-phone-oco | a query in linux-phone-oco's docs base that lists every upstream item and backlog item waiting on the author, oldest first, with what each would unblock; 20 items on 2026-12-07 |
 | lab-tools: bundled copies are a drift query - each copy a program carries of what a distro package provides, with carrier, provider and how it is known (soname, identical content, a packager's bundled()), observed, never kept by hand | lab-tools | research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs |
+| tad-engine or ikb: a review is a row keyed by a content identity - a git tree or blob id, a Nix store path or NAR hash - with the reviewer's key, the verdict and a transparency-log entry; one table every base can hold and Nix's substituter trust can read | tad-engine or ikb | a test: a review row naming a git tree id and signed by a key is read back by tad and checked against the signature; a row naming a name and not a hash is refused |
+| linux-phone-oco: every topic carried in our forks is an upstream item unless it is marked local, with the reason - forwarding the default, staying local the declared exception; then measure what is sent and what lands | linux-phone-oco | a query in linux-phone-oco's base: carried topics with no upstream item and no local mark is zero; the give-back measure before and after |
 | argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting | argenv | a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider |
 | Measure give-back as the rhizome makes it default: of the topics carried in our forks, how many are sent and how many landed, each month, beside Debian's 9% forwarded | research | not said |
 | Measure the symptoms beyond one machine: Repology's per-project counts from a network that reaches it, and the same counts on a Debian and a Fedora image | research | not said |
@@ -786,7 +891,9 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 
 *The author, 2026-12-07T18:24:43+01:00:* "and in some systems like pl composition layers, some layers are natural (when cured with a transparent seam) and a lot of them a bloat diseese, where a layer is added on premise of simplification, abstraction, ease of use, and then in reality it turns out in a delayed debdt, the same bloat, and even more effort required to clean up the mess to bring the clarity than if it was regarded on the layers it occured instead of abstracting away, working around" (`tad q row --id 2026-12-07-172443-idea-koyaanisqatsi`)
 
-<details><summary>The 123 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T18:47:55+01:00:* "and another point. all computing comes down to state and action, action alters state, state contains next action, and that basically what first turing complete theorised machine was. thats the bottom floors of all of this. and all these misscommunications and resulting bloats come from communication being opt in, instead of being default with ability to opt out, imagine if we had rhizome, a person would navigate needs in the states of rhizome, see a gap of his own need, see how it could be composed, but than have an option one click away to look up other people rhizomes and elastic/fuzzy search similar needs, and seing the graph of similar need from idea layer down to bites option to review it, see who else use it, see a pgp signature of the owner and others who use it, absorb it in his own rhizome, tweak a bit, perfect on the same idea and what bellongs to the scope of original author can be one click away served so the original author and other people could see it, and specific tweaks of this person have their own added reasons, needs and so on and form another branch in the graph that reuses shared base and adds what really differs, and again servable for others who may need it" (`tad q row --id 2026-12-07-174755-idea-koyaanisqatsi`)
+
+<details><summary>The 145 sources, each with what was taken and the day it was read</summary>
 
 - [Dependency Solving Is Still Hard, but We Are Getting Better at It](https://arxiv.org/abs/2011.07851) - Read 2026-12-07: dependency solving is NP-complete; SAT solvers spread, solvers shared across ecosystems mostly did not - partly hard in itself, cured by a declared model and a solver, not by knowledge.
 - [Why Do Developers Use Trivial Packages? An Empirical Case Study on npm](https://rabeabdalkareem.github.io/files/4-Abdalkareem_FSE2017.pdf) - Read 2026-12-07: 16.8% of 231,092 npm packages are trivial; 10.9% of 38,807 applications depend on one directly; 57.9% of developers asked see no harm. Downloads that week (api.npmjs.org, 2026-11-30 to 12-06): is-number 240,334,323, left-pad 1,796,713, is-odd 1,709,924.
@@ -797,21 +904,28 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Summary of the Berne Convention](https://www.wipo.int/treaties/en/ip/berne/summary_berne.html) - Read 2026-12-07: protection must not be conditional on any formality; at least 50 years after the author's death - code is all-rights-reserved the moment it is written, in 181 states.
 - [Preventing the Collapse of Civilization](https://www.youtube.com/watch?v=ZSRHeXYDLko) - Read in summary 2026-12-07: knowledge is lost across generations when tools hide it; each generation forgets the layers below until none can keep them - the strongest support for the author's thesis, argued from history, not measured.
 - [No Silver Bullet: Essence and Accident in Software Engineering](https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf) - Read 2026-12-07: essential complexity cannot be removed, accidental can; with The Mythical Man-Month's conceptual integrity from one or a few minds - the design owned whole, the work beneath it divided.
+- [cargo-crev](https://github.com/crev-dev/cargo-crev) - Read 2026-12-07: distributed code reviews published as signed proofs naming crate, version and digest, trusted through a web of trust.
 - [The Cargo Book: Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html) - Read 2026-12-07: duplicates arise across semver-incompatible versions and cause problems when types cross them; cargo tree -d exists to find them, for build time and binary size.
+- [cargo-vet](https://mozilla.github.io/cargo-vet/) - Read 2026-12-07: audits shared by crate name and version, deltas included - trust bound to a name, not to content.
 - [CC0 1.0 Universal: legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) - Read 2026-12-07: waives rights to the maximum extent permitted, falls back to a permissive licence where a waiver fails, and waives no patent or trademark rights (4a).
 - [No License](https://choosealicense.com/no-permission/) - Read 2026-12-07: without a licence, others have no permission to use, modify or share; GitHub's terms let them only view and fork.
 - [Introducing the Google Chrome OS](https://webarchive.library.unt.edu/web/20130103212855/http://googleblog.blogspot.com/2009/07/introducing-google-chrome-os.html) - Read 2026-12-07: for application developers, the web is the platform - the browser made the OS, pitched as a platform, not as the cure of a named fault.
+- [An Unsolvable Problem of Elementary Number Theory](https://doi.org/10.2307/2371045) - Read in summary 2026-12-07: the lambda calculus computes by reduction with no state; Turing 1937 showed it computes the same functions as his machines - the second, equivalent floor; Plotkin 1981 writes reduction itself as a transition system.
 - [The Mirroring Hypothesis: Theory, Evidence, and Exceptions](https://dash.harvard.edu/entities/publication/73120379-10f0-6bd4-e053-0100007fdf3b) - Read 2026-12-07: 142 studies; mirroring common in firms, but open collaborative projects break it - shared visible artefacts and modular code coordinate people without an organisational tie: the interface does the coordinating.
 - [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html) - Read 2026-12-07: a system copies the communication structure of the organisation that made it; where people do not talk, the system has no interface either.
+- [Opting In to Transparent Telemetry](https://research.swtch.com/telemetry-opt-in) - Read 2026-12-07: Go's telemetry first proposed opt-out, changed to opt-in after pushback (happy with 10%, thrilled with 20%); shipped opt-in in Go 1.23 - an opt-out of collection draws backlash.
 - [CVE-2002-0059: zlib double free](https://nvd.nist.gov/vuln/detail/CVE-2002-0059) - Read 2026-12-07: advisories had to chase packages carrying their own zlib or linking it statically (rsync, rrdtool); no final count of the copies was ever published.
+- [DEP-3: Patch Tagging Guidelines](https://dep-team.pages.debian.net/deps/dep3/) - Read 2026-12-07: the Forwarded field is optional - with it optional, 9% of Debian's patches are marked forwarded and 64% not.
 - [Debian Derivatives Census](https://wiki.debian.org/Derivatives/Census) - Read 2026-12-07: at least 91 active derivatives (2019); the census is now inactive, today's count not known yet.
 - [security-tracker data/embedded-code-copies](https://salsa.debian.org/security-tracker-team/security-tracker/-/raw/master/data/embedded-code-copies) - Counted 2026-12-07: 3,985 lines, about 720 source libraries, about 2,049 embedding entries; zlib alone 43; its header: copies are bad for fixing security flaws, the fix must go to many source packages - a list kept by hand.
 - [Debate/initsystem/systemd](https://wiki.debian.org/Debate/initsystem/systemd) - Read 2026-12-07: over 1,000 unit files in Fedora, shareable unchanged across distros - the case where a declared contract removed N-way duplication.
 - [Debian New Members statistics](https://nm.debian.org/public/stats/) - Observed 2026-12-07: 1,000 uploading Debian Developers, 46 non-uploading, 220 Debian Maintainers.
 - [Debian Policy Manual](https://www.debian.org/doc/debian-policy/) - Read 2026-12-07: the contract every package meets - FHS (ch. 9), maintainer scripts (ch. 6), embedded code copies (4.13): use the system's copy; written, versioned, at the cost of bending each upstream.
+- [popularity-contest default.conf](https://sources.debian.org/src/popularity-contest/1.79/default.conf) - Read 2026-12-07: if PARTICIPATE is missing the default is no - Debian's usage reporting is opt-in; bookworm peaked near 16k submissions (LWN).
 - [Ultimate Debian Database](https://wiki.debian.org/UltimateDebianDatabase) - Read 2026-12-07: packages, bugs, uploads, popcon in one public PostgreSQL to ask by SQL - a distro that answers, for those who know to ask.
 - [UDD patches by forwarding status](https://udd.debian.org/patches.cgi) - Counted 2026-12-07 on sid: 72,279 patches in 21,933 packages; Forwarded no 46,080 (64%), not-needed 18,241 (25%), yes 6,383 (9%) - the distro whose whole source is one view mostly does not send its patches back.
 - [UpstreamGuide](https://wiki.debian.org/UpstreamGuide) - Read 2026-12-07: a distro's prose for upstream developers - how to be easy to package; prose, not a contract a tool checks.
+- [Open Source Insights (deps.dev)](https://deps.dev) - Read 2026-12-07: dependents and advisories by package and version across ecosystems - the graph of who uses what, by name, bytes and ideas not joined.
 - [Forking is not free: the hidden costs](https://nickdesaulniers.github.io/blog/2023/02/01/forking-is-not-free-the-hidden-costs) - Read 2026-12-07: a carried patch costs at every rebase - lost expertise, downstream changes times upstream changes times conflict; a model, not data.
 - [How to make your downstream users happy](https://drewdevault.com/2021/02/09/How-to-make-your-downstreams-happy.html) - Read 2026-12-07: the same advice from an upstream's side - again prose.
 - [Developers: Let distros do their job](https://drewdevault.com/2021/09/27/Let-distros-do-their-job.html) - Read 2026-12-07: upstream ships a tarball, a standard build and release notes; the distro integrates; language managers go around it (with 'Developers shouldn't distribute their own software', 2019).
@@ -823,10 +937,12 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Problems of the NixOS module system](https://dream2nix.dev/development-roundups/2022-april-problems-of-nixos-module-system/) - Read 2026-12-07: errors found only at evaluation, poor messages, combinations no test matrix covers - the cost of options as one tree.
 - [Electron documentation](https://electronjs.org/docs/latest) - Read 2026-12-07: one JavaScript codebase for Windows, macOS and Linux with no native experience; apps always bundle and ship the exact Electron they were built with - one runtime copy per app.
 - [electron/electron issue #2003: app size](https://github.com/electron/electron/issues/2003) - Read 2026-12-07: a hello-world Electron installer about 48-66 MB on Linux and Windows, 117 MB on macOS - each app carries its own Chromium.
+- [The Elm Architecture](https://guide.elm-lang.org/architecture/) - Read 2026-12-07: update takes a message and the model and gives the next model - interfaces built directly on state and action (Redux the same as a reducer).
 - [Fedora Packaging Guidelines: bundling and duplication of system libraries](https://docs.fedoraproject.org/en-US/packaging-guidelines/#bundling) - Read 2026-12-07: bundling forbidden about 2006-2009, allowed since FESCo #1483 (2015) when declared as Provides: bundled(...) - declared by the packager, not observed.
 - [Fedora devel: systemd unit files upstream (2010)](https://lists.fedoraproject.org/pipermail/devel/2010-July/139004.html) - Read 2026-12-07: upstream init scripts usually had a different implementation per distribution; generic unit files split from Fedora's and other distros asked to send theirs.
 - [Flatpak - a security nightmare](https://flatkill.org/) - Read 2026-12-07: Flathub apps shipped git 2.9.3 still open to CVE-2018-11235; runtime fixes months behind distros; filesystem=host empties the sandbox.
 - [Introduction to Flatpak](https://docs.flatpak.org/en/latest/introduction.html) - Read 2026-12-07: the stated reason - each distribution has its own package managers and formats, incompatible with each other.
+- [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) - Read 2026-12-07: the actions are stored and the state is a fold over them.
 - [os-release](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) - Read 2026-12-07: a small declared file every distro fills - thin contracts that ask little spread (with XDG base dirs, Desktop Entry).
 - [Copyleft: Pragmatic Idealism](https://www.gnu.org/philosophy/pragmatic.html) - Read 2026-12-07: since proprietary developers use copyright to stop sharing, cooperators use copyright to give each other an advantage - copyleft as copyright turned around.
 - [The Rise of Worse is Better](https://www.dreamsongs.com/WorseIsBetter.html) - Read 2026-12-07 (from memory of the essay, page named): simplicity of implementation over correctness and consistency spreads faster - the layer that works around wins first and its debt is paid later.
@@ -835,9 +951,12 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [German Copyright Act (UrhG), English](https://www.gesetze-im-internet.de/englisch_urhg/) - Read 2026-12-07: copyright cannot be transferred while the author lives (section 29), so a public-domain waiver is doubtful there and moral rights stay.
 - [git-rhizoid design log (concepts and decisions)](https://git-rhizoid.github.io/) - Read 2026-12-07 from its base: a cutting is an owned fork; the tracking branch only fast-forwards, our changes are topics on a patch branch; assemble merges a named list of topics onto a fresh base with rerere and tags it; a topic upstream rejected stays carried, naming its upstream item; the patch branch against the tracking branch is a clean patch upstream can take without knowing rhizoid; an integration cutting carries its topics onto each new release by itself.
 - [The Full-Source Bootstrap: Building from source all the way down](https://guix.gnu.org/en/blog/2023/the-full-source-bootstrap-building-from-source-all-the-way-down/) - Read 2026-12-07: the whole distribution built from a seed of a few hundred bytes - trust and reproducibility as properties of the whole graph.
+- [Sequential Abstract State Machines Capture Sequential Algorithms](https://web.eecs.umich.edu/~gurevich/Opera/141.pdf) - Read 2026-12-07: from three postulates, every sequential algorithm at any level of abstraction is an abstract state machine - each layer a state machine at its own level, refining the one above.
 - [The Rise and Decline of an Open Collaboration System](https://meta.wikimedia.org/wiki/Research:The_Rise_and_Decline) - Read 2026-12-07: good-faith newcomers did not change, but their edits were rejected more often and that predicts the fall in retention - when work accumulates by default, the gate moves to reverting after the fact.
 - [The Use of Knowledge in Society (Econlib edition)](https://www.econlib.org/library/Essays/hykKnw.html) - read 2026-12-02: The knowledge a society needs exists only dispersed among individuals, much of it of particular time and place; prices pass on just what each needs, as in the tin example.
 - [The problem of distributing applications](https://raphaelhertzog.com/2014/09/04/the-problem-of-distributing-applications/) - Read 2026-12-07: Torvalds at DebConf14 - one cannot build one binary 'for Linux', only one per distro release, since glibc and distros break ABI (Subsurface); the exact words only in the video.
+- [A Universal Modular ACTOR Formalism for Artificial Intelligence](https://www.ijcai.org/Proceedings/73/Papers/027B.pdf) - Read 2026-12-07: a message is an action; an actor's reply includes the behaviour it takes for the next message - state holding the next action, and who sends what to whom made explicit.
+- [Hoogle](https://hoogle.haskell.org) - Read 2026-12-07: search by type signature - a need stated formally and searched, inside one language.
 - [Hyrum's Law](https://www.hyrumslaw.com/) - read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change. Read again 2026-12-07 (there-is-no-one-offs): so a behaviour meant to be temporary gains dependents too.
 - [Launching Interop 2026](https://hacks.mozilla.org/2026/02/launching-interop-2026/) - Read 2026-12-07: Interop 2025 went from 29% to 97% passing in all browsers, each engine 98-99% - the platform seam's contract measured and kept.
 - [Beyond Dependencies: The Role of Copy-Based Reuse in Open Source](https://arxiv.org/abs/2409.04830) - Read 2026-12-07: copying code is common, for several motives; developers said they would use a package manager for copied code if one were offered - vendoring partly works around a missing tool or contract.
@@ -845,8 +964,11 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [JEP 261: Module System](https://openjdk.org/jeps/261) - Read 2026-12-07: Java 9's module system for reliable configuration (declared dependences) and strong encapsulation (exports) - a contract made at the classpath seam 22 years after the platform; JSR 376 names the brittle, error-prone class-path.
 - [Log4Shell: the hidden copies of log4j in Maven Central](https://jfrog.com/?p=87311) - Read 2026-12-07: about 65% of log4j copies in Maven Central were classes copied into other JARs, about 30% of those missing from the dependency list - the bundled-zlib problem one layer up.
 - [Will My Patch Make It? And How Fast?](https://www.turingmachine.org/assets/pdfs/papers/dmg2013_msrPatch.pdf) - Read 2026-12-07: about 33% of patches sent to the kernel reach a release, in 3-6 months; acceptance predicted by the sender's experience and the patch's maturity; review time grows with the number of subsystems touched - crossing layers is slower even with a shared map.
+- [Do Defaults Save Lives?](https://journalofethics.ama-assn.org/article/does-how-we-ask-organs-determine-whether-people-decide-donate/2005-09) - Read in summary 2026-12-07 (AMA Journal of Ethics): consent 42% under opt-in against 82% under opt-out in the online experiment; actual donations rose much less than consent - a default moves what is said and sent more than what lands.
 - [Beyond the Black Box: Open Implementation](https://doi.org/10.1109/52.476287) - Read 2026-12-07 (from summaries): black-box abstraction hides choices clients need to control; a module should offer a second, meta-level interface for them - the decisions that matter made part of the contract.
 - [Do Developers Update Their Library Dependencies?](https://arxiv.org/abs/1709.04621) - Read 2026-12-07: 81.5% of 4,600 projects kept outdated dependencies; 69% of developers asked did not know they had vulnerable ones - ignorance from no signal at the dependency boundary.
+- [Time, Clocks, and the Ordering of Events in a Distributed System](https://lamport.azurewebsites.net/pubs/time-clocks.pdf) - from the known record: across machines there is only happened-before, no global order
+- [Computation and State Machines](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Computation-and-State-Machines.pdf) - Read 2026-12-07: programming languages all describe state machines, which ordinary mathematics can handle; in TLA+ a behaviour is a sequence of states and an action a relation between one state and the next.
 - [How one developer just broke Node, Babel and thousands of projects (left-pad)](https://www.infoq.com/news/2016/03/npm) - Read 2026-12-07: an 11-line package unpublished on 22 March 2016 broke thousands of dependents, Babel and React Native among them; restored the next day.
 - [Programs, Life Cycles, and Laws of Software Evolution](https://doi.org/10.1109/PROC.1980.11805) - Read 2026-12-07 (from summaries): complexity grows unless work is done to reduce it - mess is the default with or without specialists; the question is who pays the upkeep.
 - [Linux MAINTAINERS (torvalds/master)](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/MAINTAINERS) - Counted 2026-12-07: 31,011 lines, 2,116 maintainer addresses; Maintained 2,285, Supported 822, Orphan 145, Odd Fixes 105 - a shared map of who owns what.
@@ -858,12 +980,14 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Vendoring Go packages by default in Fedora](https://lwn.net/Articles/1005655) - Read 2026-12-07: the Go SIG asked relief from one package per module; F43 'Golang packages vendored by default' - a distro giving up its contract to a language's.
 - [SPDX identifiers in the kernel](https://lwn.net/Articles/739183/) - Read 2026-12-07: SPDX tags added to over 12,000 files; removing licence boilerplate a long-term goal, done from 2019 in reviewed batches (Gleixner) at about 11-15 lines a file. Counted on Linux 7.3 the same day: 80,514 of 96,080 files (84%) carry an SPDX line; 1,059 still hold the old text.
 - [Packaging Rust for Fedora](https://lwn.net/Articles/912202) - Read 2026-12-07: Fedora kept one package per crate - the cost of holding the contract against a language's own manager.
+- [The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior](https://www.nber.org/papers/w7682) - Read 2026-12-07: participation is significantly higher under automatic enrolment, and people keep the default rate - a default sets how much is done, not only whether.
 - [In Search of Socio-Technical Congruence: A Large-Scale Longitudinal Study](https://arxiv.org/abs/2105.08198) - Read 2026-12-07: in 25 open projects, coordination matching technical dependencies is not related to bugs or churn in any time window - the benefit of awareness alone is contested (against Cataldo and Herbsleb's findings in firms).
 - [Flexible and Optimal Dependency Management via Max-SMT (MaxNPM)](https://arxiv.org/abs/2203.13737) - Read 2026-12-07: npm's greedy resolver duplicates dependencies when not strictly necessary; an optimal solver chose fewer dependencies in 21% of cases.
 - [An Empirical Study of Build Maintenance Effort](https://rebels.cs.uwaterloo.ca/papers/icse2011src_mcintosh.pdf) - Read 2026-12-07: build upkeep adds up to 27% overhead on source changes and 44% on test changes; projects with dedicated build experts cut it to 22% and 24% - specialising a layer reduced the harm.
 - [Clean Code, Horrible Performance](https://www.computerenhance.com/p/clean-code-horrible-performance) - Read 2026-12-07: textbook polymorphism ran about 10-20x slower than a switch or table on the same problem; with the debate with Robert Martin, the ask is awareness - a working model of one layer down - not mastery of all.
 - [The Thirty-Million-Line Problem](https://caseymuratori.com/blog_0031) - Read 2026-12-07: a simple program stands on about 30 million lines of OS and driver code; his cure is a standard hardware interface - a contract at a lower layer, not universal knowledge.
 - [The Influence of Organizational Structure on Software Quality](https://www.cs.umd.edu/users/basili/publications/proceedings/P125.pdf) - Read 2026-12-07: on Windows Vista, organisational metrics (ownership, engineers touching a binary, their distance) predicted failure better than code metrics: quality falls where ownership is diluted across a seam.
+- [Nix configuration: trusted-public-keys and substituters](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-trusted-public-keys) - Read 2026-12-07: any store path signed by a trusted key is served from a substituter - bytes shared by hash under trust, the binary cache.
 - [NixOS: A Purely Functional Linux Distribution](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C1ACBA2A51D2E5466820F5B5086EA2CE/S0956796810000195a.pdf) - Read 2026-12-07: the module system as separation of concerns and extensibility - the whole OS as one option tree.
 - [Details about the event-stream incident](https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident) - Read 2026-12-07: a package of about 2 million weekly downloads handed to a stranger, who added flatmap-stream to steal Copay wallet keys.
 - [Breaking Bad? Semantic Versioning and Impact of Breaking Changes in Maven Central](https://arxiv.org/abs/2110.07889) - Read 2026-12-07: 83.4% of upgrades comply with semver; non-major breaking releases fell from 67.7% (2005) to 16% (2018) - a declared contract with tools that check it measurably changed behaviour.
@@ -885,10 +1009,13 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) - Read 2026-12-07: a median of two reviewers per change across firms and open projects, two about optimal - the bottleneck is reviewers' attention.
 - [End-to-End Arguments in System Design](https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf) - Read 2026-12-07 (from memory of the paper, page named): a function can be completely and correctly implemented only with the knowledge at the ends; putting it in a lower layer is justified only as a performance help - where a function belongs is decided by who has the knowledge to cure it.
 - [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) - Read 2026-12-07: the polyfill.io domain, sold in February 2024, injected malicious code into over 100,000 sites by June 2024 - a workaround for platform lag that outlived the lag.
+- [Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial](https://dl.acm.org/doi/10.1145/98163.98167) - Read 2026-12-07: a deterministic state machine fed the same commands in the same order reaches the same state - the engineering use of state and action.
 - [NixOS options search (nixos-unstable)](https://search.nixos.org/options) - Observed 2026-12-07 from its search backend (index latest-53-nixos-unstable): 26,194 options; 25.11 added 1,778 and removed 807 - with RFC 42 (one typed settings per program) because one option per setting grows without end.
 - [Programmers' Build Errors: A Case Study (at Google)](https://research.google/pubs/programmers-build-errors-a-case-study-at-google/) - Read 2026-12-07: dependency errors were the leading cause of build failures (about 53% C++, 65% Java), mostly a use the BUILD file did not declare - visible only because Bazel enforces the declaration.
 - [A Study of Security Vulnerabilities on Docker Hub](https://blog.acolyer.org/2017/04/03/a-study-of-security-vulnerabilities-on-docker-hub/) - Read in summary 2026-12-07: 356,218 community and 3,802 official images (2016); median :latest image 153 (community) and 76 (official) vulnerabilities; children inherit 80+ from parents.
+- [Sigstore documentation](https://docs.sigstore.dev) - Read 2026-12-07: cosign signs digests and Rekor keeps a transparency log - trust bound to content identity, at the size of an artifact.
 - [Site Isolation: Process Separation for Web Sites within the Browser](https://usenix.org/conference/usenixsecurity19/presentation/reis) - Read 2026-12-07: one site per renderer process, at 9-13% memory and under 2.25% load latency - the OS's process boundary made the contract between sites.
+- [CVE-2019-13050: SKS keyserver certificate poisoning](https://access.redhat.com/articles/4264021) - Read 2026-12-07: anyone could append signatures to a key and nothing could be removed, so keys were flooded; the PGP web of trust declined and keys.openpgp.org replaced SKS - append-only sharing with no gate was poisoned.
 - [The Wealth of Nations, Book V ch. 1 part III](https://www.econlib.org/library/Smith/smWN.html) - Read 2026-12-07: division of labour is the source of productivity (Book I), and its own cost - a man on a few simple operations becomes 'as stupid and ignorant as it is possible'; the remedy he gives is general education beside the division, not its end.
 - [npm registry (glossary)](https://socket.dev/glossary/npm-registry.md) - Read 2026-12-07: about 4.33 million installable package names on 2026-10-30 (93.8% of 4,618,847 names live in a sample); npm publishes no official total.
 - [SourceHut Terms of Service](https://man.sr.ht/terms.md) - Read 2026-11-19 by linux-phone-oco (giving-back-by-distro): LLM-written content forbidden since 2026-09-10 - a project's terms, not a licence, closed sxmo's list to our patches.
@@ -899,7 +1026,9 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [The Java Platform (white paper)](https://sunsite.icm.edu.pl/pub/java/javasoft-docs/papers/JavaPlatform.pdf) - Read 2026-12-07: software must be compiled separately for each platform; the Java platform is designed for Write Once, Run Anywhere - OS fragmentation named as the cause, portable bytecode the contract.
 - [The Software Heritage License Dataset (2022 Edition)](https://arxiv.org/abs/2308.11258) - Read 2026-12-07: an archive of all public code keeps every licence file as data with its detected SPDX id and origin - in a content-addressed whole, a licence is metadata beside the content, enforced nowhere.
 - [WE DO NOT BREAK USERSPACE (LKML)](https://lkml.org/lkml/2012/12/23/75) - Read 2026-12-07: the kernel's ABI promise - the one stable contract in Linux.
+- [On Computable Numbers, with an Application to the Entscheidungsproblem](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf) - Read 2026-12-07: a configuration is the machine's state and the scanned symbol; the table maps it to an action and the next state - in the 1936 machine the table holds the next action; state holding it is true of the universal machine, the table on the tape.
 - [Creating an author and license](https://www.unison-lang.org/docs/tooling/author-license) - Read 2026-12-07: in a language that addresses definitions by the hash of their content, a licence is one term at a project's root, beside the definitions as data, not inside each.
+- [Unison: pull](https://www.unison-lang.org/docs/ucm-commands/pull/) - Read 2026-12-07: a definition pulled by hash brings its dependencies; a branch shares every unchanged hash - absorb and branch joined, inside one language; Share projects private by default.
 - [Universal Blue](https://universal-blue.org/) - Read 2026-12-07: Bluefin, Bazzite as OCI images layered on one Fedora Atomic base with bootc - a taste as a thin layer over one backend.
 - [Is curl|bash insecure?](https://sandstorm.io/news/2015-09-24-is-curl-bash-insecure-pgp-verified-install) - Read 2026-12-07: over HTTPS about as trustworthy as npm; the non-security objections granted (no record of what ran, no clean removal); Sandstorm still moved to a PGP-verified install; a server can detect the pipe and serve another script (ShellDetect).
 - [I Depended on You and You Broke Me: An Empirical Study of Manifesting Breaking Changes in Client Packages](https://arxiv.org/abs/2301.04563) - Read 2026-12-07: 44% of breaking changes that hit clients came in minor or patch releases - semver as a promise nobody checks at npm's package seam.

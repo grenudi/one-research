@@ -41,13 +41,13 @@ sides AS (SELECT * FROM (VALUES
         ) AS s(n, thesis, thesis_src, counter, counter_src)),
 res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'symptoms-of-the-mess-2026-12-07' THEN 1 WHEN 'the-split-or-the-missing-contract-2026-12-07' THEN 2
                                                       WHEN 'one-system-with-options-and-who-tried-2026-12-07' THEN 3 WHEN 'a-distro-that-speaks-for-itself-2026-12-07' THEN 4
-                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 WHEN 'rhizome-and-the-three-blockers-2026-12-07' THEN 7 WHEN 'the-rhizome-reads-the-same-cause-2026-12-07' THEN 8 WHEN 'rhizome-and-licences-2026-12-07' THEN 9 WHEN 'browsers-and-vms-moved-the-cause-up-2026-12-07' THEN 10 WHEN 'a-natural-layer-has-a-transparent-seam-2026-12-07' THEN 11 ELSE 12 END, id) AS pos
+                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 WHEN 'rhizome-and-the-three-blockers-2026-12-07' THEN 7 WHEN 'the-rhizome-reads-the-same-cause-2026-12-07' THEN 8 WHEN 'rhizome-and-licences-2026-12-07' THEN 9 WHEN 'browsers-and-vms-moved-the-cause-up-2026-12-07' THEN 10 WHEN 'a-natural-layer-has-a-transparent-seam-2026-12-07' THEN 11 WHEN 'state-and-action-is-the-floor-2026-12-07' THEN 12 WHEN 'communication-opt-in-and-the-flow-2026-12-07' THEN 13 ELSE 14 END, id) AS pos
         FROM research WHERE about = (SELECT id FROM qid) AND id NOT LIKE '%-how-it-stands'),
 cited AS (
     SELECT DISTINCT trim(s) AS sid FROM (
         SELECT unnest(string_split(sources, ',')) AS s FROM research WHERE about = (SELECT id FROM qid) AND sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM sy WHERE sources IS NOT NULL)),
-steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), CASE id WHEN 'the-narrowest-gate-is-seen' THEN 1 WHEN 'bundled-copies-are-a-query' THEN 2 WHEN 'what-would-i-duplicate' THEN 3 ELSE 4 END, opened, id) AS pos FROM backlog
+steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), CASE id WHEN 'the-narrowest-gate-is-seen' THEN 1 WHEN 'bundled-copies-are-a-query' THEN 2 WHEN 'a-review-is-keyed-by-content' THEN 3 WHEN 'forwarding-is-the-default-in-our-forks' THEN 4 WHEN 'what-would-i-duplicate' THEN 5 ELSE 6 END, opened, id) AS pos FROM backlog
            WHERE status IN ('open', 'in-progress') AND (about = (SELECT id FROM qid) OR id IN (SELECT tracked_by FROM d)))
 
 SELECT 0 AS ord, '# Koyaanisqatsi: software out of balance' || chr(10) || chr(10)
@@ -194,6 +194,36 @@ UNION ALL SELECT 370, '## 3c. The layers above the OS, and when a layer is natur
     || '*Cleaning up later costs more, measured.* In the world: the kernel''s licence boilerplate took reviewed batches from 2017, and 1,059 files still hold it. Java''s classpath waited 22 years for a module system. Android''s out-of-tree half waited for GKI. Log4shell sent everyone hunting copies nobody had listed. In our own records, the one-offs research (`tad q one-offs`, [there is no one-offs](there-is-no-one-offs.md)): a setting left by hand cost 54 failed release runs, a watcher was restarted by hand nine times in a day, nine of thirteen clones were left off main.' || chr(10) || chr(10)
     || '*For one itself:* every layer one proposes (tad rows, the owner crates, argenv''s doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).' || chr(10)
 
+-- 3d: the floor (state and action), the cause in two halves, and the author's pictured flow against what exists
+UNION ALL SELECT 380, '## 3d. The floor, sending by default, and the flow' || chr(10) || chr(10)
+    || '**The floor.** The author: all computing comes down to state and action. An action alters state, and state holds the next action, as in Turing''s first machine. That holds as one of two equivalent floors. Turing''s machine, Hewitt''s actors (a message is an action, and the reply holds the next behaviour), Lamport''s state machines and TLA+, and Gurevich''s proof that every sequential algorithm is an abstract state machine stand on it. Church''s lambda calculus, reduction with no state, computes the same, and each floor describes the other. One takes state and action because it fits a typed system of related data: the rows are state, programs are actions over them, and each layer of [a program''s composition](a-program-composition.md) is a state machine refining the one above, down to the CPU''s own. In the idea layer, *procedure* is the action, and it is held nowhere as a row yet.' || chr(10) || chr(10)
+    || '**The cause, in two halves of one.** The author: the miscommunication comes from communication being opt-in instead of the default with an opt-out. Defaults do decide what is *sent*: 82% consent under opt-out against 42% under opt-in (Johnson and Goldstein). Debian makes "Forwarded" optional, and 9% of its 72,279 patches are marked forwarded. Go''s module mirror shares every public fetch by default, and that held. But defaults do not decide what *lands*: donations rose far less than consent. A send-by-default with no gate on the receiving side swamps or poisons it, as the SKS keyservers (2019) and Hacktoberfest''s spam (2020) showed. So: *the seam has no contract, and crossing it is opt-in.* Sending is made the default where receiving is cheap. The gate stays where the receiver''s attention is.' || chr(10) || chr(10)
+    || '**The author''s picture of the cure** (his picture, as before), drawn against what exists:' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
+    || '    n["1. navigate needs as states,<br/>see a gap"]' || chr(10)
+    || '    s["2. search others for a similar need"]' || chr(10)
+    || '    g["3. that need''s graph,<br/>idea down to bytes"]' || chr(10)
+    || '    r["4. review: who uses it,<br/>their signatures"]' || chr(10)
+    || '    a["5. absorb it, tweak it"]' || chr(10)
+    || '    b["6. serve back the original''s scope"]' || chr(10)
+    || '    br["7. what differs: a branch on the shared base,<br/>servable in turn"]' || chr(10)
+    || '    n --> s --> g --> r --> a --> b' || chr(10) || '    a --> br' || chr(10)
+    || '    trust{{"trust keyed by content:<br/>this hash, reviewed by this key"}}' || chr(10)
+    || '    g -.- trust -.- r' || chr(10) || '    trust -.- br' || chr(10)
+    || '    classDef apart fill:#fef3c7,stroke:#b45309,color:#111827' || chr(10) || '    classDef none fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
+    || '    classDef joined fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10) || '    classDef gap fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10)
+    || '    class n,g none' || chr(10) || '    class s,r,b apart' || chr(10) || '    class a,br joined' || chr(10) || '    class trust gap' || chr(10)
+    || '```' || chr(10) || chr(10)
+    || '| Step | What exists | Missing |' || chr(10) || '|---|---|---|' || chr(10)
+    || '| 1. needs as states, a gap | Nix closures, `nix why-depends`; one''s needs declared once and `what-would-i-duplicate` | a typed view of *needs*, not packages |' || chr(10)
+    || '| 2. search for a similar need | by name (crates.io), by text (Sourcegraph), by hash (Software Heritage), by type in one language (Hoogle, Unison''s find) | search by declared need across ecosystems |' || chr(10)
+    || '| 3. the graph, idea to bytes | in pieces: deps.dev, Software Heritage''s Merkle graph, Nix''s store paths, Unison hashes; idea to code in Lean blueprints and one''s idea rows | one graph from idea to bytes under one identity |' || chr(10)
+    || '| 4. review, users, signatures | deps.dev and used-by; sigstore and Rekor sign digests; cargo-crev''s signed reviews; cargo-vet by name; the PGP web of trust declined after SKS | trust on a unit smaller than an artifact, readable by all |' || chr(10)
+    || '| 5. absorb, tweak | Unison `pull` by hash, Nix overlays, cargo `[patch]` | - (exists, each in its ecosystem) |' || chr(10)
+    || '| 6. serve back the original''s scope | pull requests, patches, update bots; rhizoid''s carried topics as upstream items | telling the original''s scope from what is local |' || chr(10)
+    || '| 7. a branch on the shared base | Unison branches, Git''s fork network, Nix substituters under trusted keys | - (exists, each in its ecosystem) |' || chr(10) || chr(10)
+    || '*What to see: steps 5 and 7 are joined today, within Unison or Nix. Steps 2, 4 and 6 exist apart, each under its own identity (a name, a version, a SWHID, a store path, a hash). Steps 1 and 3 exist nowhere whole. The narrowest join is the blue one: a review keyed by a content hash, readable by tad and by Nix''s substituter trust (`a-review-is-keyed-by-content`). With it, graph, review and branch join with nothing new beneath. The smallest test of the opt-out claim needs nothing new: forwarding as the default in our own forks (`forwarding-is-the-default-in-our-forks`). One already holds 14 tad bases here, 11 with upstream, needs or idea tables.*' || chr(10)
+
 -- 4: one system, preferences as options
 UNION ALL SELECT 400, '## 4. One system, preferences as options' || chr(10) || chr(10)
     || 'The author asks why people who gathered around open software still keep many separate systems, when their tastes could be options of one, like syntaxes over one backend. Where this already exists, it comes at four depths:' || chr(10) || chr(10)
@@ -235,8 +265,8 @@ UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' ||
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 7: the decision
-UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL), CASE WHEN d.id LIKE '%shared-view%' THEN 1 WHEN d.id LIKE '%rhizoid-now%' THEN 2 WHEN d.id LIKE '%transparent-seam%' THEN 3 ELSE 4 END, d.id),
-    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended, ' || CAST(d.date AS VARCHAR) || ': ' || CASE WHEN d.id LIKE '%rhizoid-now%' THEN 'rhizoid apart from the rhizome, and licences' WHEN d.id LIKE '%transparent-seam%' THEN 'the layers above the OS, and when a layer is natural' ELSE 'the shared view, and rhizoid against the three blockers' END END || chr(10) || chr(10)
+UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL), CASE WHEN d.id LIKE '%shared-view%' THEN 1 WHEN d.id LIKE '%rhizoid-now%' THEN 2 WHEN d.id LIKE '%transparent-seam%' THEN 3 WHEN d.id LIKE '%state-and-action%' THEN 4 ELSE 5 END, d.id),
+    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended, ' || CAST(d.date AS VARCHAR) || ': ' || CASE WHEN d.id LIKE '%rhizoid-now%' THEN 'rhizoid apart from the rhizome, and licences' WHEN d.id LIKE '%transparent-seam%' THEN 'the layers above the OS, and when a layer is natural' WHEN d.id LIKE '%state-and-action%' THEN 'state and action, and sending by default' ELSE 'the shared view, and rhizoid against the three blockers' END END || chr(10) || chr(10)
     || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || coalesce(', amends `' || d.amends || '`', '') || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
@@ -252,7 +282,7 @@ UNION ALL SELECT 800, '## 8. Next, and what proves each done' || chr(10) || chr(
                  FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL AND s.blocked_by <> 'none'), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)
-    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' WHEN title LIKE 'linux-phone-oco%' THEN 'linux-phone-oco' ELSE coalesce(needs, '-') END
+    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' WHEN title LIKE 'linux-phone-oco%' THEN 'linux-phone-oco' WHEN title LIKE 'tad-engine%' THEN 'tad-engine or ikb' ELSE coalesce(needs, '-') END
         || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
     || 'The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`' || chr(10) FROM steps
 

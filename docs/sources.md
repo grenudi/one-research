@@ -12846,3 +12846,309 @@ Year
 
 Takes
 : Read 2026-12-07 (from memory of the paper, page named): a function can be completely and correctly implemented only with the knowledge at the ends; putting it in a lower layer is justified only as a performance help - where a function belongs is decided by who has the knowledge to cure it.
+
+
+<a id="turing-1936"></a>
+### On Computable Numbers, with an Application to the Entscheidungsproblem
+
+Url
+: https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf
+
+Author
+: Alan Turing
+
+Year
+: 1936
+
+Takes
+: Read 2026-12-07: a configuration is the machine's state and the scanned symbol; the table maps it to an action and the next state - in the 1936 machine the table holds the next action; state holding it is true of the universal machine, the table on the tape.
+
+
+<a id="hewitt-actors-1973"></a>
+### A Universal Modular ACTOR Formalism for Artificial Intelligence
+
+Url
+: https://www.ijcai.org/Proceedings/73/Papers/027B.pdf
+
+Author
+: Carl Hewitt, Peter Bishop, Richard Steiger
+
+Year
+: 1973
+
+Takes
+: Read 2026-12-07: a message is an action; an actor's reply includes the behaviour it takes for the next message - state holding the next action, and who sends what to whom made explicit.
+
+
+<a id="schneider-state-machine-1990"></a>
+### Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial
+
+Url
+: https://dl.acm.org/doi/10.1145/98163.98167
+
+Author
+: Fred Schneider
+
+Year
+: 1990
+
+Takes
+: Read 2026-12-07: a deterministic state machine fed the same commands in the same order reaches the same state - the engineering use of state and action.
+
+
+<a id="lamport-computation-state-machines-2008"></a>
+### Computation and State Machines
+
+Url
+: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Computation-and-State-Machines.pdf
+
+Author
+: Leslie Lamport
+
+Year
+: 2008
+
+Takes
+: Read 2026-12-07: programming languages all describe state machines, which ordinary mathematics can handle; in TLA+ a behaviour is a sequence of states and an action a relation between one state and the next.
+
+
+<a id="gurevich-asm-2000"></a>
+### Sequential Abstract State Machines Capture Sequential Algorithms
+
+Url
+: https://web.eecs.umich.edu/~gurevich/Opera/141.pdf
+
+Author
+: Yuri Gurevich
+
+Year
+: 2000
+
+Takes
+: Read 2026-12-07: from three postulates, every sequential algorithm at any level of abstraction is an abstract state machine - each layer a state machine at its own level, refining the one above.
+
+
+<a id="fowler-event-sourcing"></a>
+### Event Sourcing
+
+Url
+: https://martinfowler.com/eaaDev/EventSourcing.html
+
+Author
+: Martin Fowler
+
+Year
+: 2005
+
+Takes
+: Read 2026-12-07: the actions are stored and the state is a fold over them.
+
+
+<a id="elm-architecture"></a>
+### The Elm Architecture
+
+Url
+: https://guide.elm-lang.org/architecture/
+
+Author
+: Elm
+
+Takes
+: Read 2026-12-07: update takes a message and the model and gives the next model - interfaces built directly on state and action (Redux the same as a reducer).
+
+
+<a id="church-1936"></a>
+### An Unsolvable Problem of Elementary Number Theory
+
+Url
+: https://doi.org/10.2307/2371045
+
+Author
+: Alonzo Church
+
+Year
+: 1936
+
+Takes
+: Read in summary 2026-12-07: the lambda calculus computes by reduction with no state; Turing 1937 showed it computes the same functions as his machines - the second, equivalent floor; Plotkin 1981 writes reduction itself as a transition system.
+
+
+<a id="johnson-goldstein-defaults-2003"></a>
+### Do Defaults Save Lives?
+
+Url
+: https://journalofethics.ama-assn.org/article/does-how-we-ask-organs-determine-whether-people-decide-donate/2005-09
+
+Author
+: Eric Johnson, Daniel Goldstein
+
+Year
+: 2003
+
+Takes
+: Read in summary 2026-12-07 (AMA Journal of Ethics): consent 42% under opt-in against 82% under opt-out in the online experiment; actual donations rose much less than consent - a default moves what is said and sent more than what lands.
+
+
+<a id="madrian-shea-2001"></a>
+### The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior
+
+Url
+: https://www.nber.org/papers/w7682
+
+Author
+: Brigitte Madrian, Dennis Shea
+
+Year
+: 2001
+
+Takes
+: Read 2026-12-07: participation is significantly higher under automatic enrolment, and people keep the default rate - a default sets how much is done, not only whether.
+
+
+<a id="cox-telemetry-opt-in-2023"></a>
+### Opting In to Transparent Telemetry
+
+Url
+: https://research.swtch.com/telemetry-opt-in
+
+Author
+: Russ Cox
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: Go's telemetry first proposed opt-out, changed to opt-in after pushback (happy with 10%, thrilled with 20%); shipped opt-in in Go 1.23 - an opt-out of collection draws backlash.
+
+
+<a id="debian-dep3"></a>
+### DEP-3: Patch Tagging Guidelines
+
+Url
+: https://dep-team.pages.debian.net/deps/dep3/
+
+Author
+: Debian
+
+Takes
+: Read 2026-12-07: the Forwarded field is optional - with it optional, 9% of Debian's patches are marked forwarded and 64% not.
+
+
+<a id="debian-popcon-default"></a>
+### popularity-contest default.conf
+
+Url
+: https://sources.debian.org/src/popularity-contest/1.79/default.conf
+
+Author
+: Debian
+
+Takes
+: Read 2026-12-07: if PARTICIPATE is missing the default is no - Debian's usage reporting is opt-in; bookworm peaked near 16k submissions (LWN).
+
+
+<a id="deps-dev"></a>
+### Open Source Insights (deps.dev)
+
+Url
+: https://deps.dev
+
+Author
+: Google
+
+Takes
+: Read 2026-12-07: dependents and advisories by package and version across ecosystems - the graph of who uses what, by name, bytes and ideas not joined.
+
+
+<a id="cargo-crev"></a>
+### cargo-crev
+
+Url
+: https://github.com/crev-dev/cargo-crev
+
+Author
+: crev-dev
+
+Takes
+: Read 2026-12-07: distributed code reviews published as signed proofs naming crate, version and digest, trusted through a web of trust.
+
+
+<a id="cargo-vet"></a>
+### cargo-vet
+
+Url
+: https://mozilla.github.io/cargo-vet/
+
+Author
+: Mozilla
+
+Takes
+: Read 2026-12-07: audits shared by crate name and version, deltas included - trust bound to a name, not to content.
+
+
+<a id="sigstore-docs"></a>
+### Sigstore documentation
+
+Url
+: https://docs.sigstore.dev
+
+Author
+: Sigstore
+
+Takes
+: Read 2026-12-07: cosign signs digests and Rekor keeps a transparency log - trust bound to content identity, at the size of an artifact.
+
+
+<a id="sks-poisoning-2019"></a>
+### CVE-2019-13050: SKS keyserver certificate poisoning
+
+Url
+: https://access.redhat.com/articles/4264021
+
+Author
+: Red Hat
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: anyone could append signatures to a key and nothing could be removed, so keys were flooded; the PGP web of trust declined and keys.openpgp.org replaced SKS - append-only sharing with no gate was poisoned.
+
+
+<a id="unison-pull"></a>
+### Unison: pull
+
+Url
+: https://www.unison-lang.org/docs/ucm-commands/pull/
+
+Author
+: Unison
+
+Takes
+: Read 2026-12-07: a definition pulled by hash brings its dependencies; a branch shares every unchanged hash - absorb and branch joined, inside one language; Share projects private by default.
+
+
+<a id="hoogle"></a>
+### Hoogle
+
+Url
+: https://hoogle.haskell.org
+
+Author
+: Haskell
+
+Takes
+: Read 2026-12-07: search by type signature - a need stated formally and searched, inside one language.
+
+
+<a id="nix-trusted-keys"></a>
+### Nix configuration: trusted-public-keys and substituters
+
+Url
+: https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-trusted-public-keys
+
+Author
+: NixOS
+
+Takes
+: Read 2026-12-07: any store path signed by a trusted key is served from a substituter - bytes shared by hash under trust, the binary cache.

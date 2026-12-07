@@ -798,3 +798,40 @@ Scope
 
 Tracked by
 : the-four-checks-on-ones-layers
+
+
+<a id="2026-12-07-state-and-action-the-floor-sending-the-default"></a>
+### 2026-12-07-state-and-action-the-floor-sending-the-default
+
+Date
+: 2026-12-07
+
+Brief
+: State and action is one's floor; the cause is a seam without a contract crossed opt-in; sending the default where receiving is cheap; first join: trust keyed by content
+
+Decision
+: Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turn 2026-12-07-174755-idea-koyaanisqatsi.
+1. The floor: one takes state and action as its floor - rows are state, programs are actions over them, each layer a state machine refining the one above (Gurevich), down to the CPU's. It is one of two equivalent floors (the lambda calculus the other); one chooses it because it fits a typed system of related data (state-and-action-is-the-floor-2026-12-07). The idea part procedure is the action and is held nowhere as a row yet.
+2. The cause, restated in two halves of one: the seam has no contract, and crossing it is opt-in. Defaults decide what is sent, not what lands (communication-opt-in-and-the-flow-2026-12-07). One makes sending the default where receiving is cheap - inside one's commons, and toward the world as an offer that costs nothing to keep untaken - and leaves the gate where the receiver's attention is.
+3. The author's pictured flow exists in pieces under different identities; the narrowest join is trust attached to a content identity (a-review-is-keyed-by-content). The smallest test of opt-out needs nothing new: forwarding the default in our forks (forwarding-is-the-default-in-our-forks).
+
+Why
+: Turing, actors, Lamport, Gurevich, event sourcing (state-and-action-is-the-floor-2026-12-07); defaults raise what is sent (82% against 42%; automatic enrolment), not what lands (donations; SKS poisoned; Hacktoberfest); Debian's optional Forwarded field and 9%; Go's module mirror shared by default and held; of the author's flow, search, graph and trust exist apart under different identities, and trust on content joins them (communication-opt-in-and-the-flow-2026-12-07). The author's turn 2026-12-07-174755-idea-koyaanisqatsi.
+
+Rejected
+: State and action as the only floor: the lambda calculus computes the same and each describes the other; chosen as fitting, not as the one truth. Opt-in as the whole cause: defaults raise sending, and with no gate on receiving it swamps or poisons (SKS, Hacktoberfest); it is half the cause, beside the missing contract. Building the whole flow: each step exists somewhere; one joins, it does not rebuild. Fuzzy search by embeddings first: search by type and declared need comes first, and whether embeddings add to it is not known yet.
+
+About
+: idea-koyaanisqatsi
+
+Research
+: communication-opt-in-and-the-flow-2026-12-07
+
+Amends
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Scope
+: one-research; tad-engine or ikb (a review keyed by content); linux-phone-oco (forwarding by default, offered through the Top); the idea layer (procedure as a row)
+
+Tracked by
+: a-review-is-keyed-by-content
