@@ -45,7 +45,7 @@ UNION ALL SELECT 100, '## 1. Two questions, one picture' || chr(10) || chr(10)
     || '    title Lisps by how deep their events go and which layer they share' || chr(10)
     || '    x-axis Events in the runtime --> Events in the hardware' || chr(10)
     || '    y-axis Shares nothing --> Shares a common layer' || chr(10)
-    || '    quadrant-1 Both: asked for' || chr(10) || '    quadrant-2 Shared layer, runtime events' || chr(10)
+    || '    quadrant-1 Both, as asked for' || chr(10) || '    quadrant-2 Shared layer, runtime events' || chr(10)
     || '    quadrant-3 Its own world' || chr(10) || '    quadrant-4 Hardware events, its own layers' || chr(10)
     || string_agg('    ' || regexp_replace(name, ' \(.*\)', '') || ': [' || CAST(round(least(0.97, x + nth * 0.045), 3) AS VARCHAR) || ', ' || CAST(round(least(0.97, y - nth * 0.04), 3) AS VARCHAR) || ']', chr(10) ORDER BY id) || chr(10)
     || '```' || chr(10) || chr(10)
@@ -64,7 +64,7 @@ UNION ALL SELECT 300, '## 3. By layer' || chr(10) || chr(10)
     || 'Each Lisp''s own forms, from text down, for one function `(add a b)`, as its toolchain printed them on '
     || coalesce((SELECT CAST(max(observed_on) AS VARCHAR) FROM lisp_stacks), 'the day named') || ', and the first layer it shares.' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
-    || string_agg(DISTINCT '    ' || replace(id, '-', '_') || '(["' || name || '"]) --> ' || joins_at_node, chr(10)) || chr(10)
+    || string_agg(DISTINCT '    ' || replace(id, '-', '_') || '(["' || name || '"]) --> ' || joins_at_node, chr(10) ORDER BY '    ' || replace(id, '-', '_') || '(["' || name || '"]) --> ' || joins_at_node) || chr(10)
     || '    j_c["C"] --> j_cc["GCC or clang"] --> j_llvm' || chr(10)
     || '    j_llvm["LLVM IR<br/>shared with C++, Rust, Swift"] --> mc[["machine code"]]' || chr(10)
     || '    j_own["its own native compiler or JIT<br/>shares nothing"] --> mc' || chr(10)
@@ -77,7 +77,7 @@ UNION ALL SELECT 300, '## 3. By layer' || chr(10) || chr(10)
 UNION ALL SELECT 301, '| Lisp | Its layers, as printed | Joins at | Printed | Output |' || chr(10) || '|---|---|---|:-:|---|' || chr(10)
     || string_agg('| **' || name || '** | ' || replace(layers, '|', '/') || ' | ' || jlabel || ' | ' || printable || ' | '
         || coalesce('[' || regexp_extract(excerpt, '[^/]+$') || '](../' || excerpt || '/)', '-') || ' |', chr(10) ORDER BY jpos, id) || chr(10) || chr(10)
-    || '*Observed with:* ' || string_agg(DISTINCT CASE WHEN observed_on IS NOT NULL THEN name || ' - ' || observed_from END, '; ') || '.' || chr(10)
+    || '*Observed with:* ' || string_agg(DISTINCT CASE WHEN observed_on IS NOT NULL THEN name || ' - ' || observed_from END, '; ' ORDER BY CASE WHEN observed_on IS NOT NULL THEN name || ' - ' || observed_from END) || '.' || chr(10)
     FROM st
 
 -- 4: where an event can live
