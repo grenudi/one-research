@@ -401,7 +401,7 @@ Status
 : answered
 
 Answer
-: Partly: underneath, surfaces move memory and most is uncontracted, but 21 of 62 are not data and the network cannot be hidden; declare doors (value, stream, capability) with semantics, the network an explicit binding
+: Partly: surfaces mostly move memory and most is uncontracted, but 21 of 62 are not data and the network cannot be hidden; declare doors with semantics, the network an explicit binding, the command line one rendering (2026-12-07-the-command-line-is-a-rendering)
 
 Answered by
 : 2026-12-07-a-surface-is-declared-doors-transport-a-binding

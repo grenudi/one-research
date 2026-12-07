@@ -832,37 +832,13 @@ About
 : 2026-12-07-a-surface-is-declared-doors-transport-a-binding
 
 Aspect
-: idea
-
-Says
-: Half right, and the half that holds is enough. Underneath, the kernel does move pieces of memory around, and most of that is unlabelled. So a program should say, once in its own code, what it offers and takes - a value, a stream of values, or a reference it lets others call - and also what happens when the other side fails, who may read it and who frees it. On one machine the kernel already hands a sealed piece of memory to another program; nothing new is needed. Reaching another machine is a separate, explicit choice, because a network can fail halfway and memory cannot - every system that hid that difference had to undo it.
-
-
-### Row 70
-
-About
-: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
-
-Aspect
-: next
-
-Says
-: argenv, the crate that already declares a program's arguments and environment, grows a door a program offers, with its kind and its semantics; a test written today fails until it does. Then a program's real open surfaces are read as a table, so what it holds can be compared with what it declares. Then our own programs' surfaces are counted, and only if some must cross machines is the network plug measured.
-
-
-### Row 71
-
-About
-: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
-
-Aspect
 : plainly
 
 Says
 : A program declares what it offers like what it is given: one name, several doors, each saying what it is and what happens when it fails.
 
 
-### Row 72
+### Row 70
 
 About
 : 2026-12-07-a-surface-is-declared-doors-transport-a-binding
@@ -874,7 +850,7 @@ Says
 : Not now: choosing a network transport (zenoh, varlink over ssh), shared memory that two programs both write, and any memory-centric OS of our own. Each waits on a measure or was ruled out.
 
 
-### Row 73
+### Row 71
 
 About
 : 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
@@ -886,7 +862,7 @@ Says
 : A program is written as text and runs as bytes; between them a compiler turns it into a dozen other forms. The author's idea: most languages are the same thing said differently - each a front end that lowers into the same shared structures (more and more of them into LLVM) - so the syntax a person sees could be a switchable view, one developer reading a program as Lisp, another as Rust, a third as Haskell, while the program underneath stays one. Is that so, at which layer, and has anyone done it?
 
 
-### Row 74
+### Row 72
 
 About
 : 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
@@ -898,7 +874,7 @@ Says
 : Partly. Languages do converge: the same loop in Rust and in C became the same LLVM IR, and 18 languages join a shared layer somewhere (or, like Go, keep their own). But that shared layer is below each language's meaning - names, types, ownership, macros and comments are gone there, and nothing turns it back into the program written. The only layer that gives the program back exactly is the top one, a lossless syntax tree. And every system that made syntax a switchable view (Reason over OCaml, Scala's two layouts, Lean's notations, MPS) did it over one semantics; nobody has one structure under Rust-, Haskell- and Lisp-like meaning. So one holds a Rust program at its lossless tree, asks rustc for any lower layer when wanted, and takes syntax as a view only as a skin - another notation for the same Rust.
 
 
-### Row 75
+### Row 73
 
 About
 : 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
@@ -908,3 +884,27 @@ Aspect
 
 Says
 : First, a measure: a Lisp-like skin printed from rust-analyzer's tree and parsed back, run over our own Rust crates - how many files come back byte for byte, comments included, and what it cannot spell. Its failing test is written. If skins hold, rust-ide-one shows them, and also shows any function at any lower layer by asking rustc. Below syntax, rustc_public is watched until it is published; Cranelift and GCC are run when a toolchain allows.
+
+
+### Row 74
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: next
+
+Says
+: argenv, the crate that already declares a program's arguments and environment, grows a door a program offers, with its kind and its semantics; a test written today fails until it does. Then the command line becomes one rendering of that declaration - beside a typed varlink door and a description an agent reads door by door - so it can no longer drift. Then a program's real open surfaces are read as a table and compared with what it declares; then our own programs' surfaces are counted, and only if some must cross machines is the network plug measured.
+
+
+### Row 75
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: idea
+
+Says
+: Half right, and the half that holds is enough. Underneath, the kernel does move pieces of memory around, and most of that is unlabelled. So a program should say, once in its own code, what it offers and takes - a value, a stream of values, or a reference it lets others call - and also what happens when the other side fails, who may read it and who frees it. On one machine the kernel already hands a sealed piece of memory to another program; nothing new is needed. Reaching another machine is a separate, explicit choice, because a network can fail halfway and memory cannot. And the command line, the surface every program has today, stops being the definition: it becomes one rendering of that declaration, kept because people, scripts and agents use it, never again the only contract.

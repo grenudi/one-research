@@ -1008,3 +1008,87 @@ Why
 
 Decided
 : 2026-12-07
+
+
+### Row 49
+
+Question
+: a-programs-surface
+
+Dimension
+: cli
+
+Value
+: first
+
+Stance
+: leave
+
+Why
+: The CLI as the declaration is where the drift comes from: printed text a contract nobody signed, precedence re-coded per program, a machine twin bolted on (git porcelain, jc). Kept as a door, never as the source.
+
+Decided
+: 2026-12-07
+
+
+### Row 50
+
+Question
+: a-programs-surface
+
+Dimension
+: cli
+
+Value
+: beside
+
+Stance
+: learn
+
+Why
+: LSP, MCP, Jupyter, AppleScript, COM: a typed surface declared apart from the command line works, but two declarations drift - AppleScript dictionaries written beside the code were thin or wrong.
+
+Decided
+: 2026-12-07
+
+
+### Row 51
+
+Question
+: a-programs-surface
+
+Dimension
+: cli
+
+Value
+: none
+
+Stance
+: leave
+
+Why
+: Smalltalk images, Genera as a whole, notebooks: no command line only inside one closed world, at the cost of text, diffs and reproducibility - each added files or a command line back.
+
+Decided
+: 2026-12-07
+
+
+### Row 52
+
+Question
+: a-programs-surface
+
+Dimension
+: cli
+
+Value
+: rendered
+
+Stance
+: adopt
+
+Why
+: What lasted at scale: systemd's ctl tools as clients of varlink, PowerShell's parameters from the cmdlet's type, CLIM's command line from typed commands, App Intents, clap derive, AWS from service models. One declaration, the command line one rendering of it.
+
+Decided
+: 2026-12-07

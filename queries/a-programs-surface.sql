@@ -34,7 +34,7 @@ cited AS (
         SELECT unnest(string_split(sources, ',')) AS x FROM research WHERE about = (SELECT id FROM qid) AND sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM tools WHERE sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM s WHERE sources IS NOT NULL)),
-ord_of AS (SELECT * FROM (VALUES (1, 'argenv-declares-offered-doors'), (2, 'surfaces-held-is-a-table'), (3, 'our-programs-surfaces-counted'), (4, 'remote-door-measured')) AS o(n, item)),
+ord_of AS (SELECT * FROM (VALUES (1, 'argenv-declares-offered-doors'), (2, 'argenv-renders-its-doors'), (3, 'surfaces-held-is-a-table'), (4, 'our-programs-surfaces-counted'), (5, 'remote-door-measured')) AS o(n, item)),
 steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), coalesce((SELECT n FROM ord_of WHERE item = backlog.id), 99), opened, id) AS pos FROM backlog
            WHERE status IN ('open', 'in-progress') AND (about = (SELECT id FROM qid) OR id IN (SELECT tracked_by FROM d)))
 
@@ -44,7 +44,7 @@ SELECT 0 AS ord, '# A program''s surface' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-programs-surface`, '
-    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM s) || ' surfaces, ' || (SELECT count(*) FROM tools) || ' systems, '
+    || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM s) || ' surfaces, ' || (SELECT count(*) FROM candidates WHERE transport IS NOT NULL OR cli IS NOT NULL) || ' systems, '
     || (SELECT count(*) FROM cited) || ' sources, each read on the day it names. It builds on [what a script needs](needs.md), [the OS described as data](os-data.md) and [every program an actor](actors.md).*' || chr(10) AS md
 
 -- 1: the thesis drawn
@@ -161,23 +161,53 @@ UNION ALL SELECT 600 + t.pos, '<details><summary><b>' || t.label || '</b> (' || 
     || '</details>' || chr(10)
     FROM trans t JOIN tools c ON c.transport = t.transport GROUP BY t.pos, t.label, t.says
 
+-- 6b (section 7): the command line - first door, or a rendering?
+UNION ALL SELECT 650, '## 7. The command line: the first door, or a rendering?' || chr(10) || chr(10)
+    || 'The author''s second point: putting arguments and environment first is a remnant of weak computers, and adds more friction than it gives. Tested the same way.' || chr(10) || chr(10)
+    || '**' || r.brief || '**' || chr(10) || chr(10) || r.found || chr(10) || chr(10)
+    || '**' || (SELECT m.brief FROM research m WHERE m.id = 'a-machines-cli-is-undeclared') || '** The counts: [measure-cli.txt](../' || r.material || 'measure-cli.txt).' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
+    || '    decl[("one declaration, in Rust<br/>key · type · domain · doors · semantics")]' || chr(10)
+    || '    decl --> argv["argument and variable<br/>--help · man · completion"]' || chr(10)
+    || '    decl --> vl["varlink interface<br/>same keys, typed"]' || chr(10)
+    || '    decl --> agent["one door read alone<br/>by an agent"]' || chr(10)
+    || '    decl --> verbs["hand-written verbs<br/>checked against the doors"]' || chr(10)
+    || '    argv --> people["people, scripts, CI,<br/>ssh, strangers"]' || chr(10)
+    || '    vl --> progs["programs, crius"]' || chr(10)
+    || '    agent --> agents["agents"]' || chr(10)
+    || '    text["printed text"] -.->|"a rendering, never the contract"| people' || chr(10)
+    || '    classDef new fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    class decl new' || chr(10)
+    || '```' || chr(10) || chr(10)
+    || '*What to see: the command line stays - it is what most callers use - but it is drawn from the declaration like every other door, so it cannot drift from it.*' || chr(10) || chr(10)
+    || '| How the command line stands | Systems | Ruled |' || chr(10) || '|---|---|---|' || chr(10)
+    || (SELECT string_agg('| **' || v.label || '** | ' || coalesce((SELECT string_agg(c.name, ' · ' ORDER BY c.name) FROM candidates c WHERE c.cli = v.cli), '-')
+        || ' | ' || coalesce((SELECT ru.stance || ': ' || ru.why FROM rul ru WHERE ru.dimension = 'cli' AND ru.value = v.cli), '-') || ' |', chr(10) ORDER BY v.pos)
+        FROM (VALUES ('first', 1, 'first - the CLI is the surface'), ('rendered', 2, 'rendered from a typed surface'), ('beside', 3, 'beside a typed surface, declared apart'), ('none', 4, 'none - no command line')) AS v(cli, pos, label)) || chr(10) || chr(10)
+    || '**' || (SELECT t.brief FROM research t WHERE t.id = 'typed-surface-first-cli-rendered') || '**' || chr(10) || chr(10)
+    || (SELECT t.found FROM research t WHERE t.id = 'typed-surface-first-cli-rendered') || chr(10) || chr(10)
+    || 'Ask: `tad q rulings --question a-programs-surface`, `tad q candidates --family interaction-surface`' || chr(10)
+    FROM research r WHERE r.id = 'the-cli-claim-tested'
+
 -- 7: the findings
-UNION ALL SELECT 700, '## 7. What was found' || chr(10) || chr(10)
+UNION ALL SELECT 700, '## 8. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
 UNION ALL SELECT 700 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
     || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
--- 8: the decision
-UNION ALL SELECT 800, '## 8. The decision' || chr(10) || chr(10) || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
+-- 8: the decisions - the first, then each that amends it
+UNION ALL SELECT 800, '## 9. The decision' || chr(10) || chr(10) || (SELECT count(*) FROM d) || ' records: the decision, then what amends it in part.' || chr(10)
+UNION ALL SELECT 800 + row_number() OVER (ORDER BY (d.amends IS NOT NULL), d.date, d.id),
+    '### ' || CASE WHEN d.amends IS NULL THEN 'Decided' ELSE 'Amended' END || ': ' || d.brief || chr(10) || chr(10)
+    || '(`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || coalesce('; amends `' || d.amends || '`', '') || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
     || '*Binds:* ' || coalesce(d.scope, 'not said') || '.' || chr(10) || chr(10)
-    || coalesce('*Not now.* ' || (SELECT says FROM pl WHERE aspect = 'not-now') || chr(10), '') FROM d
+    || CASE WHEN d.amends IS NULL THEN coalesce('*Not now.* ' || (SELECT says FROM pl WHERE aspect = 'not-now') || chr(10), '') ELSE '' END FROM d
 
 -- 9: next
-UNION ALL SELECT 900, '## 9. Next, and what proves each done' || chr(10) || chr(10)
+UNION ALL SELECT 900, '## 10. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
     || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'), chr(10))
@@ -189,7 +219,7 @@ UNION ALL SELECT 900, '## 9. Next, and what proves each done' || chr(10) || chr(
     || 'The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/surface_doors.rs). Ask: `tad q next --about a-programs-surface`' || chr(10) FROM steps
 
 -- 10: where it came from
-UNION ALL SELECT 1000, '## 10. Where it came from' || chr(10) || chr(10)
+UNION ALL SELECT 1000, '## 11. Where it came from' || chr(10) || chr(10)
     || string_agg('*The author, ' || CAST(t."at" AS VARCHAR) || ':* "' || t.text || '" (`tad q row --id ' || t.id || '`)', chr(10) || chr(10) ORDER BY t."at") || chr(10)
     FROM turns t WHERE t.about = (SELECT id FROM qid)
 UNION ALL SELECT 1001, '<details><summary>The ' || count(*) || ' sources, each with what was taken and the day it was read</summary>' || chr(10) || chr(10)
