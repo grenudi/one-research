@@ -1050,7 +1050,7 @@ Status
 : open
 
 Note
-: Measured 2026-12-07: five Chromium copies on the author's machine, three carried by applications; no tool names them. The reader asks pacman's database (owners, provides) and ELF headers (soname); osquery has file and package tables but no relation between them - raise it to osquery if the reader proves it.
+: Measured 2026-12-07: five Chromium copies on the author's machine, three carried by applications; no tool names them. The reader asks pacman's database (owners, provides) and ELF headers (soname); osquery has file and package tables but no relation between them - raise it to osquery if the reader proves it. Widened 2026-12-07 (browsers-and-vms-moved-the-cause-up-2026-12-07): the same query names one runtime per app (each Electron app's Chromium by version and content) and classes copied or shaded into archives (log4shell: 65% of copies were copied classes), found by content hash, not by name.
 
 Blocked by
 : os-drift-is-a-query
@@ -1151,3 +1151,25 @@ Opened
 
 Needs
 : research
+
+
+<a id="the-four-checks-on-ones-layers"></a>
+### Apply the four checks - print, ask, step, add not hide - to every layer one proposes (tad rows, the owner crates that render them, argenv's doors, the actor view, the os-data reader) before it is built; a layer that fails one is redesigned or not made
+
+Status
+: open
+
+Note
+: From a-natural-layer-has-a-transparent-seam-2026-12-07: one's own layers must not become the next disease.
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a row per layer of one's design with the four checks answered and evidence; none failing 'add, not hide'

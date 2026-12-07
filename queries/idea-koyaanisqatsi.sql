@@ -41,7 +41,7 @@ sides AS (SELECT * FROM (VALUES
         ) AS s(n, thesis, thesis_src, counter, counter_src)),
 res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'symptoms-of-the-mess-2026-12-07' THEN 1 WHEN 'the-split-or-the-missing-contract-2026-12-07' THEN 2
                                                       WHEN 'one-system-with-options-and-who-tried-2026-12-07' THEN 3 WHEN 'a-distro-that-speaks-for-itself-2026-12-07' THEN 4
-                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 WHEN 'rhizome-and-the-three-blockers-2026-12-07' THEN 7 WHEN 'the-rhizome-reads-the-same-cause-2026-12-07' THEN 8 WHEN 'rhizome-and-licences-2026-12-07' THEN 9 ELSE 10 END, id) AS pos
+                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 WHEN 'rhizome-and-the-three-blockers-2026-12-07' THEN 7 WHEN 'the-rhizome-reads-the-same-cause-2026-12-07' THEN 8 WHEN 'rhizome-and-licences-2026-12-07' THEN 9 WHEN 'browsers-and-vms-moved-the-cause-up-2026-12-07' THEN 10 WHEN 'a-natural-layer-has-a-transparent-seam-2026-12-07' THEN 11 ELSE 12 END, id) AS pos
         FROM research WHERE about = (SELECT id FROM qid) AND id NOT LIKE '%-how-it-stands'),
 cited AS (
     SELECT DISTINCT trim(s) AS sid FROM (
@@ -158,6 +158,42 @@ UNION ALL SELECT 360, '## 3b. Rhizoid now, the rhizome as vision, and licences' 
     || '| What it would take | | The law''s default turned round in 181 Berne states; patents, trademarks and moral rights waived or gone. No country was found moving there. |' || chr(10) || chr(10)
     || '*The line between them:* keep 0BSD while the law makes code all-rights-reserved. Keep it as little text as the law allows: one line per file, or one row per base, never boilerplate carried through files. Put nothing inside the content that would have to be taken out once the law allows it.' || chr(10)
 
+-- 3c: the layers above the OS - browsers, VMs, Electron, containers - and when a layer is natural
+UNION ALL SELECT 370, '## 3c. The layers above the OS, and when a layer is natural' || chr(10) || chr(10)
+    || 'The author: browsers and virtual machines reinvented the operating system to get around its problems, and kept the same cause. The web now pays the postponed debt in countless frameworks, libraries and packages: the same disease in more layers. He sharpened it into a test. Some layers are natural, cured with a transparent seam. Many are bloat: added to simplify, they work around a fault below instead of curing it there, and the debt comes later, larger.' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart BT' || chr(10)
+    || '    os["the OS: libraries named not identified,<br/>no contract for what a program needs"]' || chr(10)
+    || '    jvm["JVM / CLR<br/>contract below: bytecode, strong names"]' || chr(10)
+    || '    cont["containers<br/>contract below: the syscall ABI"]' || chr(10)
+    || '    web["the web platform<br/>contract: HTML, DOM, ECMAScript;<br/>support existing content; Interop 97%"]' || chr(10)
+    || '    el["Electron<br/>contract below: Chromium"]' || chr(10)
+    || '    cp[["classpath: JAR hell, shading,<br/>log4shell (65% copied classes)"]]' || chr(10)
+    || '    img[["the image: the userland frozen, opaque"]]' || chr(10)
+    || '    npm[["npm: 4.33 million packages, no stdlib,<br/>44% of breaks in minor or patch"]]' || chr(10)
+    || '    rt[["one Chromium per app<br/>(6 Chromium engines on our machine)"]]' || chr(10)
+    || '    os --> jvm --> cp' || chr(10) || '    os --> cont --> img' || chr(10) || '    os --> web --> npm' || chr(10) || '    web --> el --> rt' || chr(10)
+    || '    classDef held fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10) || '    classDef open fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
+    || '    class jvm,cont,web,el held' || chr(10) || '    class cp,img,npm,rt open' || chr(10)
+    || '```' || chr(10) || chr(10)
+    || '*What to see: every layer made a contract at the seam below it (green) and left its own new seam open (red). The disease moved up one layer; it did not pass through unchanged. The one symptom in every red box is the bundled copy with no identity.*' || chr(10) || chr(10)
+    || '**The four checks.** A layer is *natural* when its seam passes all four. It is *bloat* when it fails the last, however much it simplifies:' || chr(10) || chr(10)
+    || '1. **Print**: its form can be shown as it is.' || chr(10) || '2. **Ask**: it answers in a declared shape, not by parsing text.' || chr(10)
+    || '3. **Step**: one can go down to the layer below and back.' || chr(10) || '4. **Add, not hide**: it adds a contract at its seam and keeps the one below reachable. A layer that works around a fault below leaves the fault there and hides it.' || chr(10) || chr(10)
+    || '| Layer | Print | Ask | Step | Add, not hide | Verdict |' || chr(10) || '|---|---|---|---|---|---|' || chr(10)
+    || '| rustc MIR, LLVM IR ([a program''s composition](a-program-composition.md)) | `-Z unpretty=mir`, `--emit=llvm-ir` | rustc_public, LLVM''s API | spans, debug info | a typed IR with its reference | natural |' || chr(10)
+    || '| ELF and ld.so | readelf, objdump | `LD_DEBUG` | gdb | the psABI | natural |' || chr(10)
+    || '| JVM bytecode / CLR strong names | javap, ildasm | reflection | jdb, debuggers | the JVM spec; identity by version | natural |' || chr(10)
+    || '| the web platform | devtools | the DOM | devtools, source maps | the standards, back-compat, Interop | natural |' || chr(10)
+    || '| the classpath, until 2017 | yes | no | partly | no: copies and shading hide which log4j | bloat, cured late by the module system |' || chr(10)
+    || '| npm''s package layer | the lockfile | partly (`npm ls`) | partly | no: semver unchecked, duplicates, no stdlib | bloat |' || chr(10)
+    || '| polyfills | yes | no | yes | yes while the platform lagged; no once it closed (67% of pages still ship legacy JS) | natural, then bloat |' || chr(10)
+    || '| Electron | the app archive | no | partly | no: one runtime per app hides which Chromium and its fixes | bloat |' || chr(10)
+    || '| a container image | layer tarballs | partly | partly | no: freezes the userland''s drift instead of curing it | bloat at the image, natural at the syscall seam |' || chr(10)
+    || '| WebAssembly components (WIT, WASI 0.2) | yes | typed interfaces | yes | a contract at its own seam from the start | natural by design; not yet measured at scale |' || chr(10) || chr(10)
+    || '*The world agrees on the line.* Spolsky: abstractions save working time, not learning time. Kiczales: the choices clients need belong in the contract. Gabriel''s "worse is better": the layer that works around spreads first and pays later. Wirth: no cost signal. The end-to-end argument: a function belongs where the knowledge to cure it is. Muratori: hidden cost is paid unseen.' || chr(10) || chr(10)
+    || '*Cleaning up later costs more, measured.* In the world: the kernel''s licence boilerplate took reviewed batches from 2017, and 1,059 files still hold it. Java''s classpath waited 22 years for a module system. Android''s out-of-tree half waited for GKI. Log4shell sent everyone hunting copies nobody had listed. In our own records, the one-offs research (`tad q one-offs`, [there is no one-offs](there-is-no-one-offs.md)): a setting left by hand cost 54 failed release runs, a watcher was restarted by hand nine times in a day, nine of thirteen clones were left off main.' || chr(10) || chr(10)
+    || '*For one itself:* every layer one proposes (tad rows, the owner crates, argenv''s doors, the actor view, the os-data reader) must pass the four checks before it is built (`the-four-checks-on-ones-layers`). Measured on this machine: [measures-web-layer.txt](../research/idea-koyaanisqatsi/2026-12-07/measures-web-layer.txt).' || chr(10)
+
 -- 4: one system, preferences as options
 UNION ALL SELECT 400, '## 4. One system, preferences as options' || chr(10) || chr(10)
     || 'The author asks why people who gathered around open software still keep many separate systems, when their tastes could be options of one, like syntaxes over one backend. Where this already exists, it comes at four depths:' || chr(10) || chr(10)
@@ -199,8 +235,8 @@ UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' ||
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 7: the decision
-UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL), d.id),
-    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended, ' || CAST(d.date AS VARCHAR) || ': ' || CASE WHEN d.id LIKE '%rhizoid-now%' THEN 'rhizoid apart from the rhizome, and licences' ELSE 'the shared view, and rhizoid against the three blockers' END END || chr(10) || chr(10)
+UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL), CASE WHEN d.id LIKE '%shared-view%' THEN 1 WHEN d.id LIKE '%rhizoid-now%' THEN 2 WHEN d.id LIKE '%transparent-seam%' THEN 3 ELSE 4 END, d.id),
+    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended, ' || CAST(d.date AS VARCHAR) || ': ' || CASE WHEN d.id LIKE '%rhizoid-now%' THEN 'rhizoid apart from the rhizome, and licences' WHEN d.id LIKE '%transparent-seam%' THEN 'the layers above the OS, and when a layer is natural' ELSE 'the shared view, and rhizoid against the three blockers' END END || chr(10) || chr(10)
     || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || coalesce(', amends `' || d.amends || '`', '') || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)

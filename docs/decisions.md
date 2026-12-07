@@ -761,3 +761,40 @@ Amends
 
 Scope
 : one-research; the author's vision of the rhizome, kept apart from rhizoid; every base's licence lines
+
+
+<a id="2026-12-07-a-layer-is-made-only-with-a-transparent-seam"></a>
+### 2026-12-07-a-layer-is-made-only-with-a-transparent-seam
+
+Date
+: 2026-12-07
+
+Brief
+: The layers above the OS moved the cause up; a layer is natural only if its seam can be printed, asked, stepped through and adds a contract - one makes no other
+
+Decision
+: Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turns 2026-12-07-172118 and 2026-12-07-172443-idea-koyaanisqatsi.
+1. The layers above the OS: browsers, the JVM and CLR, Electron and containers each made a strong contract at the seam below and left their own new seam open; the cause moved up, it did not pass through unchanged (browsers-and-vms-moved-the-cause-up-2026-12-07). The web platform escaped - its standards and back-compat are among the strongest contracts known; npm's package seam, one runtime per Electron app, the classpath until 2017 and a container's image carried it. The one symptom in every layer that carried it is the bundled copy with no identity; bundled-copies-are-a-query is widened to find it there too, by content.
+2. A layer is natural when its seam passes four checks - print, ask, step, and add a contract rather than hide one - and bloat when it fails the last, however much it simplifies (a-natural-layer-has-a-transparent-seam-2026-12-07). A fault is cured at the layer where it occurs; a layer that works around it is not made.
+3. One applies the four checks to its own layers before they are built (the-four-checks-on-ones-layers), so that one is not the next layer carrying the disease.
+
+Why
+: Java, the CLR and Docker named an OS fault and contracted that seam, then left their own open (classpath until JPMS; strong names' pain moved to developers; opaque images); npm: 4.33 million packages, 44% of client-hitting breaks in minor or patch releases, duplicates in 21% of resolutions; 558 KB of JavaScript per mobile page, 44% unused; eight browser engines on the author's machine; the web platform's contract held (Interop 97%) - browsers-and-vms-moved-the-cause-up-2026-12-07. The four checks agree with Spolsky, Kiczales, Gabriel, Wirth, the end-to-end argument and Muratori, and the later cleanup is measured in the world (SPDX batches, 22 years to JPMS, GKI, log4shell) and in our one-offs - a-natural-layer-has-a-transparent-seam-2026-12-07. The author's turns 2026-12-07-172118 and 2026-12-07-172443-idea-koyaanisqatsi.
+
+Rejected
+: The thesis as first said - the same disease passed through every layer unchanged: each layer cured the seam below with a contract; the disease moved to its own seam, and the web platform is counter-evidence. No layers at all: the composition layers pass all four checks and are what make a program askable. Judging a layer by whether it simplifies: every bloat layer was added to simplify; the check is whether it adds a contract or hides one.
+
+About
+: idea-koyaanisqatsi
+
+Research
+: a-natural-layer-has-a-transparent-seam-2026-12-07
+
+Amends
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Scope
+: one-research; every layer one proposes (tad, the owner crates, argenv, the actor view, the os-data reader); lab-tools (bundled-copies-are-a-query widened)
+
+Tracked by
+: the-four-checks-on-ones-layers

@@ -472,3 +472,24 @@ Rejected
 
 About
 : idea-koyaanisqatsi
+
+---
+
+
+<a id="2026-12-07-idea-koyaanisqatsi-the-layers-above-the-os-and"></a>
+### idea-koyaanisqatsi: the layers above the OS, and the four checks
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turns 2026-12-07-172118 (browsers and VMs carried the cause) and 2026-12-07-172443 (natural layers against bloat); a read-only survey of browsers, VMs, Electron, containers and the web's packages; read-only counts of the web layer on the lab machine; 19 sources, research browsers-and-vms-moved-the-cause-up and a-natural-layer-has-a-transparent-seam, an amending decision, backlog the-four-checks-on-ones-layers, bundled-copies-are-a-query widened; the page gains section 3c.
+
+Considered
+: A table of layer verdicts as rows - eleven rows read once, kept in the page's query beside the research that carries them; a new symptom row for npm - it is symptoms 2 and 5 one layer up, said in the research instead.
+
+Rejected
+: The thesis unchanged (the same disease through every layer): the web platform and the JVM's bytecode are counter-evidence; narrowed to each layer leaving its own seam open.
+
+About
+: idea-koyaanisqatsi
