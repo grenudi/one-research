@@ -217,3 +217,34 @@ Research
 
 Amends
 : 2026-12-02-every-thing-answers-the-same-questions
+
+
+<a id="2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one"></a>
+### 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Date
+: 2026-12-07
+
+Brief
+: Not yet: one takes no Lisp now and logic stays in Rust; if crius' shell wants a Lisp REPL, an embedded one (Steel) is tried first, decided by a measure
+
+Decision
+: One takes no Lisp now. Logic stays in Rust (practice 21 holds); no tool or base brings a Lisp in on its own. The one place a Lisp would earn its keep is a REPL over live typed values, and that is crius' shell, which does not exist yet. If it wants a Lisp, the Lisp lives inside the Rust program, its values Rust values - Steel is tried first - never a language with its own runtime beside Rust and never one reached through C. What decides: the measure on backlog lisp-measure-repl-in-crius-shell - in crius' first shell, a typed value received live from another program is read and changed from the REPL with no text and no second schema, Steel embedded against a typed command language in Rust. The code-as-data, fact-store, reference, versioning and id themes are answered by models and stores that can be asked, not by a language: ask the compiler's model (rust-analyzer through rust-ide-one), keep facts in tad and question a-store-of-facts-for-one, ids by kind (content hash for values, key or sequence for entities).
+
+Why
+: The author's rule of 2026-12-07: a Lisp is chosen once, for everything, by research, and practice 21 holds until then. Research lisp-themes-answered: five of his six themes are answered by a model or a store, in any language; the shape of code as lists does not tell what a name means or what owns what - only a compiler does, and even Metacarp answers that through its compiler as JSON. Research lisp-landscape-2026-12-07: only Steel lives inside a Rust process; every other Lisp brings a second runtime or a C boundary where typed values are rebuilt - the copy crius exists to remove, and a second owner of each value against one owner per fact. Nothing is built yet for a Lisp to serve: crius is for later.
+
+Rejected
+: Carp as one's Lisp (the author's lead): the closest to Rust's ground - no GC, ownership, static types - but its own README calls it a research project not for anything important yet, it had no release from 2022-04 to 2026-03, and it reaches Rust only through a C ABI, so every typed value is copied and rebuilt at the boundary and two type systems describe one value. Metacarp: self-hosting and admirable - its compiler answers types and ownership as JSON, the shape one wants of every tool - but 0.0.x, one author, not a drop-in replacement; learn from it. Guile (Guix's way): mature and one language for a whole system, but a GC runtime in C beside Rust, and two languages for logic; learn from Guix as a system model (candidate guix-system). Janet, Racket, SBCL with Coalton: healthy, but each its own runtime. Clojure with Datomic, DataScript, XTDB: their gift is the data model - immutable values, facts, Datalog, pull - which is taken without the JVM (candidate rust-datalog, question a-store-of-facts-for-one). Pre-Scheme: state not known. Small Rust Lisps (tulisp, scheme-rs, Ketos, rust_lisp, glisp): dormant or barely used where Steel covers the place. Choosing Steel now: there is no shell to embed it in, and the measure is not run - a choice before its check is a conclusion written before a check counted it.
+
+About
+: a-lisp-for-one
+
+Research
+: lisp-themes-answered
+
+Scope
+: every base and tool of the ecosystem (no Lisp enters through one tool); one-research; crius when it starts
+
+Tracked by
+: lisp-measure-repl-in-crius-shell

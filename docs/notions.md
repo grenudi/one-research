@@ -1364,3 +1364,16 @@ Kind
 
 Noted
 : 2026-12-03
+
+
+<a id="crius"></a>
+### crius: typed live data between running programs
+
+What
+: Running programs hand each other real typed in-memory data instead of text; the shell that moves and changes it is itself a Rust program, and text, files and windows are only renders at the end. Live communication, not storage: both sides agree on the type when they connect. A piece of one; succeeds argenv (one Rust declaration that is at once a program's contract and its typed accessor). The author's direction of 2026-12-03/04, for later; his words are in the Top coordinator's transcript, not yet a turn here.
+
+Kind
+: property
+
+Noted
+: 2026-12-07

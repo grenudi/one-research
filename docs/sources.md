@@ -6761,3 +6761,260 @@ Year
 
 Takes
 : read 2026-12-03 (preface and chapter 1 passages): the goal was 'full understanding of every detail', which fixed the team at two part-time programmers for three years; the designers of the earlier system could not explain it in a language outsiders understood.
+
+
+<a id="carp-readme"></a>
+### Carp README
+
+Url
+: https://github.com/carp-lang/Carp
+
+By
+: Erik Svedäng and the Carp contributors
+
+Takes
+: Read 2026-12-07: Lisp compiled to C; no garbage collector or VM; inferred static types; ownership tracking; REPL; warns it is a research project not for anything important yet; compiler in Haskell; last commit on master 2026-11-04
+
+
+<a id="carp-release-0-6-0"></a>
+### Carp v0.6.0 release
+
+Url
+: https://github.com/carp-lang/Carp/releases/tag/v0.6.0
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: v0.6.0 published 2026-03-28, the first release since v0.5.5 (2022-04)
+
+
+<a id="metacarp-readme"></a>
+### Metacarp README
+
+Url
+: https://github.com/cyberwitchery/metacarp
+
+Author
+: Veit Heller
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: a self-hosting Carp compiler written in Carp, ~42,000 lines; byte-identical self-rebuild, 154 reference tests; C, LLVM and a JIT REPL; --annotate prints inferred types, --ownership the move/borrow/delete plan as JSON, --library a C unit without main; not a drop-in replacement; created 2026-07-22, v0.0.3 2026-10-24, last push 2026-11-18, MIT; hellerve 407 commits, others under 10
+
+
+<a id="metacarp-announcement"></a>
+### Metacarp (blog post)
+
+Url
+: https://github.com/hellerve/blog/blob/master/posts/Metacarp.md
+
+Author
+: Veit Heller
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: Veit Heller announces Metacarp, 2026-09-12; Erik Svedäng is not named
+
+
+<a id="steel-repo"></a>
+### Steel: an embeddable Scheme in Rust
+
+Url
+: https://github.com/mattwparas/steel
+
+Author
+: Matthew Paras
+
+Takes
+: Read 2026-12-07: Scheme with a bytecode VM written in Rust, embedded in Rust programs with Rust functions and types registered; REPL; steel-core 0.8.3 on crates.io 2026-08-20, ~30k recent downloads; last push 2026-11-21
+
+
+<a id="helix-steel-pr"></a>
+### Helix PR 8675: Add Steel as an optional plugin system
+
+Url
+: https://github.com/helix-editor/helix/pull/8675
+
+Takes
+: Read 2026-12-07: open, not merged, updated 2026-12-04
+
+
+<a id="rust-lisp-crates"></a>
+### crates.io: tulisp, scheme-rs, ketos, rust_lisp, glisp
+
+Url
+: https://crates.io/crates/tulisp
+
+Takes
+: Read 2026-12-07: tulisp 0.32.0 2026-10-09 and scheme-rs 0.2.0 2026-05-06 alive but little used; ketos (2019-12), rust_lisp (2022-12), glisp (2019-03) dormant
+
+
+<a id="janet-repo"></a>
+### Janet
+
+Url
+: https://github.com/janet-lang/janet
+
+Takes
+: Read 2026-12-07: a small Lisp, bytecode VM with GC, written in C, embedded through a C API; PEG built in; v1.43.1 2026-11-23, commit 2026-12-06; MIT
+
+
+<a id="guile-releases"></a>
+### GNU Guile and Guix release directories
+
+Url
+: https://ftp.gnu.org/gnu/guile/
+
+Takes
+: Read 2026-12-07: Guile 3.0.12 dated 2026-12-01; Guix 1.5.0 dated 2026-01-22 (ftp.gnu.org/gnu/guix)
+
+
+<a id="repology-guix-nix-gentoo"></a>
+### Repology: GNU Guix, nix_unstable and Gentoo repositories
+
+Url
+: https://repology.org/repository/gnuguix
+
+Takes
+: Read 2026-12-07: Guix 33,659 packages (32,207 projects); nix_unstable 151,193 packages (121,273 projects); Gentoo 31,749 packages (18,114 projects)
+
+
+<a id="nix-store-path-spec"></a>
+### Nix manual: Store path specification
+
+Url
+: https://nix.dev/manual/nix/latest/protocols/store-path
+
+Takes
+: Read 2026-12-07: a store path's digest is the SHA-256 hash compressed to 160 bits, in Nix32 (32 characters)
+
+
+<a id="ecosystems-packages"></a>
+### ecosyste.ms packages
+
+Url
+: https://packages.ecosyste.ms/
+
+Takes
+: Read 2026-12-07: 19,063,249 packages, 204,151,729 versions, 134 registries
+
+
+<a id="gentoo-binary-packages"></a>
+### Gentoo goes binary
+
+Url
+: https://www.gentoo.org/news/2023/12/29/Gentoo-binary.html
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: official binary packages announced 2023-12-29; packages.gentoo.org shows 19,432 packages
+
+
+<a id="clojure-special-forms"></a>
+### Clojure reference: special forms
+
+Url
+: https://clojure.org/reference/special_forms
+
+Takes
+: Read 2026-12-07: no tail-call optimization; recur is the only non-stack-consuming looping construct
+
+
+<a id="babashka-jank"></a>
+### Babashka and jank
+
+Url
+: https://jank-lang.org/blog/2026-03-06-great-start/
+
+Takes
+: Read 2026-12-07: Babashka v1.13.230 2026-11-19 (github.com/babashka/babashka); jank, Clojure on LLVM with C++ interop, alpha since 2026-01, no releases, last commit 2026-11-27
+
+
+<a id="rust-datalog-crates"></a>
+### Datalog in Rust: ascent, datafrog, crepe, differential-dataflow
+
+Url
+: https://github.com/s-arash/ascent
+
+Takes
+: Read 2026-12-07: ascent push 2026-11-26 (0.8.1); datafrog 2.0.1 2026-10; crepe 0.2.0 2025-12; differential-dataflow push 2026-12-07
+
+
+<a id="cozo-mentat-state"></a>
+### CozoDB and Mozilla Mentat repositories
+
+Url
+: https://github.com/cozodb/cozo
+
+Takes
+: Read 2026-12-07: Cozo's last commit 2024-12-04 (dormant); mozilla/mentat archived, last push 2018
+
+
+<a id="datascript-datahike"></a>
+### DataScript and Datahike
+
+Url
+: https://github.com/tonsky/datascript
+
+Takes
+: Read 2026-12-07: DataScript 1.8.1 2026-08-15; Datahike (github.com/replikativ/datahike) tagged 2026-12-07
+
+
+<a id="racket-coalton"></a>
+### Racket and Coalton repositories
+
+Url
+: https://github.com/coalton-lang/coalton
+
+Takes
+: Read 2026-12-07: Racket v9.3 2026-08-13 on Chez Scheme; Coalton, Hindley-Milner types with type classes on Common Lisp, commits through 2026-12-03, no main release
+
+
+<a id="prescheme-site"></a>
+### Pre-Scheme restoration
+
+Url
+: https://prescheme.org/
+
+Author
+: Andrew Whatson
+
+Takes
+: Read 2026-12-07: only the announcement and the first report (2024); a Guile IRC log of 2026-02-14 says public activity is quiet; current state not known
+
+
+<a id="unison-release-2-0-2"></a>
+### Unison releases
+
+Url
+: https://github.com/unisonweb/unison/releases
+
+Takes
+: Read 2026-12-07: release 2.0.2 on 2026-11-22
+
+
+<a id="difftastic-repo"></a>
+### difftastic
+
+Url
+: https://github.com/Wilfred/difftastic
+
+Takes
+: Read 2026-12-07: a structural diff over tree-sitter syntax trees; 0.72.0 2026-10-29; no maintained diff specific to s-expressions found besides
+
+
+<a id="argenv-readme"></a>
+### argenv README
+
+Url
+: https://github.com/argenv-opencommons/argenv
+
+Takes
+: Read 2026-12-07: one Rust declaration is at once a program's contract entry, its typed accessor and a compile-checked symbol, so the published contract cannot drift from the code

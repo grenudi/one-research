@@ -3883,3 +3883,398 @@ Sources
 
 Checked on
 : 2026-12-02
+
+
+<a id="carp"></a>
+### Carp
+
+Family
+: lisp
+
+Types
+: a statically typed Lisp: inferred types, ownership of values tracked by the compiler, macros over s-expressions
+
+Licence
+: Apache-2.0
+
+Governance
+: Erik Svedäng and a few maintainers
+
+Activity
+: v0.6.0 2026-03-28, the first release since 2022-04; last commit 2026-11-04; a few commits a week (seen 2026-12-07)
+
+Cost
+: a second language and type system beside Rust; Rust reaches it only through a C ABI, so typed values are rebuilt at that boundary - the copy crius exists to remove
+
+Stance
+: learn
+
+Why
+: Closest Lisp to Rust's ground (no GC, ownership), and the author's lead. Learn: ownership inside a Lisp, and a compiler that answers as data. Not adopted: its own README calls it a research project not for anything important yet, it reaches Rust only through C, and logic stays in Rust (practice 21)
+
+Sources
+: carp-readme, carp-release-0-6-0
+
+Checked on
+: 2026-12-07
+
+Runtime
+: compiled to C; no garbage collector, no VM; compiler in Haskell
+
+With rust
+: through-c
+
+
+<a id="metacarp"></a>
+### Metacarp
+
+Family
+: lisp
+
+Types
+: Carp's compiler written in Carp, its phases separate libraries; the compiler's model asked as data: inferred types (--annotate) and the move/borrow/delete plan (--ownership) as JSON
+
+Licence
+: MIT
+
+Governance
+: Veit Heller (hellerve, 407 of ~430 commits)
+
+Activity
+: created 2026-07-22; v0.0.3 2026-10-24, v0.0.4 being prepared; last push 2026-11-18 (seen 2026-12-07)
+
+Cost
+: as Carp, and a one-author 0.0.x compiler
+
+Stance
+: learn
+
+Why
+: A compiler whose model - types, ownership - can be asked as data is exactly what one asks of every tool; learn that shape. Too young and single-authored to build on (its README: not a drop-in replacement)
+
+Sources
+: metacarp-readme, metacarp-announcement
+
+Checked on
+: 2026-12-07
+
+Runtime
+: self-hosting; emits C, and in its metacarp binary LLVM with a JIT REPL
+
+With rust
+: through-c
+
+
+<a id="steel"></a>
+### Steel
+
+Family
+: lisp
+
+Types
+: a Scheme embedded in a Rust program: Rust functions and types registered into it, s-expressions as data, a REPL over the host's live values
+
+Licence
+: Apache-2.0 or MIT
+
+Governance
+: Matthew Paras
+
+Activity
+: steel-core 0.8.3 2026-08-20, ~30k recent downloads; last push 2026-11-21; Helix plugin PR #8675 open, not merged (seen 2026-12-07)
+
+Cost
+: a dependency in the Rust shell, no second runtime; pre-1.0 API; dynamic types over our typed values
+
+Stance
+: learn
+
+Why
+: The only alive Lisp that lives inside a Rust program, its values Rust values: the first to try if crius' shell wants a Lisp REPL. Not adopted now: one has no shell yet to embed it in, and the measure is not run
+
+Sources
+: steel-repo, helix-steel-pr
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bytecode VM written in Rust, inside the host process
+
+With rust
+: inside
+
+
+<a id="rust-small-lisps"></a>
+### Small Lisps in Rust: tulisp, scheme-rs, Ketos, rust_lisp, glisp
+
+Family
+: lisp
+
+Types
+: Lisp interpreters as Rust crates
+
+Activity
+: tulisp 0.32.0 2026-10-09, scheme-rs 0.2.0 2026-05-06, both little used; Ketos 2019, rust_lisp 2022, glisp 2019 dormant (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: Steel covers the same place and is far more used; the others are dormant or tiny
+
+Sources
+: rust-lisp-crates
+
+Checked on
+: 2026-12-07
+
+Runtime
+: interpreters in the host process
+
+With rust
+: inside
+
+
+<a id="janet"></a>
+### Janet
+
+Family
+: lisp
+
+Types
+: a small Lisp with tables, arrays and PEG grammars; code as data
+
+Licence
+: MIT
+
+Activity
+: v1.43.1 2026-11-23, commit 2026-12-06 (seen 2026-12-07)
+
+Cost
+: a second runtime with its own GC, reached over a C API
+
+Stance
+: leave
+
+Why
+: Healthy and small, but it brings its own runtime and GC where Steel would live inside Rust
+
+Sources
+: janet-repo
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bytecode VM with GC, written in C
+
+With rust
+: through-c
+
+
+<a id="guile"></a>
+### GNU Guile
+
+Family
+: lisp
+
+Types
+: Scheme: s-expressions, hygienic macros, GOOPS, delimited continuations; the language of Guix
+
+Licence
+: LGPL-3.0-or-later
+
+Governance
+: GNU
+
+Activity
+: Guile 3.0.12 2026-12-01; Guix 1.5.0 2026-01-22, 33,659 packages on Repology (seen 2026-12-07)
+
+Cost
+: a second runtime and GC; adopting it means two languages for logic; the reason it slipped into a key-setup script is the reason a Lisp is chosen once, by research
+
+Stance
+: leave
+
+Why
+: Learn from Guix (guix-system) how one language describes a whole system as values; leave Guile as a language for one: a GC runtime outside Rust
+
+Sources
+: guile-releases, repology-guix-nix-gentoo, guix-config
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bytecode VM with JIT, GC; written in C and Scheme
+
+With rust
+: through-c
+
+
+<a id="clojure-edn"></a>
+### Clojure, EDN, Babashka, jank
+
+Family
+: lisp
+
+Types
+: persistent immutable maps, vectors and sets as literal syntax; EDN as a data notation; the home of Datomic's model
+
+Governance
+: Rich Hickey / Cognitect (Nubank)
+
+Activity
+: Babashka v1.13.230 2026-11-19; jank alpha since 2026-01, no releases, last commit 2026-11-27 (seen 2026-12-07)
+
+Cost
+: a JVM or a separate process; no Rust interop
+
+Stance
+: learn
+
+Why
+: Learn its data: immutable values, EDN, facts with Datomic; leave the runtime
+
+Sources
+: clojure-special-forms, babashka-jank, datomic-free
+
+Checked on
+: 2026-12-07
+
+Runtime
+: the JVM; Babashka a GraalVM native binary; jank on LLVM with C++ interop (alpha)
+
+With rust
+: beside
+
+
+<a id="racket"></a>
+### Racket
+
+Family
+: lisp
+
+Types
+: Scheme family, language-oriented: languages as libraries; Typed Racket optional
+
+Activity
+: v9.3 2026-08-13 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: Its own runtime; nothing it adds over Steel for the one place a Lisp might fit
+
+Sources
+: racket-coalton
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Chez Scheme, native code with GC
+
+With rust
+: beside
+
+
+<a id="sbcl-coalton"></a>
+### SBCL with Coalton
+
+Family
+: lisp
+
+Types
+: Common Lisp; Coalton adds Hindley-Milner types and type classes inside it
+
+Licence
+: MIT (Coalton)
+
+Activity
+: Coalton commits through 2026-12-03, no main release (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: Static types inside a live Lisp image is worth learning; a second runtime, pre-1.0
+
+Sources
+: racket-coalton
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code with GC
+
+With rust
+: beside
+
+
+<a id="prescheme"></a>
+### Pre-Scheme restoration
+
+Family
+: lisp
+
+Types
+: a statically typed Scheme subset compiled to C, without a runtime GC
+
+Governance
+: Andrew Whatson, NLnet grant
+
+Activity
+: only the announcement and a first report (2024); quiet in 2026 per a Guile IRC log of 2026-02-14 (seen 2026-12-07)
+
+Stance
+: unknown
+
+Why
+: State not known yet
+
+Sources
+: prescheme-site
+
+Checked on
+: 2026-12-07
+
+Runtime
+: compiled to C
+
+With rust
+: through-c
+
+
+<a id="rust-datalog"></a>
+### Datalog in Rust: ascent, datafrog, crepe, differential-dataflow
+
+Family
+: fact-database
+
+Types
+: relations and recursive rules over facts, as Rust crates; differential-dataflow incrementally
+
+Activity
+: ascent push 2026-11-26, differential-dataflow push 2026-12-07, datafrog 2.0.1 2026-10, crepe 0.2.0 2025-12 (seen 2026-12-07); Cozo dormant since 2024-12, Mentat archived
+
+Stance
+: learn
+
+Why
+: Datomic's query model without a JVM or a Lisp: the store of facts the author asks for, in Rust
+
+Sources
+: rust-datalog-crates, cozo-mentat-state
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust, in the host process
+
+With rust
+: inside

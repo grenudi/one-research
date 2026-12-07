@@ -199,3 +199,24 @@ Done
 
 About
 : one
+
+---
+
+
+<a id="2026-12-07-a-lisp-for-one-researched"></a>
+### A Lisp for one, researched
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turn and his pasted talk; read ten Lisps and their neighbours from their own repositories (one researcher subagent, the load-bearing facts re-read through the GitHub API); checked twelve claims of the talk; recorded 23 sources, 11 candidates (new family lisp, new fields runtime and with_rust), 4 research rows, the decision, 3 backlog items, 2 questions, the notion crius; wrote tad q lisp and rendered docs/lisp.md with a Rust-fit diagram, a stance chart, a comparison table and a step graph.
+
+Considered
+: Carp or Metacarp as one's Lisp; Guile as Guix uses it; Janet; Clojure with Datomic; Racket; SBCL with Coalton; Pre-Scheme; small Rust Lisps; choosing Steel now; a typed Rust command language with no Lisp
+
+Rejected
+: Every Lisp with its own runtime or reached through C (a second owner and a copy of each value); choosing Steel before the measure runs in a shell that does not exist yet
+
+About
+: a-lisp-for-one

@@ -548,3 +548,51 @@ Aspect
 
 Says
 : The author approves, changes or rejects each proposal (its status is then recorded). Each approved change is made by the owner of its place, in that place's own repository, with its own record and checks - this research changes none of them. The design agent that redoes rust-ide-one's design then starts with the approved ways, and with one-research's decisions beside them.
+
+
+### Row 46
+
+About
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Aspect
+: problem
+
+Says
+: Lisp is the family of languages in which a program is written as nested lists - the same lists the program can build, read and change. People who love it point at three gifts: code that can be handled as data, a live conversation with the running program (a REPL), and one small notation for everything. Our own work is written in Rust, a language with strict types and no garbage collector, and the author asked whether one - our probing toward a machine as one typed system of related data - should also have a Lisp: which one, for what, and how it would sit beside Rust. His first lead was Carp, a Lisp that borrows Rust's way of owning memory.
+
+
+### Row 47
+
+About
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Aspect
+: idea
+
+Says
+: Not yet. Most of what draws us to a Lisp is not the language but the model behind it: asking code what a name means needs the compiler's knowledge, not just the shape of the text; a store of facts with references and queries is a database design (Datomic's), not a syntax; versioning by structure and good ids are questions of how things are stored and named. Those we answer in Rust and in our knowledge base. One gift remains that a Lisp gives best: a live prompt that talks to running programs and their values. That belongs to crius, the shell that will pass typed data between running programs - and if it wants a Lisp, the Lisp should live inside the Rust program (Steel), not beside it with its own runtime, and not across a C boundary (Carp).
+
+
+### Row 48
+
+About
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Aspect
+: next
+
+Says
+: Nothing is built for a Lisp now. When crius gets its first shell, one measure decides: can its prompt read and change a typed value that arrived live from another program, with no text in between and no second description of the type - once with Steel inside, once with a typed command language written in Rust. Meanwhile: look at Carp, Metacarp and Steel again by mid-2027, and ask whether the join among owners of facts is a Datalog in Rust.
+
+
+### Row 49
+
+About
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Aspect
+: caution
+
+Says
+: Carp is moving: its self-hosting compiler Metacarp appeared in 2026 and is young and mostly one person's work. Steel is not 1.0 and its use as the Helix editor's plugin system is still a proposal. Pre-Scheme's state is not known. The decision is a 'not yet' with a measure, not a 'never'.

@@ -294,3 +294,38 @@ About
 
 Asked
 : 2026-12-03
+
+
+<a id="a-lisp-for-one"></a>
+### a-lisp-for-one
+
+Question
+: Should one have a Lisp, and if so which, for what, and how does it sit beside Rust - code as data, querying code without grep or sed, a REPL to talk to the code, a store of facts instead of an ORM, references between records, structural versioning, ids and hashing?
+
+Status
+: answered
+
+Answer
+: Not yet: no Lisp now, logic in Rust; if crius' shell wants a Lisp REPL, an embedded one (Steel) is tried first against a typed Rust command language, by the measure on lisp-measure-repl-in-crius-shell
+
+Answered by
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Asked
+: 2026-12-07
+
+
+<a id="a-store-of-facts-for-one"></a>
+### a-store-of-facts-for-one
+
+Question
+: Is the join among owners of facts a Datalog over facts in Rust (ascent, differential-dataflow) - Datomic's model without its JVM - or do tad's typed tables and named queries already hold it; and what does an owner's live state look like as facts?
+
+Status
+: open
+
+About
+: one-owner-per-fact
+
+Asked
+: 2026-12-07

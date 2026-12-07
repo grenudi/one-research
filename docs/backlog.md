@@ -296,3 +296,78 @@ Opened
 
 Proof
 : tad check passes with the references pointing at kinds and thing_questions
+
+
+<a id="lisp-measure-repl-in-crius-shell"></a>
+### The measure that decides a Lisp: in crius' first shell, a REPL over a typed value received live from another program - Steel embedded vs a typed command language in Rust
+
+Status
+: open
+
+Note
+: Decision 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one. Count for each way: lines of glue between the REPL and the Rust type, copies of the value, whether the REPL sees the type's fields without a schema written twice. The way with no second schema and no copy wins; if neither needs a Lisp, the answer is no Lisp.
+
+Waits
+: crius' first Rust shell (crius is the author's direction for later; it starts on his word)
+
+About
+: a-lisp-for-one
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: test still to write, in crius' repository, in Rust: a typed value sent by one running program is read and changed from the shell's REPL and handed on, with no text in between; run once with Steel embedded and once with a typed command language in Rust; fails until the shell exists
+
+Rank
+: 1
+
+
+<a id="crius-turns-recorded"></a>
+### Record the author's crius turns of 2026-12-03 and 2026-12-04 here, verbatim, as turns about the notion crius
+
+Status
+: open
+
+Waits
+: the Top coordinator, which holds the transcript
+
+About
+: crius
+
+Opened
+: 2026-12-07
+
+Proof
+: tad q about --subject crius shows his turns of 2026-12-03 and 2026-12-04
+
+Rank
+: 2
+
+
+<a id="lisp-look-again"></a>
+### Look at the Lisps again by 2027-06: Metacarp as Carp's compiler, Steel at 1.0 or in Helix, Pre-Scheme's state
+
+Status
+: open
+
+Note
+: What would change the decision: Steel 1.0 or merged into Helix (embedding settles); Metacarp replacing the reference compiler with more than one author (Carp no longer a research project); a Rust-native Lisp with static types sharing Rust's types.
+
+About
+: a-lisp-for-one
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a new landscape research row about a-lisp-for-one that supersedes lisp-landscape-2026-12-07, with its sources read that day
+
+Rank
+: 3
