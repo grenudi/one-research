@@ -17,6 +17,7 @@ they emerge, the systems of the world that hold a piece, the open questions, the
 | the proposals for the ways, as one document | [WAYS.md](WAYS.md), the answer of `tad q ways` written down |
 | whether one has a Lisp, which, and how it sits beside Rust | [docs/lisp.md](docs/lisp.md), the answer of `tad q lisp` written down; `tad q about --subject a-lisp-for-one` |
 | what a script or program needs and who makes it true - cargo, Nix, the distro, systemd - and why needs are declared once in Rust | [docs/needs.md](docs/needs.md), the answer of `tad q needs` written down; `tad q about --subject a-script-that-declares-its-needs` |
+| what the description of a whole OS as data is, and its stack - tad rows, one Rust crate per owner (render, read live, check), drift a query, and the five edges tad grows - with the field of formats and engines | [docs/os-data.md](docs/os-data.md), the answer of `tad q os-data` written down; `tad q about --subject the-os-described-as-data` |
 | the whole as one document for people | [OVERVIEW.md](OVERVIEW.md), the answer of `tad q overview` written down (decision `2026-12-02-the-overview-is-a-query`) |
 
 Record a notion, pain, candidate or question with `ikb notion|notion-explained|notion-in-the-world|notion-links|answer|teaching|teaching-ranked|example|pain|candidate|question|measure|ours|plain`; a finding is `ikb research`,

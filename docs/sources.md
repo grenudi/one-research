@@ -7585,3 +7585,103 @@ Url
 
 Takes
 : Read 2026-12-07 (cranelift-isle 0.139.0-rc.1 2026-12-05): a typed s-expression term-rewriting language compiled into Rust for Cranelift's instruction selection
+
+
+<a id="gh-api-2026-12-07"></a>
+### GitHub API: releases, commits and issues of the OS-as-data candidates
+
+Url
+: https://api.github.com
+
+Takes
+: read 2026-12-07: latest release, last commit and licence of CUE (v0.18.0, 2026-11-24), Nickel (1.18.0, 2026-09), Dhall (1.42.2, 2025-01), Pkl (0.33.1, 2026-11-18), Jsonnet (v0.22.0), Datomic Pro (2026-10), XTDB (v2.2.1, 2026-11-26), DataScript (1.8.1), Datahike (2026-12-07), CozoDB (0.7.6 of 2023-12, last commit 2024-12-04, issues #309 #310 #312 unanswered), Oxigraph (0.5.13, 2026-10-22), crepe (0.2.0, 2025-12), ascent (0.8.1, commit 2026-11-26), datafrog (2.0.1), DDlog (archived), TerminusDB (v12.0.9), Souffle (2.5), IndraDB (5.0.0, 2025-08), DuckDB (v2.0.1, 2026-11-20), DuckPGQ (commit 2026-12-03, no tagged release), osquery (5.24.1, 2026-10-29), Steampipe (v2.5.5, AGPL-3.0), mgmt (1.1.0, 2026-06)
+
+
+<a id="crates-io-2026-12-07"></a>
+### crates.io API: ascent, crepe, datafrog, cozo, oxigraph, nickel-lang-core, kdl, indradb-lib, pkl-rs, duckdb, dhall
+
+Url
+: https://crates.io/api/v1/crates/
+
+Takes
+: read 2026-12-07: nickel-lang-core 0.19.0, kdl 6.7.1, dhall 0.13.0 (behind the spec), pkl-rs an empty 0.0.0, duckdb crate 1.20001.0
+
+
+<a id="duckpgq-extension"></a>
+### DuckPGQ: DuckDB community extension for SQL/PGQ
+
+Url
+: https://duckdb.org/community_extensions/extensions/duckpgq
+
+Takes
+: read 2026-12-07: INSTALL duckpgq FROM community, built for DuckDB 1.5.5 to 2.0.1; from 2.0 also SET active_grammar_extensions; a CWI research project where some features may still be under development
+
+
+<a id="duckdb-using-key"></a>
+### DuckDB: USING KEY in recursive CTEs
+
+Url
+: https://duckdb.org/2025/05/23/using-key.html
+
+Takes
+: read 2026-12-07: since 1.3 a recursive CTE can update rows by key instead of appending, so graph walks and fixpoints stay small
+
+
+<a id="ascent-readme"></a>
+### ascent: logic programming in Rust
+
+Url
+: https://github.com/s-arash/ascent
+
+Takes
+: read 2026-12-07: Datalog rules as a Rust macro, recursive, stratified negation, aggregation, lattices, parallel; facts set at run time as the program's relation fields before run(); rules fixed when compiled
+
+
+<a id="crepe-readme"></a>
+### crepe: Datalog in Rust procedural macros
+
+Url
+: https://github.com/ekzhang/crepe
+
+Takes
+: read 2026-12-07: rules compiled from a macro; facts given at run time with extend(); stratified negation
+
+
+<a id="osquery-creating-tables"></a>
+### osquery: creating tables and the SDK
+
+Url
+: https://osquery.readthedocs.io/en/stable/development/creating-tables/
+
+Takes
+: read 2026-12-07: one table plugin per OS subsystem whose generate() builds rows at query time from the query's constraints; required columns; extensions as separate processes over Thrift; no Rust SDK; read-only, point-in-time, joins but no references
+
+
+<a id="datomic-pro-releases"></a>
+### Datomic Pro releases
+
+Url
+: https://docs.datomic.com/releases-pro.html
+
+Takes
+: read 2026-12-07: 1.0.7745 of 2026-10-16; binaries Apache-2.0, source closed; JVM
+
+
+<a id="mgmt-home"></a>
+### mgmt: next generation config management
+
+Url
+: https://mgmtconfig.com/
+
+Takes
+: read 2026-12-07: a resource graph applied reactively, watching live resources instead of polling; Go, GPL-3.0; its language mcl is functional, not Datalog
+
+
+<a id="guix-1-5-release"></a>
+### GNU Guix 1.5 released
+
+Url
+: https://phoronix.com/news/gnu-guix-1.5-released
+
+Takes
+: read 2026-12-07: Guix System 1.5.0, early 2026; the system declared as Scheme records whose service types extend each other in a graph

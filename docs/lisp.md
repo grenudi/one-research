@@ -210,6 +210,7 @@ Our programs are Rust. A Lisp can live *inside* a Rust program, sharing its valu
 flowchart LR
     rust(["a Rust program of ours<br/>(crius' shell, a tool)"])
     subgraph inside["Inside the Rust program: its values are Rust values, one runtime"]
+        edn["EDN (Extensible Data Notation)<br/><i>leave</i>"]
         rust_small_lisps["Small Lisps in Rust: tulisp, scheme-rs, Ketos, rust_lisp, glisp<br/><i>leave</i>"]
         steel["Steel<br/><i>learn</i>"]
     end
@@ -232,7 +233,7 @@ flowchart LR
     classDef leave fill:#f3f4f6,stroke:#6b7280,color:#111827
     classDef unknown fill:#fef9c3,stroke:#a16207,color:#111827
     class carp,metacarp,steel,clojure_edn,sbcl_coalton learn
-    class rust_small_lisps,janet,guile,racket leave
+    class rust_small_lisps,janet,guile,racket,edn leave
     class prescheme unknown
 ```
 
@@ -244,6 +245,7 @@ flowchart LR
 | **SBCL with Coalton** | native code with GC | beside | Coalton commits through 2026-12-03, no main release (seen 2026-12-07) | learn | Static types inside a live Lisp image is worth learning; a second runtime, pre-1.0 |
 | **Steel** | bytecode VM written in Rust, inside the host process | inside | steel-core 0.8.3 2026-08-20, ~30k recent downloads; last push 2026-11-21; Helix plugin PR #8675 open, not merged (seen 2026-12-07) | learn | The only alive Lisp that lives inside a Rust program, its values Rust values: the first to try if crius' shell wants a Lisp REPL. Not adopted now: one has no shell yet to embed it in, and the measure is not run |
 | **Pre-Scheme restoration** | compiled to C | through-c | only the announcement and a first report (2024); quiet in 2026 per a Guile IRC log of 2026-02-14 (seen 2026-12-07) | unknown | State not known yet |
+| **EDN (Extensible Data Notation)** | data notation, read by many languages | inside | spec last commit 2014-01-08 (seen 2026-12-07) | leave | by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime |
 | **GNU Guile** | bytecode VM with JIT, GC; written in C and Scheme | through-c | Guile 3.0.12 2026-12-01; Guix 1.5.0 2026-01-22, 33,659 packages on Repology (seen 2026-12-07) | leave | Learn from Guix (guix-system) how one language describes a whole system as values; leave Guile as a language for one: a GC runtime outside Rust |
 | **Janet** | bytecode VM with GC, written in C | through-c | v1.43.1 2026-11-23, commit 2026-12-06 (seen 2026-12-07) | leave | Healthy and small, but it brings its own runtime and GC where Steel would live inside Rust |
 | **Racket** | on Chez Scheme, native code with GC | beside | v9.3 2026-08-13 (seen 2026-12-07) | leave | Its own runtime; nothing it adds over Steel for the one place a Lisp might fit |

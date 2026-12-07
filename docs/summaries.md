@@ -45,3 +45,18 @@ Says
 
 Condenses
 : 2026-12-07-needs-declared-once-made-true-by-their-owners, a-script-that-declares-its-needs-how-it-stands, needs-field-2026-12-07, nobody-made-cargo-an-os-package-manager, our-setup-reinvents-the-reconciler
+
+
+### Row 4
+
+About
+: the-os-described-as-data
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-the-os-is-described-in-tad-which-grows-five-edges), from the author's two turns of that day: what a person declares about a machine is tad rows; one Rust crate per owner renders the owner's files, reads its live state as rows (never copied) and holds its fixed checks; drift is a query. Formats (EDN, CUE, Nickel, Dhall, Pkl, KDL, Jsonnet) add a language and engines beside Rust a runtime; CozoDB is dormant; ascent stays for fixed checks (os-description-field-2026-12-07, rulings by with_rust). tad is linear, 0.54 s at 100k rows; a desktop declares a few hundred rows and its owners hold about 14k facts, 549k with file lists (tad-scale-and-a-desktops-facts-2026-12-07). tad grows five edges (what-tad-lacks-for-one-view-2026-12-07); failing probes in research/the-os-described-as-data/2026-12-07/probe. Next: tad-joins-another-owners-answer, then tad-reference-in-a-list, tad-pull-and-inbound, tad-declared-views (tad-engine), then lab-tools' generator, systemd adapter and drift query. Page: docs/os-data.md.
+
+Condenses
+: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges, os-description-field-2026-12-07, tad-scale-and-a-desktops-facts-2026-12-07, the-os-described-as-data-how-it-stands, what-tad-lacks-for-one-view-2026-12-07

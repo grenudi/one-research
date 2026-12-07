@@ -351,3 +351,25 @@ About
 
 Asked
 : 2026-12-07
+
+
+<a id="the-os-described-as-data"></a>
+### the-os-described-as-data
+
+Question
+: What should the description of a whole OS as data be, and what is its stack - so that databases, configs and OS state are intelligible in one way with ikb's data, as a graph of references, without translators or reparsers?
+
+Status
+: answered
+
+Answer
+: tad rows for what is declared, one Rust crate per owner that renders, reads live and checks, drift as a query; tad grows five edges (references across bases, owner-answered tables, list references, pull and inbound, declared views) - no new format, no Datalog engine under it
+
+Answered by
+: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
+
+About
+: one
+
+Asked
+: 2026-12-07

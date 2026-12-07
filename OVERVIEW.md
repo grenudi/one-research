@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 106 systems of the world, 461 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-03).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 356 systems of the world, 545 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -771,6 +771,8 @@ git branch --show-current
 
 </details>
 
+**crius: typed live data between running programs.** Running programs hand each other real typed in-memory data instead of text; the shell that moves and changes it is itself a Rust program, and text, files and windows are only renders at the end. Live communication, not storage: both sides agree on the type when they connect. A piece of one; succeeds argenv (one Rust declaration that is at once a program's contract and its typed accessor). The author's direction of 2026-12-03, for later: turns 2026-12-03-225521 and 2026-12-03-231118.
+
 **One owner per fact.** Every fact is written down in exactly one place, by whoever is responsible for it. Everyone else looks it up there. *Elsewhere this is called a single source of truth.*
 
 *For example.* The internet\'s name system is the everyday proof that this works. Nobody keeps their own list of which name has which address any more; one owner publishes it and every program looks it up. Where people still keep private copies - a hosts file on each server - they go stale exactly as you would expect.
@@ -904,6 +906,7 @@ The author (2026-12-02), to the Top Coordinator, asking for this research (relay
 | Property | In our terms | Which of our tools carries it today | Read for the wider picture |
 |---|---|---|---|
 | **Asking is nearer than re-deriving** | The owner's answer is the easiest thing to reach and to imitate - one command, typed output - so that nobody greps its files. A model that is harder to ask than to parse is routed around. | rust-ide-one, the tools table | [Hyrum's Law](https://www.hyrumslaw.com/) |
+| **crius: typed live data between running programs** | Running programs hand each other real typed in-memory data instead of text; the shell that moves and changes it is itself a Rust program, and text, files and windows are only renders at the end. Live communication, not storage: both sides agree on the type when they connect. A piece of one; succeeds argenv (one Rust declaration that is at once a program's contract and its typed accessor). The author's direction of 2026-12-03, for later: turns 2026-12-03-225521 and 2026-12-03-231118. | nothing yet |  |
 | **One owner per fact** | Every fact has exactly one place that holds it and answers for it; everywhere else it is asked for or derived, never written again. One whole does not mean one store. | git-rhizoid | [Don't repeat yourself (Wikipedia, secondary source)](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself); [Single source of truth (Wikipedia, secondary source)](https://en.wikipedia.org/wiki/Single_source_of_truth) |
 | **Each step pays on day one** | Every step toward one must leave its first user better off at once, alone - rhizome's bar. No step asks everything to move first. | shell-logic and the drift round | [[Nepomuk] Nepomuk in 4.13 and beyond](https://mail.kde.org/pipermail/nepomuk/2013-December/004858.html); [Update to the Update (WinFS team blog)](https://learn.microsoft.com/en-us/archive/blogs/winfs/update-to-the-update) |
 | **Programs are views** | A test, a report, a check, a build step is a question asked of the whole and kept true as it changes - the author's 'different views, different states, and functions that relate in the same one'. | tad and ikb |  |
@@ -1781,11 +1784,11 @@ Nine ideas come up again and again, invented separately by people who never work
 For every system we looked at: what kind of knowledge it keeps in checked form, whether it could run on phones like ours, and whether we would use it, help it, learn from it or pass. Most are there to learn from. A handful are already on our machines and only need to be asked.
 
 ```mermaid
-pie showData title Our stance on 106 systems
-    "learn" : 70
-    "leave" : 21
-    "adopt" : 10
-    "unknown" : 3
+pie showData title Our stance on 356 systems
+    "learn" : 189
+    "leave" : 122
+    "adopt" : 39
+    "unknown" : 4
     "contribute" : 2
 ```
 
@@ -1800,6 +1803,35 @@ mindmap
       tree-sitter ast-grep Semgrep
     component-model
       systemd Varlink interfaces iosystemd
+    declared-needs
+      AppStream provides what-provides
+      CMake findpackage  FetchContent
+      Debian control Depends  shlibs  virtual packages
+      Dotter
+      Gentoo virtuals
+      GoboLinux Recipes  Dependencies
+      Meson dependency with wrapsWrapDB
+      Nushell use  overlay
+      PKGBUILD depends  ALPM hooks
+      RPM spec RequiresBuildRequires pkgconfig file provides
+      Spack externals packagesyaml
+      autoconf PKGCHECKMODULES  ACCHECKPROG pkgconf
+      cargo-aur
+      cargo-deb
+      cargo-generate-rpm
+      command -v  which checks in scripts
+      equivs
+      fpm
+      metadeps
+      nFPM
+      nix-index  nix-locate
+      pkg-config crate
+      pkgfile
+      scriptisto
+      system-deps
+      systemd sysusersd  tmpfilesd  units
+      vcpkg crate
+      which crate
     fact-database
       Devicetree bindings and dt-schema
       DuckDB recursive CTEs and DuckPGQ
@@ -1811,6 +1843,7 @@ mindmap
       git objects
     system-model
       Nura formerly postmarketOS pmaports deviceinfo pmbootstrap - help
+      systemd drop-ins sysusersd tmpfilesd units with conditions
 ```
 
 *What to see: the things we would take up now - nearly all of them are already on our machines or in our toolchain and only need to be asked.*
@@ -1820,15 +1853,44 @@ mindmap
 | System | Stance | What it keeps in checked form | Why |
 |---|---|---|---|
 | **Alpine apk-tools v3 (ADB format)** | adopt | packages and indexes as a schema-conforming binary object tree; adbdump, adbgen and query applets | osfact's apk adapter can read package facts from a typed dump instead of text |
+| **AppStream (provides, what-provides)** | adopt | <provides><binary>/<library> metadata, queried with appstreamcli what-provides; only components that ship metainfo | by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner |
+| **CMake find_package / FetchContent** | adopt | find_package checks system libraries; FetchContent downloads and builds sources instead. Never asks the distro | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **Debian control Depends / shlibs / virtual packages** | adopt | Depends with alternatives and virtual Provides; ${shlibs:Depends} computed from binaries. Package names, not capabilities like pkgconfig() | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
 | **Devicetree bindings and dt-schema** | adopt | hardware nodes validated against JSON Schema bindings in YAML; make dt_binding_check and dtbs_check | already required for upstreaming and is the typed base of hardware facts |
+| **Dotter** | adopt | Dotfile templating with 'packages' as config groups, not system packages; hooks are plain scripts | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **DuckDB recursive CTEs and DuckPGQ** | adopt | SQL tables; WITH RECURSIVE with USING KEY; SQL/PGQ property graphs via extension | answers 'everything that depends on X' with what we already run |
+| **Gentoo virtuals** | adopt | virtual/editor and similar: any of several packages satisfies; capability by hand-kept list | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **GoboLinux Recipes / Dependencies** | adopt | Recipes carry a Dependencies file per program version in /Programs; a separate distro, little release activity | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **Meson dependency() with wraps/WrapDB** | adopt | dependency() checks pkg-config/CMake, then falls back to a subproject wrap built in-tree; distros often disable the fallback | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **Nushell use / overlay** | adopt | use declares Nushell modules only; nothing declares external programs, which fail at call time. No package satisfaction | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **PKGBUILD depends + ALPM hooks** | adopt | Packages declare depends; hooks apply sysusers/tmpfiles declaratively. Arch devblog 2026 prefers hooks over install scriptlets | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **RPM spec Requires/BuildRequires (pkgconfig(), file provides)** | adopt | Declares by capability: pkgconfig(foo), /usr/bin/x, perl(Mod). Fedora guidelines prefer pkgconfig(). Only inside a package | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **Spack externals (packages.yaml)** | adopt | Declares system-installed packages as externals; spack external find detects them. Detection works only for packages that implement it | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **ascent, crepe, datafrog** | adopt | Datalog rules as Rust macros or library calls over in-memory relations | small way to run fixed recursive rules over rows read from tad |
+| **autoconf PKG_CHECK_MODULES / AC_CHECK_PROG, pkgconf** | adopt | configure checks libraries and programs and stops with a message; nothing installs. Package names are left to the reader | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **cargo metadata** | adopt | packages, targets, features and resolve graph as versioned JSON; typed crate cargo_metadata | versions and crate lists of our own tools become facts instead of copies |
+| **cargo-aur** | adopt | Writes a PKGBUILD for a binary release; dependencies are written by hand | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **cargo-deb** | adopt | depends=$auto plus units, sysusers and tmpfiles become a .deb; apt satisfies. Enables and starts units by default | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **cargo-generate-rpm** | adopt | [package.metadata.generate-rpm.requires] and assets become an .rpm; dnf satisfies | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **command -v / which checks in scripts** | adopt | The common idiom: test a program on PATH, then print a hint. Package names written by hand per distro | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **equivs** | adopt | A control file becomes a dummy .deb whose Depends express what a machine or script needs; apt satisfies and tracks it | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **fpm** | adopt | One command turns a dir/gem/pip etc. into deb/rpm/apk/pacman with -d deps; names are per target distro | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
 | **git objects** | adopt | blobs, trees, commits keyed by SHA-1 of header plus content; blob content untyped | already the base; shows what plain git lacks: typed content and structural diff |
+| **metadeps** | adopt | The predecessor of system-deps: pkg-config deps declared in Cargo.toml metadata | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **nFPM** | adopt | nfpm.yaml declares depends, files and scripts and produces deb/rpm/apk/archlinux; per-format overrides for names | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
+| **nix-index / nix-locate** | adopt | Maps a file to the Nixpkgs attribute that ships it; needs a built index | by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner |
+| **pkg-config (crate)** | adopt | build.rs calls pkg-config for a library; a failure prints which .pc file is missing, never which package provides it | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **pkgfile** | adopt | Maps a command or file to the Arch package that holds it; Arch only | by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner |
 | **rust-analyzer crates and rustdoc JSON** | adopt | Rust items, types and references (ra_ap_hir); API surface as JSON (rustdoc-types); SCIP export from rust-analyzer | the only sources of typed Rust facts; rhizome already names ra_ap_hir |
+| **scriptisto** | adopt | A shebang for any compiled language: the script declares its build command; the compiler and libraries are assumed present, or a Docker build is used | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **system-deps** | adopt | [package.metadata.system-deps] declares pkg-config libraries with versions. Checks at build; can build or fetch, never calls apt/dnf/pacman | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **systemd Varlink interfaces (io.systemd.*)** | adopt | IDL-described methods and typed JSON; 52 interface definitions; introspection with varlinkctl; enums in io.systemd.Unit since 261 | ready typed query surface on our Debian and systemd images, usable from Rust as JSON over a socket |
 | **systemd analyze, udev database, sysext and confext, repart, mkosi** | adopt | systemd-analyze verify, security and dot; udevadm info --export-db --json; extension-release matching; repart.d partition declarations; mkosi summary --json | verify and the udev JSON export can replace grep-based tests on systemd images |
+| **systemd drop-ins: sysusers.d, tmpfiles.d, units with conditions** | adopt | users, groups, files, directories, services and one-shot steps as declared files; a step's condition asks whether it is done | Already how our packages declare state (osctrl-arch); setup steps as units that ask the fact's owner before acting replace setup scripts with no new language |
+| **systemd sysusers.d / tmpfiles.d / units** | adopt | Drop-ins declare users, groups, files, modes and services; Condition* checks; installs no packages | by its group (satisfied_by: distro-package), moved from checks-only by the lead: sysusers and tmpfiles make users and files true, shipped inside the program's own package; they install no packages |
 | **tree-sitter, ast-grep, Semgrep** | adopt | syntax trees and structural patterns; no types or name resolution | replaces grep for shell, TOML and other non-Rust files |
+| **vcpkg (crate)** | adopt | build.rs finds libraries in a vcpkg tree; cargo-vcpkg (0.1.7, 2022) could build the tree from Cargo.toml metadata | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
+| **which (crate)** | adopt | Finds an executable on PATH from a Rust program; no notion of which package provides it | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **Nura (formerly postmarketOS): pmaports, deviceinfo, pmbootstrap** | contribute | deviceinfo as shell-sourced key=value with a TOML schema (datatype, enum, interval, mandatory); kconfigcheck.toml; APKBUILD subpackages per init | nearest project to our work; the deviceinfo schema is a small, concrete place to add typed export and our device facts |
 | **Trustfall and cargo-semver-checks** | contribute | a schema of vertex types, properties and edges over any source through a four-method Adapter; queries span sources | gives Rust code as typed facts joinable with our tables if tad gets an adapter |
 
@@ -1917,7 +1979,141 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: fact-database (22 systems)</summary>
+<details><summary>The map: declared-needs (125 systems)</summary>
+
+| System | What it keeps in checked form | Fit for our phones | Licence | Stance |
+|---|---|---|---|---|
+| **AppStream (provides, what-provides)** | <provides><binary>/<library> metadata, queried with appstreamcli what-provides; only components that ship metainfo |  | LGPL-2.1 | adopt |
+| **CMake find_package / FetchContent** | find_package checks system libraries; FetchContent downloads and builds sources instead. Never asks the distro |  | BSD-3-Clause | adopt |
+| **Debian control Depends / shlibs / virtual packages** | Depends with alternatives and virtual Provides; ${shlibs:Depends} computed from binaries. Package names, not capabilities like pkgconfig() |  |  | adopt |
+| **Dotter** | Dotfile templating with 'packages' as config groups, not system packages; hooks are plain scripts |  | Unlicense | adopt |
+| **Gentoo virtuals** | virtual/editor and similar: any of several packages satisfies; capability by hand-kept list |  |  | adopt |
+| **GoboLinux Recipes / Dependencies** | Recipes carry a Dependencies file per program version in /Programs; a separate distro, little release activity |  |  | adopt |
+| **Meson dependency() with wraps/WrapDB** | dependency() checks pkg-config/CMake, then falls back to a subproject wrap built in-tree; distros often disable the fallback |  | Apache-2.0 | adopt |
+| **Nushell use / overlay** | use declares Nushell modules only; nothing declares external programs, which fail at call time. No package satisfaction |  | MIT | adopt |
+| **PKGBUILD depends + ALPM hooks** | Packages declare depends; hooks apply sysusers/tmpfiles declaratively. Arch devblog 2026 prefers hooks over install scriptlets |  |  | adopt |
+| **RPM spec Requires/BuildRequires (pkgconfig(), file provides)** | Declares by capability: pkgconfig(foo), /usr/bin/x, perl(Mod). Fedora guidelines prefer pkgconfig(). Only inside a package |  |  | adopt |
+| **Spack externals (packages.yaml)** | Declares system-installed packages as externals; spack external find detects them. Detection works only for packages that implement it |  | Apache-2.0 | adopt |
+| **autoconf PKG_CHECK_MODULES / AC_CHECK_PROG, pkgconf** | configure checks libraries and programs and stops with a message; nothing installs. Package names are left to the reader |  |  | adopt |
+| **cargo-aur** | Writes a PKGBUILD for a binary release; dependencies are written by hand |  | MIT | adopt |
+| **cargo-deb** | depends=$auto plus units, sysusers and tmpfiles become a .deb; apt satisfies. Enables and starts units by default |  | MIT | adopt |
+| **cargo-generate-rpm** | [package.metadata.generate-rpm.requires] and assets become an .rpm; dnf satisfies |  | MIT | adopt |
+| **command -v / which checks in scripts** | The common idiom: test a program on PATH, then print a hint. Package names written by hand per distro |  |  | adopt |
+| **equivs** | A control file becomes a dummy .deb whose Depends express what a machine or script needs; apt satisfies and tracks it |  |  | adopt |
+| **fpm** | One command turns a dir/gem/pip etc. into deb/rpm/apk/pacman with -d deps; names are per target distro |  |  | adopt |
+| **metadeps** | The predecessor of system-deps: pkg-config deps declared in Cargo.toml metadata |  | MIT/Apache-2.0 | adopt |
+| **nFPM** | nfpm.yaml declares depends, files and scripts and produces deb/rpm/apk/archlinux; per-format overrides for names |  | MIT | adopt |
+| **nix-index / nix-locate** | Maps a file to the Nixpkgs attribute that ships it; needs a built index |  |  | adopt |
+| **pkg-config (crate)** | build.rs calls pkg-config for a library; a failure prints which .pc file is missing, never which package provides it |  | MIT OR Apache-2.0 | adopt |
+| **pkgfile** | Maps a command or file to the Arch package that holds it; Arch only |  | MIT | adopt |
+| **scriptisto** | A shebang for any compiled language: the script declares its build command; the compiler and libraries are assumed present, or a Docker build is used |  | Apache-2.0 | adopt |
+| **system-deps** | [package.metadata.system-deps] declares pkg-config libraries with versions. Checks at build; can build or fetch, never calls apt/dnf/pacman |  | MIT OR Apache-2.0 | adopt |
+| **systemd sysusers.d / tmpfiles.d / units** | Drop-ins declare users, groups, files, modes and services; Condition* checks; installs no packages |  | GPL-2.0 | adopt |
+| **vcpkg (crate)** | build.rs finds libraries in a vcpkg tree; cargo-vcpkg (0.1.7, 2022) could build the tree from Cargo.toml metadata |  | Apache-2.0 | adopt |
+| **which (crate)** | Finds an executable on PATH from a Rust program; no notion of which package provides it |  | MIT | adopt |
+| **0install (feeds)** | XML feeds declare requires and versions; it can choose a distro package through <package-implementation>. A small feed ecosystem |  | LGPL-2.1 | learn |
+| **Alpine /etc/apk/world** | The world file IS declared state: apk fix/upgrade reconcile to it, removing the rest; packages only |  |  | learn |
+| **Ansible** | Playbooks declare packages, users, files and services; the package module does not translate names per distro |  | GPL-3.0 | learn |
+| **AppImage (appimagetool)** | Bundles a program with its libraries into one file; no declaration format; still expects host glibc and FUSE |  |  | learn |
+| **Apptainer definition files** | %post and Bootstrap declare an image's packages; also runs as the user without root |  |  | learn |
+| **Babashka bb.edn** | :deps and :pods declare JVM libraries and pods only; no OS programs |  | EPL-1.0 | learn |
+| **Bazel/Buck2 toolchains and modules** | MODULE.bazel and toolchains declare hermetic tools fetched by the build; system_* toolchains in Buck2 fall back to host tools |  | Apache-2.0 | learn |
+| **Bcfg2** | Server-side XML bundles of packages, paths and services with client reports; no release since 2014 |  |  | learn |
+| **BlueBuild recipes** | recipe.yml declares rpm packages, files, systemd units and flatpaks, compiled to a Containerfile for bootc images |  | Apache-2.0 | learn |
+| **CFEngine** | Promises declare packages, users, files and services, converged by agents; terse own language |  |  | learn |
+| **Chef Habitat** | plan.sh declares pkg_deps and pkg_build_deps from /hab packages plus service config; its own stack beside the distro |  | Apache-2.0 | learn |
+| **Chef Infra / Cinc** | Recipes declare package, user, template and service resources; Chef binaries are commercially licensed, Cinc is the free build |  | Apache-2.0 | learn |
+| **Conan** | conanfile declares C/C++ libraries; its system_requirements and package_manager tools can call apt/dnf/pacman/brew |  | MIT | learn |
+| **Consfigurator** | Lisp properties for packages, users, files and services, applied by pushing a Lisp image to the host; Debian-centred |  |  | learn |
+| **Debian preseed** | debconf answers declare packages (pkgsel), users and late_command for an install; install time only |  |  | learn |
+| **Deno npm:/jsr: specifiers** | Imports name packages, fetched on run; --allow-run declares which programs may be called but installs none |  | MIT | learn |
+| **Dev Container features (devcontainer.json)** | features declare tools installed by OCI-packaged scripts into a dev container |  | MIT | learn |
+| **Distrobox assemble** | INI declares image, additional_packages and hooks; satisfied inside a container; init_hooks run on every start |  | GPL-3.0 | learn |
+| **Dockerfile/Containerfile (Docker, Podman)** | RUN apt/dnf lines and USER declare an image's packages and users; imperative steps, not reconciled |  | Apache-2.0 | learn |
+| **EasyBuild** | Easyconfigs declare dependencies and toolchains, build software and modulefiles. Sites list OS deps via osdependencies, checked only |  | GPL-2.0 | learn |
+| **Flatpak (manifests, runtimes)** | Manifest declares runtime, SDK, modules and finish-args permissions; for desktop apps, not system state |  | LGPL-2.1 | learn |
+| **Hermit (Cash App)** | A bin/ of stubs declares per-repo tool versions, fetched on first use. Its own package manifests; no system libraries |  | Apache-2.0 | learn |
+| **Home Manager** | Per-user packages, dotfiles and user services as Nix modules; no system users or root services |  | MIT | learn |
+| **Homebrew Brewfile (also on Linux)** | Declares formulae, casks and services; bundle install/check/cleanup. On Linux it installs into its own prefix, not the distro's |  | BSD-2-Clause | learn |
+| **Image Builder blueprints (osbuild-composer)** | TOML blueprint declares packages, users, groups, services, files and builds an image; RPM distros only |  | Apache-2.0 | learn |
+| **JBang (//DEPS)** | //DEPS and //JAVA lines declare Maven artifacts and the JDK, fetched on run; JVM world only |  | MIT | learn |
+| **KIWI NG** | config.xml declares packages, users and scripts to build appliance, ISO or container images |  | GPL-3.0 | learn |
+| **Kickstart (pykickstart/Anaconda)** | %packages, user, services, %post declare an install; install time only |  | GPL-2.0 | learn |
+| **Lmod / Environment Modules** | Modulefiles declare prereq/depends_on on other modules and load them; only from the site's software tree |  |  | learn |
+| **Nix shebang (nix-shell -p / nix shell)** | Declares programs and libraries per script; no users, files or services. Not pinned without -I; the new CLI is marked experimental |  | LGPL-2.1 | learn |
+| **OpenVox** | The community fork of open-source Puppet: same resource model |  | Apache-2.0 | learn |
+| **Organist (Nickel over Nix)** | Typed Nickel declares dev-shell packages and services through Nix; no release since 0.1 |  | MIT | learn |
+| **PackageKit** | WhatProvides and InstallProvideFiles across backends; provide values are backend-specific; desktop- and session-oriented |  | GPL-2.0 | learn |
+| **Portage @world and sets** | /var/lib/portage/world and /etc/portage/sets declare the machine's packages; emerge --depclean removes the rest |  |  | learn |
+| **Propellor** | Typed Haskell properties (Apt.installed, User.accountFor, File.hasContent) and reverts; mostly Debian |  |  | learn |
+| **Puppet** | Resources (package, user, file, service) in a catalog with ordering; Perforce moved builds away from open source, hence OpenVox |  | Apache-2.0 | learn |
+| **Rex** | Perl Rexfile tasks with pkg, account, file and service resources over SSH |  |  | learn |
+| **Rudder** | Web-managed techniques declare packages, users, files and services on a CFEngine-based agent; compliance reporting |  | GPL-3.0 | learn |
+| **Salt** | States declare pkg, user, file and service with requisites; names per distro via grains/map.jinja |  | Apache-2.0 | learn |
+| **Snapcraft (snapcraft.yaml)** | Declares build-packages and stage-packages (from apt), plugs and daemons; tied to snapd and the Snap Store |  | GPL-3.0 | learn |
+| **Spack environments (spack.yaml)** | spack.yaml declares specs (versions, variants, compilers), concretized and locked; builds into its own store |  | Apache-2.0 | learn |
+| **Toolbx** | No declaration file of its own; the image (a Containerfile) carries the packages |  | Apache-2.0 | learn |
+| **Ubuntu autoinstall (subiquity)** | autoinstall YAML declares packages, snaps, users and embeds cloud-init user-data; install time only |  |  | learn |
+| **XBPS (Void)** | Packages declare shlib-requires/provides and the solver uses them; no declarative machine list beyond manual-mode packages |  |  | learn |
+| **aconfmgr** | Bash config declares Arch packages and changed files, and can save the live system into config; Arch only |  |  | learn |
+| **alpm.rs** | Bindings to libalpm: install and query pacman packages from Rust; no declaration format |  | GPL-3.0 | learn |
+| **apt-get satisfy** | Takes raw dependency strings with versions and alternatives and installs; package names, no capability vocabulary |  |  | learn |
+| **aqua** | aqua.yaml declares CLI tools by version from its registry of prebuilt binaries; no libraries or system state |  |  | learn |
+| **archinstall --config** | JSON config declares disks, packages, users and services for one install; nothing after install |  | GPL-3.0 | learn |
+| **asdf (.tool-versions)** | .tool-versions declares runtime versions installed by plugins. Plugins often need distro build deps they do not install |  | MIT | learn |
+| **blendOS system.yaml** | system.yaml declares Arch packages, services and containers built into an immutable image (v4, 2024) |  | GPL-3.0 | learn |
+| **cargo script (-Zscript, frontmatter)** | Frontmatter declares crates only, never system packages. Still nightly |  |  | learn |
+| **cargo-binstall** | Installs prebuilt Rust binaries from release metadata; Rust programs only |  | GPL-3.0 | learn |
+| **cargo-dist (dist)** | [dist.dependencies.apt/homebrew/chocolatey] are installed on CI build machines; at run time only the Homebrew installer carries them |  | Apache-2.0 | learn |
+| **cdist** | Shell 'types' (__package, __user, __file) pushed over SSH; status of the primary repo not known yet |  |  | learn |
+| **cfgd** | GitOps-style declarative machine configuration (packages, files) by description; 8 stars, scope not read in depth |  | MIT OR Apache-2.0 | learn |
+| **chezmoi (run_onchange scripts, .chezmoidata)** | Dotfiles, plus package lists in data run through scripts the user writes; packages are not first-class |  | MIT | learn |
+| **cloud-init** | #cloud-config declares packages, users, write_files and runcmd; mainly at first boot, no ongoing convergence |  |  | learn |
+| **conda (environment.yml)** | Declares programs and libraries per environment from conda channels. Kept beside the distro; no system state |  |  | learn |
+| **dcli** | NixOS-inspired declarative package management for Arch (per its description); details not read |  |  | learn |
+| **decman** | Python source declares Arch packages (incl. AUR), files and systemd units; Arch only |  | GPL-3.0 | learn |
+| **devbox** | devbox.json declares Nixpkgs packages and init hooks per project; no system users or services |  | Apache-2.0 | learn |
+| **devenv** | devenv.nix declares packages, languages and processes/services per project; services run in a user process manager, not systemd |  | Apache-2.0 | learn |
+| **dnf builddep** | Installs BuildRequires from a spec or SRPM, including pkgconfig() capabilities |  |  | learn |
+| **dnf5 install by provides** | dnf install 'pkgconfig(foo)' or /usr/bin/x resolves capabilities to packages; Fedora-family only |  |  | learn |
+| **dpkg --set-selections / debconf-set-selections** | A selection list is the machine's declared package set, applied with apt-get dselect-upgrade. No files, users or services |  |  | learn |
+| **envhub** | Dotfiles plus packages (via Nix/devbox/Homebrew) from one config |  | MIT | learn |
+| **flox** | manifest.toml [install] and [services] from Nixpkgs per project; needs a Nix beside the distro |  | GPL-2.0 | learn |
+| **garn** | TypeScript declares Nix dev shells and checks; little activity since |  | Apache-2.0 | learn |
+| **guix shell (shebang, manifest.scm)** | Declares packages per script or manifest, pinned with time-machine. Limits: the kernel's 127-byte shebang; the first time-machine run is slow |  |  | learn |
+| **makepkg -s** | Installs the PKGBUILD's depends/makedepends through pacman before building; repo packages only, not AUR |  |  | learn |
+| **mgmt** | Reactive graph in its typed mcl language: pkg (via PackageKit), file, svc, user, converged continuously; small community |  | GPL-3.0 | learn |
+| **mise** | mise.toml [tools] declares tool versions (asdf, aqua and ubi backends) plus env and tasks. Tools only; no system libraries or services |  | MIT | learn |
+| **mk-build-deps (devscripts)** | Turns Build-Depends into a metapackage and installs it with apt; build deps only |  |  | learn |
+| **mkosi** | mkosi.conf declares distro, packages, files and scripts and builds images or sysexts from distro packages |  |  | learn |
+| **nix-darwin** | NixOS-style modules for macOS: packages, launchd services, defaults, Homebrew casks |  | MIT | learn |
+| **pacdef** | Multi-backend package groups; README: archived, switch to metapac |  | GPL-3.0 | learn |
+| **pacmanfile** | A Brewfile-like package list for pacman, syncing and removing the rest |  |  | learn |
+| **pixi** | pixi.toml declares conda-forge programs and libraries, locked per project. [system-requirements] only constrains the solver and is deprecated |  | BSD-3-Clause | learn |
+| **pkgsrc** | Packages into its own prefix on many OSes; DEPENDS and buildlink declare libraries. A second package tree beside the host's |  |  | learn |
+| **pkgx** | Shebang +pkg declares programs from pkgx's own collection, not the distro's; its docs call a pkgx shebang somewhat limiting |  | Apache-2.0 | learn |
+| **proto (moonrepo)** | .prototools declares toolchain versions. Plugins can declare system deps through system_env, which proto installs while building tools |  | MIT | learn |
+| **pyinfra** | Python operations (apt.packages, server.user, files.put, systemd.service) over SSH; names per distro module |  | MIT | learn |
+| **rattler (Rust crates)** | A library that solves and installs conda environments from Rust: the one crate that satisfies non-Rust programs from a program. conda-forge only |  | BSD-3-Clause | learn |
+| **rebos** | NixOS-like repeatability for any distro: package lists per manager plus hooks; names per manager |  | GPL-3.0-or-later | learn |
+| **rpm-ostree (and ostree)** | Treefiles declare an image's packages; layering adds packages to the host; each change needs a reboot or apply-live |  |  | learn |
+| **rules_nixpkgs** | Bazel rules declare Nixpkgs packages and toolchains; needs Nix on the build host |  | Apache-2.0 | learn |
+| **rust-apt** | Bindings to libapt-pkg: a Rust program can resolve and install Debian packages; no declaration format |  | GPL-3.0-or-later | learn |
+| **rust-script** | Declares crates in the script; a system declaration in its manifest is accepted and ignored (our measures.md) |  | Apache-2.0 | learn |
+| **rustup rust-toolchain.toml** | Declares the toolchain channel, components and targets per repo; Rust toolchain only, not linkers or system libraries |  | Apache-2.0 | learn |
+| **sixos** | A Nix-built OS without systemd, using s6 and 'infuse'; small user base (38C3 talk) |  |  | learn |
+| **soar (pkgforge)** | Distro-independent installs of static binaries and AppImages; programs only, no libraries or system state |  | MIT | learn |
+| **swift-sh** | import X // @user/repo comments declare SwiftPM deps for a script; Swift packages only |  | Unlicense | learn |
+| **system_env (moonrepo crate)** | SystemDependency names packages per manager (apt, dnf, pacman, apk, brew, pkg, choco, scoop), with os/arch/exe_name. Names still written by hand |  | MIT | learn |
+| **systemd-sysext / confext** | Overlay images onto /usr, /opt or /etc carry programs or config; images must match the host's os-release |  |  | learn |
+| **uv run with PEP 723 inline metadata** | # /// script block declares Python version and PyPI deps; uv fetches both. Native libraries come only as wheels |  | Apache-2.0 | learn |
+| **vcpkg manifest (vcpkg.json)** | vcpkg.json declares C/C++ libraries and features, built from its ports; some ports still need system tools that the ports print but do not install |  | MIT | learn |
+
+Empty means not read from a source, never guessed. Ask: `tad q candidates --family declared-needs`
+
+</details>
+
+<details><summary>The map: fact-database (26 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -1930,16 +2126,20 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Barrelfish System Knowledge Base** | hardware and system facts in ECLiPSe Prolog with constraints; PCI, resource and interrupt configuration as queries; Sockeye decoding nets compiled to facts | none | MIT | learn |
 | **DBOS** | research claim: all OS state as relational tables, services as queries; today: durable workflow library | none | MIT (library) | learn |
 | **DDlog, Souffle, egglog, Mangle** | Datalog dialects: incremental (DDlog), compiled to C++ (Souffle), with equality saturation (egglog), with aggregation (Mangle) | egglog is Rust; others not | MIT (DDlog, egglog), UPL-1.0 (Souffle), Apache-2.0 (Mangle) | learn |
+| **Datalog in Rust: ascent, datafrog, crepe, differential-dataflow** | relations and recursive rules over facts, as Rust crates; differential-dataflow incrementally |  |  | learn |
 | **Datomic, Datalevin, DataScript, Datahike** | datoms (entity, attribute, value, transaction, op), schema as attributes, immutable db values, Datalog | JVM/Clojure; not Rust-embeddable | Datomic binaries Apache-2.0 (source closed); Datalevin EPL-2 | learn |
 | **Dolt, Noms and Prolly trees** | SQL tables, indexes and schemas in content-addressed Prolly trees; branch, merge, diff of rows | Go server with MySQL wire; not Rust-embeddable | Apache-2.0 | learn |
+| **DuckPGQ** | SQL/PGQ property graphs declared over existing tables: vertex and edge tables, path patterns |  | MIT | learn |
 | **GNU recutils** | text records with declared types, keys, constraints and foreign keys | C tools; n/a |  | learn |
 | **SPDX 3, CycloneDX, Software Heritage graph, Repology** | SPDX elements and typed relationships in profiles; SWH compressed Merkle DAG; Repology per-repository package versions and status | n/a | swh-graph GPL-3.0; Repology code GPLv3+; SPDX and CycloneDX  | learn |
+| **Steampipe** | APIs as Postgres foreign tables, one plugin per API |  | AGPL-3.0 | learn |
 | **TypeDB 3** | entities, relations with roles, attributes; inheritance and interfaces; TypeQL functions | Rust codebase; server with drivers; in-process use not verified | MPL-2.0 | learn |
 | **Ubuntu Core / snapd assertions** | signed documents with typed headers, primary key and revision; snap known <type> queries |  | GPL-3.0 | learn |
 | **YAML netlink specs (YNL)** | netlink families, attribute sets and operations in YAML with JSON Schema; generates uAPI headers, policies and docs | applies to any mainline kernel | specs GPL-2.0 with syscall note or BSD-3-Clause | learn |
 | **Zephyr devicetree to generated macros** | dts plus binding YAML through edtlib to devicetree_generated.h at build time | none | Apache-2.0 | learn |
 | **osquery** | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | AArch64 CI exists; no phone-specific tables found | Apache-2.0 OR GPL-2.0-only | learn |
 | **CozoDB** | stored relations with recursive Datalog, graph algorithms, time travel | Rust-embeddable; README says it runs embedded on phones | MPL-2.0 | leave |
+| **IndraDB** | property graph of vertices and edges with UUIDs; traversal, no rules |  | MPL-2.0 | leave |
 | **Oxigraph** | RDF triples, SPARQL 1.1 | Rust library on RocksDB | MIT OR Apache-2.0 | leave |
 | **TerminusDB** | schema-checked JSON-LD documents in a graph with commits, diff/patch, WOQL datalog | Prolog and Rust server; not embeddable | Apache-2.0 | leave |
 | **XTDB v2** | SQL rows with system time and valid time, dynamic tables, Arrow storage | JVM server; not Rust-embeddable | MPL-2.0 | leave |
@@ -1970,6 +2170,128 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Oberon / A2** | not verified on 2026-12-02 |  |  | unknown |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family language-os`
+
+</details>
+
+<details><summary>The map: lisp (113 systems)</summary>
+
+| System | What it keeps in checked form | Fit for our phones | Licence | Stance |
+|---|---|---|---|---|
+| **Cakelisp** | C++ semantics in s-expressions with compile-time code generation, no runtime; state not read today |  |  | learn |
+| **Canonical S-expressions (csexp)** | length-prefixed binary-safe s-expressions; one canonical byte form |  |  | learn |
+| **Carp** | a statically typed Lisp: inferred types, ownership of values tracked by the compiler, macros over s-expressions |  | Apache-2.0 | learn |
+| **Clojure, EDN, Babashka, jank** | persistent immutable maps, vectors and sets as literal syntax; EDN as a data notation; the home of Datomic's model |  |  | learn |
+| **Dale** | Lisp-flavoured C: manual memory, macros, no GC |  | BSD-3-Clause | learn |
+| **Extempore (xtlang)** | live coding: GC-free typed xtlang plus a Scheme, hot-swapped at runtime |  |  | learn |
+| **GOAL / OpenGOAL** | Naughty Dog's game Lisp revived as a compiler to run the original game code |  | ISC | learn |
+| **ISLE (Cranelift)** | typed s-expression term-rewriting DSL compiled into Rust; a Lisp syntax inside a Rust compiler |  |  | learn |
+| **Metacarp** | Carp's compiler written in Carp, its phases separate libraries; the compiler's model asked as data: inferred types (--annotate) and the move/borrow/delete plan (--ownership) as JSON |  | MIT | learn |
+| **SBCL with Coalton** | Common Lisp; Coalton adds Hindley-Milner types and type classes inside it |  | MIT (Coalton) | learn |
+| **Scopes** | retargetable Lisp-like language with borrow checking, compiles for CPU and GPU (SPIR-V); state not read today |  |  | learn |
+| **Steel** | a Scheme embedded in a Rust program: Rust functions and types registered into it, s-expressions as data, a REPL over the host's live values |  | Apache-2.0 or MIT | learn |
+| **lexpr / serde-lexpr** | Lisp data values and serde mapping in Rust; ~73k recent downloads |  | MIT OR Apache-2.0 | learn |
+| **rlisp (Rust but Lisp)** | s-expressions to Rust: Rust ownership plus Lisp macros; README: weekend project |  |  | learn |
+| **ABCL (Armed Bear Common Lisp)** | full CL on the JVM with Java interop |  |  | leave |
+| **ACL2** | applicative CL subset that is also a theorem prover; programs and proofs together |  |  | leave |
+| **Allegro CL** | commercial CL from Franz; ARM on Mac and Linux |  |  | leave |
+| **Arc (and Anarki)** | Paul Graham's terse Lisp; Anarki is the community fork |  |  | leave |
+| **AutoLISP** | CAD automation Lisp since 1986 |  |  | leave |
+| **Babashka** | fast-starting Clojure for shell scripts |  | EPL-1.0 | leave |
+| **Basilisp** | Clojure-compatible(-ish) on Python with Python interop |  | EPL-1.0 | leave |
+| **Bigloo** | optimising Scheme compiler with optional type annotations |  |  | leave |
+| **BiwaScheme** | Scheme interpreter in JS |  | MIT | leave |
+| **CHICKEN Scheme** | Cheney-on-the-MTA compile to C; large egg library; 6.x is R7RS |  |  | leave |
+| **Cadence SKILL** | proprietary Lisp extension language of chip-design tools |  |  | leave |
+| **Cherry** | ClojureScript to ES6 modules without Closure; says experimental |  |  | leave |
+| **Chez Scheme** | R6RS, among the fastest Schemes; nanopass compiler |  | Apache-2.0 | leave |
+| **Chibi-Scheme** | small R7RS reference-quality implementation for embedding in C |  |  | leave |
+| **Clasp** | CL on LLVM that links C++ libraries directly |  |  | leave |
+| **Clojerl** | unofficial Clojure on the Erlang VM |  | EPL-1.0 | leave |
+| **Clojure** | persistent immutable data, REPL-driven; strong Java interop |  |  | leave |
+| **ClojureCLR** | official Clojure port to .NET |  |  | leave |
+| **ClojureDart** | Clojure for Flutter apps |  |  | leave |
+| **ClojureScript** | Clojure compiled to JS |  | EPL-1.0 | leave |
+| **Clozure CL** | fast compiler, good macOS/ObjC bridge; ACL2 often built on it |  | Apache-2.0 | leave |
+| **Coalton** | Hindley-Milner with type classes, embedded in CL; mixes with untyped CL |  | MIT | leave |
+| **Cyclone** | R7RS to C with Cheney-on-the-MTA and concurrent GC for native threads |  | MIT | leave |
+| **ECL (Embeddable Common Lisp)** | CL as a C library; compiles to C; runs on Android/iOS/WASM |  |  | leave |
+| **EDN (Extensible Data Notation)** | Clojure's data syntax with tagged literals; spec frozen, readers in many languages |  |  | leave |
+| **Emacs Lisp** | the Lisp most people meet; bytecode plus native compilation; dynamic and lexical binding |  | GPL-3.0 | leave |
+| **Fennel** | compiles to plain Lua with no runtime |  | MIT | leave |
+| **Ferret** | Clojure subset for microcontrollers and real-time control |  | BSD-2-Clause | leave |
+| **Foment** | R7RS implementation; full Unicode and threads |  | MIT | leave |
+| **GCL (GNU Common Lisp)** | compiles through C; old Kyoto CL lineage |  |  | leave |
+| **GNU CLISP** | bytecode CL; commits continue but no release in 16 years |  |  | leave |
+| **GNU Guile** | Scheme: s-expressions, hygienic macros, GOOPS, delimited continuations; the language of Guix |  | LGPL-3.0-or-later | leave |
+| **GNU Guix** | package manager and OS configured as Scheme data and code |  |  | leave |
+| **Gambit Scheme** | portable compiler to C; strong threads and FFI |  |  | leave |
+| **GameLisp** | Lisp for scripting Rust games, GC tuned for frame budgets |  | Apache-2.0 | leave |
+| **Gauche** | R7RS scripting engine, fast start; no release since 2024-04 but daily commits |  |  | leave |
+| **Gerbil Scheme** | Racket-style modules and macros on Gambit, aimed at systems programming |  | LGPL-2.1 | leave |
+| **Glojure** | Clojure interpreter hosted on Go with Go interop |  | EPL-1.0 | leave |
+| **Guile Hoot** | Scheme to Wasm GC compiler with its own Wasm toolchain in Scheme |  |  | leave |
+| **Hackett** | Haskell-like typed Lisp with macros that see types; says WIP |  | ISC | leave |
+| **Hy** | Lisp that compiles to Python AST |  |  | leave |
+| **JSCL** | CL-to-JS compiler bootstrapped from CL; partial CL |  | GPL-3.0 | leave |
+| **Janet** | a small Lisp with tables, arrays and PEG grammars; code as data |  | MIT | leave |
+| **Joker** | small Clojure interpreter, also a linter and formatter |  | EPL-1.0 | leave |
+| **Kawa** | Scheme compiled to JVM bytecode with optional type declarations |  |  | leave |
+| **Ketos** | scripting and extension Lisp for Rust programs |  | Apache-2.0 | leave |
+| **LFE (Lisp Flavoured Erlang)** | Lisp-2 on the Erlang VM with OTP |  | Apache-2.0 | leave |
+| **LIPS** | Scheme in the browser and Node with JS interop |  |  | leave |
+| **Larceny** | R7RS/R6RS research compiler; GC research lineage |  |  | leave |
+| **LispBM** | concurrent Lisp for microcontrollers with message passing |  | GPL-3.0 | leave |
+| **LispWorks** | commercial CL with CAPI GUI; 8.1 adds GTK+3 and Wayland |  |  | leave |
+| **Loko Scheme** | R6RS/R7RS compiled to machine code; can boot without an OS |  |  | leave |
+| **Lone** | Lisp interpreter making Linux system calls directly, no libc; public since 2023-02, no release |  | AGPL-3.0 | leave |
+| **Lux** | statically typed functional Lisp with type-level macros |  | Apache-2.0 | leave |
+| **MIT/GNU Scheme** | the SICP Scheme; Edwin editor |  |  | leave |
+| **Medley Interlisp** | Xerox Interlisp-D environment revived; image-based residential system |  | MIT | leave |
+| **Mezzano** | whole OS in CL: one address space, live objects, no Unix underneath |  | MIT | leave |
+| **Open Dylan** | Lisp semantics with infix syntax; multiple dispatch, optional types |  |  | leave |
+| **Owl Lisp** | purely functional Scheme: no mutation |  |  | leave |
+| **Phel** | Clojure-inspired Lisp compiling to PHP |  | MIT | leave |
+| **PicoLisp** | tiny interpreter with built-in database and Prolog (Pilog) |  |  | leave |
+| **Pixie** | small Clojure-like Lisp with a tracing JIT |  | GPL-3.0 | leave |
+| **Racket** | Scheme family, language-oriented: languages as libraries; Typed Racket optional |  |  | leave |
+| **Rhombus** | Racket's macro power with infix, shrubbery-notation syntax |  |  | leave |
+| **Ribbit** | R4RS in a few KB; the VM is rewritten per target |  | BSD-3-Clause | leave |
+| **SBCL (Steel Bank Common Lisp)** | the default CL; monthly releases; type inference from declarations |  |  | leave |
+| **SCI (Small Clojure Interpreter)** | configurable Clojure interpreter for DSLs and sandboxed eval |  | EPL-1.0 | leave |
+| **SICL** | fresh modular CL; its parts (Eclector, Cleavir, Trucler) reused by Clasp and others |  |  | leave |
+| **STklos** | R7RS with CLOS-like object system; many SRFIs |  | GPL-2.0 | leave |
+| **Sagittarius Scheme** | R6RS/R7RS with large crypto and network library |  |  | leave |
+| **Scheme 48** | VM written in Pre-Scheme; base of scsh |  |  | leave |
+| **Schism** | self-hosting Scheme to Wasm compiler (Google); superseded in spirit by Hoot |  | Apache-2.0 | leave |
+| **Shen** | optional sequent-calculus type system and Prolog built in; shen-cl repo calls itself unmaintained |  | BSD-3-Clause | leave |
+| **Small Lisps in Rust: tulisp, scheme-rs, Ketos, rust_lisp, glisp** | Lisp interpreters as Rust crates |  |  | leave |
+| **Squint** | light ClojureScript dialect using native JS data structures |  | EPL-1.0 | leave |
+| **Stalin** | aggressive whole-program optimising R4RS compiler; showed how fast Scheme can be |  |  | leave |
+| **Symbolics Genera** | the Lisp machine OS: every object live and inspectable; commercial, closed |  |  | leave |
+| **TinyScheme** | tiny embeddable R5RS interpreter; lives on in forks |  |  | leave |
+| **Typed Clojure** | optional type system checked over ordinary Clojure |  | EPL-1.0 | leave |
+| **Typed Racket** | sound gradual typing with occurrence typing; contracts at typed/untyped edges |  |  | leave |
+| **Unsyntax** | portable R7RS expander with syntax-case (Marc Nieper-Wisskirchen) |  |  | leave |
+| **Urn** | Lisp to Lua with optimiser |  | BSD-3-Clause | leave |
+| **Wisp** | little Clojure-like Lisp compiled to JS |  |  | leave |
+| **Ypsilon** | R6RS/R7RS; README names LLVM-based features |  | BSD-2-Clause | leave |
+| **Zuo** | tiny Racket for build scripts; replaces make logic |  |  | leave |
+| **femtolisp** | small fast Scheme-like Lisp; lives on inside Julia |  | BSD-3-Clause | leave |
+| **glisp** | Lisp in Go; zygomys is its continued fork |  | BSD-2-Clause | leave |
+| **jank** | Clojure dialect with C++ interop and JIT; alpha; startup regression named on its blog 2026-03 |  | MPL-2.0 | leave |
+| **let-go** | almost-Clojure in Go, boots in ~7 ms (HN 2026-05) |  | MIT | leave |
+| **newLISP** | scripting Lisp with ORO memory (one reference only), no GC; state not read today |  |  | leave |
+| **rust_lisp** | small Rust-embeddable Lisp; no crate release since 2022 |  | MIT | leave |
+| **s7** | embeddable Scheme in one C file, first-class environments |  |  | leave |
+| **scheme-rs** | embedded Scheme for async Rust; tiny use (hundreds of downloads) |  | MPL-2.0 | leave |
+| **schemesh** | interactive Unix shell and Scheme REPL fused; shell syntax and Lisp mix |  | GPL-2.0 | leave |
+| **scsh (Scheme Shell)** | Unix process and pipe notation embedded in Scheme; the classic Lisp shell |  |  | leave |
+| **tulisp** | Emacs-Lisp-like embeddable interpreter for Rust; few downloads |  | GPL-3.0 | leave |
+| **uLisp** | Lisp REPL on microcontrollers with a few KB RAM |  | MIT | leave |
+| **zygomys** | scripting that composes Go struct trees, then calls compiled Go |  | BSD-2-Clause | leave |
+| **Pre-Scheme restoration** | a statically typed Scheme subset compiled to C, without a runtime GC |  |  | unknown |
+
+Empty means not read from a source, never guessed. Ask: `tad q candidates --family lisp`
 
 </details>
 
@@ -2012,11 +2334,12 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: other (13 systems)</summary>
+<details><summary>The map: other (16 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
 | **Arcan** | one IPC system (SHMIF) between engine and clients; A12 network protocol |  |  | learn |
+| **Asking the distro by capability: dnf5 provides, apt-get satisfy, PackageKit, AppStream, pacman -Qo/-F, pkgfile** | a need named as a command, a file or a pkg-config name, resolved by the distro to its package |  |  | learn |
 | **CUE** | types and values in one lattice; order-independent unification; converts JSON Schema, OpenAPI, Protobuf | n/a | Apache-2.0 | learn |
 | **Haiku BFS attributes and queries** | indexed typed file attributes with live queries | n/a | MIT (mostly) | learn |
 | **Nickel** | gradual static types, contracts as schemas, record merge | n/a | MIT | learn |
@@ -2025,7 +2348,9 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **WinFS, NEPOMUK, OpenDoc** | relational file system; RDF semantic desktop; compound-document components | n/a |  | learn |
 | **utrans / unit-translator (Debian)** | translates systemd service, socket and timer units to openrc-run scripts, xinetd and cron | n/a | BSD-2-Clause | learn |
 | **Dhall** | total, non-Turing-complete typed configuration with a formal standard | n/a | BSD-3-Clause | leave |
+| **Jsonnet** | JSON with functions, imports and inheritance |  | Apache-2.0 | leave |
 | **KCL** | schemas, constraints and rules with a static type system | n/a | Apache-2.0 | leave |
+| **KDL** | node trees with arguments and properties; no references, no types |  | spec own; kdl-rs Apache-2.0 | leave |
 | **Nanos and Unikraft** | not verified on 2026-12-02 | none | Apache-2.0 (Nanos) | leave |
 | **Pkl** | configuration as code with validation | n/a | Apache-2.0 | leave |
 | **Steampipe and Hydro** | APIs exposed as SQL tables through plugins (Steampipe); Rust dataflow for distributed programs (Hydro) | Hydro is Rust; Steampipe is a separate binary | Steampipe AGPL-3.0; Hydro Apache-2.0 | leave |
@@ -2046,7 +2371,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: store-and-build (12 systems)</summary>
+<details><summary>The map: store-and-build (13 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -2059,6 +2384,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Irmin** | user-defined content types with custom merge functions over a git-like store | OCaml, not Rust-embeddable | ISC | learn |
 | **Jujutsu (jj)** | operations as first-class records with repo snapshots; undo and --at-op | n/a | Apache-2.0 | learn |
 | **Nix (store and derivations)** | store paths and derivations as a reference DAG; nix derivation show gives JSON; nix why-depends gives reference paths | aarch64 capable; phone use only through Mobile NixOS | LGPL-2.1 | learn |
+| **cargo-deb and cargo-generate-rpm** | a crate made into a distro package: dependencies derived from the binary (dpkg-shlibdeps, ldd), systemd units, sysusers and tmpfiles carried |  |  | learn |
 | **osbuild** | machine-generated JSON manifest of pipelines and stages; a schema file per stage (179 .meta.json) |  | Apache-2.0 | learn |
 | **ostree and composefs** | content-addressed OS trees; composefs as EROFS metadata plus fs-verity data over overlayfs |  |  | learn |
 | **Yocto / BitBake** | task dependency graph (bitbake -g), variable environment with provenance (-e), task signatures |  |  | leave |
@@ -2077,17 +2403,21 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: system-model (11 systems)</summary>
+<details><summary>The map: system-model (15 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
+| **systemd drop-ins: sysusers.d, tmpfiles.d, units with conditions** | users, groups, files, directories, services and one-shot steps as declared files; a step's condition asks whether it is done |  |  | adopt |
 | **Nura (formerly postmarketOS): pmaports, deviceinfo, pmbootstrap** | deviceinfo as shell-sourced key=value with a TOML schema (datatype, enum, interval, mandatory); kconfigcheck.toml; APKBUILD subpackages per init | generic device-qcom-sm7150 in community with kernel, firmware, UCM; no msm8998 device package found at probed paths |  | contribute |
 | **GNU Guix and Guix System** | operating-system declaration; service types connected by extensions into a DAG; G-expressions stage build code; extension-graph and shepherd-graph in Dot, queries in recutils | aarch64-linux supported; image types for Pine64, Pinebook Pro, Rock64, Novena; no phone or Qualcomm work found |  | learn |
 | **Hubris (Oxide)** | app.toml declares every task, priority, memory region and interrupt binding; no runtime task creation; static IPC mask | microcontroller class only | MPL-2.0 | learn |
 | **MirageOS** | config.ml: unikernel as a functor over typed devices, checked at configure time, main.ml generated; Irmin as a Git-like store | arm64 not mentioned in pages read | ISC | learn |
 | **NixOS module system and modular services** | declared options with types, merged definitions, nixos-option; system.services.<name> with portable process.argv plus a systemd-specific module | via Mobile NixOS only | MIT | learn |
 | **Talos Linux** | node state as typed resources (namespace, type, id, version); controllers with one output type; talosctl get as JSON or YAML with watch; dependency graph | arm64 SBC overlays (Rockchip, Raspberry Pi, Allwinner, Jetson, Freescale); no phones | MPL-2.0 | learn |
+| **comtrya (comtrya-lib)** | manifests of packages, users, groups, files and commands, applied through 14 package providers |  |  | learn |
 | **finix, NixNG, sixos, not-os** | NixOS-style typed options rendered for finit, runit or s6 instead of systemd | none verified; NixNG runs only as containers | finix MIT, sixos GPLv3, not-os MIT, NixNG null | learn |
+| **metapac** | TOML package lists per backend (21 backends), synced and cleaned |  |  | learn |
+| **numtide system-manager** | NixOS modules - packages, /etc files - applied to Ubuntu or Debian |  |  | learn |
 | **Ignition and Butane** | versioned JSON config for disks, files, units and users applied once in the initramfs; Butane YAML transpiles to it |  | Apache-2.0 | leave |
 | **Mobile NixOS** | NixOS options per device | 12 device directories; Qualcomm sdm845, sc7180, msm8953 (broken); no msm8998 or sm7150 | MIT | leave |
 | **bootc** | OS as an OCI image; bootc status as versioned YAML or JSON |  | MIT and Apache licence files present | leave |
@@ -2133,6 +2463,7 @@ flowchart LR
     o_tad_and_ikb["tad and ikb"] -->|carries| p_programs_are_views(["Programs are views"])
     o_rhizome["rhizome"] -->|carries| p_reference_by_identity(["Owners refer to each other by identity"])
     o_osfact["osfact"] -->|carries| p_whole_known_before_it_runs(["The whole is known before it runs"])
+    p_crius(["crius: typed live data between running programs"]):::bare
     p_text_is_a_rendering(["Text is a rendering"]):::bare
     classDef bare stroke-dasharray: 5 5
 ```
@@ -2167,31 +2498,47 @@ The decision: do not build a new foundation; connect what exists. Give every too
 
 The steps, in order:
 
-1. Teach the tool that composes our system images to answer questions about an image in a fixed form, so that tests ask it instead of picking its files apart. This is the first tool made able to answer for itself.
-2. Let our database treat another tool's answer as one of its tables, and let a row in one knowledge base point at a row in another. This is the connecting piece itself - the one nobody has.
-3. Turn our list of which tool knows what into something a machine checks: each entry names the question to ask, the check really asks it, and no entry repeats a version number that will go stale.
-4. Describe a background service once, and let the tool write out the two forms that the two service managers need - instead of writing both by hand and forgetting one.
-5. Count, on a schedule, how much string glue and how many copies each project still has, so that progress is a number and not a feeling.
-6. Later: keep what a phone knows about its own hardware as rows that tools can ask for, instead of facts buried in scripts.
-7. Let the database write a document like this one by itself. Today a small helper command stands between the data and the page.
-8. Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.
-9. Draw the same grid for our own tools: which kinds of thing each one holds, and which of the eleven questions it can answer - so that every gap has a name before it bites.
-10. For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
+1. argenv grows from what a program is given to what it needs: commands, libraries, users, files, services, setup steps - declared once in Rust, emitted as package depends and systemd drop-ins, checked by PROGRAM needs --check
+2. The measure that decides a Lisp: in crius' first shell, a REPL over a typed value received live from another program - Steel embedded vs a typed command language in Rust
+3. Teach the tool that composes our system images to answer questions about an image in a fixed form, so that tests ask it instead of picking its files apart. This is the first tool made able to answer for itself.
+4. Propose to the Top and ideal-agent: a machine's setup is units that ask the fact's owner before they act, shipped in packages (osctrl-arch PR #6's shape), never a setup script
+5. Let our database treat another tool's answer as one of its tables, and let a row in one knowledge base point at a row in another. This is the connecting piece itself - the one nobody has.
+6. Look at the Lisps again by 2027-06: Metacarp as Carp's compiler, Steel at 1.0 or in Helix, Pre-Scheme's state
+7. Measure whether needs named by capability resolve on Arch: of our programs' commands and libraries, how many map to one package through pacman -F or pkgfile
+8. Turn our list of which tool knows what into something a machine checks: each entry names the question to ask, the check really asks it, and no entry repeats a version number that will go stale.
+9. Describe a background service once, and let the tool write out the two forms that the two service managers need - instead of writing both by hand and forgetting one.
+10. Count, on a schedule, how much string glue and how many copies each project still has, so that progress is a number and not a feeling.
+11. Later: keep what a phone knows about its own hardware as rows that tools can ask for, instead of facts buried in scripts.
+12. Let the database write a document like this one by itself. Today a small helper command stands between the data and the page.
+13. Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.
+14. Draw the same grid for our own tools: which kinds of thing each one holds, and which of the eleven questions it can answer - so that every gap has a name before it bites.
+15. For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
+16. lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
+17. lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
+18. lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored
+19. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
+20. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
+21. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
 
 ```mermaid
 flowchart TD
-    s_osfact_answers_in_a_declared_shape["step 1: osfact-answers-in-a-declared-shape"] -->|answers| n_model_not_askable(["A model exists but cannot be asked"])
-    s_tad_joins_another_owners_answer["step 2: tad-joins-another-owners-answer"] -->|answers| n_reference_by_identity(["Owners refer to each other by identity"])
-    s_tools_table_is_the_catalogue_of_owners["step 3: tools-table-is-the-catalogue-of-owners"] -->|answers| n_one_owner_per_fact(["One owner per fact"])
-    s_one_service_declared_once["step 4: one-service-declared-once"] -->|answers| n_once_per_variant(["Written once per variant"])
-    s_one_joins_shrink["step 5: one-joins-shrink"] -->|answers| n_one(["one"])
-    s_device_facts_as_rows["step 6: device-facts-as-rows"] -->|answers| n_facts_as_tables(["System state as facts you can ask"])
-    s_tad_renders_a_document_from_a_query["step 7: tad-renders-a-document-from-a-query"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
-    s_idealkb_summary_over_a_bases_own_rows["step 8: idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
-    s_owners_say_which_questions_they_answer["step 9: owners-say-which-questions-they-answer"] -->|answers| n_q_ask(["How do I ask you?"])
-    s_facts_name_their_stage["step 10: facts-name-their-stage"] -->|answers| n_it_answers_or_is_described(["A thing answers for itself, or someone describes it"])
+    s_osfact_answers_in_a_declared_shape["step 3: osfact-answers-in-a-declared-shape"] -->|answers| n_model_not_askable(["A model exists but cannot be asked"])
+    s_tad_joins_another_owners_answer["step 5: tad-joins-another-owners-answer"] -->|answers| n_reference_by_identity(["Owners refer to each other by identity"])
+    s_tools_table_is_the_catalogue_of_owners["step 8: tools-table-is-the-catalogue-of-owners"] -->|answers| n_one_owner_per_fact(["One owner per fact"])
+    s_one_service_declared_once["step 9: one-service-declared-once"] -->|answers| n_once_per_variant(["Written once per variant"])
+    s_one_joins_shrink["step 10: one-joins-shrink"] -->|answers| n_one(["one"])
+    s_device_facts_as_rows["step 11: device-facts-as-rows"] -->|answers| n_facts_as_tables(["System state as facts you can ask"])
+    s_tad_renders_a_document_from_a_query["step 12: tad-renders-a-document-from-a-query"] -->|answers| n_text_is_a_rendering(["Text is a rendering"])
+    s_idealkb_summary_over_a_bases_own_rows["step 13: idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
+    s_owners_say_which_questions_they_answer["step 14: owners-say-which-questions-they-answer"] -->|answers| n_q_ask(["How do I ask you?"])
+    s_facts_name_their_stage["step 15: facts-name-their-stage"] -->|answers| n_it_answers_or_is_described(["A thing answers for itself, or someone describes it"])
     s_tad_joins_another_owners_answer -.->|must come before| s_device_facts_as_rows
+    s_tad_joins_another_owners_answer -.->|must come before| s_os_drift_is_a_query
+    s_os_declared_rows_rendered_by_their_owner -.->|must come before| s_os_drift_is_a_query
+    s_systemd_answers_as_a_table -.->|must come before| s_os_drift_is_a_query
     s_tools_table_is_the_catalogue_of_owners -.->|must come before| s_owners_say_which_questions_they_answer
+    s_tad_joins_another_owners_answer -.->|must come before| s_systemd_answers_as_a_table
+    s_tad_reference_in_a_list -.->|must come before| s_tad_pull_and_inbound
 ```
 
 *What to see: every step answers one of the problems or carries one property of the ideal; the dotted arrow is the only ordering that is forced.*
@@ -2200,16 +2547,27 @@ flowchart TD
 
 | Step | In our terms | Its proof | Waits on |
 |---|---|---|---|
-| 1 | **lab-tools: osfact answers for its model in a declared shape, from the same code path as its text (first owner made askable)** (`osfact-answers-in-a-declared-shape`) | walleye's profile tests are one Rust test that asks osfact (docs item walleye-profile-tests-ask-osfact) and no host test parses a part's TOML: measure model-rederived for google-walleye-lab falls from 15 toward 0 | the Top Coordinator passes it to the lab-tools lane (docs base); it is that lane's own open items ranked first, not a new one |
-| 2 | **tad-engine: a table may be another owner's answer, and a reference may point into another base (the join nobody has)** (`tad-joins-another-owners-answer`) | in tad-engine's suite: a query joins a base's rows to a declared command's JSON answer with no file parsed; a reference to an id absent from the other base is refused by tad check | the Top Coordinator passes it to the tad-engine builder; research first (look around: DuckDB read_json and ATTACH, Trustfall's adapter, osquery's table specs) |
-| 3 | **docs: the tools table becomes the checked catalogue of owners - what each owns, the command that answers, no version written** (`tools-table-is-the-catalogue-of-owners`) | tad check in docs refuses a tools row whose ask command does not run or whose answer does not match its declared shape; no row holds a version (measure version-copies for docs' tools table is 0) | the Top Coordinator passes it to orchestration (docs base); item lab-tools-tools-records (rank 17) is its second half |
-| 4 | **lab-tools: a service is declared once in osfact and rendered for each init - no unit and init script written side by side** (`one-service-declared-once`) | osfact check passes lpoco-awake, lpoco-health and console-scale on both an OpenRC and a systemd composition from one declaration each; on systemd the rendered unit passes systemd-analyze verify | the Top Coordinator passes it to the lab-tools lane; it continues decision 2026-12-02-system-relations-are-osfact-s-typed-model and item lpoco-awake-openrc |
-| 5 | **ideal-agent: the drift round records, place by place, the string joins and copies - four kinds beside logic in shell - so the trend is a query** (`one-joins-shrink`) | tad q shrinking in one-research shows, for every lane, a second dated row of each kind; phone-side scripts carry their mark so logic-shell counts drift only | the Top Coordinator passes it to ideal-agent (the patrol's drift round, scheduled 05:30 by ideal-agent #138) |
-| 6 | **A device's hardware facts as rows the tools ask: devicetree, the udev export, what was measured on the device (later)** (`device-facts-as-rows`) | a query answers 'what is the panel's size on walleye' and 'which driver bound which node' from rows read on the device, not from a script |  Blocked by: tad-joins-another-owners-answer |
-| 7 | **tad-engine: a document rendered from a named query - text out as it is, so no jq stands between the data and the page** (`tad-renders-a-document-from-a-query`) | in tad-engine's suite: a named query whose rows are Markdown blocks is written to a file by tad alone, byte for byte what the rows hold | the Top Coordinator passes it to the tad-engine builder |
-| 8 | **ideal-knowledge-base: a summary of a subject whose knowledge is the base's own rows, and a summary in ordered parts** (`idealkb-summary-over-a-bases-own-rows`) | in idealkb's suite: ikb summary on a subject known only through a base's own table (here a root notion, known through its pains) is kept, and names those rows in condenses | the Top Coordinator passes it to the ikb lane |
-| 9 | **The catalogue of owners says, for each of our tools, which natures of thing it holds and which of the eleven questions it answers - our own grid** (`owners-say-which-questions-they-answer`) | a query over the tools table prints our grid - nature by question, which tool answers, in what form - and every empty cell is a named gap, not a surprise | the Top Coordinator passes it to orchestration (docs base), with step tools-table-is-the-catalogue-of-owners Blocked by: tools-table-is-the-catalogue-of-owners |
-| 10 | **For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)** (`facts-name-their-stage`) | a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down |  |
+| 1 | **argenv grows from what a program is given to what it needs: commands, libraries, users, files, services, setup steps - declared once in Rust, emitted as package depends and systemd drop-ins, checked by PROGRAM needs --check** (`argenv-declares-needs`) | test still to write, in argenv's repository, in Rust: a program declaring a command and a library it needs, one absent, gets from needs --check the unmet one named with its owner (pacman -Qo / pkg-config), before it runs - fails until argenv declares needs | argenv's owner, through the Top |
+| 2 | **The measure that decides a Lisp: in crius' first shell, a REPL over a typed value received live from another program - Steel embedded vs a typed command language in Rust** (`lisp-measure-repl-in-crius-shell`) | test still to write, in crius' repository, in Rust: a typed value sent by one running program is read and changed from the shell's REPL and handed on, with no text in between; run once with Steel embedded and once with a typed command language in Rust; fails until the shell exists | crius' first Rust shell (crius is the author's direction for later; it starts on his word) |
+| 3 | **lab-tools: osfact answers for its model in a declared shape, from the same code path as its text (first owner made askable)** (`osfact-answers-in-a-declared-shape`) | walleye's profile tests are one Rust test that asks osfact (docs item walleye-profile-tests-ask-osfact) and no host test parses a part's TOML: measure model-rederived for google-walleye-lab falls from 15 toward 0 | the Top Coordinator passes it to the lab-tools lane (docs base); it is that lane's own open items ranked first, not a new one |
+| 4 | **Propose to the Top and ideal-agent: a machine's setup is units that ask the fact's owner before they act, shipped in packages (osctrl-arch PR #6's shape), never a setup script** (`setup-is-units-not-scripts`) | the proposal sent to the Top, and its answer recorded as a turn or decision here |  |
+| 5 | **tad-engine: a table may be another owner's answer, and a reference may point into another base (the join nobody has)** (`tad-joins-another-owners-answer`) | research/the-os-described-as-data/2026-12-07/probe/joins: tad check says all is well there (2026-12-07 with tad 0.8.0: 5 problems - decided_by names nothing in one-research:decisions, observed_as names nothing in running); the probe belongs in tad-engine's suite as a fixture | the Top Coordinator passes it to the tad-engine builder; research first (look around: DuckDB read_json and ATTACH, Trustfall's adapter, osquery's table specs) |
+| 6 | **Look at the Lisps again by 2027-06: Metacarp as Carp's compiler, Steel at 1.0 or in Helix, Pre-Scheme's state** (`lisp-look-again`) | a new landscape research row about a-lisp-for-one that supersedes lisp-landscape-2026-12-07, with its sources read that day |  |
+| 7 | **Measure whether needs named by capability resolve on Arch: of our programs' commands and libraries, how many map to one package through pacman -F or pkgfile** (`needs-by-capability-measure`) | a research row with the count: needs resolved to exactly one package, to several, to none | root on the lab machine for pacman -Fy, on the author's go |
+| 8 | **docs: the tools table becomes the checked catalogue of owners - what each owns, the command that answers, no version written** (`tools-table-is-the-catalogue-of-owners`) | tad check in docs refuses a tools row whose ask command does not run or whose answer does not match its declared shape; no row holds a version (measure version-copies for docs' tools table is 0) | the Top Coordinator passes it to orchestration (docs base); item lab-tools-tools-records (rank 17) is its second half |
+| 9 | **lab-tools: a service is declared once in osfact and rendered for each init - no unit and init script written side by side** (`one-service-declared-once`) | osfact check passes lpoco-awake, lpoco-health and console-scale on both an OpenRC and a systemd composition from one declaration each; on systemd the rendered unit passes systemd-analyze verify | the Top Coordinator passes it to the lab-tools lane; it continues decision 2026-12-02-system-relations-are-osfact-s-typed-model and item lpoco-awake-openrc |
+| 10 | **ideal-agent: the drift round records, place by place, the string joins and copies - four kinds beside logic in shell - so the trend is a query** (`one-joins-shrink`) | tad q shrinking in one-research shows, for every lane, a second dated row of each kind; phone-side scripts carry their mark so logic-shell counts drift only | the Top Coordinator passes it to ideal-agent (the patrol's drift round, scheduled 05:30 by ideal-agent #138) |
+| 11 | **A device's hardware facts as rows the tools ask: devicetree, the udev export, what was measured on the device (later)** (`device-facts-as-rows`) | a query answers 'what is the panel's size on walleye' and 'which driver bound which node' from rows read on the device, not from a script |  Blocked by: tad-joins-another-owners-answer |
+| 12 | **tad-engine: a document rendered from a named query - text out as it is, so no jq stands between the data and the page** (`tad-renders-a-document-from-a-query`) | in tad-engine's suite: a named query whose rows are Markdown blocks is written to a file by tad alone, byte for byte what the rows hold | the Top Coordinator passes it to the tad-engine builder |
+| 13 | **ideal-knowledge-base: a summary of a subject whose knowledge is the base's own rows, and a summary in ordered parts** (`idealkb-summary-over-a-bases-own-rows`) | in idealkb's suite: ikb summary on a subject known only through a base's own table (here a root notion, known through its pains) is kept, and names those rows in condenses | the Top Coordinator passes it to the ikb lane |
+| 14 | **The catalogue of owners says, for each of our tools, which natures of thing it holds and which of the eleven questions it answers - our own grid** (`owners-say-which-questions-they-answer`) | a query over the tools table prints our grid - nature by question, which tool answers, in what form - and every empty cell is a named gap, not a surprise | the Top Coordinator passes it to orchestration (docs base), with step tools-table-is-the-catalogue-of-owners Blocked by: tools-table-is-the-catalogue-of-owners |
+| 15 | **For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)** (`facts-name-their-stage`) | a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down |  |
+| 16 | **lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)** (`os-declared-rows-rendered-by-their-owner`) | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |  |
+| 17 | **lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers** (`os-drift-is-a-query`) | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |  Blocked by: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table |
+| 18 | **lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by the adapter instead of the recorded file, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
+| 19 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
+| 20 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
+| 21 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
 
 Ask: `tad q next`
 
@@ -2308,6 +2666,7 @@ What we do not know yet. These questions are where the next round of research st
 - What does each of our phones consist of beneath what Linux is shown - which processors, which fixed code, which per-unit values - and which of it can be asked at all? *(about: layers are weak coupling, not walls)*
 - The reasons are in no artifact. Is recording the author's turns and decisions with the work (as now) enough to answer 'why' for a part later, or does each part need its reasons attached where it is made? *(about: the reasons stay in people)*
 - For the facts our tools ask today (which kernel, which init, which panel, which run proved a part): at which stage is each known, and which of them do we now type by hand at a later stage? *(about: baked is a matter of when, not of what)*
+- Is the join among owners of facts a Datalog over facts in Rust (ascent, differential-dataflow) - Datomic's model without its JVM - or do tad's typed tables and named queries already hold it; and what does an owner's live state look like as facts? *(about: one owner per fact)*
 
 Ask: `tad q questions`
 

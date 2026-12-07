@@ -302,3 +302,76 @@ About
 
 After
 : 2026-12-07-044511
+
+
+<a id="2026-12-07-os-description-what-to-settle-on"></a>
+### 2026-12-07-os-description-what-to-settle-on
+
+At
+: 2026-12-07T07:14:13+01:00
+
+By
+: author
+
+Text
+: so about the OS description as data, what can we settle on ? what are best candidats and whats the stack ?
+
+About
+: the-os-described-as-data
+
+
+<a id="2026-12-07-os-description-one-way-with-all-data"></a>
+### 2026-12-07-os-description-one-way-with-all-data
+
+At
+: 2026-12-07T07:14:13+01:00
+
+By
+: author
+
+Text
+: about the research, the conversation with gemini that i shared mentioned 
+"
+
+In data-oriented Lisp / EDN / graph models, you don't embed a copy of the other record or create a SQL foreign-key table. Instead, you give each record an identity (such as an entity ID, UUID, or tagged ID) and store that reference inside an attribute of the new record.
+1. Referencing Another Record in EDN / Graph Data
+Suppose you already have a node record (say :walleye with ID 101), and you want to add a service record that references it:
+;; Existing entity (e.g., ID 101)
+{:db/id     101
+ :node/name "walleye"
+ :node/arch :arm64}
+
+;; New service record referencing node 101 via :service/host
+{:db/id         205
+ :service/name  "the-one-indexer"
+ :service/port  7474
+ :service/host  101          ;; Direct entity reference (or #ref/node 101)
+ :service/deps  [102 108]}    ;; Vector of references to other entities
+
+In a triple/datom (EAV) representation, that single service map expands into flat facts:
+ * [205 :service/name "the-one-indexer"]
+ * [205 :service/port 7474]
+ * [205 :service/host 101]   ← points to entity 101
+ * [205 :service/deps 102]   ← multi-valued reference
+ * [205 :service/deps 108]
+2. Why References Beat Nested Copies
+ * Single source of truth: If node 101's IP or status changes later, every service referencing 101 immediately sees the updated node without hunting down nested copies.
+ * Bidirectional traversal: Once [205 :service/host 101] is indexed, you can traverse forward ("which host does service 205 run on?") and backward ("which services run on node 101?") using reverse index lookups (VAE / inbound edges).
+ * Easy to add later: You can add new reference attributes (like :service/config-file or :service/owner) to new records without altering existing records or running schema migrations.
+3. How This Works in a Native Rust + Lisp Store
+If you build your storage engine in Rust and query it from Lisp/Scheme:
+ * Assign IDs at ingest/creation: Mint a monotonic ID or content/entity ID in Rust (e.g., EntityId(u64)), and record typed edge/reference entries alongside scalar attributes.
+ * Validate or type references lightly: If an attribute represents a reference (like :service/host), store it as an EntityId rather than a raw string so joins and graph walks stay fast and unambiguous.
+ * Assemble nested views only on read: Use a pull pattern or Lisp query helper when you want a nested tree for display/inspection, while keeping references flat in storage.
+
+"
+
+there is this to consider. its just that i want databases, or configs,states,etc, to be intelligable in one concise way with any other data like what we have in ikb and i have more plans for data, where multiple data stores could be placed in one view and resoned about, with one common way of working with all this and not making translators, parsers, reparsers . seems that it works with sql already, but sql introduces translation layer in itself that is not easily intelligable like lisp ecosystems, and complex references and composed views of data degrades in tables and shines in graphs where lisp ecosystem (i dont know the right names for these tools, graph databes edn lisp thingies) allows to have one common interface between all that. 
+
+just thoughs for the research and maybe you can fill some gaps in my understanding
+
+About
+: the-os-described-as-data
+
+After
+: 2026-12-07-os-description-what-to-settle-on
