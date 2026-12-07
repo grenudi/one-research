@@ -1,0 +1,4 @@
+counted 2026-12-07T22:17:13+01:00 on 7.3.8-1-cachyos
+modules: 6593
+under drivers/: 5172
+/lib/firmware entries: 4184, 605M

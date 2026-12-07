@@ -548,3 +548,25 @@ Answered by
 
 Asked
 : 2026-12-07
+
+
+<a id="hardware-aware-rust"></a>
+### hardware-aware-rust
+
+Question
+: Does Rust's toolset let a program be written as ports and adapters over hardware capabilities - a core on what all hardware has, adapters for the best a machine offers, a slower fallback where a capability is missing - chosen per machine, even by code that writes code; where does that sit bottom up (hardware, kernel, OS, Rust's layers); is bypassing the OS easier this way; and can one program be composed on demand per hardware and per wanted outlets, other Rust programs its parts, standing on Linux until it consumes it - and has anyone done it? (The author's name.)
+
+Status
+: answered
+
+Answer
+: Yes for ports and adapters: Rust picks at compile, load and run time (an adapter worth 16.8x here); missing is only the asking and a told choice, added to the os-data reader. A program reaches its layers stably except HIR to MIR (nightly). Nobody stands on Linux until consuming it; all stop at drivers, so Linux stays. The chain is the lowering chain.
+
+Answered by
+: 2026-12-07-capabilities-are-needs-adapters-asked
+
+About
+: one
+
+Asked
+: 2026-12-07

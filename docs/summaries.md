@@ -180,3 +180,18 @@ Says
 
 Condenses
 : 2026-12-07-event-lisps-and-layers, 2026-12-07-hardware-order-beyond-pcs, 2026-12-07-no-event-lisp-the-cpu-first, event-lisps-and-layers-how-it-stands, event-lisps-field-2026-12-07, lisp-hardware-beyond-pcs-2026-12-07, lisp-hardware-paths-2026-12-07, lisp-layers-measured-2026-12-07
+
+
+### Row 13
+
+About
+: hardware-aware-rust
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-capabilities-are-needs-adapters-asked), from the author's turns 2026-12-07-220615 and -221112. A hardware capability is a need with providers (four added under run-instructions); Rust's own mechanisms choose the adapter at compile, load and run time (hardware_ways; rust-hw-ways-2026-12-07); here a default build uses 3 of 28 CPU features and one adapter is worth 16.8x (hw-rust-measured-2026-12-07). Ours to add: the asking and the told choice, in the os-data reader (capability-providers-asked, failing test capability_ports.rs). Nobody stands on Linux until consuming it; every replacement stops at drivers, 5172 here (os-from-parts-2026-12-07); Linux stays. The whole stack is the lowering chain; a Rust program reaches every layer stably except HIR to MIR (layer_reach; lowering-chain-2026-12-07). Page: docs/hardware-aware-rust.md. Hand-over: hardware-aware-rust-how-it-stands.
+
+Condenses
+: 2026-12-07-capabilities-are-needs-adapters-asked, 2026-12-07-hardware-aware-rust-researched, hardware-aware-rust-how-it-stands, hw-rust-measured-2026-12-07, lowering-chain-2026-12-07, os-from-parts-2026-12-07, rust-hw-ways-2026-12-07

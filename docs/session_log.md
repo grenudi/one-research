@@ -640,3 +640,24 @@ Rejected
 
 About
 : text-is-a-rendering
+
+---
+
+
+<a id="2026-12-07-hardware-aware-rust-researched"></a>
+### hardware-aware-rust researched and decided
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's two turns and the question; measured CPU features, rustc's defaults, glibc-hwcaps, CachyOS's v3 packages, a three-adapter dispatch and the reach of -Z unpretty and rustc_private on stable; three researchers surveyed Rust's mechanisms, systems that compose an OS from parts, and the name and per-layer reach; new tables hardware_ways (33) and layer_reach (23), four needs under run-instructions, 73 sources, four findings, a decision, four backlog items, the failing test capability_ports.rs, the page docs/hardware-aware-rust.md.
+
+Considered
+: A table of ports of our own; building on the multiversion crate's list; a coined word for the chain.
+
+Rejected
+: A self-recompiling program, rustc_private, consuming Linux, UKL, DPDK for shared devices, one address space - each with its reason in the decision.
+
+About
+: hardware-aware-rust

@@ -15610,3 +15610,713 @@ Year
 
 Takes
 : read 2026-12-07: a phone-sized open device whose SoC is an FPGA (XC7S50) beside an iCE40 - the FPGA is the system, not a coprocessor
+
+
+<a id="asterinas-atc25"></a>
+### Asterinas: A Linux ABI-Compatible, Rust-Based Framekernel OS (USENIX ATC'25)
+
+Url
+: https://arxiv.org/html/2506.03876v1
+
+Takes
+: over 210 Linux syscalls, LMbench near 1.08x Linux, OSTD about 14% of the code; drivers virtio, USB controller and HID, in QEMU (read 2026-12-07)
+
+
+<a id="asterinas-repo"></a>
+### asterinas/asterinas on GitHub
+
+Url
+: https://github.com/asterinas/asterinas
+
+Takes
+: 240+ syscalls, v0.19.0 2026-10-12 with a DRM subsystem; Asterinas NixOS experimental; x86-64 Tier 1 (read 2026-12-07)
+
+
+<a id="autocfg-docs"></a>
+### autocfg crate documentation
+
+Url
+: https://docs.rs/autocfg/latest/autocfg/
+
+Takes
+: build.rs probes whether rustc accepts code and emits cfg flags: it probes the compiler, not the CPU (read 2026-12-07)
+
+
+<a id="cargo-config"></a>
+### Cargo configuration
+
+Url
+: https://doc.rust-lang.org/cargo/reference/config.html
+
+Takes
+: rustflags per target or cfg (-C target-cpu=native); Cargo has no target-cpu key of its own (read 2026-12-07)
+
+
+<a id="cargo-pgo-repo"></a>
+### Kobzol/cargo-pgo
+
+Url
+: https://github.com/Kobzol/cargo-pgo
+
+Takes
+: instrument, gather, optimise; BOLT experimental; profiles are of workloads (read 2026-12-07)
+
+
+<a id="cpufeatures-docs"></a>
+### cpufeatures crate documentation
+
+Url
+: https://docs.rs/cpufeatures/latest/cpufeatures/
+
+Takes
+: RustCrypto's runtime probe, no_std on x86, a constant when features are on at compile time; a stopgap until RFC 2725 (read 2026-12-07)
+
+
+<a id="cranelift-native-docs"></a>
+### cranelift-native documentation
+
+Url
+: https://docs.rs/cranelift-native/latest/cranelift_native/
+
+Takes
+: builder() gives an ISA builder set up for the host (read 2026-12-07)
+
+
+<a id="demikernel-repo"></a>
+### microsoft/demikernel
+
+Url
+: https://github.com/microsoft/demikernel
+
+Takes
+: Rust libOS: catnap (POSIX), catnip (DPDK), catpowder (XDP) compiled by features, picked by LIBOS; panics on one not compiled in; a prototype (read 2026-12-07)
+
+
+<a id="dpdk-af-xdp"></a>
+### DPDK AF_XDP poll mode driver
+
+Url
+: https://doc.dpdk.org/guides/nics/af_xdp.html
+
+Takes
+: AF_XDP keeps the kernel driver; zero-copy depends on it (read 2026-12-07)
+
+
+<a id="dpdk-linux-drivers"></a>
+### DPDK: Linux drivers
+
+Url
+: https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html
+
+Takes
+: a bound NIC is ignored by Linux; VFIO needs an IOMMU, UIO inherently unsafe (read 2026-12-07)
+
+
+<a id="dynasm-repo"></a>
+### CensoredUsername/dynasm-rs
+
+Url
+: https://github.com/CensoredUsername/dynasm-rs
+
+Takes
+: assembly checked at compile time by a proc macro, emitted at run time; x64, aarch64, riscv (read 2026-12-07)
+
+
+<a id="embassy-repo"></a>
+### embassy-rs/embassy
+
+Url
+: https://github.com/embassy-rs/embassy
+
+Takes
+: embassy-stm32 implements embedded-hal 0.2 and 1.0 and async; one chip feature of many picked (read 2026-12-07)
+
+
+<a id="embedded-hal-docs"></a>
+### embedded-hal 1.0 documentation
+
+Url
+: https://docs.rs/embedded-hal/latest/embedded_hal/
+
+Takes
+: hardware ports as traits: delay, digital, i2c, pwm, spi; drivers generic over them (read 2026-12-07)
+
+
+<a id="gvisor-docs"></a>
+### gVisor documentation
+
+Url
+: https://gvisor.dev/docs/
+
+Takes
+: a Go application kernel in user space; reduced compatibility and higher cost per syscall, its own words (read 2026-12-07)
+
+
+<a id="gvisor-platforms"></a>
+### gVisor platforms
+
+Url
+: https://gvisor.dev/docs/architecture_guide/platforms/
+
+Takes
+: systrap the default, KVM, ptrace no longer supported (read 2026-12-07)
+
+
+<a id="hermit-repo"></a>
+### hermit-os/kernel
+
+Url
+: https://github.com/hermit-os/kernel
+
+Takes
+: Rust unikernel linked into the app as a crate; cargo features choose parts; virtio only (read 2026-12-07)
+
+
+<a id="hubris-repo"></a>
+### oxidecomputer/hubris
+
+Url
+: https://github.com/oxidecomputer/hubris
+
+Takes
+: app.toml fixes tasks, drivers, priorities and memory; one build makes the image; release 2026-11-30 (read 2026-12-07)
+
+
+<a id="junction-nsdi24"></a>
+### Making Kernel Bypass Practical for the Cloud with Junction (NSDI'24)
+
+Url
+: https://www.usenix.org/conference/nsdi24/presentation/fried
+
+Takes
+: unmodified Linux binaries on a libOS per container; 19-62x more instances than other bypass systems (read 2026-12-07)
+
+
+<a id="junction-repo"></a>
+### JunctionOS/junction
+
+Url
+: https://github.com/JunctionOS/junction
+
+Takes
+: needs ConnectX-5 or newer and Linux 6.2+ (read 2026-12-07)
+
+
+<a id="ld-so-man"></a>
+### ld.so(8)
+
+Url
+: https://www.man7.org/linux/man-pages/man8/ld.so.8.html
+
+Takes
+: glibc-hwcaps: x86-64-v4, v3, v2 searched before the plain directory, for shared libraries (read 2026-12-07)
+
+
+<a id="lkl-repo"></a>
+### lkl/linux
+
+Url
+: https://github.com/lkl/linux
+
+Takes
+: Linux as a library linked into programs; not merged upstream (read 2026-12-07)
+
+
+<a id="memchr-repo"></a>
+### BurntSushi/memchr
+
+Url
+: https://github.com/BurntSushi/memchr
+
+Takes
+: an atomic pointer swapped from detect to AVX2, SSE2 or generic on first call (read 2026-12-07)
+
+
+<a id="moss-repo"></a>
+### hexagonal-sun/moss-kernel
+
+Url
+: https://github.com/hexagonal-sun/moss-kernel
+
+Takes
+: Rust AArch64 kernel, 109 Linux syscalls, Arch Linux ARM userspace; syscalls as async fns (read 2026-12-07)
+
+
+<a id="multiversion-docs"></a>
+### multiversion attribute documentation
+
+Url
+: https://docs.rs/multiversion/latest/multiversion/attr.multiversion.html
+
+Takes
+: clones per target, static, indirect or direct dispatch; dispatcher removed when features are on at compile time (read 2026-12-07)
+
+
+<a id="pulp-docs"></a>
+### pulp crate documentation
+
+Url
+: https://docs.rs/pulp/latest/pulp/
+
+Takes
+: code written once over a Simd trait; typed tokens (V3::try_new) prove the CPU has a level (read 2026-12-07)
+
+
+<a id="redhat-hybrid-stack"></a>
+### The hybrid networking stack (Red Hat)
+
+Url
+: https://next.redhat.com/2022/12/07/the-hybrid-networking-stack
+
+Takes
+: AF_XDP and io_uring keep the kernel's driver and sharing; from a search, secondary (read 2026-12-07)
+
+
+<a id="redox-phoronix-2026-08"></a>
+### Redox OS August 2026 (Phoronix)
+
+Url
+: https://www.phoronix.com/news/Redox-OS-August-2026
+
+Takes
+: 2026 progress: rustc and Cargo self-hosted, an io_uring-like API; from a search result, redox-os.org refused the fetch (read 2026-12-07)
+
+
+<a id="rfc-2396"></a>
+### RFC 2396: target_feature 1.1
+
+Url
+: https://rust-lang.github.io/rfcs/2396-target-feature-1.1.html
+
+Takes
+: safe #[target_feature] functions, callable without unsafe from functions with the same features (read 2026-12-07)
+
+
+<a id="rfc-2725"></a>
+### RFC 2725: target feature runtime (open PR)
+
+Url
+: https://github.com/rust-lang/rfcs/pull/2725
+
+Takes
+: detection in core with a pluggable runtime; still open (read 2026-12-07)
+
+
+<a id="rfc-3525"></a>
+### RFC 3525: struct target features (open PR)
+
+Url
+: https://github.com/rust-lang/rfcs/pull/3525
+
+Takes
+: multiversioning work in the language; open, last updated 2026-10-02 (read 2026-12-07)
+
+
+<a id="rfl-experiment-concluded"></a>
+### rust: conclude the Rust experiment (LKML, 2025-12-12)
+
+Url
+: https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html
+
+Takes
+: Rust in the kernel no longer an experiment; from search results (read 2026-12-07)
+
+
+<a id="rust-1-86"></a>
+### Announcing Rust 1.86.0
+
+Url
+: https://blog.rust-lang.org/2025/04/03/Rust-1.86.0/
+
+Takes
+: target_feature 1.1 stable: safe #[target_feature] functions (read 2026-12-07)
+
+
+<a id="rustc-codegen-options"></a>
+### rustc codegen options
+
+Url
+: https://doc.rust-lang.org/rustc/codegen-options/index.html
+
+Takes
+: -C target-cpu and target-feature apply to the whole crate (read 2026-12-07)
+
+
+<a id="rust-for-linux-site"></a>
+### Rust for Linux
+
+Url
+: https://rust-for-linux.com/
+
+Takes
+: in mainline: Binder, Nova and Tyr GPU drivers, null block, PHY drivers; outside: AGX, NVMe (read 2026-12-07)
+
+
+<a id="rust-gpu-repo"></a>
+### Rust-GPU/rust-gpu
+
+Url
+: https://github.com/Rust-GPU/rust-gpu
+
+Takes
+: Rust to SPIR-V through -Z codegen-backend; early stage (read 2026-12-07)
+
+
+<a id="rust-ref-codegen"></a>
+### The Rust Reference: code generation attributes
+
+Url
+: https://doc.rust-lang.org/reference/attributes/codegen.html
+
+Takes
+: target_feature per function; calling it without the feature is undefined behaviour (read 2026-12-07)
+
+
+<a id="spdk-about"></a>
+### SPDK: about
+
+Url
+: https://spdk.io/doc/about.html
+
+Takes
+: a user-space polled lockless NVMe driver; what is given up not said there (read 2026-12-07)
+
+
+<a id="starnix-rfc"></a>
+### RFC 0082: Starnix
+
+Url
+: https://fuchsia.dev/fuchsia-src/contribute/governance/rfcs/0082_starnix
+
+Takes
+: the Linux UAPI in Rust on Zircon, defined by bindgen from Linux's headers; futexes, signals, an ext4-class filesystem as costs (read 2026-12-07)
+
+
+<a id="std-arch"></a>
+### std::arch
+
+Url
+: https://doc.rust-lang.org/std/arch/index.html
+
+Takes
+: is_x86_feature_detected! and is_aarch64_feature_detected! stable; arm, mips, powerpc experimental (read 2026-12-07)
+
+
+<a id="std-simd"></a>
+### std::simd
+
+Url
+: https://doc.rust-lang.org/std/simd/index.html
+
+Takes
+: portable SIMD, nightly only (#86656) (read 2026-12-07)
+
+
+<a id="tock-trd3"></a>
+### Tock TRD3: HIL design
+
+Url
+: https://book.tockos.org/trd/trd3-hil-design.html
+
+Takes
+: HILs are traits, every one virtualisable; capsules written against them (read 2026-12-07)
+
+
+<a id="ukl-repo"></a>
+### unikernelLinux/ukl
+
+Url
+: https://github.com/unikernelLinux/ukl
+
+Takes
+: a small patch links one application into vmlinuz; every driver kept; EuroSys'23; quiet since 2025-08 (read 2026-12-07)
+
+
+<a id="unikraft-compat"></a>
+### Unikraft: compatibility
+
+Url
+: https://unikraft.org/docs/concepts/compatibility
+
+Takes
+: 160+ Linux syscalls, a missing one ENOSYS; PIE binaries on KVM (read 2026-12-07)
+
+
+<a id="unikraft-concepts"></a>
+### Unikraft: concepts
+
+Url
+: https://unikraft.org/docs/concepts
+
+Takes
+: micro-libraries chosen per app by Kconfig (read 2026-12-07)
+
+
+<a id="wasmtime-config"></a>
+### wasmtime Config
+
+Url
+: https://docs.wasmtime.dev/api/wasmtime/struct.Config.html
+
+Takes
+: host features detected at run time with std; a module built only when the target matches the host (read 2026-12-07)
+
+
+<a id="wgpu-adapter-options"></a>
+### wgpu RequestAdapterOptions
+
+Url
+: https://docs.rs/wgpu/latest/wgpu/struct.RequestAdapterOptionsBase.html
+
+Takes
+: force_fallback_adapter asks for a software adapter (read 2026-12-07)
+
+
+<a id="wgpu-backends"></a>
+### wgpu Backends
+
+Url
+: https://docs.rs/wgpu/latest/wgpu/struct.Backends.html
+
+Takes
+: backends compiled in by features, chosen at run time; PRIMARY and SECONDARY (GL) (read 2026-12-07)
+
+
+<a id="proc-macro-docs"></a>
+### proc_macro
+
+Url
+: https://doc.rust-lang.org/proc_macro/
+
+Takes
+: TokenStream in and out of a macro: the stable reach into tokens (read 2026-12-07)
+
+
+<a id="syn-docs"></a>
+### syn
+
+Url
+: https://docs.rs/syn
+
+Takes
+: a parallel syntax tree, parsed and printed (read 2026-12-07)
+
+
+<a id="ra-ap-syntax"></a>
+### ra_ap_syntax on crates.io
+
+Url
+: https://crates.io/crates/ra_ap_syntax
+
+Takes
+: rust-analyzer's crates published weekly as 0.0.x, 0.0.370 that day (read 2026-12-07)
+
+
+<a id="rustc-dev-guide-debugging"></a>
+### rustc-dev-guide: debugging the compiler
+
+Url
+: https://rustc-dev-guide.rust-lang.org/compiler-debugging.html
+
+Takes
+: -Z unpretty forms: expanded, hir, thir-tree, mir, stable-mir (read 2026-12-07)
+
+
+<a id="rustc-dev-guide-driver"></a>
+### rustc-dev-guide: rustc_driver and rustc_interface
+
+Url
+: https://rustc-dev-guide.rust-lang.org/rustc-driver/intro.html
+
+Takes
+: Callbacks after each phase through rustc_private; internal APIs always unstable (read 2026-12-07)
+
+
+<a id="kani-stable-mir"></a>
+### Kani: Stable MIR
+
+Url
+: https://model-checking.github.io/kani/stable-mir.html
+
+Takes
+: Kani moving its MIR reading to rustc_public (read 2026-12-07)
+
+
+<a id="cg-clif-repo"></a>
+### rust-lang/rustc_codegen_cranelift
+
+Url
+: https://github.com/rust-lang/rustc_codegen_cranelift
+
+Takes
+: the Cranelift backend as a nightly rustup preview component; a JIT mode (read 2026-12-07)
+
+
+<a id="cg-gcc-repo"></a>
+### rust-lang/rustc_codegen_gcc
+
+Url
+: https://github.com/rust-lang/rustc_codegen_gcc
+
+Takes
+: a GCC backend through a patched libgccjit, work in progress (read 2026-12-07)
+
+
+<a id="inkwell-crate"></a>
+### inkwell on crates.io
+
+Url
+: https://crates.io/crates/inkwell
+
+Takes
+: LLVM IR built, optimised and JITted from Rust against a system LLVM (read 2026-12-07)
+
+
+<a id="cranelift-jit-crate"></a>
+### cranelift-jit on crates.io
+
+Url
+: https://crates.io/crates/cranelift-jit
+
+Takes
+: compile Cranelift IR into memory and run it; 0.138.1 (read 2026-12-07)
+
+
+<a id="object-crate"></a>
+### object on crates.io
+
+Url
+: https://crates.io/crates/object
+
+Takes
+: read and write object files (read 2026-12-07)
+
+
+<a id="cargo-build-scripts"></a>
+### Cargo: build scripts
+
+Url
+: https://doc.rust-lang.org/cargo/reference/build-scripts.html
+
+Takes
+: cargo::rustc-link-arg and the other instructions a build.rs gives (read 2026-12-07)
+
+
+<a id="rustc-pgo"></a>
+### rustc: profile-guided optimization
+
+Url
+: https://doc.rust-lang.org/rustc/profile-guided-optimization.html
+
+Takes
+: -Cprofile-generate and -Cprofile-use stable (read 2026-12-07)
+
+
+<a id="rustix-param"></a>
+### rustix::param
+
+Url
+: https://docs.rs/rustix/latest/rustix/param/index.html
+
+Takes
+: linux_hwcap reads AT_HWCAP and AT_HWCAP2 from the auxiliary vector (read 2026-12-07)
+
+
+<a id="libloading-crate"></a>
+### libloading on crates.io
+
+Url
+: https://crates.io/crates/libloading
+
+Takes
+: dlopen and dlsym from Rust (read 2026-12-07)
+
+
+<a id="cargo-multivers-repo"></a>
+### ronnychevalier/cargo-multivers
+
+Url
+: https://github.com/ronnychevalier/cargo-multivers
+
+Takes
+: the whole binary built per CPU-feature set, embedded, and the matching one run (read 2026-12-07)
+
+
+<a id="evcxr-repo"></a>
+### evcxr/evcxr
+
+Url
+: https://github.com/evcxr/evcxr
+
+Takes
+: calls rustc on each snippet, builds a cdylib, loads it with libloading (read 2026-12-07)
+
+
+<a id="subsecond-docs"></a>
+### subsecond (Dioxus)
+
+Url
+: https://docs.rs/subsecond
+
+Takes
+: recompiles changed functions into a patch library and swaps a jump table in the running process; a changed struct layout crashes it (read 2026-12-07)
+
+
+<a id="binding-time-scott"></a>
+### Programming Language Pragmatics, ch. 3: names, scopes and bindings (course notes)
+
+Url
+: https://www.cs.rochester.edu/u/scott/courses/254/notes/03-names
+
+Takes
+: binding time: design, implementation, compile, link, load and run time - the one textbook ladder that reaches run (read 2026-12-07)
+
+
+<a id="llvm-cgo-2004"></a>
+### LLVM: A Compilation Framework for Lifelong Program Analysis and Transformation (CGO 2004)
+
+Url
+: https://llvm.org/pubs/2004-01-30-CGO-LLVM.html
+
+Takes
+: lifelong: compile-time, link-time, run-time and idle time between runs (read 2026-12-07)
+
+
+<a id="mlir-toy-ch5"></a>
+### MLIR Toy tutorial, chapter 5: partial lowering
+
+Url
+: https://mlir.llvm.org/docs/Tutorials/Toy/Ch-5/
+
+Takes
+: progressive lowering through dialects; it stops at the object file (read 2026-12-07)
+
+
+<a id="toolchain-wikipedia"></a>
+### Toolchain (Wikipedia)
+
+Url
+: https://en.wikipedia.org/wiki/Toolchain
+
+Takes
+: compiler, linker, debugger: it stops at the linker (read 2026-12-07)
+
+
+<a id="smith-3lisp-popl84"></a>
+### Reflection and Semantics in Lisp (Smith, POPL 1984)
+
+Url
+: https://www.ics.uci.edu/~jajones/INF102-S18/readings/17_Smith84.pdf
+
+Takes
+: the reflective tower: a program reaching its own levels, each an interpreter (read 2026-12-07)
+
+
+<a id="kiczales-open-impl"></a>
+### Beyond the Black Box: Open Implementation (Kiczales, IEEE Software 1996)
+
+Url
+: https://www.eecg.utoronto.ca/~jacobsen/courses/ece1770/reader/p481-kiczales.pdf
+
+Takes
+: clients given control over the selection of their implementation strategy (read 2026-12-07)

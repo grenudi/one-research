@@ -770,3 +770,38 @@ About
 
 After
 : 2026-12-07-212127
+
+
+<a id="2026-12-07-220615"></a>
+### 2026-12-07-220615
+
+At
+: 2026-12-07T22:06:15+01:00
+
+By
+: author
+
+Text
+: another research hardware-aware-rust . does rust toolset supports writing programs like plugs and adapters, hexagonal and so on, but regarding hardware capabilities . so that the core logic could utilize parts that almost all modern hardware has , and small adapters could be made for hardware speciffics where best alternatives are used per hardware, and were no alternatives exists a tradoff "simulation" can be used where a program is just better with those capabilities but their absense is not a hard blocker. basically does rust toolset supports altering its own toolset, like a program that writes itself, so that a program can be compiled where those adapters compiled on demand per hardware capabilities. and where will it fit in the whole system view bottom up from hardware, kernel, os, and rust composition, how it will use those hardware capabilities, will it be easier to bypass os abstractions and consuming os responsibilities with such a way of writing rust programs, where basically if rust can be used such way, we can define one program, and compile it as a recepy composition on demand depending on hardware and demanded outlets (other programs written in rust become just parts of that big program, and compiled into it only if needed) , so that basically this compositive rust could be able to stand on linux kernel until even that is consumed by this one rust compositive program. and maybe already someone did, does that.
+
+About
+: hardware-aware-rust
+
+
+<a id="2026-12-07-221112"></a>
+### 2026-12-07-221112
+
+At
+: 2026-12-07T22:11:12+01:00
+
+By
+: author
+
+Text
+: "A program that writes itself: adapters compiled on demand per machine." yes, but can it be done without reimplementing a wheel but manipulating the [the 21-layer table from a-program-composition, pasted] whats a proper name for all that ? can we compose one if there is none telling names ? so i meant that can rust program itself manipulate its own capabilities interacting with these layers as a rust program itself, and does rust ecosystem already has a proper way for that
+
+About
+: hardware-aware-rust
+
+After
+: 2026-12-07-220615

@@ -2328,3 +2328,135 @@ Found
 
 About
 : event-lisps-and-layers
+
+
+<a id="hw-rust-measured-2026-12-07"></a>
+### hw-rust-measured-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Here a default Rust build uses 3 of 28 CPU features rustc knows; one sum runs 736 us scalar, 181 SSE2, 44 AVX2 - an adapter is worth 16.8x, and must be written, not only enabled
+
+Question
+: What does this machine offer, what does a Rust build take of it by default, and what is an adapter worth?
+
+Found
+: On the author's desktop (AMD Ryzen 5 3600, Zen 2; CachyOS; rustc 1.100.1, LLVM 23.1.5), 2026-12-07. The kernel lists 131 CPU flags; rustc enables 3 target features by default (fxsr, sse, sse2) and 28 with -C target-cpu=native - a default build uses the floor every x86-64 has. ld.so searches glibc-hwcaps x86-64-v3 and v2 here, not v4 (no AVX-512 on Zen 2). The distro already builds per CPU level: CachyOS offers 1134 of the 1821 installed package names built for x86-64-v3, glibc among them.
+One port, three adapters (dispatch.rs): a sum of a million floats, chosen at run time from cpuid and told. Best of 50: AVX2+FMA 44 us, SSE2 181 us, scalar 736 us - the adapter is worth 16.8x over the fallback and 4.1x over the baseline. Built with -C target-cpu=native the scalar sum stays at 735 us: a float sum may not be reordered, so the compiler never vectorises it; the adapter has to be written, not only enabled.
+The CPU's capabilities were missing from the tree of needs: run-instructions had no children. Four were added, each with its fallback - compute-in-vectors, cipher-in-hardware (aes, sha_ni, pclmulqdq, rdrand, rdseed), bit-instructions (popcnt, lzcnt, bmi1, bmi2, adx), wait-on-a-write (monitor, mwaitx; futex as the fallback).
+
+Sources
+: std-arch, ld-so-man
+
+About
+: hardware-aware-rust
+
+Material
+: research/hardware-aware-rust/2026-12-07/
+
+
+<a id="rust-hw-ways-2026-12-07"></a>
+### rust-hw-ways-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Rust chooses adapters at compile, load and run time and every ecosystem has ports and adapters; none declares its ports, providers and fallbacks as data, or says why it chose
+
+Question
+: What does Rust's toolchain give for ports and adapters over hardware capabilities, when does each choose, and what is missing?
+
+Found
+: Rust picks an adapter at three moments of four. Compile time: cfg, #[target_feature] (safe functions since 1.86), -C target-cpu and the x86-64 levels, Cargo features, build.rs and proc macros as code that writes code. Run time: is_x86_feature_detected! and is_aarch64_feature_detected! (stable), with the dispatch in crates - multiversion clones a function per target behind an atomic pointer, pulp gives typed tokens that prove a level, cpufeatures serves RustCrypto, memchr swaps its own pointer from detect to AVX2, SSE2 or generic; Cranelift (cranelift-native sets the host ISA) and dynasm-rs generate code on the machine. Load time belongs to glibc: hwcaps directories per x86-64 level, ifunc resolvers, neither in Rust's hands. Link time gives nothing of its own.
+Not settled in the toolchain: multiversioning in the language (RFC 3525 open), detection in core for no_std (RFC 2725 open), a std built for the chosen CPU (-Zbuild-std, nightly; RFCs 3874-3875 in progress), portable SIMD (std::simd, nightly). Nix's hostPlatform.gcc.arch does not reach buildRustPackage.
+Ports and adapters over hardware are everywhere in Rust: embedded-hal 1.0 (traits per peripheral, a chip HAL per chip, chosen at compile time), Tock's HILs (every HIL virtualisable), wgpu (backends compiled by features, the adapter picked at run time, GL secondary, a software adapter on request), Demikernel (POSIX, DPDK, XDP backends behind one queue API, picked by LIBOS - it panics on one not compiled in rather than falling back), Hubris (app.toml as the recipe of one whole image).
+What nobody gives: a declaration of capability ports as data a tool can ask - each port's providers, what each needs of the hardware, the order, the fallback, when the choice is made - and a word on why a provider was chosen on a run. Each system keeps that list inside its own boundary; every crate probes the CPU on its own.
+
+Sources
+: rust-ref-codegen, rust-1-86, rfc-2396, rfc-2725, rfc-3525, multiversion-docs, pulp-docs, cpufeatures-docs, memchr-repo, std-simd, cranelift-native-docs, wasmtime-config, dynasm-repo, embedded-hal-docs, tock-trd3, wgpu-backends, wgpu-adapter-options, demikernel-repo, hubris-repo, cargo-config, ld-so-man
+
+About
+: hardware-aware-rust
+
+Material
+: research/hardware-aware-rust/2026-12-07/
+
+
+<a id="os-from-parts-2026-12-07"></a>
+### os-from-parts-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Nobody has one recipe that stands on Linux and later replaces it; MirageOS, Unikraft, Hubris compose per target, Asterinas runs Linux's programs, all stop at drivers - 5172 modules here
+
+Question
+: Has anyone composed one program with its OS per hardware and per outlet, standing on Linux until it consumes it, and what does taking over the kernel's work cost?
+
+Found
+: Nobody has the author's whole picture - one definition that is at once the build recipe per hardware and per output, parts linked only when needed, standing on Linux first and becoming the kernel later without a rewrite. Each piece is held by someone:
+A recipe per target, only what is used: MirageOS (one typed config.ml rendered per target, from a Linux process to a bare hypervisor guest, only the libraries used linked), Unikraft (Kconfig over micro-libraries, scheduler and allocator included), Hubris (app.toml fixes a whole microcontroller image, nothing added at run time), Tock (a board's main.rs chooses its capsules), Hermit (cargo features of a unikernel crate).
+Parts that change while running: only Theseus (cells - one crate, one object - relinked in memory, dependencies per ELF section), dormant since 2024-09.
+Linux's programs on a Rust kernel: Asterinas (240+ syscalls, near Linux speed in LMbench, unsafe code held in OSTD, about 14%), moss (AArch64, 109 syscalls, an Arch Linux ARM userspace), Starnix (the Linux UAPI in Rust on Fuchsia), and gVisor (a Go kernel in user space that never left its host kernel).
+The other road keeps Linux and folds the program into it: UKL links one application into vmlinuz (Redis up to 26% faster, every driver kept; dormant since 2025-08); LKL links Linux into a program as a library.
+Bypass: DPDK and SPDK over VFIO give one program a device with no kernel on the path - and take it from every other program, add a second driver per device family, and need an IOMMU to stay safe. AF_XDP and io_uring keep most of the gain inside the kernel's own driver, the device still shared. Junction runs Linux binaries on a library OS per container, with ConnectX-5 NICs only.
+The wall every replacement stops at is drivers: this kernel ships 6593 modules, 5172 of them drivers, beside 4184 firmware files (605 MB) - Asterinas has virtio, one USB controller, HID and a DRM subsystem; none reaches a phone's SoC. An instruction-set extension needs no bypass at all: the CPU answers cpuid and runs the instruction with no kernel between, so the cheapest adapters are the ones that need nothing taken from the OS.
+
+Sources
+: theseus-book-design, theseus-osdi20, hubris-repo, asterinas-repo, asterinas-atc25, moss-repo, redox-phoronix-2026-08, tock-repo, hermit-repo, rust-for-linux-site, rfl-experiment-concluded, mirage-hello, mirage-overview, unikraft-concepts, unikraft-compat, ukl-repo, lkl-repo, gvisor-docs, gvisor-platforms, starnix-rfc, demikernel-repo, junction-repo, junction-nsdi24, dpdk-linux-drivers, spdk-about, dpdk-af-xdp, redhat-hybrid-stack
+
+About
+: hardware-aware-rust
+
+Material
+: research/hardware-aware-rust/2026-12-07/
+
+
+<a id="lowering-chain-2026-12-07"></a>
+### lowering-chain-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: No word covers source to CPU; lowering and binding time come closest. A Rust program reaches its tokens, objects, link, loader and CPU stably; HIR, THIR, MIR only on nightly
+
+Question
+: What is the whole stack of 21 layers called, and can a Rust program act on its own layers, as a Rust program, with what exists - layer by layer, stable or not?
+
+Found
+: The name. No word in common use covers source text to the running CPU. Toolchain and compiler pipeline stop at the linker; lowering - the compiler world's word for each step that turns one representation into the next, progressive lowering in MLIR - stops at the object file; binding time (Scott's ladder: design, implementation, compile, link, load, run) is the one textbook ladder that reaches run time, but names times, not forms; LLVM's own paper aimed at "lifelong" analysis, compile to run. For a program acting on its own levels the words are reflection (introspection reads, intercession changes), Smith's reflective tower (3-Lisp, levels that are interpreters) and Kiczales' open implementation (a client given control over how its implementation is chosen - the exact word for choosing one's own lower layers per machine).
+The reach, layer by layer (table layer_reach, 23 rows). Stable for a Rust program: its source and tokens (proc_macro), a parallel syntax tree (syn), LLVM IR as text (--emit=llvm-ir), assembly and objects (--emit, object, gimli), linking (build.rs: cargo::rustc-link-arg, linker scripts), PGO, what execve handed over (getauxval through rustix: HWCAP), the loader (libloading; glibc-hwcaps), the CPU (std::arch, safe #[target_feature], asm!). Stable crates with their own code generation: inkwell over a separate LLVM, Cranelift JIT, dynasm-rs, wasmtime. Published but unstable: rust-analyzer's ra_ap_* crates (0.0.370, weekly). Nightly only: expanded AST, HIR, THIR and MIR, as text (-Z unpretty) or as data (rustc_private with rustc_driver, as clippy, miri, Kani, Prusti, Creusot, Flux and Charon do); rustc_public, the stable MIR, is not on crates.io on 2026-12-07; other backends by -Z codegen-backend. Nobody: rustc's own instruction selection and register allocation. Measured here: on Arch's stable rustc, RUSTC_BOOTSTRAP=1 gives every -Z unpretty view (HIR 4 lines, THIR 139, MIR 19, stable MIR 16 for one add), but rustc_private cannot be linked at all - only a metadata stub ships without the rustc-dev component.
+A program that rebuilds itself: evcxr calls rustc per snippet and loads the cdylib; Dioxus subsecond recompiles changed functions and swaps a jump table in the running process (a changed struct layout crashes it); cargo-multivers embeds one build per CPU-feature set and runs the matching one. None rebuilds itself for the machine it finds itself on.
+
+Sources
+: binding-time-scott, llvm-cgo-2004, mlir-toy-ch5, toolchain-wikipedia, smith-3lisp-popl84, kiczales-open-impl, proc-macro-docs, syn-docs, ra-ap-syntax, rustc-dev-guide-debugging, rustc-dev-guide-driver, rustc-public-goal-2026, kani-stable-mir, cg-clif-repo, cg-gcc-repo, inkwell-crate, cranelift-jit-crate, object-crate, cargo-build-scripts, rustc-pgo, rustix-param, libloading-crate, cargo-multivers-repo, evcxr-repo, subsecond-docs
+
+About
+: hardware-aware-rust
+
+Material
+: research/hardware-aware-rust/2026-12-07/
+
+
+<a id="hardware-aware-rust-how-it-stands"></a>
+### hardware-aware-rust-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: hardware-aware-rust answered: capabilities are needs, Rust's mechanisms pick adapters, the asking and the told choice are ours to add, Linux stays; four next steps
+
+Question
+: Where does hardware-aware-rust stand, for whoever takes it next?
+
+Found
+: Answered 2026-12-07 by 2026-12-07-capabilities-are-needs-adapters-asked, from the author's turns 2026-12-07-220615 and 2026-12-07-221112. Findings: hw-rust-measured-2026-12-07 (3 of 28 features in a default build; AVX2 44 us, SSE2 181, scalar 736), rust-hw-ways-2026-12-07 (14 Rust ways in hardware_ways; no declared, askable port list), os-from-parts-2026-12-07 (19 systems, distros and bypasses; all stop at drivers), lowering-chain-2026-12-07 (the name; layer_reach, 23 rows). Four needs added under run-instructions. Next: capability-providers-asked (failing test research/hardware-aware-rust/2026-12-07/capability_ports.rs; blocked by providers-of-a-need), cpu-probes-counted, per-level-build-measured, lowering-chain-named. Page: docs/hardware-aware-rust.md (tad q hardware-aware-rust). Not measured: nightly paths (no nightly here), whether a Rust global_asm! ifunc works, whether PGO profiles carry across CPUs.
+
+About
+: hardware-aware-rust

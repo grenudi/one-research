@@ -1,0 +1,14 @@
+  --glibc-hwcaps-prepend LIST
+                        search glibc-hwcaps subdirectories in LIST
+  --glibc-hwcaps-mask LIST
+                        only search built-in subdirectories if in LIST
+  --inhibit-rpath LIST  ignore RUNPATH and RPATH information in object names
+                        in LIST
+  --audit LIST          use objects named in LIST as auditors
+  --preload LIST        preload objects named in LIST
+  --argv0 STRING        set argv[0] to STRING before running
+--
+Subdirectories of glibc-hwcaps directories, in priority order:
+  x86-64-v4
+  x86-64-v3 (supported, searched)
+  x86-64-v2 (supported, searched)

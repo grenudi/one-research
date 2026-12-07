@@ -1550,3 +1550,103 @@ Opened
 
 Proof
 : a check that fails on a quadrant label with a colon, on a sequence note with a semicolon, and on a query whose two renders differ
+
+
+<a id="capability-providers-asked"></a>
+### lab-tools: the os-data reader answers the CPU's capability needs - providers(need) asked of cpuid (auxv HWCAP on ARM), best first, the fallback every machine has last, and choose(need) saying which adapter, who said so and why the better ones were passed over
+
+Status
+: open
+
+Note
+: Fails today: no os_data::needs. One port taken first: compute-in-vectors, against dispatch.rs's three adapters.
+
+Blocked by
+: providers-of-a-need
+
+About
+: hardware-aware-rust
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/hardware-aware-rust/2026-12-07/capability_ports.rs
+
+Rank
+: 1
+
+
+<a id="cpu-probes-counted"></a>
+### Count the CPU probes in our own crates' dependency trees - std_detect, cpufeatures, memchr's, pulp's, each crate asking cpuid on its own - and the adapters each keeps; a measure per lane
+
+Status
+: open
+
+Note
+: Evidence for capability-providers-asked: how many places would ask one owner instead.
+
+About
+: hardware-aware-rust
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a measure row per lane: kind cpu-probes
+
+Rank
+: 2
+
+
+<a id="per-level-build-measured"></a>
+### Build one of our Rust tools at the baseline, at x86-64-v3, and with multiversion on its hot path; measure time, size and what each run chose, to say whether a recipe per machine pays beside run-time dispatch
+
+Status
+: open
+
+Note
+: The distro already serves v3 packages here (1134 names); the question is whether our own tools should.
+
+About
+: hardware-aware-rust
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: measure rows per build: kind build-per-level
+
+Rank
+: 3
+
+
+<a id="lowering-chain-named"></a>
+### a-program-composition calls the whole of its layers the lowering chain, each layer with its binding time (compile, link, load, run) and how a Rust program reaches it (layer_reach), on its page and in tad q layers
+
+Status
+: open
+
+About
+: hardware-aware-rust
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: tad q layers shows binding time and reach for all 21 layers
+
+Rank
+: 4

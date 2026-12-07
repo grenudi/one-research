@@ -2945,3 +2945,133 @@ Sources
 
 Checked on
 : 2026-12-07
+
+
+<a id="compute-in-vectors"></a>
+### Compute in vectors
+
+Parent
+: run-instructions
+
+Pos
+: 1
+
+Icon
+: 🧮
+
+Meaning
+: one instruction on many numbers at once (SIMD), with plain scalar code as the fallback every CPU runs
+
+Provided here
+: the CPU's SSE2 to AVX2 and FMA (Zen 2, no AVX-512): an AVX2 sum 16.8x the scalar one, 4.1x SSE2's (dispatch-run.txt)
+
+Providers
+: 1
+
+Duplicates
+: the GPU's compute (accelerate) does the same job by another road
+
+Observed on
+: 2026-12-07
+
+Observed from
+: grep ^flags /proc/cpuinfo; rustc --print cfg -C target-cpu=native
+
+Checked on
+: 2026-12-07
+
+
+<a id="cipher-in-hardware"></a>
+### Hash, cipher and draw chance in hardware
+
+Parent
+: run-instructions
+
+Pos
+: 2
+
+Icon
+: 🔐
+
+Meaning
+: AES rounds, SHA steps, carry-less multiply and a hardware random source as instructions, with table-driven code as the fallback
+
+Provided here
+: the CPU's aes, sha_ni, pclmulqdq, rdrand, rdseed
+
+Providers
+: 1
+
+Observed on
+: 2026-12-07
+
+Observed from
+: grep ^flags /proc/cpuinfo; rustc --print cfg -C target-cpu=native
+
+Checked on
+: 2026-12-07
+
+
+<a id="bit-instructions"></a>
+### Count and move bits
+
+Parent
+: run-instructions
+
+Pos
+: 3
+
+Icon
+: 🔢
+
+Meaning
+: population count, leading zeros, bit extract and deposit, add with carry as one instruction each, with loops as the fallback
+
+Provided here
+: the CPU's popcnt, lzcnt, bmi1, bmi2, adx
+
+Providers
+: 1
+
+Observed on
+: 2026-12-07
+
+Observed from
+: grep ^flags /proc/cpuinfo; rustc --print cfg -C target-cpu=native
+
+Checked on
+: 2026-12-07
+
+
+<a id="wait-on-a-write"></a>
+### Sleep until a write
+
+Parent
+: run-instructions
+
+Pos
+: 4
+
+Icon
+: ⏰
+
+Meaning
+: a core sleeps until another writes a watched cache line, with a futex or a spin as the fallback
+
+Provided here
+: the CPU's monitor and mwaitx (MONITORX/MWAITX on AMD); the kernel's futex
+
+Providers
+: 2
+
+Duplicates
+: futex, a spin loop
+
+Observed on
+: 2026-12-07
+
+Observed from
+: grep ^flags /proc/cpuinfo; rustc --print cfg -C target-cpu=native
+
+Checked on
+: 2026-12-07

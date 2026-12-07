@@ -1,0 +1,3 @@
+fxsr
+sse
+sse2
