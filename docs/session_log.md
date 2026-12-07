@@ -493,3 +493,24 @@ Rejected
 
 About
 : idea-koyaanisqatsi
+
+---
+
+
+<a id="2026-12-07-idea-koyaanisqatsi-state-and-action-sending-by"></a>
+### idea-koyaanisqatsi: state and action, sending by default, the flow
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turn 2026-12-07-174755 (state and action the floor; communication opt-in the cause; his picture of the flow in the rhizome); a read-only survey of the theory, of defaults and of each step of the flow; counted our tad bases (14, 11 with upstream, needs or idea tables); 21 sources, research state-and-action-is-the-floor and communication-opt-in-and-the-flow, an amending decision, backlog a-review-is-keyed-by-content and forwarding-is-the-default-in-our-forks; the page gains section 3d.
+
+Considered
+: Making the flow a table of rows - seven steps read once, kept in the page's query beside the research that carries them.
+
+Rejected
+: Opt-in as the whole cause: defaults raise sending, not landing; kept as the second half beside the missing contract. Building the flow whole: each step exists somewhere; the narrowest join first.
+
+About
+: idea-koyaanisqatsi
