@@ -1,0 +1,1 @@
+racket Welcome to Racket v9.3 [cs]. (nixpkgs racket-minimal 9.3), 7.3.8-1-cachyos, 2026-12-07

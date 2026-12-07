@@ -1,0 +1,31 @@
+;; layer 1 - Tree-IL, after expansion and partial evaluation
+(define add
+  (lambda ((name . add))
+    (lambda-case
+     (((a b) #f #f #f () (a-c784d6cc02314e-0 b-c784d6cc02314e-1))
+      (call (toplevel +)
+            (lexical a a-c784d6cc02314e-0)
+            (lexical b b-c784d6cc02314e-1))))))
+;; layer 2 - CPS, after the CPS optimiser
+L0:                                           ;                at <unknown>:2:19
+  v0 := self
+  L16(...)
+L16:
+  receive()
+  v1 := current-module()                      ; mod            at <unknown>:2:19
+  v10 := const add                            ; arg            at <unknown>:2:19
+  v2 := define!(v1, v10)                      ; add            at <unknown>:2:19
+  v9 := current-module()                      ; module         at <unknown>:2:19
+  cache-current-module![(0)](v9)              ;                at <unknown>:2:19
+  v6 := fun L9                                ; arg            at <unknown>:2:19
+  box-set!(v2, v6)                            ;                at <unknown>:2:19
+  v5 := const #<unspecified>                  ; val            at <unknown>:2:19
+  return v5                                   ;                at <unknown>:2:19
+
+L9:                                           ; add            at <unknown>:2:19
+  v7 := self
+  L8(...)
+L8:
+  v4, v3 := receive(a, b)                     ; a, b 
+  v8 := add(v4, v3)                           ; val            at <unknown>:2:37
+  return v8                                   ;                at <unknown>:2:37

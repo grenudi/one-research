@@ -1,0 +1,3 @@
+(ns layers.core)
+(defn add [a b] (+ a b))
+(defn -main [& args] (println (add 1 2)))

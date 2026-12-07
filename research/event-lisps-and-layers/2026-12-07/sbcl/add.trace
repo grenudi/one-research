@@ -1,0 +1,657 @@
+
+;;;; component: (DEFUN ADD)
+
+
+IR1 block 0 start c1
+predecessors cNIL
+
+start stack:
+  1>     bind lambda (SB-C::XEP ADD) (#:G0 #:G1 #:G2) :KIND (SB-C::EXTERNAL)
+  2>  3: lambda ADD (A B)
+  4>  5: #:G1
+  6>  7: #:G2
+  8>     tail local combination {ADD v3 } v5 v7 {derived (VALUES NUMBER
+                                                                 &OPTIONAL)}
+end stack:
+successors c9
+
+IR1 block 1 start c9
+predecessors c1 cNIL
+
+start stack:
+  9>     bind lambda ADD (A B)
+ 10>     entry NIL
+ 11> 12: + {GLOBAL-FUNCTION}
+ 13> 14: A
+ 15> 16: B
+ 17> 18: known combination {+ v12 } v14 v16 {derived (VALUES NUMBER &OPTIONAL)}
+end stack:
+successors c19
+cleanup :BLOCK
+
+IR1 block 2 start c19
+predecessors c9
+
+start stack:
+ 19>     return v18 lambda ADD (A B)
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: (DEFUN ADD)
+
+entries:
+    L1: ADD
+
+
+TNs: 6 local, 5 temps, 0 constant, 6 env, 1 comp, 4 global.
+Wired: 17, Unused: 3. 3 blocks, 19 global conflicts.
+
+IR1 block 5
+
+    IR2 block A
+
+IR1 block 0 start c1
+
+    IR2 block B(#2) start c1
+    0: XEP-ALLOCATE-FRAME (XEP ADD) {#<SB-ASSEM:LABEL 1>}
+    1: VERIFY-ARG-COUNT (XEP ADD) t1[RCX(a)] :NORMAL {NIL 2}
+    2: XEP-SETUP-SP (XEP ADD)
+    3: NOTE-ENVIRONMENT-START (XEP ADD) {#<SB-ASSEM:LABEL 2>}
+    4: MOVE #:G1!2[RDI(d)] :DEBUG-ENVIRONMENT => A!3[RDX(d)] :DEBUG-ENVIRONMENT
+    5: MOVE-OPERAND A!3[RDX(d)] :DEBUG-ENVIRONMENT
+                    {SB-VM::STORE-STACK}
+                    => t4[S3] :SAVE-ONCE
+    6: MOVE #:G2!5[RSI(d)] :DEBUG-ENVIRONMENT => B!6[RAX(d)] :DEBUG-ENVIRONMENT
+    7: MOVE-OPERAND B!6[RAX(d)] :DEBUG-ENVIRONMENT
+                    {SB-VM::STORE-STACK}
+                    => t7[S4] :SAVE-ONCE
+
+IR1 block 1 start c9
+
+    IR2 block C(#1) start c9
+    0: CURRENT-BINDING-POINTER ADD => t8[S2] :COMPONENT<t9[RCX(d)] :LOAD
+    1: NOTE-ENVIRONMENT-START ADD {#<SB-ASSEM:LABEL 3>}
+    2: GENERIC-+ A!3[RDX(d)] :DEBUG-ENVIRONMENT B!6[RAX(d)] :DEBUG-ENVIRONMENT
+                 => t10[RDI(d)] :NORMAL
+    3: MOVE-OPERAND t7[S4] :SAVE-ONCE
+                    {SB-VM::LOAD-STACK}
+                    => B!6[RAX(d)] :DEBUG-ENVIRONMENT
+    4: MOVE-OPERAND t4[S3] :SAVE-ONCE
+                    {SB-VM::LOAD-STACK}
+                    => A!3[RDX(d)] :DEBUG-ENVIRONMENT
+
+IR1 block 2 start c19
+
+    IR2 block D(#0) start c19
+    0: RETURN-SINGLE t11[S1] :ENVIRONMENT t12[S0] :ENVIRONMENT
+                     t10[RDI(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block E
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME (DEFUN ADD) {1201A3E663}>
+
+in the REGULAR section:
+
+        .align  4
+L4:
+
+VOP XEP-ALLOCATE-FRAME (XEP ADD) {#<SB-ASSEM:LABEL 1>} 
+        .align  4
+L1:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP VERIFY-ARG-COUNT (XEP ADD) t1[RCX(a)] :NORMAL {NIL 2} 
+L5:
+in the ELSEWHERE section:
+L6:
+        BREAK
+L7:
+        BYTE    15
+in the REGULAR section:
+        CMP     DWORD, #<TN t1[RCX(a)] :NORMAL>, 4
+        JMP     NE, L6
+
+VOP XEP-SETUP-SP (XEP ADD) 
+        LEA     #<TN t13[RSP(u)] :NORMAL>, PTR [RBP-24]
+
+VOP NOTE-ENVIRONMENT-START (XEP ADD) {#<SB-ASSEM:LABEL 2>} 
+L2:
+
+VOP MOVE #:G1!2[RDI(d)] :DEBUG-ENVIRONMENT => A!3[RDX(d)] :DEBUG-ENVIRONMENT 
+        MOV     #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>, #<TN #:G1!2[RDI(d)] :DEBUG-ENVIRONMENT>
+
+VOP MOVE-OPERAND A!3[RDX(d)] :DEBUG-ENVIRONMENT
+                 {SB-VM::STORE-STACK}
+                 => t4[S3] :SAVE-ONCE 
+        MOV     #<TN t4[S3] :SAVE-ONCE>, #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>
+
+VOP MOVE #:G2!5[RSI(d)] :DEBUG-ENVIRONMENT => B!6[RAX(d)] :DEBUG-ENVIRONMENT 
+        MOV     #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>, #<TN #:G2!5[RSI(d)] :DEBUG-ENVIRONMENT>
+
+VOP MOVE-OPERAND B!6[RAX(d)] :DEBUG-ENVIRONMENT
+                 {SB-VM::STORE-STACK}
+                 => t7[S4] :SAVE-ONCE 
+        MOV     #<TN t7[S4] :SAVE-ONCE>, #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>
+
+L8:
+
+VOP CURRENT-BINDING-POINTER ADD => t8[S2] :COMPONENT<t9[RCX(d)] :LOAD 
+        MOV     #<TN t9[RCX(d)] :LOAD>, PTR [R13+16]
+        MOV     #<TN t8[S2] :COMPONENT>, #<TN t9[RCX(d)] :LOAD>
+
+VOP NOTE-ENVIRONMENT-START ADD {#<SB-ASSEM:LABEL 3>} 
+L3:
+
+VOP GENERIC-+ A!3[RDX(d)] :DEBUG-ENVIRONMENT B!6[RAX(d)] :DEBUG-ENVIRONMENT
+              => t10[RDI(d)] :NORMAL 
+        MOV     #<TN t14[RDI(d)] :NORMAL>, #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>
+        MOV     #<TN t15[RSI(d)] :NORMAL>, #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>
+L9:
+        CALL    PTR [R12+#S(FIXUP
+                            :NAME GENERIC-+
+                            :FLAVOR ASSEMBLY-ROUTINE
+                            :OFFSET 0)]
+L10:
+
+VOP MOVE-OPERAND t7[S4] :SAVE-ONCE
+                 {SB-VM::LOAD-STACK}
+                 => B!6[RAX(d)] :DEBUG-ENVIRONMENT 
+        MOV     #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>, #<TN t7[S4] :SAVE-ONCE>
+
+VOP MOVE-OPERAND t4[S3] :SAVE-ONCE
+                 {SB-VM::LOAD-STACK}
+                 => A!3[RDX(d)] :DEBUG-ENVIRONMENT 
+        MOV     #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>, #<TN t4[S3] :SAVE-ONCE>
+
+L11:
+
+VOP RETURN-SINGLE t11[S1] :ENVIRONMENT t12[S0] :ENVIRONMENT t10[RDI(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L12:  (notused)
+    .LISPWORDS (1) # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L4:  (notused)
+    .ALIGN 4, 0 # basic block
+# L1:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## VERIFY-ARG-COUNT
+# L5:  (notused)
+    CMP DWORD, #<TN t1[RCX(a)] :NORMAL>, 4 # 
+    JMP NE, L6
+## XEP-SETUP-SP
+    LEA #<TN t13[RSP(u)] :NORMAL>, PTR [RBP-24]
+## NOTE-ENVIRONMENT-START
+# L2:  (notused)
+    MOV #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>, #<TN #:G1!2[RDI(d)] :DEBUG-ENVIRONMENT> # 
+## MOVE-OPERAND
+    MOV #<TN t4[S3] :SAVE-ONCE>, #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>
+## MOVE
+    MOV #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>, #<TN #:G2!5[RSI(d)] :DEBUG-ENVIRONMENT>
+## MOVE-OPERAND
+    MOV #<TN t7[S4] :SAVE-ONCE>, #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>
+## CURRENT-BINDING-POINTER
+# L8:  (notused)
+    MOV #<TN t9[RCX(d)] :LOAD>, PTR [R13+16] # basic block
+    MOV #<TN t8[S2] :COMPONENT>, #<TN t9[RCX(d)] :LOAD>
+## NOTE-ENVIRONMENT-START
+# L3:  (notused)
+    MOV #<TN t14[RDI(d)] :NORMAL>, #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT> # 
+## GENERIC-+
+    MOV #<TN t15[RSI(d)] :NORMAL>, #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>
+# L9:  (notused)
+    CALL PTR [R12+#S(FIXUP :NAME GENERIC-+ :FLAVOR ASSEMBLY-ROUTINE :OFFSET 0)] # 
+# L10:  (notused)
+    MOV #<TN B!6[RAX(d)] :DEBUG-ENVIRONMENT>, #<TN t7[S4] :SAVE-ONCE> # 
+## MOVE-OPERAND
+    MOV #<TN A!3[RDX(d)] :DEBUG-ENVIRONMENT>, #<TN t4[S3] :SAVE-ONCE>
+## RETURN-SINGLE
+# L11:  (notused)
+    LEAVE  # basic block
+    CLC 
+    RET 
+## VERIFY-ARG-COUNT
+L13: L14: L6: 
+    BREAK  # elsewhere start, environment elsewhere start, 
+# L7:  (notused)
+    BYTE 15 # 
+# L15: L16:  (notused)
+    .ALIGN 2 # environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L12 L4 L1 L5 L2 L8 L3 L9 L10 L11 L14 L13 L7 L16 L15)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT :NAME (DEFUN ADD) {1201A3E663}>
+
+; Size: 61 bytes. Origin: #x0
+; 00:       8F4508           POP QWORD PTR [RBP+8]
+; 03:       83F904           CMP ECX, 4
+; 06:       7533             JNE L0
+; 08:       488D65E8         LEA RSP, [RBP-24]
+; 0C:       488BD7           MOV RDX, RDI
+; 0F:       488955F0         MOV [RBP-16], RDX
+; 13:       488BC6           MOV RAX, RSI
+; 16:       488945E8         MOV [RBP-24], RAX
+; 1A:       498B4D10         MOV RCX, [R13+16]                ; thread.binding-stack-pointer
+; 1E:       48894DF8         MOV [RBP-8], RCX
+; 22:       488BFA           MOV RDI, RDX
+; 25:       488BF0           MOV RSI, RAX
+; 28:       41FF942400000000 CALL [R12]
+; 30:       488B45E8         MOV RAX, [RBP-24]
+; 34:       488B55F0         MOV RDX, [RBP-16]
+; 38:       C9               LEAVE
+; 39:       F8               CLC
+; 3A:       C3               RET
+; 3B: L0:   CC0F             INT3 15                          ; Invalid argument count trap
+
+;;;; component: (DEFUN ADD-FIX)
+
+
+IR1 block 0 start c20
+predecessors cNIL
+
+start stack:
+ 20>     bind lambda (SB-C::XEP ADD-FIX) (#:G0 #:G1 #:G2) :KIND (SB-C::EXTERNAL)
+ 21> 22: lambda ADD-FIX (A B)
+ 23> 24: #:G1
+ 25> 26: #:G2
+ 27>     tail local combination {ADD-FIX v22 } v24 v26 {derived (VALUES FIXNUM
+                                                                        &OPTIONAL)}
+end stack:
+successors c28
+
+IR1 block 1 start c28
+predecessors c20 cNIL
+
+start stack:
+ 28>     bind lambda ADD-FIX (A B)
+ 29>     entry NIL
+ 30> 31: + {GLOBAL-FUNCTION}
+ 32> 33: A
+ 34> 35: B
+ 36> 37: known combination {+ v31 } v33 v35 {derived (VALUES FIXNUM &OPTIONAL)}
+end stack:
+successors c38
+cleanup :BLOCK
+
+IR1 block 2 start c38
+predecessors c28
+
+start stack:
+ 38>     return v37 lambda ADD-FIX (A B)
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: (DEFUN ADD-FIX)
+
+entries:
+    L17: ADD-FIX
+
+
+TNs: 6 local, 1 temps, 0 constant, 2 env, 0 comp, 5 global.
+Wired: 13, Unused: 4. 3 blocks, 14 global conflicts.
+
+IR1 block 5
+
+    IR2 block F
+
+IR1 block 0 start c20
+
+    IR2 block G(#2) start c20
+    0: XEP-ALLOCATE-FRAME (XEP ADD-FIX) {#<SB-ASSEM:LABEL 17>}
+    1: XEP-SETUP-SP (XEP ADD-FIX)
+    2: NOTE-ENVIRONMENT-START (XEP ADD-FIX) {#<SB-ASSEM:LABEL 18>}
+
+IR1 block 1 start c28
+
+    IR2 block H(#1) start c28
+    0: NOTE-ENVIRONMENT-START ADD-FIX {#<SB-ASSEM:LABEL 19>}
+    1: +/FIXNUM=>FIXNUM A!16[RDI(a)] :NORMAL B!17[RSI(a)] :NORMAL
+                        => t18[RDI(a)] :NORMAL
+
+IR1 block 2 start c38
+
+    IR2 block I(#0) start c38
+    0: RETURN-SINGLE t19[S1] :ENVIRONMENT t20[S0] :ENVIRONMENT
+                     t21[RDI(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block J
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME (DEFUN ADD-FIX) {1201B299D3}>
+
+in the REGULAR section:
+
+        .align  4
+L20:
+
+VOP XEP-ALLOCATE-FRAME (XEP ADD-FIX) {#<SB-ASSEM:LABEL 17>} 
+        .align  4
+L17:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP XEP-SETUP-SP (XEP ADD-FIX) 
+        MOV     #<TN t13[RSP(u)] :NORMAL>, #<TN t22[RBP(u)] :NORMAL>
+
+VOP NOTE-ENVIRONMENT-START (XEP ADD-FIX) {#<SB-ASSEM:LABEL 18>} 
+L18:
+
+L21:
+
+VOP NOTE-ENVIRONMENT-START ADD-FIX {#<SB-ASSEM:LABEL 19>} 
+L19:
+
+VOP +/FIXNUM=>FIXNUM A!16[RDI(a)] :NORMAL B!17[RSI(a)] :NORMAL
+                     => t18[RDI(a)] :NORMAL 
+        ADD     #<TN A!16[RDI(a)] :NORMAL>, #<TN B!17[RSI(a)] :NORMAL>
+
+L22:
+
+VOP RETURN-SINGLE t19[S1] :ENVIRONMENT t20[S0] :ENVIRONMENT t21[RDI(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L23:  (notused)
+    .LISPWORDS (1) # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L20:  (notused)
+    .ALIGN 4, 0 # basic block
+# L17:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## XEP-SETUP-SP
+    MOV #<TN t13[RSP(u)] :NORMAL>, #<TN t22[RBP(u)] :NORMAL>
+## NOTE-ENVIRONMENT-START
+# L18: L21: L19:  (notused)
+    ADD #<TN A!16[RDI(a)] :NORMAL>, #<TN B!17[RSI(a)] :NORMAL> # basic block, 
+## RETURN-SINGLE
+# L22:  (notused)
+    LEAVE  # basic block
+    CLC 
+    RET 
+# L24: L25: L26: L27:  (notused)
+    .ALIGN 2 # elsewhere start, environment elsewhere start, environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L23 L20 L17 L19 L21 L18 L22 L27 L26 L25 L24)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT :NAME (DEFUN ADD-FIX) {1201B299D3}>
+
+; Size: 12 bytes. Origin: #x0
+; 0:       8F4508           POP QWORD PTR [RBP+8]
+; 3:       488BE5           MOV RSP, RBP
+; 6:       4801F7           ADD RDI, RSI
+; 9:       C9               LEAVE
+; A:       F8               CLC
+; B:       C3               RET
+
+;;;; component: "top level form"
+
+
+IR1 block 0 start c39
+predecessors cNIL
+
+start stack:
+ 39>     bind lambda "top level form" () :KIND (SB-C::TOPLEVEL)
+ 40> 41: SB-IMPL::%DEFUN {GLOBAL-FUNCTION}
+ 42> 43: 'ADD
+ 44>     enclose lambda ADD (A B) {env:}
+ 45> 46: TL-XEP ADD
+ 47>     full combination {%DEFUN v41 } v43 v46 {derived *}
+ 48> 49: 'NIL
+ 50> 51: SB-IMPL::%DEFUN {GLOBAL-FUNCTION}
+ 52> 53: 'ADD-FIX
+ 54>     enclose lambda ADD-FIX (A B) {env:}
+ 55> 56: TL-XEP ADD-FIX
+ 57>     full combination {%DEFUN v51 } v53 v56 {derived *}
+ 58>     return v49 lambda "top level form" ()
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: "top level form"
+
+entries:
+    L28: "top level form"
+
+
+TNs: 17 local, 8 temps, 5 constant, 2 env, 1 comp, 0 global.
+Wired: 20, Unused: 2. 1 block, 2 global conflicts.
+
+IR1 block 3
+
+    IR2 block K
+
+IR1 block 0 start c39
+
+    IR2 block L(#0) start c39
+    0: XEP-ALLOCATE-FRAME top level form {#<SB-ASSEM:LABEL 28>}
+    1: XEP-SETUP-SP top level form
+    2: CURRENT-BINDING-POINTER top level form
+                                              => t23[S2] :COMPONENT<t24[RAX(d)] :LOAD
+
+    3: NOTE-ENVIRONMENT-START top level form {#<SB-ASSEM:LABEL 29>}
+    4: MOVE t25[Const6] :CONSTANT>t26[RSI(d)] :LOAD => t27[RSI(d)] :NORMAL
+    5: ALLOCATE-FULL-CALL-FRAME {2} => t28[RSP(a)] :NORMAL
+    6: MOVE-ARG 'ADD!29[Const4] :CONSTANT>t30[RDI(d)] :LOAD t28[RSP(a)] :NORMAL
+                => t31[RDI(d)] :NORMAL
+    7: CALL-NAMED %DEFUN
+       t28[RSP(a)] :NORMAL t31[RDI(d)] :NORMAL t27[RSI(d)] :NORMAL
+       {(#<SB-C:TN t31[RDI(d)] :NORMAL> #<SB-C:TN t27[RSI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+
+    8: MOVE t32[Const7] :CONSTANT>t33[RSI(d)] :LOAD => t34[RSI(d)] :NORMAL
+    9: ALLOCATE-FULL-CALL-FRAME {2} => t35[RSP(a)] :NORMAL
+    10: MOVE-ARG 'ADD-FIX!36[Const5] :CONSTANT>t37[RDI(d)] :LOAD
+                 t35[RSP(a)] :NORMAL
+                 => t38[RDI(d)] :NORMAL
+    11: CALL-NAMED %DEFUN
+        t35[RSP(a)] :NORMAL t38[RDI(d)] :NORMAL t34[RSI(d)] :NORMAL
+        {(#<SB-C:TN t38[RDI(d)] :NORMAL> #<SB-C:TN t34[RSI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+
+    12: MOVE 'NIL!39 :CONSTANT => t40[RDI(d)] :NORMAL
+    13: RETURN-SINGLE t41[S1] :ENVIRONMENT t42[S0] :ENVIRONMENT
+                      t40[RDI(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block M
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME "top level form" {1201A3E973}>
+
+in the REGULAR section:
+
+        .align  4
+L30:
+
+VOP XEP-ALLOCATE-FRAME top level form {#<SB-ASSEM:LABEL 28>} 
+        .align  4
+L28:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP XEP-SETUP-SP top level form 
+        LEA     #<TN t13[RSP(u)] :NORMAL>, PTR [RBP-8]
+
+VOP CURRENT-BINDING-POINTER top level form
+                                           => t23[S2] :COMPONENT<t24[RAX(d)] :LOAD
+                                              
+        MOV     #<TN t24[RAX(d)] :LOAD>, PTR [R13+16]
+        MOV     #<TN t23[S2] :COMPONENT>, #<TN t24[RAX(d)] :LOAD>
+
+VOP NOTE-ENVIRONMENT-START top level form {#<SB-ASSEM:LABEL 29>} 
+L29:
+
+VOP MOVE t25[Const6] :CONSTANT>t26[RSI(d)] :LOAD => t27[RSI(d)] :NORMAL 
+        MOV     #<TN t26[RSI(d)] :LOAD>, #<TN t25[Const6] :CONSTANT>
+
+VOP ALLOCATE-FULL-CALL-FRAME {2} => t28[RSP(a)] :NORMAL 
+        SUB     #<TN t13[RSP(u)] :NORMAL>, 16
+
+VOP MOVE-ARG 'ADD!29[Const4] :CONSTANT>t30[RDI(d)] :LOAD t28[RSP(a)] :NORMAL
+             => t31[RDI(d)] :NORMAL 
+        MOV     #<TN t30[RDI(d)] :LOAD>, #<TN 'ADD!29[Const4] :CONSTANT>
+
+VOP CALL-NAMED %DEFUN
+    t28[RSP(a)] :NORMAL t31[RDI(d)] :NORMAL t27[RSI(d)] :NORMAL
+    {(#<SB-C:TN t31[RDI(d)] :NORMAL> #<SB-C:TN t27[RSI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+    
+        MOV     #<TN t43[RCX(a)] :NORMAL>, 4
+        MOV     QWORD, PTR [RSP+0], #<TN t22[RBP(u)] :NORMAL>
+        MOV     #<TN t22[RBP(u)] :NORMAL>, #<TN t28[RSP(a)] :NORMAL>
+L31:
+L32:
+        CALL    PTR [R12+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)]
+L33:
+        CMOV    C, #<TN t13[RSP(u)] :NORMAL>, #<TN t44[RBX(u)] :NORMAL>
+
+VOP MOVE t32[Const7] :CONSTANT>t33[RSI(d)] :LOAD => t34[RSI(d)] :NORMAL 
+        MOV     #<TN t33[RSI(d)] :LOAD>, #<TN t32[Const7] :CONSTANT>
+
+VOP ALLOCATE-FULL-CALL-FRAME {2} => t35[RSP(a)] :NORMAL 
+        SUB     #<TN t13[RSP(u)] :NORMAL>, 16
+
+VOP MOVE-ARG 'ADD-FIX!36[Const5] :CONSTANT>t37[RDI(d)] :LOAD
+             t35[RSP(a)] :NORMAL
+             => t38[RDI(d)] :NORMAL 
+        MOV     #<TN t37[RDI(d)] :LOAD>, #<TN 'ADD-FIX!36[Const5] :CONSTANT>
+
+VOP CALL-NAMED %DEFUN
+    t35[RSP(a)] :NORMAL t38[RDI(d)] :NORMAL t34[RSI(d)] :NORMAL
+    {(#<SB-C:TN t38[RDI(d)] :NORMAL> #<SB-C:TN t34[RSI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+    
+        MOV     #<TN t45[RCX(a)] :NORMAL>, 4
+        MOV     QWORD, PTR [RSP+0], #<TN t22[RBP(u)] :NORMAL>
+        MOV     #<TN t22[RBP(u)] :NORMAL>, #<TN t35[RSP(a)] :NORMAL>
+L34:
+L35:
+        CALL    PTR [R12+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)]
+L36:
+        CMOV    C, #<TN t13[RSP(u)] :NORMAL>, #<TN t46[RBX(u)] :NORMAL>
+
+VOP MOVE 'NIL!39 :CONSTANT => t40[RDI(d)] :NORMAL 
+        MOV     #<TN t40[RDI(d)] :NORMAL>, #<TN t47[R12(u)] :NORMAL>
+
+VOP RETURN-SINGLE t41[S1] :ENVIRONMENT t42[S0] :ENVIRONMENT t40[RDI(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L37:  (notused)
+    .LISPWORDS (1) # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L30:  (notused)
+    .ALIGN 4, 0 # basic block
+# L28:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## XEP-SETUP-SP
+    LEA #<TN t13[RSP(u)] :NORMAL>, PTR [RBP-8]
+## CURRENT-BINDING-POINTER
+    MOV #<TN t24[RAX(d)] :LOAD>, PTR [R13+16]
+    MOV #<TN t23[S2] :COMPONENT>, #<TN t24[RAX(d)] :LOAD>
+## NOTE-ENVIRONMENT-START
+# L29:  (notused)
+    MOV #<TN t26[RSI(d)] :LOAD>, #<TN t25[Const6] :CONSTANT> # 
+## ALLOCATE-FULL-CALL-FRAME
+    SUB #<TN t13[RSP(u)] :NORMAL>, 16
+## MOVE-ARG
+    MOV #<TN t30[RDI(d)] :LOAD>, #<TN 'ADD!29[Const4] :CONSTANT>
+## CALL-NAMED
+    MOV #<TN t43[RCX(a)] :NORMAL>, 4
+    MOV QWORD, PTR [RSP+0], #<TN t22[RBP(u)] :NORMAL>
+    MOV #<TN t22[RBP(u)] :NORMAL>, #<TN t28[RSP(a)] :NORMAL>
+# L31: L32:  (notused)
+    CALL PTR [R12+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)] # 
+# L33:  (notused)
+    CMOV C, #<TN t13[RSP(u)] :NORMAL>, #<TN t44[RBX(u)] :NORMAL> # 
+## MOVE
+    MOV #<TN t33[RSI(d)] :LOAD>, #<TN t32[Const7] :CONSTANT>
+## ALLOCATE-FULL-CALL-FRAME
+    SUB #<TN t13[RSP(u)] :NORMAL>, 16
+## MOVE-ARG
+    MOV #<TN t37[RDI(d)] :LOAD>, #<TN 'ADD-FIX!36[Const5] :CONSTANT>
+## CALL-NAMED
+    MOV #<TN t45[RCX(a)] :NORMAL>, 4
+    MOV QWORD, PTR [RSP+0], #<TN t22[RBP(u)] :NORMAL>
+    MOV #<TN t22[RBP(u)] :NORMAL>, #<TN t35[RSP(a)] :NORMAL>
+# L34: L35:  (notused)
+    CALL PTR [R12+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)] # 
+# L36:  (notused)
+    CMOV C, #<TN t13[RSP(u)] :NORMAL>, #<TN t46[RBX(u)] :NORMAL> # 
+## MOVE
+    MOV #<TN t40[RDI(d)] :NORMAL>, #<TN t47[R12(u)] :NORMAL>
+## RETURN-SINGLE
+    LEAVE 
+    CLC 
+    RET 
+# L38: L39: L40:  (notused)
+    .ALIGN 2 # elsewhere start, environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L37 L30 L28 L29 L32 L31 L33 L35 L34 L36 L40 L39 L38)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT :NAME "top level form" {1201A3E973}>
+
+; Size: 105 bytes. Origin: #x0
+; 00:       8F4508           POP QWORD PTR [RBP+8]
+; 03:       488D65F8         LEA RSP, [RBP-8]
+; 07:       498B4510         MOV RAX, [R13+16]                ; thread.binding-stack-pointer
+; 0B:       488945F8         MOV [RBP-8], RAX
+; 0F:       488B35BAFFFFFF   MOV RSI, [RIP-70]
+; 16:       4883EC10         SUB RSP, 16
+; 1A:       488B3D9FFFFFFF   MOV RDI, [RIP-97]
+; 21:       B904000000       MOV ECX, 4
+; 26:       48892C24         MOV [RSP], RBP
+; 2A:       488BEC           MOV RBP, RSP
+; 2D:       41FF942400000000 CALL [R12]
+; 35:       480F42E3         CMOVB RSP, RBX
+; 39:       488B3598FFFFFF   MOV RSI, [RIP-104]
+; 40:       4883EC10         SUB RSP, 16
+; 44:       488B3D7DFFFFFF   MOV RDI, [RIP-131]
+; 4B:       B904000000       MOV ECX, 4
+; 50:       48892C24         MOV [RSP], RBP
+; 54:       488BEC           MOV RBP, RSP
+; 57:       41FF942400000000 CALL [R12]
+; 5F:       480F42E3         CMOVB RSP, RBX
+; 63:       498BFC           MOV RDI, R12                     ; NIL
+; 66:       C9               LEAVE
+; 67:       F8               CLC
+; 68:       C3               RET

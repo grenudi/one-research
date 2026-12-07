@@ -1,0 +1,95 @@
+;; compile-linklet: phase: 0
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.get-syntax-literal!) (.set-transformer!) (configure)) ()
+  (void) (configure #f) (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 configure3)
+  (print-as-expression #t)
+  '#<void>)
+;; compile-linklet: step: cp0
+;; ---------------------
+(lambda (instance-variable-reference.0
+         .get-syntax-literal!1.1 .set-transformer!2.2 configure3.3)
+  ((#3%$top-level-value
+     '1/print-as-expression.rkt-io.sls-1/print-as-expression-0)
+    #t)
+  (#2%void))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: add
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet ((.get-syntax-literal!) (.set-transformer!)) (add) (void)
+  (define-values (add)
+    (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 add3)
+  (define add (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (variable-set!/define add3 add 'consistent))
+;; compile-linklet: step: cp0
+;; ---------------------
+(lambda (instance-variable-reference.4
+         .get-syntax-literal!1.5 .set-transformer!2.6 add3.7)
+  (letrec ([add.8 (lambda (a_1.9 b_2.10)
+                    (#2%+ a_1.9 b_2.10))])
+    (variable-set!/define add3.7 add.8 'consistent)))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: #f
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.top-level-bind! .top-level-require!)
+    (.mpi-vector .syntax-literals)
+    (.namespace .phase .self .inspector .bulk-binding-registry
+      .set-transformer!))
+  ()
+  (.top-level-require!
+    (unsafe-vector*-ref .syntax-literals 0)
+    .namespace
+    '()))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .top-level-bind!1
+         .top-level-require!2 .mpi-vector3 .syntax-literals4
+         .namespace5 .phase6 .self7 .inspector8
+         .bulk-binding-registry9 .set-transformer!10)
+  (#%app
+    .top-level-require!2
+    (unsafe-vector*-ref .syntax-literals4 0)
+    .namespace5
+    '()))
+;; compile-linklet: step: cp0
+;; ---------------------
+(lambda (instance-variable-reference.11 .top-level-bind!1.12
+         .top-level-require!2.13 .mpi-vector3.14 .syntax-literals4.15
+         .namespace5.16 .phase6.17 .self7.18 .inspector8.19
+         .bulk-binding-registry9.20 .set-transformer!10.21)
+  ((if (#2%procedure? .top-level-require!2.13)
+       .top-level-require!2.13
+       ($app/no-inline
+         (#3%$top-level-value
+           'slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)
+         .top-level-require!2.13
+         3))
+    (#3%vector-ref .syntax-literals4.15 0)
+    .namespace5.16
+    '()))
+;; compile-linklet: step: compiled
+;; ---------------------
+done

@@ -1,0 +1,1 @@
+chicken 5.4.0 (nixpkgs), csc -t -O2; csc -debug 23 prints canonicalized and CPS forms, Linux 7.3.8-1-cachyos, the author's CachyOS desktop, 2026-12-07

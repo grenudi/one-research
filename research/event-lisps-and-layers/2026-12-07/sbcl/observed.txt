@@ -1,0 +1,1 @@
+sbcl 2.6.9 (nixpkgs), compile-file :trace-file prints IR1, IR2 (VOPs) and the disassembly, Linux 7.3.8-1-cachyos, the author's CachyOS desktop, 2026-12-07

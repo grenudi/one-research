@@ -1305,3 +1305,50 @@ Opened
 
 Needs
 : research
+
+
+<a id="cpu-told-measured"></a>
+### Measure the CPU's own events: a write to a shared cell wakes its waiter in hardware (MONITORX/MWAITX here, UMWAIT on Intel) within 2 us at the median, the change saying who wrote it and why
+
+Status
+: open
+
+Note
+: Fails today: no one_events. Its home is chosen with event-based-model's backlog (a change told by whoever writes it). This desktop: Ryzen 5 3600, mwaitx present, waitpkg and uintr absent (cpu-events.txt). Its number is what any FPGA board is weighed against.
+
+About
+: event-lisps-and-layers
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/event-lisps-and-layers/2026-12-07/told_by_the_cpu.rs
+
+
+<a id="fpga-batch-task-named"></a>
+### Before any FPGA board is bought: name one task that crosses PCIe once per batch (a whole heap trace, a queue of events), with its CPU baseline measured and the gain it would need
+
+Status
+: open
+
+Note
+: If named and the CPU baseline leaves room: a LiteFury (M.2, XC7A100T, 109 USD in April 2026) with LiteX. A custom JLCPCB board only after the FPGA proof measured a gain (lisp-hardware-paths-2026-12-07).
+
+Waits
+: the author's word: a board is his decision and his purchase
+
+Blocked by
+: cpu-told-measured
+
+About
+: event-lisps-and-layers
+
+Opened
+: 2026-12-07
+
+Needs
+: research

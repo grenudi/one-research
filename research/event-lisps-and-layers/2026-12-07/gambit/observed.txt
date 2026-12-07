@@ -1,0 +1,1 @@
+gambit 4.9.5 (nixpkgs), gsc -c -expansion -gvm, Linux 7.3.8-1-cachyos, the author's CachyOS desktop, 2026-12-07

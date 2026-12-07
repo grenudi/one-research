@@ -1,0 +1,1 @@
+ecl 26.5.5 (nixpkgs), compile-file :c-file, Linux 7.3.8-1-cachyos, the author's CachyOS desktop, 2026-12-07

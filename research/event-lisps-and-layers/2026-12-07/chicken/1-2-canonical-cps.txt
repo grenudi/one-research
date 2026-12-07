@@ -1,0 +1,54 @@
+
+Error: (open-output-file) cannot open file - Permission denied: "/dev/null.c"
+
+	Call history:
+
+	<syntax>	  (##core#begin (##core#require eval))
+	<syntax>	  (##core#require eval)
+	<syntax>	  (##core#callunit eval)	<--
+[canonicalized]
+(##core#undefined)
+
+(##core#callunit library)
+
+(##core#callunit eval)
+
+(##core#undefined)
+
+(##core#undefined)
+
+(set! add (##core#lambda (a10 b11) (scheme#+ a10 b11)))
+
+(chicken.base#print (add '1 '2))
+
+((chicken.base#implicit-exit-handler))
+
+[cps]
+(lambda (k120)
+  (let ((k121 (##core#lambda
+                (r122)
+                (let ((t12 r122))
+                  (let ((k124 (##core#lambda
+                                (r125)
+                                (let ((t13 r125))
+                                  (let ((t127 (set! add
+                                                #f
+                                                (lambda (k129 a10 b11)
+                                                  (let ((k130 (##core#lambda (r131) (k129 r131))))
+                                                    (scheme#+ k130 a10 b11))))))
+                                    (let ((t14 t127))
+                                      (let ((k133 (##core#lambda
+                                                    (r134)
+                                                    (let ((t15 r134))
+                                                      (let ((k136 (##core#lambda (r137) (k120 r137))))
+                                                        (let ((k139 (##core#lambda (r140) (r140 k136))))
+                                                          (chicken.base#implicit-exit-handler k139)))))))
+                                        (let ((k143 (##core#lambda
+                                                      (r144)
+                                                      (let ((a142 r144))
+                                                        (chicken.base#print k133 a142)))))
+                                          (add k143 1 2)))))))))
+                    (##core#callunit eval k124))))))
+    (##core#callunit library k121)))
+
+Error: shell command terminated with non-zero exit status 17920: '/nix/store/myc9rhvgzwl4xc9jzk622dgnfm8ha3x7-chicken-5.4.0/bin/chicken' 'add.scm' -output-file '/dev/null.c' '-debug' '23'

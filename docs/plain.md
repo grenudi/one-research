@@ -1112,3 +1112,39 @@ Aspect
 
 Says
 : Write the needs down once, as a tree: from "change some state" - what every program does - to the most specific, such as "know the screen's resolution" or "lay out a page", each need under the broader one it is a case of: 76 needs today. Then ask the computer, for each need, which of its parts provide it: not from a list someone keeps by hand, but from what the parts themselves declare. A page like this one is not the data either: it is put together from the records each time it is made, and nothing reads data back from it.
+
+
+### Row 93
+
+About
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Aspect
+: problem
+
+Says
+: The author asked two things. First: is there a Lisp whose way of handling events goes down to the hardware - where a change is told to whoever it affects, not found by checking - and that also shares the compiler's middle layers (the forms a program takes between source and machine code, such as LLVM IR) in a way one can read? Second: if the hardware for that is missing, could it be made - a circuit board ordered from JLCPCB, plugged into a PCIe slot - or does such a card already exist?
+
+
+### Row 94
+
+About
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Aspect
+: idea
+
+Says
+: No Lisp alive today is event-based below its own runtime. Every one we compiled checks for events in its own code - a counter at each function entry, an instruction in each function - and at the bottom waits on the operating system's loop. The old Lisp Machines went further, but only with one interrupt bit and a memory check for the garbage collector. Two Lisps reach LLVM IR, jank and Clasp, but their runtime fills it: one addition became 3904 lines. The clearest compilers, SBCL and Racket, show every layer but share none. No card for it exists that does useful work. And a trip across PCIe costs about a microsecond, while the checks a Lisp Machine did in hardware take two or three instructions on today's CPU. Sending them over the slot loses about a thousand to one. So no Lisp is taken, and nothing is built: the events stay in one's own design in Rust, and the CPU's own event hardware is measured first.
+
+
+### Row 95
+
+About
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Aspect
+: next
+
+Says
+: First, measure what the CPU already does: one thread writes to a piece of memory, and the CPU's own instruction wakes the one waiting on it (MONITORX/MWAITX on this machine). The test is written and fails today. Only if a task then remains that crosses the slot once and works for a long while - tracing a whole heap, or a batch of events - is an FPGA board worth buying (about 109 USD), to measure it against the CPU. Only after that board shows a gain would a custom board from JLCPCB make sense. Every board is the author's decision and his purchase.

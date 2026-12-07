@@ -535,3 +535,24 @@ Rejected
 
 About
 : the-tree-of-needs
+
+---
+
+
+<a id="2026-12-07-event-lisps-and-layers"></a>
+### Event Lisps and the shared layers researched and decided
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's two turns and the question; two read-only surveys (the Lisps' event models; the hardware paths and their costs); compiled one add in eight Lisps from the Nix store (Racket, Guile, SBCL, CHICKEN, Gambit, ECL, Clasp, jank) and kept every printed layer as material; read the CPU's event flags on the desktop; new tables lisp_stacks (14) and coprocessor_paths (8) with records lisp-stack and coprocessor-path; 35 sources; three findings, a decision, two backlog items and a failing test; the page composed by tad q event-lisps-and-layers.
+
+Considered
+: jank or Clasp plus CML events; LFE for BEAM's view of actors; Steel as an event Lisp; a CADR or Reduceron core on an FPGA; an Alveo or CXL card; a custom JLCPCB PCIe board; measuring Carp and Steel (no package: Carp left nixpkgs as broken).
+
+Rejected
+: Each as the decision says: an event model in a runtime still polls; a second runtime beside Rust was ruled out before; a board across PCIe loses about a thousand to one on fine-grained work; a custom board proves only that a board can be made. Installing the Lisps into the system: they were taken from the Nix store, read-only.
+
+About
+: event-lisps-and-layers

@@ -2302,3 +2302,151 @@ required = true
 [[rules.references]]
 field = "program_needs.parent"
 to = ["program_needs"]
+
+# A Lisp's stack (question event-lisps-and-layers): one row per Lisp candidate, read two ways - its event model and how
+# deep it goes (language, runtime, os, hardware: the lowest layer that tells a change to those affected without being
+# asked), and its composition layers (its own forms in order, the first layer it shares with other languages, and
+# whether each layer can be printed by the toolchain's own flag). How it notices an event at the bottom (polls) and
+# its layers were observed - observed_on and observed_from say when and with what; excerpt names the material.
+[tables.lisp_stacks]
+key = ["id"]
+
+[[tables.lisp_stacks.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.lisp_stacks.fields]]
+name = "event_model"
+type = "string"
+required = true
+
+[[tables.lisp_stacks.fields]]
+name = "event_depth"
+type = "string"
+required = true
+enum = ["none", "language", "runtime", "os", "hardware"]
+
+[[tables.lisp_stacks.fields]]
+name = "sees_actors"
+type = "string"
+required = true
+enum = ["yes", "partly", "no"]
+
+[[tables.lisp_stacks.fields]]
+name = "rests_on"
+type = "string"
+
+[[tables.lisp_stacks.fields]]
+name = "polls"
+type = "string"
+
+[[tables.lisp_stacks.fields]]
+name = "layers"
+type = "string"
+required = true
+
+[[tables.lisp_stacks.fields]]
+name = "joins_at"
+type = "string"
+required = true
+enum = ["llvm-ir", "c", "own-native", "host-vm", "bytecode", "hardware"]
+
+[[tables.lisp_stacks.fields]]
+name = "printable"
+type = "string"
+required = true
+enum = ["every", "some", "none", "not-measured"]
+
+[[tables.lisp_stacks.fields]]
+name = "excerpt"
+type = "string"
+
+[[tables.lisp_stacks.fields]]
+name = "observed_on"
+type = "date"
+
+[[tables.lisp_stacks.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.lisp_stacks.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.lisp_stacks.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "lisp_stacks.id"
+to = ["candidates"]
+
+# A path to the missing hardware (question event-lisps-and-layers): a way a Lisp or event machine could be had beside
+# or inside the machine we have - the CPU's own event hardware, a bought FPGA board, a datacenter card, a custom board
+# from a fab, software alone. cost is as quoted, with its currency, on price_on; latency is what it lives with per
+# crossing; proves is what trying it would show; order is where it stands in the decided sequence (none: not taken).
+[tables.coprocessor_paths]
+key = ["id"]
+
+[[tables.coprocessor_paths.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.coprocessor_paths.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.coprocessor_paths.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["cpu-own", "fpga-board", "datacenter-card", "custom-board", "software", "existing-core"]
+
+[[tables.coprocessor_paths.fields]]
+name = "cost"
+type = "string"
+required = true
+
+[[tables.coprocessor_paths.fields]]
+name = "price_on"
+type = "date"
+
+[[tables.coprocessor_paths.fields]]
+name = "effort"
+type = "string"
+required = true
+
+[[tables.coprocessor_paths.fields]]
+name = "latency"
+type = "string"
+
+[[tables.coprocessor_paths.fields]]
+name = "proves"
+type = "string"
+required = true
+
+[[tables.coprocessor_paths.fields]]
+name = "state"
+type = "string"
+
+[[tables.coprocessor_paths.fields]]
+name = "step"
+type = "integer"
+minimum = 0
+
+[[tables.coprocessor_paths.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.coprocessor_paths.fields]]
+name = "checked_on"
+type = "date"
+required = true

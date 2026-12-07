@@ -1,0 +1,1 @@
+jank jank-bin 20261127-1, clang clang version 23.1.2 (https://github.com/jank-lang/llvm-project.git e280c5056ed110a11411413da2b76da226f3113b), 7.3.8-1-cachyos, 2026-12-07

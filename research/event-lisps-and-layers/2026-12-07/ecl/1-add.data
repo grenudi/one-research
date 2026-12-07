@@ -1,0 +1,12 @@
+static const struct ecl_base_string compiler_data_text1[] = {
+        (int8_t)t_base_string, 0, ecl_aet_bc, 0,
+        ECL_NIL, (cl_index)270, (cl_index)270,
+        (ecl_base_char*)
+"common-lisp-user::add common-lisp-user::add #:g1 (defun common-lisp-user::add) ("
+ "#P\"/home/mll/.local/share/agent-worktrees/one-research/research-event-lisps-and-"
+ "layers/research/event-lisps-and-layers/2026-12-07/ecl/add.lisp\" . 0) (common-lis"
+ "p-user::a common-lisp-user::b)" };
+
+static const cl_object compiler_data_text[] = {
+(cl_object)compiler_data_text1,
+NULL};
