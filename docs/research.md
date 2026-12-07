@@ -2087,3 +2087,219 @@ Found
 
 About
 : event-lisps-and-layers
+
+
+<a id="hardware-tells-on-clocks-2026-12-07"></a>
+### hardware-tells-on-clocks-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Hardware does tell - an interrupt is a memory write, a core can sleep until a store, coherence invalidates copies - but on clocks, polls at volume, and never says why
+
+Question
+: The author's claim 1: modern hardware supports an event model at a low level - propagated calls and subscribers, not loops and clocks. What is true?
+
+Found
+: Half right. What holds: an MSI interrupt is a write from the device to an address (MSI-X up to 2048 per device); MONITOR/MWAIT (and UMWAIT from user space, ARM WFE) put a core to sleep until a store to one address range - literally subscribing to a memory write; virtio and NVMe tell a device with a doorbell write and are told back by a completion entry; cache coherence (MESI, 1984) tells every other cache that a line changed by invalidating its copy; clockless circuits shipped (Sutherland's micropipelines 1989, Caltech 1989, ARM996HS at about 35% of the clocked core's power, Fulcrum's switches) and neuromorphic chips (Loihi, TrueNorth) are event-driven; every out-of-order core fires an instruction when its operands arrive (Tomasulo 1967).
+What is wrong: 'not on clocks' - almost all logic is clocked, because the tools and schools assume it (Sutherland 2012), even Loihi advances synchronized time steps, and the common compromise is clocked islands talking asynchronously (GALS). At high rates being told loses to asking: interrupt-only kernels fall into receive livelock (Mogul 1996), so Linux NAPI masks interrupts and polls, and io_uring IOPOLL and SPDK busy-poll. Being told costs: false sharing reloads a line over and over. Dataflow machines lost on matching cost and locality; hardware transactional memory was withdrawn (TSX off by default, POWER10 removed it). Clocks stay where time is the point: a tick on one CPU at least (NO_HZ), DRAM refresh.
+Who, when, why: who only as a bus address (the PCIe requester id) or a line's owner state; no hardware event carries a time; none carries a why. On this machine: NO_HZ_FULL=y, HZ=1000, 30 of 53 interrupt lines are MSI, NVMe poll queues 0, busy_poll 0, the CPU has monitor (measures-cachyos.txt).
+So: hardware tells where receiving is cheap and asks where volume is high - the same rule the base already decided for sending (2026-12-07-state-and-action-the-floor-sending-the-default). Who and why are software's to add.
+
+Sources
+: kernel-msi-howto,x86-mwait,virtio-1-2,spdk-nvme,papamarcos-mesi,sutherland-micropipelines,sutherland-tyranny-clock,davies-loihi,tomasulo-1967,arvind-dataflow,mogul-livelock,kernel-napi,kernel-no-hz,kernel-tsx-taa
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="changes-told-who-why-lost-2026-12-07"></a>
+### changes-told-who-why-lost-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Of 40 ways a change reaches others, 29 tell; who is carried by 13, why by 6 - each time stated by the writer, never recovered by an observer; all three only in event logs
+
+Question
+: The author's claim 2: a change to machine state (a file, a record, a memory region) is ignored as information and investigated after, instead of everyone affected being told. Which systems tell, and which carry who, when and why?
+
+Found
+: 40 ways surveyed, from hardware to models (table change_channels, tad q change-channels). The claim needs a correction: changes are mostly not ignored - 29 of 40 tell those who subscribe (inotify, fanotify, FSEvents, ReadDirectoryChangesW, D-Bus signals, LISTEN/NOTIFY, logical replication, Endpoint Security, Fuchsia ports), 6 must be asked (file locks, USN journal, 9P, Restart Manager, provenance graphs, git), 5 prevent the conflict so nobody needs telling (Rust's borrow checker, Pony, RCU, MVCC, Windows share modes, which refuse).
+What holds is the sharper half: what is thrown away is who and why. Who is carried by 13 of 40, and on Linux the common file watchers give it to nobody (inotify) or only to a privileged listener (fanotify's pid); when by 11; why by 6 - D-Bus signal names, NOTIFY payloads, Singularity's contracts, event sourcing, Automerge's change message, git's commit message - and in every one the writer states it. No observer recovers why afterwards: PASS (2006) recorded provenance at 1.65% overhead and still said a complete answer needs provenance-aware applications. Only 3 carry all three, all logs a writer keeps: event sourcing, CRDTs (Automerge), git.
+And what tells still drops: every queue overflows (IN_Q_OVERFLOW, FAN_Q_OVERFLOW, a discarded buffer, MustScanSubDirs, lost eBPF events) and the documented remedy each time is to rescan - discovering after. mmap writes, network filesystems and io_uring pass around the watchers or system-call monitors. Whole-system attempts stalled on breadth: TxOS covered 150 of 303 calls, TxF was deprecated for complexity, WinFS never shipped.
+On this desktop: 64 inotify instances with 192 watches among the user's processes, 0 fanotify, audit inactive (measures-cachyos.txt).
+
+Sources
+: man-inotify,man-fanotify,man-epoll,man-io-uring,bcc-opensnoop,linux-audit-events,ms-usn-record,ms-readdirectorychanges,apple-fsevents,apple-es-message,dbus-spec,pg-notify,pg-logical-messages,fowler-event-sourcing,young-cqrs,erlang-processes,automerge-format,harris-stm,pony-refcaps,singularity-channels,sel4-notifications,plan9-9p-intro,fuchsia-wait-async,haiku-node-monitor,kernel-watch-queue,pass-2006,camflow,txos-2009,ms-txf-deprecated
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="borrow-checker-is-a-proof-2026-12-07"></a>
+### borrow-checker-is-a-proof-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: The borrow checker is a static exclusion proof, not an event model: one writer or many readers proved before running, so no one need be told; the event-shaped part is Tree Borrows, a spec
+
+Question
+: The author's claim 3: Rust's borrow checker is a local application of the event model, turned inside out; it works, but the state Rust runs in is left to the OS.
+
+Found
+: Right in substance, wrong in name. What holds: the borrow checker enforces one writer or many readers for each place (aliasing XOR mutation); a loan behaves like a subscription that a write invalidates - since NLL (RFC 2094) a lifetime is a set of points in the control-flow graph, and in Polonius a region is a set of loans and an error is a point that invalidates a loan still live (Matsakis 2018); RustBelt (2018) proves safe Rust sound. And it stops at the process: mapping a file is unsafe because another process may change it (memmap2), deadlocks are safe Rust (the Nomicon), a Mutex cannot say who holds it.
+What is wrong: it is not an event model, and nothing is turned inside out. It is a proof made once, at compile time; the compiled program carries no loans and tells no one, because the proof made telling unnecessary. The event-shaped model exists, but as the specification: Tree Borrows (PLDI 2025) 'informs' every reference of every access, each reference a state machine over local and foreign reads and writes - run in Miri to judge unsafe code, never in shipped programs. The closest kin in hardware is cache coherence, whose invariant is the same single writer, many readers; DRust (2024) builds distributed shared memory on Rust ownership and drops explicit invalidation. No paper maps &mut and & onto MESI states line for line: folklore.
+The better words: a static exclusion proof (aliasing XOR mutation, ownership). Its run-time twin across parties is ownership passed with a message - Singularity's exchange heap and channel contracts (2006), session types - which is the form one can carry across processes.
+
+Sources
+: rfc-2094-nll,matsakis-polonius,rustbelt,tree-borrows,drust-2024,nomicon-races,memmap2-mmap,singularity-channels
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="locks-know-who-never-why-2026-12-07"></a>
+### locks-know-who-never-why-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: No lock records why it was taken, few when; who is often kept (/proc/locks, Restart Manager, xmin) but rarely shown; 'file in use' is Windows share modes; here 77 locks, 0 waiting
+
+Question
+: The author's claim 4: the OS offers locks that say nothing of who reads or writes, when or why, causing deadlocks, stalls and 'file in use' with nothing the user can do. And what replaced locks where they were replaced?
+
+Found
+: Locks exist for mutual exclusion (Dijkstra, EWD123, with the 'deadly embrace'); their costs are named: deadlock needs four conditions (Coffman 1971), convoys (1979), priority inversion (Mars Pathfinder 1997, inheritance off by default).
+Who, when, why: no lock anywhere records why. When is kept only as a holder's process start time (Windows Restart Manager). Who is kept more than the claim says: /proc/locks and lslocks give each holder's pid and the waiters; a priority-inheritance futex keeps its owner's thread id; Restart Manager's RmGetList names every process holding a file; kernel lockdep keeps the order locks are taken in and reports a deadlock before it happens, in debug builds only. So the corrected claim: who is often known and rarely shown to the person who needs it; why is never kept.
+'File is in use' is Windows: a file opened with share mode 0 refuses every later open (ERROR_SHARING_VIOLATION) without naming the holder, though Restart Manager could. Linux locks are advisory - mandatory locking was removed in 5.15 - and a file unlinked while open lives on, so Linux rarely refuses; the program that ignores a lock is the risk there.
+Measured on the author's desktop (measures-cachyos.txt, read-only): 77 file locks (61 POSIX, 16 flock), every one named by lslocks with its holder, 31 on SQLite files; 0 processes waiting on a lock; 0 in uninterruptible sleep; 10670 regular files held open by the user's processes, 679 of them for writing - none of which tells anyone of its writes.
+What replaced locks moved them, not removed them: RCU readers never block but writers still lock among themselves; MVCC keeps who as transaction ids (xmin, xmax) and makes writers retry on conflict (40001); STM aborts and re-runs; CRDTs converge without coordination only for types designed to merge; Go moves ownership by convention and still advises a mutex in places; lock-free structures rest on compare-and-swap (Herlihy 1991), coordination done in hardware.
+
+Sources
+: ewd123,coffman-deadlock,reeves-pathfinder,herlihy-waitfree,man-proc-locks,mandatory-locking-removed,man-futex,kernel-lockdep,ms-createfile-share,ms-restart-manager,man-unlink,kernel-rcu,pg-system-columns,pg-isolation,go-share-by-communicating,harris-stm,shapiro-crdts
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="one-owner-moves-the-lock-2026-12-07"></a>
+### one-owner-moves-the-lock-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: One owner per shared state, changes through it in order, moves the lock inside one place where it has a name; our keeper and practice 47 measure it - but owners are asked, not told
+
+Question
+: The author's claim 6: the need is one - shared state acted on in order; with one sharing system nobody bypasses, no locks are needed. Does it hold, and does our own work show it?
+
+Found
+: It holds in part. Where one owner holds a state and every change goes through it in order - an actor (Hewitt 1973, Erlang), Pony's isolated values, Singularity's channels with ownership moved in the message - there is no lock between parties, and the owner can tell others with who and why because it made the change. But the lock does not vanish: the owner's mailbox serialises, which is a lock with a queue and a name; RCU writers, MVCC retries and STM aborts show coordination remains wherever two act on one thing. Corrected: no lock between parties; one place that orders, which can be named, shown and asked.
+Our own work measures it (our-own-case.md). Practice 47 - one owner per fact, others ask it - and the keeper role - the only session that changes a shared resource, serving its queue under a lease, enforced by a guard hook - are the actor model applied to agents: across many sessions on one device and one base there is no lock between sessions, a lease names who holds the queue and until when, and nothing bypasses it. Our records as a log: 32 of 33 commits on main carry Landed-by, with time and a message saying why; 12 of 24 decisions are changed only by later decisions (1 superseded, 11 amended) - event sourcing for decisions; 35 turns are appended, 20 linked to the one before. Where we are weaker: an owner's change is not told to those who depend on it - they ask again, and git, which carries who, when and why on every change, is fetched, not pushed; backlog rows are replaced in place (8 earlier versions gone but in git).
+
+Sources
+: pony-refcaps,singularity-channels,erlang-processes,fowler-event-sourcing,young-cqrs,automerge-format,kernel-rcu,pg-isolation,harris-stm
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="the-split-at-sharing-2026-12-07"></a>
+### the-split-at-sharing-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Each kernel picks a sharing default - Windows refuses, Linux advises - and neither fits all; but the one contract that would replace them stalled on breadth: a missing contract, not only who decides
+
+Question
+: The author's claim 5: kernel developers guess default sharing policies that cannot fit everyone; developers are excused from 'low level stuff', write unstable software and work around it with containers.
+
+Found
+: The first half holds: the default is chosen per kernel and differs. Windows opens with share modes that refuse later openers ('file is in use'); Linux makes locks advisory - a program that does not ask ignores them - removed mandatory locking in 5.15, and lets a file unlinked while open live on. Neither fits every program: refusing stalls the person, advising trusts every program to ask.
+But the evidence does not point only at who decides. Each attempt to give one contract for sharing across the whole system stalled on breadth: TxOS made system calls transactional and covered 150 of 303; Windows' TxF shipped and was deprecated for its complexity; PASS showed provenance can be recorded but needs provenance-aware applications to say why. That is the counter-thesis of idea-koyaanisqatsi again - a seam without a contract, crossed opt-in - rather than a split between kernel and application developers alone.
+Not tested here: that developers are excused from syscalls and locks and so write unstable software, and that containers are a workaround for sharing. Containers isolate a file tree and a set of processes; whether that is chosen to avoid sharing state is not known yet.
+
+Sources
+: mandatory-locking-removed,ms-createfile-share,man-unlink,txos-2009,ms-txf-deprecated,pass-2006
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="sharing-chosen-from-all-2026-12-07"></a>
+### sharing-chosen-from-all-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Seeing every actor lets each one's way of sharing be chosen - none, subscribe, a hold window - but where writes conflict one writes at a time: chosen and bounded, not owned; all follow one protocol
+
+Question
+: The author's turn 2026-12-07-202032: ownership (actors, one owner, passing ownership) is itself a workaround for not seeing the whole; with every actor on a state visible, at design time and running, their way of sharing is chosen by consensus among all - no dependence for one that needs speed, a subscription for another, a hold window for a third - no ultimatum by one of many. Does it hold?
+
+Found
+: Mostly it holds, with one correction and one condition.
+What holds: seeing every participant is a known way to correctness. A choreography - one description of all participants' interactions, projected to each - is deadlock-free by construction (Carbone and Montesi 2013; HasChor, Choral). Agreeing first removes contention: Calvin orders every transaction before any lock and needs no distributed commit. The modes he names exist and are chosen per actor today: no dependence (RCU readers use no synchronisation), a subscription, a hold window (a lease: write control for a term, Gray and Cheriton 1989). And the whole view shows where no coordination is needed at all: monotonic programs need none (CALM, 2020); 10 of TPC-C's 12 invariants need none, run 25 times faster (Bailis 2015). In a closed world it is certified practice: schedulability with every task known (Liu and Layland 1973), the priority ceiling protocol, the time-triggered architecture.
+The correction: where two actors' writes conflict, every system that sees everything still has one writer at a time - one owner of a cache block at any moment, moving on demand; one mutable reference in Rust; Calvin's exclusive locks in the agreed order; one Raft leader per term. Seeing the whole changes who chooses the writer and for how long; it does not remove the single writer. So the author is right against an owner fixed in advance and for good by one party - that is a workaround, and it is the ultimatum he names - and wrong that a single writer disappears: it becomes an outcome of the choice, bounded to a block, a term or a lease, and chosen again.
+Ownership also has reasons other than not seeing: local reasoning keeps proofs small though the whole is visible (O'Hearn, Reynolds, Yang 2001), failure isolation (Armstrong 2003), authority against untrusted parts (Miller 2006), and code that arrives later (an analysis cannot assume it saw the whole program).
+The condition: the choice needs a protocol every actor follows - Raft, coherence, the priority ceiling, the time-triggered guardian that cuts off a node sending outside its slot. That protocol is the 'one sharing system nobody bypasses' he asked for. It holds fully in a closed world: one host we control, where the kernel sees every process and knows when one dies, so FLP's premise fails there. Across machines FLP (consensus may not terminate), CAP and Byzantine faults bound it; and roles must be known in advance - choreographies handle failures and newcomers poorly (Scalas and Yoshida 2019; Graversen et al.).
+
+Sources
+: carbone-montesi-choreo,haschor,scalas-yoshida-mpst,choreo-failures,calvin-2012,kernel-rcu,gray-cheriton-leases,calm-2020,bailis-coordination-avoidance,liu-layland,priority-ceiling,kopetz-tta,flp-1985,gilbert-lynch-cap,byzantine-generals,raft-2014,coherence-primer,local-reasoning,armstrong-thesis,miller-robust-composition,hirzel-online-analysis
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/
+
+
+<a id="event-based-model-how-it-stands"></a>
+### event-based-model-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: Answered 2026-12-07 and amended: every actor on a state seen, each one's way of sharing chosen from that view, the writer tells who, when, why; first step who-acts-on, its test failing
+
+Question
+: How does the question event-based-model stand, for whoever takes it next?
+
+Found
+: Decided 2026-12-07-a-change-is-told-by-its-owner from six findings on the author's turn 2026-12-07-190112 - hardware-tells-on-clocks-2026-12-07, changes-told-who-why-lost-2026-12-07 (40 ways in change_channels: 29 tell, who 13, why 6), borrow-checker-is-a-proof-2026-12-07, locks-know-who-never-why-2026-12-07, the-split-at-sharing-2026-12-07, one-owner-moves-the-lock-2026-12-07 - then amended by 2026-12-07-sharing-is-chosen-from-a-view-of-all after his turn 2026-12-07-202032 (ownership is a workaround for not seeing the whole), tested in sharing-chosen-from-all-2026-12-07: no owner fixed in advance; every actor on a state seen, each one's way chosen from that view (none, subscribe, a hold window), a single writer only where writes conflict, bounded and chosen again, under one protocol all follow - fully on one host, bounded by FLP and CAP across machines. Open: our-owners-workarounds (are practice 47 and the keeper the workaround he means). Next: who-acts-on (failing test who_acts_on.rs), accesses-declared, sharing-chosen-from-the-view, states-with-many-writers, a-change-says-who-and-why, owners-tell-by-default, bypass-seen-by-fanotify. The tree of needs gained share-state. Page: docs/event-based-model.md (tad q event-based-model).
+
+About
+: event-based-model
+
+Material
+: research/event-based-model/2026-12-07/

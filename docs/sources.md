@@ -13898,19 +13898,6 @@ Takes
 : read 2026-12-07: a Lisp on BEAM; the Erlang ecosystem fully reachable - processes, links, monitors
 
 
-<a id="erlang-processes"></a>
-### Erlang reference manual: Processes; kernel trace
-
-Url
-: https://www.erlang.org/doc/system/ref_man_processes.html
-
-By
-: Erlang/OTP team
-
-Takes
-: read 2026-12-07: register/2, links, monitors with DOWN; trace sessions over send, receive, spawn, link, scheduling
-
-
 <a id="core-async-flow"></a>
 ### core.async and core.async.flow
 
@@ -14262,3 +14249,1150 @@ By
 
 Takes
 : read 2026-12-07: 197 USD for the FPGA alone, commercial grade
+
+
+<a id="man-fanotify"></a>
+### fanotify(7) - monitoring filesystem events
+
+Url
+: https://man7.org/linux/man-pages/man7/fanotify.7.html
+
+By
+: Linux man-pages
+
+Takes
+: fanotify tells with the pid (or tid, or a pidfd) of the process that caused the event, but an unprivileged listener does not get the pid; permission events (FAN_OPEN_PERM, FAN_ACCESS_PERM) let the listener allow or deny before the access; queue overflows with FAN_Q_OVERFLOW; misses mmap writes and network filesystems. Read 2026-12-07.
+
+
+<a id="man-epoll"></a>
+### epoll(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/epoll.7.html
+
+By
+: Linux man-pages
+
+Takes
+: epoll tells that a descriptor is ready for I/O, not that state changed; it carries nothing of who, when or why. Read 2026-12-07.
+
+
+<a id="bcc-opensnoop"></a>
+### bcc opensnoop example
+
+Url
+: https://github.com/iovisor/bcc/blob/master/tools/opensnoop_example.txt
+
+By
+: iovisor bcc
+
+Takes
+: eBPF tracing of opens gives pid, command, uid (-U) and a nanosecond time (-T) for every open, but no why; perf buffers can lose events (lost_cb). Read 2026-12-07.
+
+
+<a id="linux-audit-events"></a>
+### Linux audit: Writing Good Events
+
+Url
+: https://github.com/linux-audit/audit-documentation/wiki/SPEC-Writing-Good-Events
+
+By
+: linux-audit
+
+Takes
+: An audit record carries uid, auid (the login), pid, exe, comm and session; host, time and serial identify one event; a watch rule's key is the only why, chosen by the admin. Read 2026-12-07.
+
+
+<a id="ms-usn-record"></a>
+### USN_RECORD_V2 structure
+
+Url
+: https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2
+
+By
+: Microsoft
+
+Takes
+: The NTFS change journal is read from a position (asked, not told); each record has a UTC time and Reason bits but no process or user; SourceInfo is a why the writer may set. Read 2026-12-07.
+
+
+<a id="ms-readdirectorychanges"></a>
+### ReadDirectoryChangesW
+
+Url
+: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-readdirectorychangesw
+
+By
+: Microsoft
+
+Takes
+: Tells an action and a name, no who or when; on overflow the whole buffer is discarded and the directory must be rescanned. Read 2026-12-07.
+
+
+<a id="apple-fsevents"></a>
+### File System Events Programming Guide
+
+Url
+: https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/TechnologyOverview/TechnologyOverview.html
+
+By
+: Apple
+
+Takes
+: FSEvents tells per directory that something changed, not what or who; events have ordered ids and can be replayed since an id; dropped events mean rescan. Read 2026-12-07.
+
+
+<a id="apple-es-message"></a>
+### es_message_t (Endpoint Security)
+
+Url
+: https://developer.apple.com/documentation/endpointsecurity/es_message_t
+
+By
+: Apple
+
+Takes
+: Endpoint Security tells with the process (audit token: pid, euid, signing id), thread, time and a global sequence number; AUTH events must be allowed or denied before a deadline. Read 2026-12-07.
+
+
+<a id="pg-notify"></a>
+### PostgreSQL NOTIFY
+
+Url
+: https://www.postgresql.org/docs/current/sql-notify.html
+
+By
+: PostgreSQL
+
+Takes
+: NOTIFY is delivered only if the transaction commits, in commit order, with the sending backend's pid and a payload under 8000 bytes; no role, no time. Read 2026-12-07.
+
+
+<a id="pg-logical-messages"></a>
+### PostgreSQL logical replication message formats
+
+Url
+: https://www.postgresql.org/docs/current/protocol-logicalrep-message-formats.html
+
+By
+: PostgreSQL
+
+Takes
+: Logical replication streams changes grouped by transaction with xid, LSN and commit timestamp, and an origin name; no role or client. Read 2026-12-07.
+
+
+<a id="pg-system-columns"></a>
+### PostgreSQL system columns
+
+Url
+: https://www.postgresql.org/docs/current/ddl-system-columns.html
+
+By
+: PostgreSQL
+
+Takes
+: Every row version keeps xmin and xmax, the transactions that made and ended it, and cmin/cmax: MVCC keeps who (as a transaction) and order for sharing. Read 2026-12-07.
+
+
+<a id="pg-isolation"></a>
+### PostgreSQL transaction isolation
+
+Url
+: https://www.postgresql.org/docs/current/transaction-iso.html
+
+By
+: PostgreSQL
+
+Takes
+: Serializable conflicts end in SQLSTATE 40001 and the application must retry the whole transaction. Read 2026-12-07.
+
+
+<a id="young-cqrs"></a>
+### CQRS Documents
+
+Url
+: https://cqrs.wordpress.com/wp-content/uploads/2010/11/cqrs_documents.pdf
+
+Author
+: Greg Young
+
+Year
+: 2010
+
+Takes
+: In a DTO-based design the intention of the user is lost; commands and events should carry it - the why is the writer's to state. Read 2026-12-07.
+
+
+<a id="automerge-format"></a>
+### Automerge binary format
+
+Url
+: https://automerge.org/automerge-binary-format-spec/
+
+By
+: Automerge
+
+Takes
+: Every change holds actor, seq, time, an optional message and its dependencies: who, when and why kept with the data. Read 2026-12-07.
+
+
+<a id="harris-stm"></a>
+### Composable Memory Transactions
+
+Url
+: https://www.microsoft.com/en-us/research/publication/composable-memory-transactions/
+
+Author
+: Harris, Marlow, Peyton Jones, Herlihy
+
+Year
+: 2005
+
+Takes
+: STM transactions compose where locks do not; retry blocks until a variable read changes; conflicts abort and re-run. Read 2026-12-07.
+
+
+<a id="pony-refcaps"></a>
+### Pony reference capabilities
+
+Url
+: https://tutorial.ponylang.io/reference-capabilities/reference-capabilities.html
+
+By
+: Pony
+
+Takes
+: Only iso, val and tag may be sent to another actor: a shared mutable change cannot happen, so there is no one to tell. Read 2026-12-07.
+
+
+<a id="sel4-notifications"></a>
+### seL4 notifications tutorial
+
+Url
+: https://docs.sel4.systems/Tutorials/notifications.html
+
+By
+: seL4 Foundation
+
+Takes
+: A notification delivers the OR of the senders' badges: who, if each sender has its own bit; repeated signals collapse into one bit, no time. Read 2026-12-07.
+
+
+<a id="plan9-9p-intro"></a>
+### intro(9P)
+
+Url
+: https://9fans.github.io/plan9port/man/man9/intro.html
+
+By
+: Plan 9
+
+Takes
+: 9P has no watch or notify message; a file's qid version is typically incremented on every change, so a client must ask. Read 2026-12-07.
+
+
+<a id="fuchsia-wait-async"></a>
+### zx_object_wait_async
+
+Url
+: https://fuchsia.dev/reference/syscalls/object_wait_async
+
+By
+: Google
+
+Takes
+: A signal change is delivered as a packet on a port with trigger, observed signals, count and optionally a timestamp; nothing of who caused it; edge mode can miss an early transition. Read 2026-12-07.
+
+
+<a id="haiku-node-monitor"></a>
+### The Be Book: The Node Monitor
+
+Url
+: https://haiku-os.org/legacy-docs/bebook/The_Node_Monitor.html
+
+By
+: Be Inc.
+
+Takes
+: Node monitor messages carry opcode, device, node, directory and name, no team or user; B_STAT_CHANGED does not say which field. Read 2026-12-07.
+
+
+<a id="pass-2006"></a>
+### Provenance-Aware Storage Systems
+
+Url
+: https://www.usenix.org/legacy/event/usenix06/tech/full_papers/muniswamy-reddy/muniswamy-reddy.pdf
+
+Author
+: Muniswamy-Reddy, Holland, Braun, Seltzer
+
+Year
+: 2006
+
+Takes
+: The storage system can record each file's process, environment and inputs automatically at 1.65% overhead on a real workload; a complete solution needs provenance-aware applications; it records history to be asked, it tells no one. Read 2026-12-07.
+
+
+<a id="camflow"></a>
+### CamFlow: practical whole-system provenance capture
+
+Url
+: https://camflow.org/
+
+Author
+: Pasquier et al.
+
+Year
+: 2017
+
+Takes
+: A Linux security module writes a provenance graph of the whole system: who and when, never why; out of tree, academic. Read 2026-12-07.
+
+
+<a id="txos-2009"></a>
+### Operating System Transactions (TxOS)
+
+Url
+: https://www.cs.utexas.edu/~witchel/pubs/porter09sosp-txos.pdf
+
+Author
+: Porter, Hofmann, Rossbach, Benn, Witchel
+
+Year
+: 2009
+
+Takes
+: ACID transactions over Linux system calls, changes published to the rest of the system at commit; covered 150 of 303 system calls; stayed a prototype. Read 2026-12-07.
+
+
+<a id="ms-txf-deprecated"></a>
+### Alternatives to using Transactional NTFS
+
+Url
+: https://learn.microsoft.com/en-us/windows/win32/fileio/deprecation-of-txf
+
+By
+: Microsoft
+
+Takes
+: TxF shipped in Vista and is deprecated for extremely limited developer interest, due to its complexity. Read 2026-12-07.
+
+
+<a id="kernel-msi-howto"></a>
+### The MSI Driver Guide HOWTO
+
+Url
+: https://docs.kernel.org/PCI/msi-howto.html
+
+By
+: Linux kernel
+
+Takes
+: An MSI is a write from the device to a special address that raises an interrupt; MSI-X allows up to 2048 per device. Read 2026-12-07.
+
+
+<a id="x86-mwait"></a>
+### MWAIT - Monitor Wait
+
+Url
+: https://www.felixcloutier.com/x86/mwait
+
+By
+: Intel
+
+Takes
+: MONITOR arms an address range and MWAIT sleeps until a store to it (or an interrupt): a core subscribes to a memory write. UMONITOR/UMWAIT do it from user level. Read 2026-12-07.
+
+
+<a id="virtio-1-2"></a>
+### Virtual I/O Device (VIRTIO) Version 1.2
+
+Url
+: https://docs.oasis-open.org/virtio/virtio/v1.2/csd01/virtio-v1.2-csd01.html
+
+By
+: OASIS
+
+Takes
+: The driver notifies the device of available buffers and the device notifies back, mostly by interrupt; either side can suppress the other's notifications (NO_INTERRUPT, EVENT_IDX). Read 2026-12-07.
+
+
+<a id="spdk-nvme"></a>
+### SPDK NVMe driver
+
+Url
+: https://spdk.io/doc/nvme.html
+
+By
+: SPDK
+
+Takes
+: The host writes an NVMe doorbell; completions are written with a flipping phase bit, interrupts optional; SPDK's application must poll for completion. Read 2026-12-07.
+
+
+<a id="papamarcos-mesi"></a>
+### A low-overhead coherence solution for multiprocessors with private cache memories
+
+Url
+: https://www.csl.cornell.edu/courses/ece5750/papamarcos.isca84.pdf
+
+Author
+: Papamarcos, Patel
+
+Year
+: 1984
+
+Takes
+: MESI: two status bits per cache block, no global tables; a write invalidates the others' copies by message - the hardware tells, but names no writer. Read 2026-12-07.
+
+
+<a id="sutherland-micropipelines"></a>
+### Micropipelines
+
+Url
+: https://cacm.acm.org/research/micropipelines
+
+Author
+: Ivan Sutherland
+
+Year
+: 1989
+
+Takes
+: Event-driven elastic pipelines with transition signalling: clockless logic is real. Read 2026-12-07.
+
+
+<a id="sutherland-tyranny-clock"></a>
+### The Tyranny of the Clock
+
+Url
+: https://eng.auburn.edu/~uguin/teaching/READING/E6200/Sutherland_Tyranny_o_Clock.pdf
+
+Author
+: Ivan Sutherland
+
+Year
+: 2012
+
+Takes
+: Clocked design dominates because every commercial tool and every school assumes it, not because events cannot work. Read 2026-12-07.
+
+
+<a id="davies-loihi"></a>
+### Loihi: a neuromorphic manycore processor with on-chip learning
+
+Url
+: https://www.gwern.net/doc/ai/scaling/hardware/2018-davies.pdf
+
+Author
+: Davies et al.
+
+Year
+: 2018
+
+Takes
+: Loihi is fully asynchronous, event-driven spikes, yet keeps synchronized time steps advanced by barrier messages. Read 2026-12-07.
+
+
+<a id="tomasulo-1967"></a>
+### An efficient algorithm for exploiting multiple arithmetic units
+
+Url
+: https://www.cs.virginia.edu/evans/greatworks/tomasulo.pdf
+
+Author
+: R. M. Tomasulo
+
+Year
+: 1967
+
+Takes
+: An instruction fires when its operands arrive on a common data bus: dataflow inside every out-of-order core, within a clocked pipeline. Read 2026-12-07.
+
+
+<a id="mogul-livelock"></a>
+### Eliminating receive livelock in an interrupt-driven kernel
+
+Url
+: https://pdos.csail.mit.edu/6.828/2019/readings/mogul96usenix.pdf
+
+Author
+: Mogul, Ramakrishnan
+
+Year
+: 1996
+
+Takes
+: A purely interrupt-driven system falls into receive livelock under overload; the cure is to poll when load is high. Read 2026-12-07.
+
+
+<a id="kernel-napi"></a>
+### NAPI
+
+Url
+: https://docs.kernel.org/networking/napi.html
+
+By
+: Linux kernel
+
+Takes
+: Linux networking masks interrupts and polls while traffic is heavy; busy polling checks before the device interrupt fires. Read 2026-12-07.
+
+
+<a id="kernel-no-hz"></a>
+### NO_HZ: Reducing Scheduling-Clock Ticks
+
+Url
+: https://docs.kernel.org/timers/no_hz.html
+
+By
+: Linux kernel
+
+Takes
+: The tick can be stopped on idle or single-task CPUs, but at least one CPU keeps it for timekeeping: clocks stay where time is the point. Read 2026-12-07.
+
+
+<a id="kernel-tsx-taa"></a>
+### TSX Async Abort (TAA) mitigation
+
+Url
+: https://docs.kernel.org/admin-guide/hw-vuln/tsx_async_abort.html
+
+By
+: Linux kernel
+
+Takes
+: Hardware transactional memory (Intel TSX) is off by default after a security flaw; POWER10 removed HTM too. Read 2026-12-07.
+
+
+<a id="arvind-dataflow"></a>
+### Executing a program on the MIT tagged-token dataflow architecture
+
+Url
+: https://csg.csail.mit.edu/pubs/memos/Memo-271/Memo271IEEE.pdf
+
+Author
+: Arvind, Nikhil
+
+Year
+: 1990
+
+Takes
+: Dataflow machines fired instructions on operand arrival; they lost on the matching store, per-instruction overhead and lack of locality. Read 2026-12-07.
+
+
+<a id="rfc-2094-nll"></a>
+### RFC 2094: non-lexical lifetimes
+
+Url
+: https://rust-lang.github.io/rfcs/2094-nll.html
+
+By
+: Rust project
+
+Takes
+: A lifetime is a set of points in the control-flow graph; a variable is live if its value may be used later. Read 2026-12-07.
+
+
+<a id="matsakis-polonius"></a>
+### An alias-based formulation of the borrow checker
+
+Url
+: https://smallcultfollowing.com/babysteps/blog/2018/04/27/an-alias-based-formulation-of-the-borrow-checker/
+
+Author
+: Niko Matsakis
+
+Year
+: 2018
+
+Takes
+: A region is a set of loans; a point that invalidates a loan still live there is an error - a loan behaves like a subscription a write invalidates, checked before the program runs. Read 2026-12-07.
+
+
+<a id="rustbelt"></a>
+### RustBelt: securing the foundations of the Rust programming language
+
+Url
+: https://plv.mpi-sws.org/rustbelt/popl18/
+
+Author
+: Jung, Jourdan, Krebbers, Dreyer
+
+Year
+: 2018
+
+Takes
+: A machine-checked proof that safe Rust, including libraries built on unsafe, is sound. Read 2026-12-07.
+
+
+<a id="tree-borrows"></a>
+### Tree Borrows
+
+Url
+: https://iris-project.org/pdfs/2025-pldi-treeborrows.pdf
+
+Author
+: Villani, Hostert, Dreyer, Jung
+
+Year
+: 2025
+
+Takes
+: Every memory access informs all references, each a state machine over local and foreign reads and writes - the event model exists as Rust's aliasing specification, run in Miri, never in shipped programs. Read 2026-12-07.
+
+
+<a id="drust-2024"></a>
+### DRust: language-guided distributed shared memory with fine granularity, full transparency, and ultra efficiency
+
+Url
+: https://arxiv.org/html/2406.02803v2
+
+Author
+: Ma et al.
+
+Year
+: 2024
+
+Takes
+: Ownership is single-writer multiple-reader, the invariant of cache coherence; built on Rust ownership, DRust drops explicit invalidation. Read 2026-12-07.
+
+
+<a id="nomicon-races"></a>
+### The Rustonomicon: data races and race conditions
+
+Url
+: https://doc.rust-lang.org/nomicon/races.html
+
+By
+: Rust project
+
+Takes
+: Safe Rust has no data races, but does not prevent general race conditions, and deadlocking is safe. Read 2026-12-07.
+
+
+<a id="memmap2-mmap"></a>
+### memmap2::Mmap
+
+Url
+: https://docs.rs/memmap2/latest/memmap2/struct.Mmap.html
+
+By
+: memmap2
+
+Takes
+: Mapping a file is unsafe: undefined behaviour if the file is modified in or out of process - where the borrow checker stops seeing. Read 2026-12-07.
+
+
+<a id="ewd123"></a>
+### Cooperating sequential processes (EWD123)
+
+Url
+: https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html
+
+Author
+: E. W. Dijkstra
+
+Year
+: 1965
+
+Takes
+: Semaphores for mutual exclusion, and the deadly embrace. Read 2026-12-07.
+
+
+<a id="coffman-deadlock"></a>
+### Deadlock (reading on Coffman, Elphick, Shoshani 1971)
+
+Url
+: https://www.cs.virginia.edu/~cr4bd/3130/F2023/readings/deadlock.html
+
+Author
+: Coffman, Elphick, Shoshani
+
+Year
+: 1971
+
+Takes
+: Four conditions for deadlock: mutual exclusion, hold and wait, no preemption, circular wait (read from a secondary source). Read 2026-12-07.
+
+
+<a id="reeves-pathfinder"></a>
+### What really happened on Mars?
+
+Url
+: https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html
+
+Author
+: Glenn Reeves
+
+Year
+: 1997
+
+Takes
+: Priority inversion reset Pathfinder; priority inheritance was off by default and turned on to fix it. Read 2026-12-07.
+
+
+<a id="herlihy-waitfree"></a>
+### Wait-free synchronization
+
+Url
+: https://cs.brown.edu/~mph/Herlihy91/p124-herlihy.pdf
+
+Author
+: Maurice Herlihy
+
+Year
+: 1991
+
+Takes
+: Compare-and-swap is universal: any object can be made wait-free with it. Read 2026-12-07.
+
+
+<a id="man-proc-locks"></a>
+### proc_locks(5)
+
+Url
+: https://man7.org/linux/man-pages/man5/proc_locks.5.html
+
+By
+: Linux man-pages
+
+Takes
+: /proc/locks lists every file lock with the holder's pid (OFD locks show -1) and blocked waiters; no time, no why. Read 2026-12-07.
+
+
+<a id="mandatory-locking-removed"></a>
+### Removal of mandatory locking (Linux 5.15)
+
+Url
+: https://lore.kernel.org/linux-man/6cde9f13-cb35-375d-377e-7730452a1ef4@gmail.com/T/
+
+By
+: Linux kernel
+
+Takes
+: Linux file locks are advisory; mandatory locking was removed in 5.15. Read 2026-12-07.
+
+
+<a id="kernel-lockdep"></a>
+### Runtime locking correctness validator
+
+Url
+: https://docs.kernel.org/locking/lockdep-design.html
+
+By
+: Linux kernel
+
+Takes
+: lockdep records which lock class is taken while holding which, and proves lock order; a debug tool, too slow to check every event. Read 2026-12-07.
+
+
+<a id="ms-createfile-share"></a>
+### CreateFileW
+
+Url
+: https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew
+
+By
+: Microsoft
+
+Takes
+: Opening with share mode 0 makes later opens fail with ERROR_SHARING_VIOLATION until the handle closes: the origin of 'file is in use'. Read 2026-12-07.
+
+
+<a id="ms-restart-manager"></a>
+### RM_PROCESS_INFO (Restart Manager)
+
+Url
+: https://learn.microsoft.com/en-us/windows/win32/api/restartmanager/ns-restartmanager-rm_process_info
+
+By
+: Microsoft
+
+Takes
+: RmGetList tells who holds a file: pid, process start time, app name, whether restartable; no why and no since-when; built for installers. Read 2026-12-07.
+
+
+<a id="man-unlink"></a>
+### unlink(2)
+
+Url
+: https://man7.org/linux/man-pages/man2/unlink.2.html
+
+By
+: Linux man-pages
+
+Takes
+: A file unlinked while open lives until its last descriptor closes, so 'file in use' is rare on Linux. Read 2026-12-07.
+
+
+<a id="kernel-rcu"></a>
+### What is RCU?
+
+Url
+: https://docs.kernel.org/RCU/whatisRCU.html
+
+By
+: Linux kernel
+
+Takes
+: RCU readers record almost nothing and never block; writers publish new versions but must still lock among themselves. Read 2026-12-07.
+
+
+<a id="go-share-by-communicating"></a>
+### Effective Go: concurrency
+
+Url
+: https://go.dev/doc/effective_go#sharing
+
+By
+: Go
+
+Takes
+: Share memory by communicating: ownership moves with the value on a channel, by convention, not enforced. Read 2026-12-07.
+
+
+<a id="shapiro-crdts"></a>
+### Conflict-free replicated data types
+
+Url
+: https://www.cs.tufts.edu/~nr/cs257/archive/marc-shapiro/CRDTs_SSS-2011.pdf
+
+Author
+: Shapiro, Preguiça, Baquero, Zawirski
+
+Year
+: 2011
+
+Takes
+: Replicas converge without coordination, only for data types designed to merge. Read 2026-12-07.
+
+
+<a id="carbone-montesi-choreo"></a>
+### Deadlock-freedom-by-design: multiparty asynchronous global programming
+
+Url
+: https://www.fabriziomontesi.com/files/cm13.pdf
+
+Author
+: Carbone, Montesi
+
+Year
+: 2013
+
+Takes
+: A choreography - one description of all participants' interactions - is projected to each endpoint, and the result is deadlock-free by construction: seeing all actors works for known participants. Read 2026-12-07.
+
+
+<a id="haschor"></a>
+### HasChor: functional choreographic programming for all
+
+Url
+: https://arxiv.org/abs/2303.00924
+
+Author
+: Shen, Kashiwa, Kuper
+
+Year
+: 2023
+
+Takes
+: One program for the whole system, projected per node, as a library. Read 2026-12-07.
+
+
+<a id="scalas-yoshida-mpst"></a>
+### Less is more: multiparty session types revisited
+
+Url
+: https://www.doc.ic.ac.uk/research/technicalreports/2018/DTRS18-6.pdf
+
+Author
+: Scalas, Yoshida
+
+Year
+: 2019
+
+Takes
+: Classic multiparty session types rest on a consistency condition that does not hold for many protocols; projection from a global description is restrictive (disputed in part by Yoshida and Hou 2024). Read 2026-12-07.
+
+
+<a id="choreo-failures"></a>
+### A promising future: omission failures in choreographic programming
+
+Url
+: https://arxiv.org/pdf/1712.05465v4
+
+Author
+: Graversen, Montesi, Peressotti
+
+Takes
+: Choreographies that handle realistic communication failures remain elusive; two-phase commit has eluded choreographic programming. Read 2026-12-07.
+
+
+<a id="calvin-2012"></a>
+### Calvin: fast distributed transactions for partitioned database systems
+
+Url
+: https://www.cs.umd.edu/~abadi/papers/calvin-sigmod12.pdf
+
+Author
+: Thomson et al.
+
+Year
+: 2012
+
+Takes
+: Agree on the order of all transactions before taking locks, and distributed commit is no longer needed; it still takes exclusive locks in that order and needs read/write sets in advance. Read 2026-12-07.
+
+
+<a id="gray-cheriton-leases"></a>
+### Leases: an efficient fault-tolerant mechanism for distributed file cache consistency
+
+Url
+: https://courses.cs.duke.edu/spring15/cps210/readings/leases-sosp89.pdf
+
+Author
+: Gray, Cheriton
+
+Year
+: 1989
+
+Takes
+: A lease gives its holder control over writes for a term: a hold window, an owner bounded in time. Read 2026-12-07.
+
+
+<a id="calm-2020"></a>
+### Keeping CALM: when distributed consistency is easy
+
+Url
+: https://arxiv.org/pdf/1901.01930
+
+Author
+: Hellerstein, Alvaro
+
+Year
+: 2020
+
+Takes
+: A program has a consistent, coordination-free implementation if and only if it is monotonic: a full view shows where no coordination is needed. Read 2026-12-07.
+
+
+<a id="bailis-coordination-avoidance"></a>
+### Coordination avoidance in database systems
+
+Url
+: https://arxiv.org/pdf/1402.2237
+
+Author
+: Bailis et al.
+
+Year
+: 2015
+
+Takes
+: 10 of TPC-C's 12 invariants need no coordination; run so, 25 times faster; uniqueness on insert does need it. Read 2026-12-07.
+
+
+<a id="liu-layland"></a>
+### Scheduling algorithms for multiprogramming in a hard-real-time environment
+
+Url
+: https://www.cis.upenn.edu/~lee/07cis505/Lec/liu73scheduling.pdf
+
+Author
+: Liu, Layland
+
+Year
+: 1973
+
+Takes
+: With every task known in advance (periodic, independent), a schedule meeting every deadline is proved; utilisation bound near 70%. Read 2026-12-07.
+
+
+<a id="priority-ceiling"></a>
+### Priority inheritance protocols: an approach to real-time synchronization
+
+Url
+: https://www.math.unipd.it/~tullio/RTS/2009/SRL-1990.pdf
+
+Author
+: Sha, Rajkumar, Lehoczky
+
+Year
+: 1990
+
+Takes
+: With all tasks and resources known, the priority ceiling protocol prevents deadlock and bounds blocking to one critical section. Read 2026-12-07.
+
+
+<a id="kopetz-tta"></a>
+### The time-triggered architecture
+
+Url
+: https://softwareresearch.net/fileadmin/user_upload/Teaching/SS03/ESC_kopetz_TTA.pdf
+
+Author
+: Kopetz, Bauer
+
+Year
+: 2003
+
+Takes
+: Every node runs an a priori TDMA schedule; a guardian cuts off a node that sends outside its slot - the protocol nobody bypasses, enforced. Read 2026-12-07.
+
+
+<a id="flp-1985"></a>
+### Impossibility of distributed consensus with one faulty process
+
+Url
+: https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf
+
+Author
+: Fischer, Lynch, Paterson
+
+Year
+: 1985
+
+Takes
+: With asynchronous messages every consensus protocol may not terminate with one faulty process; rests on not detecting a death, which one host's kernel can. Read 2026-12-07.
+
+
+<a id="gilbert-lynch-cap"></a>
+### Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services
+
+Url
+: https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf
+
+Author
+: Gilbert, Lynch
+
+Year
+: 2002
+
+Takes
+: Consistency, availability and partition tolerance cannot all be had. Read 2026-12-07.
+
+
+<a id="byzantine-generals"></a>
+### The Byzantine generals problem
+
+Url
+: https://lamport.azurewebsites.net/pubs/byz.pdf
+
+Author
+: Lamport, Shostak, Pease
+
+Year
+: 1982
+
+Takes
+: With traitors, agreement needs more than two-thirds loyal. Read 2026-12-07.
+
+
+<a id="raft-2014"></a>
+### In search of an understandable consensus algorithm (Raft)
+
+Url
+: https://raft.github.io/raft.pdf
+
+Author
+: Ongaro, Ousterhout
+
+Year
+: 2014
+
+Takes
+: Raft elects one leader per term and gives it complete responsibility: an owner chosen by consensus, for a term; EPaxos needs no leader when commands commute. Read 2026-12-07.
+
+
+<a id="coherence-primer"></a>
+### A primer on memory consistency and cache coherence, 2nd ed.
+
+Url
+: https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf
+
+Author
+: Nagarajan, Sorin, Hill, Wood
+
+Year
+: 2020
+
+Takes
+: Coherence is the single-writer multiple-reader invariant; in most protocols exactly one owner of a block at all times, moving on demand. Read 2026-12-07.
+
+
+<a id="armstrong-thesis"></a>
+### Making reliable distributed systems in the presence of software errors
+
+Url
+: https://erlang.org/download/armstrong_thesis_2003.pdf
+
+Author
+: Joe Armstrong
+
+Year
+: 2003
+
+Takes
+: Processes share no data, to bound the consequences of an error: ownership for failure isolation. Read 2026-12-07.
+
+
+<a id="hirzel-online-analysis"></a>
+### Pointer analysis in the presence of dynamic class loading
+
+Url
+: https://link.springer.com/chapter/10.1007/978-3-540-24851-4_5
+
+Author
+: Hirzel, Diwan, Hind
+
+Year
+: 2004
+
+Takes
+: An analysis cannot assume it has seen the whole program when code may be loaded later. Read 2026-12-07.
+
+
+<a id="local-reasoning"></a>
+### Local reasoning about programs that alter data structures
+
+Url
+: https://doi.org/10.1007/3-540-44802-0_1
+
+Author
+: O'Hearn, Reynolds, Yang
+
+Year
+: 2001
+
+Takes
+: Reasoning confined to the cells a program touches: ownership keeps proofs small even when the whole is visible. Read 2026-12-07 (the page itself at http://www0.cs.ucl.ac.uk/staff/p.ohearn/papers/localreasoning.pdf, which serves no TLS).
+
+
+<a id="miller-robust-composition"></a>
+### Robust composition
+
+Url
+: https://web.archive.org/web/2024/http://www.erights.org/talks/thesis/markm-thesis.pdf
+
+Author
+: Mark S. Miller
+
+Year
+: 2006
+
+Takes
+: Separately written components may destructively interfere in unanticipated ways; least authority bounds them: ownership against untrusted parts. Read 2026-12-07 (erights.org serves no TLS; the archived copy is cited).
+
+
+<a id="erlang-processes"></a>
+### Erlang reference manual: Processes; kernel trace
+
+Url
+: https://www.erlang.org/doc/system/ref_man_processes.html
+
+By
+: Erlang/OTP team
+
+Takes
+: read 2026-12-07: register/2, links, monitors with DOWN; trace sessions over send, receive, spawn, link, scheduling. A monitor delivers DOWN with the pid and the reason of a death; signals between one pair of processes keep their order, but an earlier signal may be lost (event-based-model, read 2026-12-07).

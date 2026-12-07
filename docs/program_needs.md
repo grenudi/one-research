@@ -2905,3 +2905,43 @@ Sources
 
 Checked on
 : 2026-12-07
+
+
+<a id="share-state"></a>
+### Share state with others
+
+Parent
+: act-on-state
+
+Pos
+: 11
+
+Icon
+: 🔀
+
+Meaning
+: act on state others act on too - a file, a record, a memory region - in an order all can see, and be told when it changes, by whom and why
+
+Named by
+: syscalls,posix,fidl
+
+Provided here
+: the kernel's advisory file locks, inotify, D-Bus signals, eventfd wake-ups; none says why
+
+Providers
+: 5
+
+Duplicates
+: flock (16 held), POSIX record locks (61 held), inotify (64 instances, 192 watches), D-Bus signals (dbus-broker), eventfd (306)
+
+Observed on
+: 2026-12-07
+
+Observed from
+: lslocks -n -o TYPE; find /proc/[0-9]*/fd -lname 'anon_inode:inotify'; fdinfo 'inotify wd:'; find /proc/[0-9]*/fd -lname 'anon_inode:[eventfd]' (measures-cachyos.txt of event-based-model)
+
+Sources
+: man-proc-locks,man-inotify,dbus-spec
+
+Checked on
+: 2026-12-07

@@ -556,3 +556,45 @@ Rejected
 
 About
 : event-lisps-and-layers
+
+---
+
+
+<a id="2026-12-07-event-based-model-researched-and-decided"></a>
+### event-based-model researched and decided
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's turn 2026-12-07-190112 recorded and tested claim by claim with three read-only surveys (change channels, hardware, Rust and locks) and read-only counts on the author's desktop; table change_channels (40 rows, tad q change-channels); 66 sources; six findings; decision 2026-12-07-a-change-is-told-by-its-owner; four backlog items with who-acts-on's failing test; share-state added to the tree of needs; page docs/event-based-model.md composed by tad q event-based-model. The Top's leads checked: aliasing XOR mutation (holds), mandatory locking removed from Linux in 5.15 (holds), fanotify names the pid and audit who, none keeps why or joins them (holds); practice 47 and the keeper are the actor model applied (holds, measured), tad close to event sourcing (in part: decisions and turns append, other rows are replaced).
+
+Considered
+: Recording each world system as a candidate with survey fields, as earlier surveys did; ikb measure rows for the desktop counts.
+
+Rejected
+: Candidates: the question is what a change carries, not a stance on adopting a system - a table of its own fits one shape for many rows. ikb measure: its kinds are fixed to code measures; the counts stay in the material with their commands, cited by the findings.
+
+About
+: event-based-model
+
+---
+
+
+<a id="2026-12-07-event-based-model-amended-sharing-chosen-from-a"></a>
+### event-based-model amended: sharing chosen from a view of all
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's turn 2026-12-07-202032 recorded and tested by a read-only survey (choreographies and multiparty session types, Calvin, RCU, leases, CALM and coordination avoidance, real-time schedulability, the time-triggered architecture, FLP, CAP, Byzantine agreement, Raft, and ownership's other reasons); finding sharing-chosen-from-all-2026-12-07; decision 2026-12-07-sharing-is-chosen-from-a-view-of-all amends 2026-12-07-a-change-is-told-by-its-owner; open question our-owners-workarounds; backlog accesses-declared, sharing-chosen-from-the-view, states-with-many-writers; the page's diagrams redrawn without an owner, claim 7 and the amendment added.
+
+Considered
+: Answering him plainly without amending: one owner per state kept, his point noted as an objection.
+
+Rejected
+: Keeping the owner: the survey shows an owner fixed in advance is the workaround he names, and a view of all chooses differently in most cases; the one point that does not hold - a single writer where writes conflict - is kept inside the amendment as an outcome of the choice, not dropped.
+
+About
+: event-based-model

@@ -510,3 +510,41 @@ Answered by
 
 Asked
 : 2026-12-07
+
+
+<a id="event-based-model"></a>
+### event-based-model
+
+Question
+: Should a change to machine state - a file, a record, a memory region - be told to everyone it affects, with who changed it, when and why, instead of being discovered after behind locks; is Rust's borrow checker that model applied locally; what exists in hardware, OS and software, and what should one do? (The author's name for it.)
+
+Status
+: answered
+
+Answer
+: Changes are mostly told (29 of 40 ways); who (13) and why (6) are lost, and only the writer can state why. No owner by ultimatum: every actor on a state is seen and each one's way chosen from that view - none, subscribe, a hold window - a single writer only where writes conflict, for a term, under one protocol all follow. The borrow checker is a static exclusion proof. First step: who-acts-on.
+
+Answered by
+: 2026-12-07-sharing-is-chosen-from-a-view-of-all
+
+About
+: one
+
+Asked
+: 2026-12-07
+
+
+<a id="our-owners-workarounds"></a>
+### our-owners-workarounds
+
+Question
+: (event-based-model) Are our own owners - practice 47 (one owner per fact, others ask it) and the keeper (the only session that changes a device, serving its queue under a lease) - the workaround the author names, made because no one could see the whole, or the outcome a view of all would choose? Weighed 2026-12-07 (sharing-chosen-from-all-2026-12-07): the keeper is a single writer where writes conflict (a reboot, a flash), bounded by a lease and with a visible queue - closer to a chosen outcome - but fixed in advance, never re-chosen, and those waiting are not told when their turn comes; practice 47 guards against copies that drift (17 of 47 pains), which is about one truth, not about who may act, yet others ask the owner rather than being told. Not settled: the author's word on whether he means these too.
+
+Status
+: open
+
+About
+: one
+
+Asked
+: 2026-12-07

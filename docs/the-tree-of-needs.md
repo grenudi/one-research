@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q the-tree-of-needs`, 2026-12-07) - 76 needs in 10 branches, each provider observed on the author's machine on the day it names, 53 sources each read on the day it names. It is itself the author's second point at work: a representation, composed on demand from the rows; the rows are the data. It builds on [what a script needs](needs.md), [actors](actors.md), [a program's surface](a-programs-surface.md), [a program's composition](a-program-composition.md) and [Koyaanisqatsi](idea-koyaanisqatsi.md).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q the-tree-of-needs`, 2026-12-07) - 77 needs in 11 branches, each provider observed on the author's machine on the day it names, 56 sources each read on the day it names. It is itself the author's second point at work: a representation, composed on demand from the rows; the rows are the data. It builds on [what a script needs](needs.md), [actors](actors.md), [a program's surface](a-programs-surface.md), [a program's composition](a-program-composition.md) and [Koyaanisqatsi](idea-koyaanisqatsi.md).*
 
 ## 1. Every need of a program, as one tree
 
@@ -92,6 +92,7 @@ flowchart LR
     tell_what_happened["🪵 Leave a log<br/><small>1 here</small>"]:::one
     trace["📈 Trace and measure<br/><small>1 here</small>"]:::one
     report_a_crash["💥 Report a crash<br/><small>1 here</small>"]:::one
+    share_state["🔀 Share state with others<br/><small>5 here</small>"]:::many
     act_on_state --> compute
     compute --> run_instructions
     compute --> hold_memory
@@ -167,6 +168,7 @@ flowchart LR
     be_watched --> tell_what_happened
     be_watched --> trace
     be_watched --> report_a_crash
+    act_on_state --> share_state
     classDef one fill:#dcfce7,stroke:#15803d,color:#111827
     classDef few fill:#fef9c3,stroke:#a16207,color:#111827
     classDef many fill:#fee2e2,stroke:#b91c1c,color:#111827
@@ -253,6 +255,7 @@ Each need with more than one provider on the author's desktop (CachyOS, KDE Plas
 | 📨 Speak HTTP | 6 | curl | curl, wget, libsoup3, neon, qt6-base (QNetwork), python-requests; libcurl.so found 24 times on disk | 2026-12-07, `pacman -Qq / grep (http clients); find -name 'libcurl.so*'` |
 | 🔒 A secure channel | 6 | openssl | openssl, gnutls, nss, botan, wolfssl, s2n-tls; libssl.so 29, libgnutls.so 30, libnss3.so 20 copies on disk | 2026-12-07, `pacman -Qq / grep (tls); find -name 'libssl.so*'` |
 | 📥 Be installed | 5 | pacman (1821 packages) | pacman, nix, cargo, npm, go - five managers of what is on disk | 2026-12-07, `pacman -Qq / wc -l; command -v pip npm cargo nix ...` |
+| 🔀 Share state with others | 5 | the kernel's advisory file locks, inotify, D-Bus signals, eventfd wake-ups; none says why | flock (16 held), POSIX record locks (61 held), inotify (64 instances, 192 watches), D-Bus signals (dbus-broker), eventfd (306) | 2026-12-07, `lslocks -n -o TYPE; find /proc/[0-9]*/fd -lname 'anon_inode:inotify'; fdinfo 'inotify wd:'; find /proc/[0-9]*/fd -lname 'anon_inode:[eventfd]' (measures-cachyos.txt of event-based-model)` |
 | 🖌️ Draw in 2D | 4 | cairo with pixman | cairo, Qt's raster engine, Skia inside each Chromium copy, librsvg and qt6-svg for vector files; libcairo.so found 28 times on disk | 2026-12-07, `pacman -Qq; find -name 'libcairo.so*'` |
 | 📄 Compose a document | 4 | no one owner: groff, md4c, the browsers' own PDF and HTML | groff, md4c, firefox (HTML and pdf.js), each Blink copy; in the world 84 markup languages | 2026-12-07, `command -v groff pandoc typst tex ...; pacman -Qq` |
 | 🛂 Be allowed | 4 | polkit, the portals, systemd's sandboxing | polkit, xdg-desktop-portal, systemd exec sandboxing, bubblewrap - and docker with containerd beside them | 2026-12-07, `pacman -Qq / grep -xE (containers)` |
@@ -289,6 +292,7 @@ The tree was found from the world's lists of what a program may ask for, read as
 | 🔁 Live | 1 | 0 | 2 | 4 | 0 | 1 | 1 | 4 | 1 |
 | 🤝 Work with people | 0 | 0 | 5 | 7 | 0 | 2 | 8 | 0 | 3 |
 | 🔭 Be watched | 0 | 0 | 0 | 2 | 2 | 4 | 1 | 3 | 0 |
+| 🔀 Share state with others | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ## 5. What was found
 
@@ -397,7 +401,7 @@ Ask: `tad q next --about the-tree-of-needs`
 
 *He gave it no name; it was named the-tree-of-needs when it was handed on, and is renamed if he names it.*
 
-<details><summary>The 53 sources, each with what was taken and the day it was read</summary>
+<details><summary>The 56 sources, each with what was taken and the day it was read</summary>
 
 - [AOSP platform/hardware/interfaces](https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/main) - Read 2026-12-07: 56 directories, about 50 HAL families - audio, camera, graphics, sensors, vibrator, keymaster, neuralnetworks
 - [Manifest.permission_group](https://developer.android.com/reference/android/Manifest.permission_group) - Read 2026-12-07: 15 groups - people's data (contacts, calendar, SMS, calls), senses (camera, microphone, location, sensors), storage, nearby devices, notifications
@@ -408,6 +412,7 @@ Ask: `tad q next --about the-tree-of-needs`
 - [A Relational Model of Data for Large Shared Data Banks (Communications of the ACM 13(6))](https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf) - read 2026-12-02: Users must be protected from the internal organisation of data; ordering, indexing and access-path dependence are to be removed; row order is immaterial; redundancy is defined by derivability and consistency as a checkable state.
 - [List of CommonMark implementations](https://github.com/commonmark/commonmark-spec/wiki/List-of-CommonMark-Implementations) - Read 2026-12-07: 73 implementations of one Markdown in 33 languages, 49 maintained
 - [crates.io API: keywords and categories](https://crates.io/api/v1/keywords/json) - Read 2026-12-07: crates tagged json 2280, markdown 2220, gui 3822, layout 640; the gui category holds 7647 crates
+- [D-Bus Specification](https://dbus.freedesktop.org/doc/dbus-specification.html) - a message bus over unix sockets; values typed by signatures, descriptors passed as UNIX_FD, each object answers Introspect with an XML interface description
 - [Sunsetting Debtags](https://lists.debian.org/debian-devel/2023/11/msg00226.html) - Debian's faceted tags - use::, works-with::, interface:: - a vocabulary of needs tagged by hand, retired when no maintainer came forward
 - [The Elm Architecture](https://guide.elm-lang.org/architecture/) - Read 2026-12-07: update takes a message and the model and gives the next model - interfaces built directly on state and action (Redux the same as a reducer).
 - [View control: viewspecs](https://dougengelbart.org/content/view/218) - NLS's viewspecs change how the structure is shown and have no effect on the file - the line between data and representation, demonstrated in 1968
@@ -425,6 +430,8 @@ Ask: `tad q next --about the-tree-of-needs`
 - [libxo: Introduction](https://libxo.readthedocs.io/en/latest/intro.html) - read 2026-12-02: one set of xo_emit calls renders text, XML, JSON or HTML chosen at run time by --libxo; same code path and format strings for all styles.
 - [DéjàVu: a map of code duplicates on GitHub](https://doi.org/10.1145/3133908) - 428 million files in 4.5 million non-fork projects, about 85 million unique; duplicated files: JavaScript 94%, C++ 73%, Python 71%, Java 40%
 - [PDFs often inaccessible on most visited websites](https://accessibilite.public.lu/en/news/2023-04-28-des-pdf-majoritairement-inaccessibles) - 52% of 25398 public-sector PDFs carried no tags: their structure was not in the file
+- [inotify(7), fanotify(7)](https://man7.org/linux/man-pages/man7/inotify.7.html) - read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: filesystem events delivered as reads; fanotify can also grant or deny access and hands over a descriptor of the file
+- [proc_locks(5)](https://man7.org/linux/man-pages/man5/proc_locks.5.html) - /proc/locks lists every file lock with the holder's pid (OFD locks show -1) and blocked waiters; no time, no why. Read 2026-12-07.
 - [UNIX Time-Sharing System: Foreword (BSTJ 57:6)](https://danluu.com/mcilroy-unix/) - read 2026-12-07 (transcription): do one thing well; expect the output of every program to become the input to another, as yet unknown, program; don't insist on interactive input
 - [Web APIs](https://developer.mozilla.org/en-US/docs/Web/API) - Read 2026-12-07: 149 APIs in one alphabetical list, ungrouped - the widest list of a program's needs
 - [A Benchmark of PDF Information Extraction Tools](https://arxiv.org/abs/2303.09957) - The best table extraction from PDF scored F1 0.47 (Adobe Extract), Camelot 0.30, Tabula 0.28; tables the worst element for every tool

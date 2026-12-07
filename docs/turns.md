@@ -680,3 +680,39 @@ About
 
 After
 : 2026-12-07-193648
+
+
+<a id="2026-12-07-190112"></a>
+### 2026-12-07-190112
+
+At
+: 2026-12-07T19:01:12.966+00:00
+
+By
+: author
+
+Text
+: and another point to compose research event-based-model. event based model exist, and modern hardware even supports(as i know. i may be wrong) in low level (so its based not on loops and clocks but actual propagated calls and subscibers and so on). yet most of what we have discovered ignors it. a change made to a machine state(a file, a record, etc) is ignored, and investigated after effect instead of changes being event based and all effected by them having a way to be aware of a change. as i see it rust borrow checker is actually exactly that, a local application of event based model, turned inside out, and it works great, but system states in which rust runs left to a system and most systems ignore event based models, and instead introduce read-write locks that say nothing about who read/write, when, why and so on, and that solution is itself introduces a whole platera of bugs, all with the same shared causes we discovered before, where information is discarded by system and not to mention presenting it and giving a way of interacting with it, as system could know what changed a state (a file, a record, a region of memory) but it ignores that information and instead introduces locks , which again doesnt satisfy the underlying need and hence present more warp and cruft, bugs, bloat layers and so on, where the need is the same - shared states and acting upon them in intelligent organized manner. if a programmer could see what acts upon states, files, memory regions that his program depends upon, he could inteliggably que his interaction with them in ordely manner, instead its all left to chance and locks, and there are enough bugs and stalls and crashes because of it , where a program stalls, or displays (a file is being used) and a user can do almost nothing about it (he can drop the process who uses the program but again it all falls out of intelligent and orderly way, not to mention no proper interactive interface for it, and that act of dropping a process is itself a one-off that messes things in who know what ways) . no need to lock a file or a thread if there is a proper system of sharing it in place that is used and bypassed by no one no exceptions, and today its again split, os/kernel devs gamble what are best defaults for sharing resources is, instead of providing one shared contract/system (probably event based is the best) , that doesnt work for all and cant possible work for all, so people make workarounds mess, again, and devs considered ok without bothering with such "low level stuf" abstracted away from syscalls , interrupts, locks of threads and resources, they cant make stable software, and again do work arounds, fix states by wrapping the whole thing in containers, dockers, and so on. again, my knowledge is shallow, so all for reasearch
+
+About
+: event-based-model
+
+
+<a id="2026-12-07-202032"></a>
+### 2026-12-07-202032
+
+At
+: 2026-12-07T20:20:32+01:00
+
+By
+: author
+
+Text
+: [He pasted the Top's table: "Event sourcing: state isn't stored; the log of changes is... / Actors / Erlang: no shared memory at all. Each actor owns its state... / CRDTs: data types built so that concurrent edits always merge..."]
+all these are workarounds where writing a program that cant know system states actors is considered normal, and people do workarounds that. having intelligence that we speak of, during writing a program developer can already see how a state lives(a file, a memory region) what effects it, and how to fit into its lifecycle and at what cost and consider the best way of to fit in or figure something else if costs are not acceptable. im not talking about owner per something, again its work arounds for when someone cant see the whole, and when one can see it no work arounds needed. where we see a need for multiple something acting on one state, we have full controll of these something and the system, and we can make the best way for those multiple something to act upon one something(probably event based is the best way) we dont need to privilage anything to an owner or pass ownership , its warped mindset, where needs of these multiple something not taken into accound and instead an ultimatum by one of many is made that "I OWN THAT. THAT IS MINE! I DO WHATEVER I WANT, however long, and others wait not knowing what and when" , instead we see all actors and find consensus for all of them, where for some it will be not depending on that state at all if they need speed, for others a subscription model, hold windows, or whatever will work for that case, the ground requirement is that we see all actors and can find consensus for all of them, we control the software  both its processes and the whole system and we have all of them in harmony instead of leaving it off to a chance, good will, "safe defaults" guess work and so on
+
+About
+: event-based-model
+
+After
+: 2026-12-07-190112
