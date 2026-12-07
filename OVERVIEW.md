@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 392 systems of the world, 644 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 410 systems of the world, 703 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -1784,11 +1784,11 @@ Nine ideas come up again and again, invented separately by people who never work
 For every system we looked at: what kind of knowledge it keeps in checked form, whether it could run on phones like ours, and whether we would use it, help it, learn from it or pass. Most are there to learn from. A handful are already on our machines and only need to be asked.
 
 ```mermaid
-pie showData title Our stance on 392 systems
-    "learn" : 216
-    "leave" : 127
+pie showData title Our stance on 410 systems
+    "learn" : 227
+    "leave" : 133
     "adopt" : 43
-    "unknown" : 4
+    "unknown" : 5
     "contribute" : 2
 ```
 
@@ -1944,15 +1944,18 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: code-database (5 systems)</summary>
+<details><summary>The map: code-database (8 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
 | **rust-analyzer crates and rustdoc JSON** | Rust items, types and references (ra_ap_hir); API surface as JSON (rustdoc-types); SCIP export from rust-analyzer | Rust-embeddable | MIT OR Apache-2.0 | adopt |
 | **tree-sitter, ast-grep, Semgrep** | syntax trees and structural patterns; no types or name resolution | tree-sitter and ast-grep-core are Rust crates | MIT (tree-sitter, ast-grep); LGPL-2.1 (Semgrep) | adopt |
 | **Trustfall and cargo-semver-checks** | a schema of vertex types, properties and edges over any source through a four-method Adapter; queries span sources | Rust-embeddable; also runs as WASM | Apache-2.0 (rustdoc adapter Apache-2.0 OR MIT) | contribute |
+| **Roslyn (.NET compiler platform)** | full-fidelity red-green syntax trees for C# and VB, with the semantic model over them |  |  | learn |
 | **SCIP, Glean, Kythe, CodeQL, stack-graphs** | cross-reference indexes (SCIP protobuf, Kythe graph), fact stores with Datalog-like queries (Glean Angle, CodeQL QL), name-resolution graphs | scip and stack-graphs have Rust crates; others are servers or closed engines | SCIP Apache-2.0; Glean BSD; Kythe Apache-2.0; CodeQL queries | learn |
 | **Unison** | terms, types, abilities; identity = SHA3-512 of syntax tree with dependency hashes; names as metadata; SQLite codebase; update/upgrade/merge open affected dependents | not Rust-embeddable; own runtime; arm64 Linux not verified | MIT (LICENSE text) | learn |
+| **rustc_public (formerly Stable MIR)** | a SemVer-minded API over rustc's MIR, types and layouts for tools |  |  | learn |
+| **Universal ASTs: Babelfish UAST, GitHub Semantic, srcML** | one normalised tree across many languages, roles instead of each language's nodes |  |  | leave |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family code-database`
 
@@ -2125,6 +2128,16 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
+<details><summary>The map: decompiler (1 systems)</summary>
+
+| System | What it keeps in checked form | Fit for our phones | Licence | Stance |
+|---|---|---|---|---|
+| **Decompilers and lifters: Ghidra (P-code), RetDec, rev.ng, remill/McSema** | machine code lifted into one IR (P-code, LLVM IR) and printed as C |  |  | learn |
+
+Empty means not read from a source, never guessed. Ask: `tad q candidates --family decompiler`
+
+</details>
+
 <details><summary>The map: fact-database (26 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
@@ -2214,6 +2227,16 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Oberon / A2** | not verified on 2026-12-02 |  |  | unknown |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family language-os`
+
+</details>
+
+<details><summary>The map: language-workbench (1 systems)</summary>
+
+| System | What it keeps in checked form | Fit for our phones | Licence | Stance |
+|---|---|---|---|---|
+| **Language workbenches: Spoofax, Xtext, Rascal** | a grammar gives a parser, an AST and a pretty-printer; several notations per language |  |  | leave |
+
+Empty means not read from a source, never guessed. Ask: `tad q candidates --family language-workbench`
 
 </details>
 
@@ -2408,6 +2431,16 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
+<details><summary>The map: polyglot-runtime (1 systems)</summary>
+
+| System | What it keeps in checked form | Fit for our phones | Licence | Stance |
+|---|---|---|---|---|
+| **GraalVM Truffle (polyglot)** | languages written as self-specialising AST interpreters on one framework, sharing memory and values through interop |  |  | leave |
+
+Empty means not read from a source, never guessed. Ask: `tad q candidates --family polyglot-runtime`
+
+</details>
+
 <details><summary>The map: single-level-store (3 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
@@ -2443,13 +2476,34 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: structure-editor (1 systems)</summary>
+<details><summary>The map: structure-editor (5 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
+| **Enso (formerly Luna)** | one program shown as connected nodes and as text, kept in sync |  |  | learn |
 | **MPS, Hazel, Lamdu, tylr, Pantograph** | code edited as structure; Hazel gives every editor state a type and a result through holes | n/a | MPS Apache-2.0; Hazel MIT; Lamdu GPL-3.0; tylr MIT | learn |
+| **ProjecturEd** | typed data shown as JSON, Markdown, Julia or graphics; edits in any view are typed operations on the data |  |  | learn |
+| **Intentional Programming (Simonyi; Intentional Software)** | a tree of intentions shown as C#, Lisp-like text, tables |  |  | leave |
+| **Dion Systems** | structured C-like code with projectional views (Handmade talk) |  |  | unknown |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family structure-editor`
+
+</details>
+
+<details><summary>The map: syntax-view (8 systems)</summary>
+
+| System | What it keeps in checked form | Fit for our phones | Licence | Stance |
+|---|---|---|---|---|
+| **Boomerang and bidirectional lenses** | a view of a source with get and put laws, so an edited view goes back without loss; keyed alignment |  |  | learn |
+| **Lean 4 notation, macros and delaborator (also Rocq Notation, Agda mixfix)** | user-made syntax that both parses and prints back, hygienically; terms elaborated into one kernel language |  |  | learn |
+| **Racket #lang** | any reader turns text into syntax objects; every language expands into Racket's core; modules of different languages interoperate |  |  | learn |
+| **Reason over OCaml (and ReScript, which left)** | a second surface syntax over OCaml's Parsetree; refmt prints one program in either |  |  | learn |
+| **Scala 3: braces and indentation** | one compiler's trees printed in two layouts; -rewrite -indent / -no-indent converts a codebase |  |  | learn |
+| **camlp5 (OCaml's revised syntax)** | OCaml AST with normal and revised syntaxes; pr_o and pr_r print one program in either |  |  | learn |
+| **Infix over s-expressions: Dylan, Julia, sweet-expressions (SRFI 110), Wisp (SRFI 119)** | an infix or indented surface over Lisp data |  |  | leave |
+| **Isomorf** | a language shown in a syntax of the user's choice |  |  | leave |
+
+Empty means not read from a source, never guessed. Ask: `tad q candidates --family syntax-view`
 
 </details>
 
@@ -2569,19 +2623,23 @@ The steps, in order:
 15. For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
 16. lab-tools: what a running actor sees is answered as rows - (actor, path, provider) from the unit's main PID and its own mount table, never parsed from text output; osquery has no such table
 17. argenv: an input gets an offered door - direction, kind (value, stream, capability), a local binding (a sealed memfd handed by a typed varlink call) and semantics (order, failure, release, authority) - emitted in the contract; a remote door must declare its failure
-18. argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start
-19. lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
-20. lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
-21. osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)
-22. Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine
-23. Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say
-24. lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query
-25. lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored
-26. lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind
-27. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
-28. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
-29. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
-30. walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
+18. rust-ide-one: show one function at a chosen layer - HIR, THIR, MIR, LLVM IR, assembly - asked of rustc on demand (-Z unpretty, --emit) and never stored
+19. argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start
+20. lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
+21. lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
+22. osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)
+23. Run sum_of_squares through Cranelift and rustc_codegen_gcc beside LLVM and add their layers' real output: what each backend makes of the same MIR
+24. Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine
+25. Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say
+26. When rustc_public is on crates.io: read the MIR of one of our crates from a stable toolchain, and say whether a structure below syntax can be held without nightly
+27. A skin measured: an s-expression printer and parser over rust-analyzer's lossless tree, round-tripped on our own Rust crates - share of files back byte for byte, comments included, and every construct it cannot spell
+28. lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query
+29. lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored
+30. lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind
+31. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
+32. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
+33. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
+34. walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
 
 ```mermaid
 flowchart TD
@@ -2597,6 +2655,7 @@ flowchart TD
     s_facts_name_their_stage["step 15: facts-name-their-stage"] -->|answers| n_it_answers_or_is_described(["A thing answers for itself, or someone describes it"])
     s_systemd_answers_as_a_table -.->|must come before| s_actor_view_is_a_table
     s_tad_joins_another_owners_answer -.->|must come before| s_device_facts_as_rows
+    s_skin_round_trip_measured -.->|must come before| s_layer_views_asked_of_rustc
     s_argenv_declares_needs -.->|must come before| s_needs_bound_to_providers
     s_tad_joins_another_owners_answer -.->|must come before| s_os_drift_is_a_query
     s_os_declared_rows_rendered_by_their_owner -.->|must come before| s_os_drift_is_a_query
@@ -2634,19 +2693,23 @@ flowchart TD
 | 15 | **For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)** (`facts-name-their-stage`) | a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down |  |
 | 16 | **lab-tools: what a running actor sees is answered as rows - (actor, path, provider) from the unit's main PID and its own mount table, never parsed from text output; osquery has no such table** (`actor-view-is-a-table`) | the read half of research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs: actor.view().provider_of(path) gives the provider bound at start |  Blocked by: systemd-answers-as-a-table |
 | 17 | **argenv: an input gets an offered door - direction, kind (value, stream, capability), a local binding (a sealed memfd handed by a typed varlink call) and semantics (order, failure, release, authority) - emitted in the contract; a remote door must declare its failure** (`argenv-declares-offered-doors`) | research/a-programs-surface/2026-12-07/surface_doors.rs passes in argenv's tests |  |
-| 18 | **argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start** (`needs-bound-to-providers`) | a tad probe base with needs and bindings where tad check refuses a binding to a need no actor declared, and a named query lists unbound needs |  Blocked by: argenv-declares-needs |
-| 19 | **lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)** (`os-declared-rows-rendered-by-their-owner`) | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |  |
-| 20 | **lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers** (`os-drift-is-a-query`) | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |  Blocked by: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table |
-| 21 | **osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)** (`osquery-5-24-on-arch`) | on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe / wc -l (262 on 2026-12-07) |  |
-| 22 | **Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine** (`our-programs-surfaces-counted`) | a measures row: counts by kind and by reach, read from the programs' code and their running descriptors |  |
-| 23 | **Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say** (`remote-door-measured`) | a measures row for both, and a decision choosing the remote binding or none |  Blocked by: argenv-declares-offered-doors,our-programs-surfaces-counted |
-| 24 | **lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query** (`surfaces-held-is-a-table`) | tad q on one lab machine lists a service's held surfaces beside its declared doors, and names one held but undeclared |  |
-| 25 | **lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
-| 26 | **lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind** (`systemd-renders-the-actor-view`) | research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs passes on the lab machine, run by its keeper as root: a need rebound while the actor runs changes what it sees, same PID |  Blocked by: actor-view-is-a-table,needs-bound-to-providers,os-declared-rows-rendered-by-their-owner |
-| 27 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
-| 28 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
-| 29 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
-| 30 | **walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change** (`walleye-kernel-has-actor-views`) | the three CONFIG values read from the built config and recorded with the day and the build they came from |  |
+| 18 | **rust-ide-one: show one function at a chosen layer - HIR, THIR, MIR, LLVM IR, assembly - asked of rustc on demand (-Z unpretty, --emit) and never stored** (`layer-views-asked-of-rustc`) | asking rust-ide-one for sum_of_squares at MIR and at LLVM IR gives what rustc -Z unpretty=mir and --emit=llvm-ir give for it |  Blocked by: skin-round-trip-measured |
+| 19 | **argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start** (`needs-bound-to-providers`) | a tad probe base with needs and bindings where tad check refuses a binding to a need no actor declared, and a named query lists unbound needs |  Blocked by: argenv-declares-needs |
+| 20 | **lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)** (`os-declared-rows-rendered-by-their-owner`) | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |  |
+| 21 | **lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers** (`os-drift-is-a-query`) | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |  Blocked by: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table |
+| 22 | **osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)** (`osquery-5-24-on-arch`) | on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe / wc -l (262 on 2026-12-07) |  |
+| 23 | **Run sum_of_squares through Cranelift and rustc_codegen_gcc beside LLVM and add their layers' real output: what each backend makes of the same MIR** (`other-backends-run`) | the cranelift-clif and gcc-libgccjit layers carry excerpts from a run | a nightly toolchain with rustc-codegen-cranelift-preview, and a libgccjit, on a machine where installing them is agreed |
+| 24 | **Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine** (`our-programs-surfaces-counted`) | a measures row: counts by kind and by reach, read from the programs' code and their running descriptors |  |
+| 25 | **Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say** (`remote-door-measured`) | a measures row for both, and a decision choosing the remote binding or none |  Blocked by: argenv-declares-offered-doors,our-programs-surfaces-counted |
+| 26 | **When rustc_public is on crates.io: read the MIR of one of our crates from a stable toolchain, and say whether a structure below syntax can be held without nightly** (`rustc-public-read-on-stable`) | a research row with the MIR of one function read through rustc_public on stable, or why not | rustc_public's first crates.io release (a 2026 project goal, not out on 2026-12-07) |
+| 27 | **A skin measured: an s-expression printer and parser over rust-analyzer's lossless tree, round-tripped on our own Rust crates - share of files back byte for byte, comments included, and every construct it cannot spell** (`skin-round-trip-measured`) | research/a-program-composition/2026-12-07/skin_round_trip.rs passes, then the count over our crates is recorded as a measure |  |
+| 28 | **lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query** (`surfaces-held-is-a-table`) | tad q on one lab machine lists a service's held surfaces beside its declared doors, and names one held but undeclared |  |
+| 29 | **lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
+| 30 | **lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind** (`systemd-renders-the-actor-view`) | research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs passes on the lab machine, run by its keeper as root: a need rebound while the actor runs changes what it sees, same PID |  Blocked by: actor-view-is-a-table,needs-bound-to-providers,os-declared-rows-rendered-by-their-owner |
+| 31 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
+| 32 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
+| 33 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
+| 34 | **walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change** (`walleye-kernel-has-actor-views`) | the three CONFIG values read from the built config and recorded with the day and the build they came from |  |
 
 Ask: `tad q next`
 

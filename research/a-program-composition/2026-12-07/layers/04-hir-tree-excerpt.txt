@@ -1,0 +1,120 @@
+                        owner_id: DefId(0:3 ~ sum[25ce]::sum_of_squares),
+                    },
+                    ItemId {
+                        owner_id: DefId(0:5 ~ sum[25ce]::main),
+                    },
+                ],
+            },
+        ),
+    },
+    parents: [
+        (0, 4294967040),
+    ],
+    bodies: {},
+    opt_hash: None,
+}
+DefId(0:1 ~ sum[25ce]::std) => OwnerNodes {
+    node: ParentedNode {
+        parent: 4294967040,
+        node: Item(
+            Item {
+                owner_id: DefId(0:1 ~ sum[25ce]::std),
+                kind: ExternCrate(
+                    None,
+                    std#2,
+                ),
+                span: no-location (#1),
+                vis_span: no-location (#1),
+                eii: false,
+            },
+        ),
+    },
+    parents: [
+        (0, 4294967040),
+    ],
+    bodies: {},
+    opt_hash: None,
+}
+DefId(0:2 ~ sum[25ce]::{use#0}) => OwnerNodes {
+    node: ParentedNode {
+        parent: 4294967040,
+        node: Item(
+            Item {
+                owner_id: DefId(0:2 ~ sum[25ce]::{use#0}),
+                kind: Use(
+                    UseTree {
+                        prefix: Path {
+                            span: no-location (#1),
+                            res: PerNS {
+                                value_ns: Some(
+                                    Err,
+                                ),
+                                type_ns: Some(
+                                    Err,
+                                ),
+                                macro_ns: Some(
+                                    Err,
+                                ),
+                            },
+                            segments: [
+                                PathSegment {
+                                    ident: {{root}}#1,
+                                    hir_id: HirId(DefId(0:2 ~ sum[25ce]::{use#0}).1),
+                                    res: Err,
+                                    args: None,
+                                    infer_args: false,
+                                    delegation_child_segment: false,
+                                },
+                                PathSegment {
+                                    ident: std#1,
+                                    hir_id: HirId(DefId(0:2 ~ sum[25ce]::{use#0}).2),
+                                    res: Err,
+                                    args: None,
+                                    infer_args: false,
+                                    delegation_child_segment: false,
+                                },
+                                PathSegment {
+                                    ident: prelude#1,
+                                    hir_id: HirId(DefId(0:2 ~ sum[25ce]::{use#0}).3),
+                                    res: Err,
+                                    args: None,
+                                    infer_args: false,
+                                    delegation_child_segment: false,
+                                },
+                                PathSegment {
+                                    ident: rust_2015#1,
+                                    hir_id: HirId(DefId(0:2 ~ sum[25ce]::{use#0}).4),
+                                    res: Err,
+                                    args: None,
+                                    infer_args: false,
+                                    delegation_child_segment: false,
+                                },
+                            ],
+                        },
+                        kind: Glob,
+                    },
+                ),
+                span: no-location (#1),
+                vis_span: no-location (#1),
+                eii: false,
+            },
+        ),
+    },
+    parents: [
+        (0, 4294967040),
+        (1, 0),
+        (2, 0),
+        (3, 0),
+        (4, 0),
+    ],
+    bodies: {},
+    opt_hash: None,
+}
+DefId(0:3 ~ sum[25ce]::sum_of_squares) => OwnerNodes {
+    node: ParentedNode {
+        parent: 4294967040,
+        node: Item(
+            Item {
+                owner_id: DefId(0:3 ~ sum[25ce]::sum_of_squares),
+                kind: Fn {
+                    sig: FnSig {

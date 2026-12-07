@@ -872,3 +872,39 @@ Aspect
 
 Says
 : Not now: choosing a network transport (zenoh, varlink over ssh), shared memory that two programs both write, and any memory-centric OS of our own. Each waits on a measure or was ruled out.
+
+
+### Row 73
+
+About
+: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
+
+Aspect
+: problem
+
+Says
+: A program is written as text and runs as bytes; between them a compiler turns it into a dozen other forms. The author's idea: most languages are the same thing said differently - each a front end that lowers into the same shared structures (more and more of them into LLVM) - so the syntax a person sees could be a switchable view, one developer reading a program as Lisp, another as Rust, a third as Haskell, while the program underneath stays one. Is that so, at which layer, and has anyone done it?
+
+
+### Row 74
+
+About
+: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
+
+Aspect
+: idea
+
+Says
+: Partly. Languages do converge: the same loop in Rust and in C became the same LLVM IR, and 18 languages join a shared layer somewhere (or, like Go, keep their own). But that shared layer is below each language's meaning - names, types, ownership, macros and comments are gone there, and nothing turns it back into the program written. The only layer that gives the program back exactly is the top one, a lossless syntax tree. And every system that made syntax a switchable view (Reason over OCaml, Scala's two layouts, Lean's notations, MPS) did it over one semantics; nobody has one structure under Rust-, Haskell- and Lisp-like meaning. So one holds a Rust program at its lossless tree, asks rustc for any lower layer when wanted, and takes syntax as a view only as a skin - another notation for the same Rust.
+
+
+### Row 75
+
+About
+: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
+
+Aspect
+: next
+
+Says
+: First, a measure: a Lisp-like skin printed from rust-analyzer's tree and parsed back, run over our own Rust crates - how many files come back byte for byte, comments included, and what it cannot spell. Its failing test is written. If skins hold, rust-ide-one shows them, and also shows any function at any lower layer by asking rustc. Below syntax, rustc_public is watched until it is published; Cranelift and GCC are run when a toolchain allows.

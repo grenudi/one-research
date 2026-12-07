@@ -1,0 +1,30 @@
+|-FunctionDecl 0x56327ced9468 <sum.c:3:1, line:7:1> line:3:36 used sum_of_squares 'uint32_t (const uint32_t *, size_t)' external-linkage
+| |-ParmVarDecl 0x56327ced92a0 <col:51, col:67> col:67 used xs 'const uint32_t *'
+| |-ParmVarDecl 0x56327ced9348 <col:71, col:78> col:78 used n 'size_t':'unsigned long'
+| |-CompoundStmt 0x56327ced9a98 <col:81, line:7:1>
+| | |-DeclStmt 0x56327ced9690 <line:4:5, col:19>
+| | | `-VarDecl 0x56327ced95f0 <col:5, col:18> col:14 used s 'uint32_t':'unsigned int' cinit
+| | |   `-ImplicitCastExpr 0x56327ced9678 <col:18> 'uint32_t':'unsigned int' <IntegralCast>
+| | |     `-IntegerLiteral 0x56327ced9658 <col:18> 'int' 0
+| | |-ForStmt 0x56327ced9a18 <line:5:5, col:53>
+| | | |-DeclStmt 0x56327ced9778 <col:10, col:22>
+| | | | `-VarDecl 0x56327ced96d8 <col:10, col:21> col:17 used i 'size_t':'unsigned long' cinit
+| | | |   `-ImplicitCastExpr 0x56327ced9760 <col:21> 'size_t':'unsigned long' <IntegralCast>
+| | | |     `-IntegerLiteral 0x56327ced9740 <col:21> 'int' 0
+| | | |-<<<NULL>>>
+| | | |-BinaryOperator 0x56327ced9800 <col:24, col:28> 'int' '<'
+| | | | |-ImplicitCastExpr 0x56327ced97d0 <col:24> 'size_t':'unsigned long' <LValueToRValue>
+| | | | | `-DeclRefExpr 0x56327ced9790 <col:24> 'size_t':'unsigned long' lvalue Var 0x56327ced96d8 'i' 'size_t':'unsigned long'
+| | | | `-ImplicitCastExpr 0x56327ced97e8 <col:28> 'size_t':'unsigned long' <LValueToRValue>
+| | | |   `-DeclRefExpr 0x56327ced97b0 <col:28> 'size_t':'unsigned long' lvalue ParmVar 0x56327ced9348 'n' 'size_t':'unsigned long'
+| | | |-UnaryOperator 0x56327ced9840 <col:31, col:32> 'size_t':'unsigned long' postfix '++'
+| | | | `-DeclRefExpr 0x56327ced9820 <col:31> 'size_t':'unsigned long' lvalue Var 0x56327ced96d8 'i' 'size_t':'unsigned long'
+| | | `-CompoundAssignOperator 0x56327ced99e8 <col:36, col:53> 'uint32_t':'unsigned int' '+=' ComputeLHSTy='uint32_t':'unsigned int' ComputeResultTy='uint32_t':'unsigned int'
+| | |   |-DeclRefExpr 0x56327ced9858 <col:36> 'uint32_t':'unsigned int' lvalue Var 0x56327ced95f0 's' 'uint32_t':'unsigned int'
+| | |   `-BinaryOperator 0x56327ced99c8 <col:41, col:53> 'uint32_t':'unsigned int' '*'
+| | |     |-ImplicitCastExpr 0x56327ced9998 <col:41, col:45> 'uint32_t':'unsigned int' <LValueToRValue>
+| | |     | `-ArraySubscriptExpr 0x56327ced98e8 <col:41, col:45> 'const uint32_t':'const unsigned int' lvalue
+| | |     |   |-ImplicitCastExpr 0x56327ced98b8 <col:41> 'const uint32_t *' <LValueToRValue>
+| | |     |   | `-DeclRefExpr 0x56327ced9878 <col:41> 'const uint32_t *' lvalue ParmVar 0x56327ced92a0 'xs' 'const uint32_t *'
+| | |     |   `-ImplicitCastExpr 0x56327ced98d0 <col:44> 'size_t':'unsigned long' <LValueToRValue>
+| | |     |     `-DeclRefExpr 0x56327ced9898 <col:44> 'size_t':'unsigned long' lvalue Var 0x56327ced96d8 'i' 'size_t':'unsigned long'

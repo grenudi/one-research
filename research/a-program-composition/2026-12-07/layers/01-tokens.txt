@@ -1,0 +1,28 @@
+Ident fn
+Ident sum_of_squares
+Group Parenthesis
+  Ident xs
+  Punct : Alone
+  Punct & Alone
+  Group Bracket
+    Ident u32
+Punct - Joint
+Punct > Alone
+Ident u32
+Group Brace
+  Ident xs
+  Punct . Alone
+  Ident iter
+  Group Parenthesis
+  Punct . Alone
+  Ident map
+  Group Parenthesis
+    Punct | Alone
+    Ident x
+    Punct | Alone
+    Ident x
+    Punct * Alone
+    Ident x
+  Punct . Alone
+  Ident sum
+  Group Parenthesis

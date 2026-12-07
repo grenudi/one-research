@@ -90,3 +90,18 @@ Says
 
 Condenses
 : 2026-12-07-a-surface-is-declared-doors-transport-a-binding, a-desktop-holds-regions-uncontracted, a-programs-surface-how-it-stands, argenv-is-the-thesis-in-small, surfaces-of-a-linux-program, systems-that-tried-the-surface, the-region-thesis-tested
+
+
+### Row 7
+
+About
+: a-program-composition
+
+Date
+: 2026-12-07
+
+Says
+: Stands 2026-12-07 decided (2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured): one holds a Rust program at its top layer - rust-analyzer's lossless tree and model; every lower layer is a view asked of rustc; syntax as a view is taken only as a skin over Rust's one semantics, and waits on skin-round-trip-measured (failing test research/a-program-composition/2026-12-07/skin_round_trip.rs). Rests on one function followed through 21 layers with their real output (rust-to-bytes-followed; tad q layers), 18 languages by where they join a shared layer (languages-by-where-they-join; tad q languages), the thesis tested - shared structures sit below meaning and do not reverse (the-front-end-thesis-tested) - and the systems that made syntax a view (syntax-as-a-view-systems; rulings by views). Page: docs/a-program-composition.md.
+
+Condenses
+: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured, a-program-composition-how-it-stands, languages-by-where-they-join, rust-to-bytes-followed, syntax-as-a-view-systems, the-front-end-thesis-tested

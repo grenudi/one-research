@@ -1,0 +1,61 @@
+sources
+AST
+before insert phis
+start
+number lines 
+early phielim and copyelim 
+early deadcode 
+short circuit 
+decompose user 
+pre-opt deadcode 
+opt 
+zero arg cse 
+opt deadcode 
+generic cse 
+phiopt 
+gcse deadcode 
+nilcheckelim 
+prove 
+divisible 
+divmod 
+middle opt 
+known bits 
+early fuse 
+expand calls 
+decompose builtin 
+softfloat 
+branchelim 
+late opt 
+dead auto elim 
+sccp 
+generic deadcode 
+late fuse 
+check bce 
+dse 
+memcombine 
+writebarrier 
+lower 
+addressing modes 
+late lower 
+pair 
+lowered deadcode for cse 
+lowered cse 
+elim unread autos 
+tighten tuple selectors 
+lowered deadcode 
+checkLower 
+loop invariant 
+late phielim and copyelim 
+tighten 
+late deadcode 
+critical 
+phi tighten 
+likelyadjust 
+layout 
+schedule 
+late nilcheck 
+flagalloc 
+regalloc 
+loop rotate 
+trim 
+genssa

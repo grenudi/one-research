@@ -408,3 +408,22 @@ Answered by
 
 Asked
 : 2026-12-07
+
+
+<a id="a-program-composition"></a>
+### a-program-composition
+
+Question
+: How is a program composed from source to running bytes - Rust followed layer by layer, other languages laid beside it, shared backend or not - and is a language only a front end over shared structures, so that syntax could be a switchable view over one coherent program?
+
+Status
+: answered
+
+Answer
+: Partly: languages are front ends over shared structures (LLVM IR, GIMPLE, bytecode), but those sit below meaning and do not reverse; syntax can be a view only at the lossless tree, over one semantics - one holds that layer, and a skin waits on a round-trip measure
+
+Answered by
+: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
+
+Asked
+: 2026-12-07

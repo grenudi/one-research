@@ -407,3 +407,19 @@ Text
 
 About
 : a-programs-surface
+
+
+<a id="2026-12-07-134720"></a>
+### 2026-12-07-134720
+
+At
+: 2026-12-07T13:47:20+00:00
+
+By
+: author
+
+Text
+: and another research a-program-composition. that most programming languages are basically the same said in a different way, where we can take recent conversion points on llvm, where more and more languages start to use llvm and same backends for shared optimization, where the research should outline in all detail how rust source gets to machine bites and runs there, descirbing each layer of composition frontend and backend (with explanations of what all of this is along the way, with concrete examples how it looks in the flash, where that composition defined and how it happens i mean exact pieces for code or program calls, where this all actually happening) and lay them down next to other programming languages that share same backend optimizations, and pl's that dont and why , what are they missing. and a conversion of research is understanding of all those layers, how can (or maybe already are) they be used to compose any language basically where a language is just a front end, a dialect that turns into same intelligable structures and how (or already are) those underlying structurs are interchangabe and reversable, giving ability to look at syntax as just a switchable representation for comfort and fun, where devs on the same project can view a program through different representation, one as a lisp like, another rust like, third one haskel like and so on, but the underlying structure stays coherent. and research at each point maybe it already exists in the world, each point separatly scattered or all of them together made by someone and already working in that direction.
+
+About
+: a-program-composition

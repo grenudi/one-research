@@ -1088,3 +1088,128 @@ Sources
 
 About
 : a-programs-surface
+
+
+<a id="rust-to-bytes-followed"></a>
+### rust-to-bytes-followed
+
+Date
+: 2026-12-07
+
+Brief
+: One Rust function followed through 21 layers on this machine: Rust's meaning ends at MIR, from LLVM IR on nothing says it was Rust, and every layer prints by a flag
+
+Question
+: How does a Rust program get from source to bytes the CPU runs - each layer, what it looks like, where it is defined, what makes it?
+
+Found
+: Run 2026-12-07 on grig (rustc 1.100.1, LLVM 23.1.5, x86_64 znver2) on sum_of_squares(xs: &[u32]) -> u32 { xs.iter().map(|x| x * x).sum() }; every artifact is in the material (layers/00 to 21). Front (rustc's own): tokens (28 token trees; no rustc flag prints them, a 15-line proc macro did), AST (755 lines of tree), expanded (vec! became box_assume_init_into_vec_unsafe(...)), HIR (desugared, lifetimes explicit, 1260 lines), THIR (each expression typed, methods resolved to one function, 908 lines). Middle: MIR built (105 lines of basic blocks; borrow checking here), MIR optimised (293: iter, map, sum inlined into one fold), then monomorphisation. Back (LLVM, shared): LLVM IR keeps the name (v0-mangled) and what references promise (noalias, readonly, a range on the length) but not Rust's types; default<O3> ran 1626 passes, 176 changed the IR, LoopVectorize made two <4 x i32> multiplies per step; SelectionDAG picked PMULUDQ+PSHUFD (SSE2 has no 32-bit vector multiply); GlobalISel shows the same as G_MUL <4 x s32>; 203 machine passes; MC encodes movl (%rdi,%rcx,4),%edx as 8b 14 8f. Object: 5,104 bytes, 28 relocations. Link: rustc runs cc with std's rlibs static and libc dynamic: 438,600 bytes, 1,079 symbols (334,000 and none when stripped). Load: execve maps 4 LOAD segments and ld.so (auxv); ld.so does 221+578 relocations in 68,763 cycles. Run: gdb shows rdi at the heap holding 1 2 3 4, rsi = 4, exit 30. Without black_box the whole program folded to mov $30,%edi; call exit - the heap allocation removed. Comments are in no tree: the pretty-printer re-reads them by position and put one on the wrong line. Cranelift and rustc_codegen_gcc were not run: Arch's rustc has neither (no codegen-backends folder; no libgccjit).
+
+Sources
+: composition-run-2026-12-07,rustc-dev-guide-overview,llvm-new-pm,llvm-codegen-doc,llvm-globalisel-doc,llvm-mir-langref,linux-binfmt-elf,glibc-rtld,rust-v0-mangling
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
+
+
+<a id="languages-by-where-they-join"></a>
+### languages-by-where-they-join
+
+Date
+: 2026-12-07
+
+Brief
+: 18 languages by the first layer they share: LLVM IR (C, Swift, Zig, Julia, Kotlin), MLIR, GCC, a VM's bytecode, Wasm, or none (Go, GHC, OCaml); C and Rust made the same vector IR
+
+Question
+: Which languages share Rust's backend and its optimisations, which do not, and why - what each gains and loses?
+
+Found
+: Laid side by side (tad q languages): each language keeps its own front layers - Swift's SIL, Zig's ZIR and AIR, Julia's typed IR, Kotlin's FIR, GHC's Core, STG and Cmm, OCaml's Lambda and Cmm - and joins a shared layer at some height. LLVM IR: Rust, C/C++, Swift, Zig (release), Julia, Kotlin/Native; measured 2026-12-07, clang -O2 on the same loop in C gave the same IR as Rust (mul <4 x i32>, llvm.vector.reduce.add) and near-identical x86. MLIR above LLVM IR: Flang (HLFIR, FIR) and now ClangIR - because one low IR loses each language's meaning (Lattner's 'one IR is not enough'). GCC's GENERIC and GIMPLE: C, C++, Fortran, Ada, Go (gccgo), D, Modula-2, COBOL (GCC 15), Rust (gccrs, rustc_codegen_gcc). A VM's bytecode: JVM and CLR languages, then a JIT. Wasm: any toolchain, then an engine (often Cranelift or LLVM again). None: Go (own SSA, assembler, linker; the same loop was one scalar imull per element, no vectorising), GHC by default (laziness, tail calls, its own stack and GC), OCaml (uniform values for its GC), and Rust through Cranelift. Leaving the shared backend buys compile speed (Go, Zig's 918 ms to 275 ms, Cranelift) or control of the runtime (GHC, Go); staying buys optimisation depth and targets.
+
+Sources
+: composition-run-2026-12-07,zig-devlog-2025,clangir-transition,clang-cir-docs,flang-overview,flang-hlfir,cg-clif-goal-2025h2,cg-clif-goal-2026,lwn-rust-gcc-2026,gccrs-aug-2026,gcc15-changes,gcc16,gcc-internals,kotlin-compiler-structure,swift-sil,mlir-paper,go-compiler-readme,ghc-pipeline,ocaml-flambda,graal-compiler,ryujit-overview,wasi-0-3
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
+
+
+<a id="the-front-end-thesis-tested"></a>
+### the-front-end-thesis-tested
+
+Date
+: 2026-12-07
+
+Brief
+: A language is a front end over shared structures only below its meaning: they converge at LLVM IR, where names, types and ownership are gone; source comes back exactly only from a lossless tree
+
+Question
+: Is a language only a front end, a dialect lowering into the same intelligible structures - and is that structure reversible, at which layer?
+
+Found
+: Holds: below each language's own layers there are shared structures, and they are real - LLVM IR, GIMPLE, JVM bytecode, Wasm; C and Rust were measured making the same IR for the same loop. Breaks, where the shared layer sits: it is below the language's meaning. Ownership and borrows are checked in MIR and reach LLVM only as noalias; laziness, tail calls, green threads and precise GC kept GHC, Go and OCaml off LLVM; Swift, Flang and ClangIR each added a layer above LLVM IR because the low one lost what they needed (MLIR's answer: share the infrastructure, not one IR). Lost going down, layer by layer (tad q layers, keeps and loses): comments at tokens (no tree holds them), macros at expansion, sugar at HIR, inference at THIR, expression trees at MIR, types, traits and generics at LLVM IR, names at strip. Reversible: exactly only at source, tokens with trivia, and a lossless syntax tree (Roslyn, rowan); partly from AST to MIR (a readable program, not the one written); not from LLVM IR down - decompilers (rev.ng, Ghidra) give C, never the program. So the author's two claims part: 'a language is a front end' is how compilers are built; 'syntax is a switchable view of one coherent program' can only live at the top, inside one semantics, where nothing has been lost yet.
+
+Sources
+: composition-run-2026-12-07,mlir-paper,clangir-transition,flang-hlfir,ghc-pipeline,go-compiler-readme,revng-defcon33,rust-v0-mangling,roslyn-overview
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
+
+
+<a id="syntax-as-a-view-systems"></a>
+### syntax-as-a-view-systems
+
+Date
+: 2026-12-07
+
+Brief
+: 30 systems tried syntax as a view: skins over one semantics, names as metadata, projection and lossless trees work; one structure under semantically different languages nobody has shown
+
+Question
+: Who has made syntax a switchable view over one program - each part scattered, or all together - what each proves, where it stopped and why?
+
+Found
+: Read 2026-12-07 (tad q candidates --family syntax-view and neighbours; rulings by views). Proven, round-trip, over ONE semantics: Reason over OCaml's Parsetree (refmt), camlp5's revised syntax, Scala 3's braces and indentation, Lean 4 notations with a delaborator, MPS's notations over a typed model, Enso's text and node views. One-way, many surfaces into one core: Racket's #lang, Rhombus, decompilers. Names and layout as metadata: Unison (1.0, Nov 2025), Lamdu. Exact text to tree to text: Roslyn, rowan (rust-analyzer), tree-sitter. Laws for an honest view: Boomerang's lenses. Read-only, across languages: Babelfish UAST, GitHub Semantic (archived 2025-04-01), Truffle, WIT - the semantics did not line up. The exact idea as a product: Intentional Programming (never shipped, absorbed by Microsoft 2017), Isomorf (~2017, gone), Dion Systems (demo); ProjecturEd is new (Sep 2026). Obstacles named by those who tried: a skin grows its own semantics and its own community (ReScript left Reason and dropped it in v11; Scala argued over two layouts); off-text tooling costs too much (Darklang called its editor bad and disjointed, half the code; Fleet ended Dec 2025; MPS diffs only in MPS); keeping views in sync is buggy (Enso); comments and layout get lost (camlp5, Scala rewrites); errors and macros must speak each view. Not shown anywhere: a Rust-like, a Haskell-like and a Lisp-like view of one program, all editable - because those are different semantics (ownership, laziness and purity, macros), not notations.
+
+Sources
+: rhombus-oopsla-2023,rescript-rebrand-2020,rescript-pr-5683,camlp5-revsynt,scala3-rewriting,scala-remove-rewrite,lean-beyond-notations,mps-faq,mps-2026-1,intentional-msft-2017,lamdu-activity,hazel-live-holes,pantograph-popl25,unison-1-0,darklang-status,enso-devblog-2020,eve-winding-down,cedalion-2011,structural-editors-list,projectured-2026,fleet-end,roslyn-overview,lippert-red-green,bblfsh-docs,github-semantic,graalvm-polyglot,wasi-0-3,revng-defcon33,boomerang-popl08
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
+
+
+<a id="a-program-composition-how-it-stands"></a>
+### a-program-composition-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: A program's composition stands decided: hold the program at its lossless tree, lower layers as views of rustc, a syntax skin over Rust's one semantics decided by a round-trip measure
+
+Question
+: How does a program's composition stand, and what do one's tools do with it?
+
+Found
+: Rust followed from text to the CPU through 21 layers with their real output (rust-to-bytes-followed; tad q layers); 18 languages laid beside it by the first layer they share (languages-by-where-they-join; tad q languages); the author's thesis tested - a language is a front end over shared structures, but they sit below its meaning and do not reverse (the-front-end-thesis-tested); 30 systems that made syntax a view, by how their views go back (syntax-as-a-view-systems; tad q candidates; tad q rulings --question a-program-composition). Decided (2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured): one holds rust-analyzer's lossless tree and model; lower layers are asked of rustc; skins wait on skin-round-trip-measured, failing test research/a-program-composition/2026-12-07/skin_round_trip.rs; rustc_public watched; the other backends run when a toolchain allows. The page: docs/a-program-composition.md from tad q a-program-composition.
+
+Sources
+: composition-run-2026-12-07,rustc-public-goal-2026,rustc-public-repo,ra-syntax-tree,mlir-paper,boomerang-popl08
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
