@@ -10970,22 +10970,6 @@ Takes
 : Read 2026-12-07 (the primary text could not be fetched): do not take down a fence until you know why it was put up.
 
 
-<a id="hyrums-law"></a>
-### Hyrum's Law
-
-Url
-: https://www.hyrumslaw.com/
-
-Author
-: Hyrum Wright
-
-Year
-: 2012
-
-Takes
-: Read 2026-12-07: with enough users, every observable behaviour is depended on by somebody - a temporary behaviour gains dependents.
-
-
 <a id="potdar-shihab-satd-2014"></a>
 ### An Exploratory Study on Self-Admitted Technical Debt (ICSME 2014)
 
@@ -11096,3 +11080,16 @@ Year
 
 Takes
 : Search result only, 2026-12-07: break-glass access through a dedicated identity, logged and alerted; an undocumented emergency path is an anti-pattern.
+
+
+<a id="hyrums-law"></a>
+### Hyrum's Law
+
+Url
+: https://www.hyrumslaw.com/
+
+Author
+: Hyrum Wright
+
+Takes
+: read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change. Read again 2026-12-07 (there-is-no-one-offs): so a behaviour meant to be temporary gains dependents too.
