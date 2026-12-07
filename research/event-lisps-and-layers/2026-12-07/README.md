@@ -19,4 +19,6 @@ Nix store (nix build --no-link), nothing was installed into the system.
 - `cpu-events.txt` - the CPU's event flags: MONITORX/MWAITX yes; UMWAIT (waitpkg) and user interrupts (uintr) absent.
 - `told_by_the_cpu.rs` - the failing test: a write wakes its waiter in hardware within 2 us at the median, saying
   who wrote it and why. It fails today: no `one_events`.
+- `beyond-pcs.md` - the survey beyond PCs (ARM and RISC-V boards, SoCs with fabric on the chip, small FPGAs, phones),
+  after the author's turn 2026-12-07-195019.
 - `events-field.md`, `hardware-paths.md` - the two read-only surveys behind the rows, with their sources.

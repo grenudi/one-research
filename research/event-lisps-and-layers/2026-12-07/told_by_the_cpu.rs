@@ -1,6 +1,6 @@
 //! The failing test of event-lisps-and-layers (backlog cpu-told-measured): a write to a shared cell wakes the one
 //! waiting on it, told by the CPU's own event hardware (MONITORX/MWAITX on this AMD desktop, UMONITOR/UMWAIT on
-//! Intel), and the change says who wrote it. It fails today: there is no `one_events` - nothing of ours waits on a
+//! Intel, LDXR then WFE on an ARM core), and the change says who wrote it. It fails today: there is no `one_events` - nothing of ours waits on a
 //! write in hardware, every Lisp measured polls in software, and no number for the wake on this machine is known.
 //! When it passes, the first step of the hardware sequence is measured, and an FPGA board is weighed against it.
 use std::sync::atomic::{AtomicU64, Ordering};

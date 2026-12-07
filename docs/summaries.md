@@ -155,21 +155,6 @@ Condenses
 ### Row 11
 
 About
-: event-lisps-and-layers
-
-Date
-: 2026-12-07
-
-Says
-: Decided 2026-12-07 (2026-12-07-no-event-lisp-the-cpu-first), from the author's two turns (2026-12-07-193648, -194345; his name lisps-event-based-hir-thir-ir-llvm held to 24 characters). No living Lisp is event-based below its runtime; each compiled one polls - Chez's $trap, Guile's handle-interrupts, CHICKEN's C_check_for_interrupt, Gambit's jump/poll (event-lisps-field-2026-12-07). Clasp and jank reach LLVM IR, filled by their runtime (one add, 3904 lines in jank); SBCL and Racket print every layer and share none (lisp-layers-measured-2026-12-07; 14 rows in lisp_stacks). No plug-in coprocessor does useful work; a PCIe crossing is about 1 us against a 2-3 instruction tag check; the CPU's own events first, an FPGA board (109 USD) only for a named batch task, a JLCPCB board only after (lisp-hardware-paths-2026-12-07; 8 rows in coprocessor_paths). Next: cpu-told-measured (failing test told_by_the_cpu.rs), fpga-batch-task-named (the author's word). Page: docs/event-lisps-and-layers.md (tad q event-lisps-and-layers). Hand-over: event-lisps-and-layers-how-it-stands.
-
-Condenses
-: 2026-12-07-no-event-lisp-the-cpu-first, event-lisps-and-layers-how-it-stands, event-lisps-field-2026-12-07, lisp-hardware-paths-2026-12-07, lisp-layers-measured-2026-12-07
-
-
-### Row 12
-
-About
 : event-based-model
 
 Date
@@ -180,3 +165,18 @@ Says
 
 Condenses
 : 2026-12-07-a-change-is-told-by-its-owner, 2026-12-07-event-based-model-researched-and-decided, 2026-12-07-sharing-is-chosen-from-a-view-of-all, borrow-checker-is-a-proof-2026-12-07, changes-told-who-why-lost-2026-12-07, event-based-model-how-it-stands, hardware-tells-on-clocks-2026-12-07, locks-know-who-never-why-2026-12-07, one-owner-moves-the-lock-2026-12-07, sharing-chosen-from-all-2026-12-07, the-split-at-sharing-2026-12-07
+
+
+### Row 12
+
+About
+: event-lisps-and-layers
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-no-event-lisp-the-cpu-first, amended by 2026-12-07-hardware-order-beyond-pcs), from the author's three turns (2026-12-07-193648, -194345, -195019). No living Lisp has events below its runtime; each compiled one polls (event-lisps-field-2026-12-07). Clasp and jank reach LLVM IR, filled by their runtime; SBCL and Racket print every layer, share none (lisp-layers-measured-2026-12-07; lisp_stacks). No plug-in card does useful work across PCIe, about 1 us against a 2-3 instruction tag check (lisp-hardware-paths-2026-12-07). Beyond PCs: fabric on a SoC tells a core in under 100 ns by an ACP write, asking it costs 590 ns; ARM's LDXR+WFE is the core's own event; phones reach no fabric (lisp-hardware-beyond-pcs-2026-12-07; 16 rows in coprocessor_paths). Order: cpu-told-measured (failing test told_by_the_cpu.rs, x86 and ARM), soc-fabric-tells-core (PYNQ-Z2, 129 USD, openXC7), fpga-batch-task-named, a JLCPCB board last; every board the author's purchase. Page: docs/event-lisps-and-layers.md. Hand-over: event-lisps-and-layers-how-it-stands.
+
+Condenses
+: 2026-12-07-event-lisps-and-layers, 2026-12-07-hardware-order-beyond-pcs, 2026-12-07-no-event-lisp-the-cpu-first, event-lisps-and-layers-how-it-stands, event-lisps-field-2026-12-07, lisp-hardware-beyond-pcs-2026-12-07, lisp-hardware-paths-2026-12-07, lisp-layers-measured-2026-12-07

@@ -36,7 +36,7 @@ SELECT 0 AS ord, '# Event Lisps and the shared layers' || chr(10) || chr(10)
     || CAST(current_date AS VARCHAR) || ') - ' || (SELECT count(*) FROM lisp_stacks) || ' Lisps by event model and by layer, '
     || (SELECT count(*) FILTER (WHERE printable IN ('every', 'some')) FROM lisp_stacks) || ' of them compiled on the author''s desktop with every layer printed, '
     || (SELECT count(*) FROM paths) || ' paths to the missing hardware, ' || (SELECT count(*) FROM cited) || ' sources each read on the day it names. '
-    || 'It builds on [a Lisp for one](lisp.md) (no Lisp for logic; Steel inside crius'' shell the one opening), [a program''s composition](a-program-composition.md) (the layers, measured for Rust) and the event-based model (a change told by whoever writes it, sharing chosen from a view of all actors).*' || chr(10) AS md
+    || 'It builds on [a Lisp for one](lisp.md) (no Lisp for logic; Steel inside crius'' shell the one opening), [a program''s composition](a-program-composition.md) (the layers, measured for Rust) and [the event-based model](event-based-model.md) (a change told by whoever writes it, sharing chosen from a view of all actors).*' || chr(10) AS md
 
 -- 1: the field on two axes
 UNION ALL SELECT 100, '## 1. Two questions, one picture' || chr(10) || chr(10)
@@ -86,25 +86,26 @@ UNION ALL SELECT 400, '## 4. Where an event can live in the machine' || chr(10) 
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || '    subgraph core["Inside the CPU"]' || chr(10)
     || '      tag["a tag check: 2-3 instructions, about 1 ns<br/>(Chez: test, add, branch on overflow)"]' || chr(10)
-    || '      mw["MONITORX/MWAITX, UMWAIT<br/>a write wakes its waiter: 0.2-1 us"]' || chr(10)
+    || '      mw["MONITORX/MWAITX, UMWAIT; on ARM, LDXR then WFE<br/>a write wakes its waiter: 0.2-1 us on Intel"]' || chr(10)
     || '    end' || chr(10)
-    || '    subgraph chip["On the chip, beside memory"]' || chr(10)
+    || '    subgraph chip["On the same chip, beside the cores"]' || chr(10)
     || '      gc["a GC unit by the memory controller<br/>marking 4.2x faster (ISCA 2018)"]' || chr(10)
+    || '      soc["FPGA fabric on a Zynq-class SoC<br/>writes into L2 over ACP: under 100 ns<br/>a core asking it: 590 ns"]' || chr(10)
     || '    end' || chr(10)
     || '    subgraph slot["Across the PCIe slot: about 1 us a round trip"]' || chr(10)
     || '      fpga["an FPGA board<br/>LiteFury, 109 USD"]' || chr(10)
     || '      pcb["a custom board<br/>from JLCPCB"]' || chr(10)
     || '    end' || chr(10)
-    || '    core -->|"~1000x farther"| slot' || chr(10) || '    core --> chip' || chr(10)
+    || '    core -->|"~1000x farther"| slot' || chr(10) || '    core -->|"5-10x nearer than the slot,<br/>when the fabric tells"| chip' || chr(10)
     || '```' || chr(10) || chr(10)
-    || '*What to see: what a Lisp Machine sped up lives in the left box, and today''s CPU already does it in a few instructions. Across the slot, each crossing costs a thousand of them; only work that crosses once and then runs for long could gain there.*' || chr(10)
+    || '*What to see: what a Lisp Machine sped up lives in the left box, and today''s CPU already does it in a few instructions. Across the slot, each crossing costs a thousand of them; only work that crosses once and then runs for long could gain there. On a SoC the fabric sits on the same chip: asking it still costs about half a microsecond, but it can tell a core of a change by writing into the line the core sleeps on, in under a tenth.*' || chr(10)
 
 -- 5: the paths to the missing hardware
 UNION ALL SELECT 500, '## 5. The paths to the missing hardware' || chr(10) || chr(10)
-    || 'In the decided order; the paths not taken follow. Costs are as quoted, on the day named; nothing is bought or ordered.' || chr(10) || chr(10)
-    || '| Step | Path | Cost | Effort | Per crossing | What trying it proves |' || chr(10) || '|:-:|---|---|---|---|---|' || chr(10)
+    || 'In the decided order, on PCs and beyond them - ARM and RISC-V boards, SoCs with fabric beside the cores, small FPGAs, phones; the paths not taken follow. Link: how it reaches the CPU. Tools: whether its fabric builds with open tools. Costs are as quoted, on the day named; nothing is bought or ordered.' || chr(10) || chr(10)
+    || '| Step | Path | Cost | Link | Tools | Effort | Per crossing | What trying it proves |' || chr(10) || '|:-:|---|---|---|---|---|---|---|' || chr(10)
     || string_agg('| ' || CASE WHEN coalesce(step, 0) = 0 THEN 'not taken' ELSE CAST(step AS VARCHAR) END || ' | **' || replace(name, '|', '/') || '** | '
-        || replace(cost, '|', '/') || coalesce(' (' || CAST(price_on AS VARCHAR) || ')', '') || ' | ' || replace(effort, '|', '/') || ' | '
+        || replace(cost, '|', '/') || coalesce(' (' || CAST(price_on AS VARCHAR) || ')', '') || ' | ' || coalesce(link, '-') || ' | ' || coalesce(toolchain, '-') || ' | ' || replace(effort, '|', '/') || ' | '
         || replace(coalesce(latency, '-'), '|', '/') || ' | ' || replace(proves, '|', '/') || ' |', chr(10) ORDER BY CASE WHEN coalesce(step, 0) = 0 THEN 99 ELSE step END, id) || chr(10)
     FROM paths
 
@@ -117,7 +118,7 @@ UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' ||
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 7: the decision
-UNION ALL SELECT 700, '## 7. The decision' || chr(10) || chr(10) || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
+UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, d.amends NULLS FIRST, d.id), CASE WHEN d.amends IS NULL THEN '## 7. The decision' || chr(10) || chr(10) ELSE '*Amended by:* ' END || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
     || replace(d.decision, chr(10), chr(10) || chr(10)) || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
     || '*Binds:* ' || coalesce(d.scope, 'not said') || '.' || chr(10) FROM d
