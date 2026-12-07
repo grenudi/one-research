@@ -165,3 +165,18 @@ Says
 
 Condenses
 : 2026-12-07-no-event-lisp-the-cpu-first, event-lisps-and-layers-how-it-stands, event-lisps-field-2026-12-07, lisp-hardware-paths-2026-12-07, lisp-layers-measured-2026-12-07
+
+
+### Row 12
+
+About
+: event-based-model
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-a-change-is-told-by-its-owner), amended the same day after the author's second turn (2026-12-07-sharing-is-chosen-from-a-view-of-all): no owner by ultimatum - every actor on a shared state is seen, declared and observed, and each one's way of sharing is chosen from that view: no dependence, a subscription, a hold window, a single writer only where writes conflict, for a term; whoever writes tells who, when and why; one protocol all follow, enforced by the kernel. Rests on hardware-tells-on-clocks-2026-12-07, changes-told-who-why-lost-2026-12-07 (tad q change-channels), borrow-checker-is-a-proof-2026-12-07, locks-know-who-never-why-2026-12-07, the-split-at-sharing-2026-12-07, one-owner-moves-the-lock-2026-12-07, sharing-chosen-from-all-2026-12-07. Open: our-owners-workarounds. Next: who-acts-on (failing test), accesses-declared, sharing-chosen-from-the-view, states-with-many-writers. Page: docs/event-based-model.md.
+
+Condenses
+: 2026-12-07-a-change-is-told-by-its-owner, 2026-12-07-event-based-model-researched-and-decided, 2026-12-07-sharing-is-chosen-from-a-view-of-all, borrow-checker-is-a-proof-2026-12-07, changes-told-who-why-lost-2026-12-07, event-based-model-how-it-stands, hardware-tells-on-clocks-2026-12-07, locks-know-who-never-why-2026-12-07, one-owner-moves-the-lock-2026-12-07, sharing-chosen-from-all-2026-12-07, the-split-at-sharing-2026-12-07

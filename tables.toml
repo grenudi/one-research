@@ -2450,3 +2450,86 @@ pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
 name = "checked_on"
 type = "date"
 required = true
+
+# The ways a change of state reaches those it affects (question event-based-model): one row per mechanism of the
+# world - in hardware, the kernel, a system service, a database, a language runtime, or a model of programming.
+# layer: hardware | kernel | service | database | language | model. tells: told (those affected are sent the change
+# as it happens), asked (they must ask - poll, read readiness, or read a log after), both, none (it prevents the
+# conflict instead: nobody needs telling). who, at, why: what the change carries of who made it (a process, user,
+# core or principal), of when (a time or an order), and of why (the operation, transaction or intent) - carried,
+# partly, or discarded; carries says exactly what, in a line. orders: what those affected can do before the change
+# lands - veto (refuse it), order (it lands in an order they share), none (they learn after). misses: what bypasses
+# it or where a told change is lost.
+[tables.change_channels]
+key = ["id"]
+
+[[tables.change_channels.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.change_channels.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.change_channels.fields]]
+name = "layer"
+type = "string"
+required = true
+enum = ["hardware", "kernel", "service", "database", "language", "model"]
+
+[[tables.change_channels.fields]]
+name = "watches"
+type = "string"
+required = true
+
+[[tables.change_channels.fields]]
+name = "tells"
+type = "string"
+required = true
+enum = ["told", "asked", "both", "none"]
+
+[[tables.change_channels.fields]]
+name = "who"
+type = "string"
+required = true
+enum = ["carried", "partly", "discarded"]
+
+[[tables.change_channels.fields]]
+name = "at"
+type = "string"
+required = true
+enum = ["carried", "partly", "discarded"]
+
+[[tables.change_channels.fields]]
+name = "why"
+type = "string"
+required = true
+enum = ["carried", "partly", "discarded"]
+
+[[tables.change_channels.fields]]
+name = "carries"
+type = "string"
+required = true
+
+[[tables.change_channels.fields]]
+name = "orders"
+type = "string"
+required = true
+enum = ["veto", "order", "none"]
+
+[[tables.change_channels.fields]]
+name = "misses"
+type = "string"
+
+[[tables.change_channels.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.change_channels.fields]]
+name = "checked_on"
+type = "date"
+required = true

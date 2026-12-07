@@ -255,7 +255,7 @@ UNION ALL SELECT 500, '## 8. The direction, and the next steps' || chr(10) || ch
     || (SELECT string_agg(pos || '. ' || coalesce(plainly, title), chr(10) ORDER BY pos) FROM steps) || chr(10) FROM direction
 UNION ALL SELECT 501, '```mermaid' || chr(10) || 'flowchart TD' || chr(10)
     || (SELECT string_agg('    s_' || replace(b.id, '-', '_') || '["step ' || b.pos || ': ' || b.id || '"] -->|answers| n_' || replace(n.id, '-', '_') || '(["' || n.name || '"])', chr(10) ORDER BY b.pos) FROM steps b JOIN notions n ON n.id = b.about) || chr(10)
-    || coalesce((SELECT string_agg('    s_' || replace(trim(w.dep), '-', '_') || ' -.->|must come before| s_' || replace(w.id, '-', '_'), chr(10) ORDER BY w.id) FROM (SELECT id, unnest(string_split(blocked_by, ',')) AS dep FROM backlog WHERE blocked_by IS NOT NULL) w) || chr(10), '')
+    || coalesce((SELECT string_agg('    s_' || replace(trim(w.dep), '-', '_') || ' -.->|must come before| s_' || replace(w.id, '-', '_'), chr(10) ORDER BY w.id, trim(w.dep)) FROM (SELECT id, unnest(string_split(blocked_by, ',')) AS dep FROM backlog WHERE blocked_by IS NOT NULL) w) || chr(10), '')
     || '```' || chr(10) || chr(10) || '*What to see: every step answers one of the problems or carries one property of the ideal; the dotted arrow is the only ordering that is forced.*' || chr(10)
 UNION ALL SELECT 502, '<details><summary>Each step in our terms: who takes it, what proves it done, what it waits on</summary>' || chr(10) || chr(10)
     || '| Step | In our terms | Its proof | Waits on |' || chr(10) || '|---|---|---|---|' || chr(10)

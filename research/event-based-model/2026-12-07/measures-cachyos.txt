@@ -1,0 +1,198 @@
+# Read-only measures on the author's desktop (CachyOS), 2026-12-07T20:03:18+01:00. Nothing was changed.
+
+## uname
+7.3.8-1-cachyos
+
+## lslocks (all file locks the kernel holds: /proc/locks)
+COMMAND           PID  TYPE MODE  M PATH
+kwin_wayland     2857 POSIX WRITE 0 /var/tmp...
+kwin_wayland     2857 POSIX WRITE 0 /var/tmp...
+kwin_wayland     2857 FLOCK WRITE 0 /run/user/1000...
+claude-desktop   4339 POSIX READ  0 /home/mll/.config/Claude/Trust Tokens
+containerd      16403 FLOCK WRITE 0 /var/tmp...
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/content-prefs.sqlite
+firefox         50213 POSIX READ  0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/storage-sync-v2.sqlite-shm
+firefox         50213 POSIX READ  0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/suggest.sqlite
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Partitions/launch-preview-cowork-shared/Extension State/LOCK
+arch-update-tra  3304 FLOCK WRITE 0 /run/user/1000/arch-update/tray.lock
+claude-desktop   4333 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/82b1595d150536bd772bc30ebe93d9ec/fd7a3a2caf55969c/470a605a16bb490c.toc
+claude-desktop   4333 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/82b1595d150536bd772bc30ebe93d9ec/fd7a3a2caf55969c/470a605a16bb490c.bin
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Extension State/LOCK
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/storage.sqlite
+firefox         50213 POSIX READ  0 /home/mll/.config/mozilla/firefox/Profile Groups/e099233a.sqlite-shm
+firefox         50213 POSIX READ  0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/storage-sync-v2.sqlite
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Partitions/launch-preview-cowork-shared/IndexedDB/https_github.com_0.indexeddb.leveldb/LOCK
+kwin_wayland_wr  2853 FLOCK WRITE 0 /run/user/1000/wayland-1.lock
+pipewire         2926 FLOCK WRITE 0 /run/user/1000/pipewire-0.lock
+pipewire         2926 FLOCK WRITE 0 /run/user/1000/pipewire-0-manager.lock
+Xwayland         2963 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/05d2119f561860c3af1c4e2142b40974/fd7a3a2caf55969c/a8cd1738c531e7c9.toc
+Xwayland         2963 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/05d2119f561860c3af1c4e2142b40974/fd7a3a2caf55969c/a8cd1738c531e7c9.bin
+plasmashell      2868 POSIX READ  0 /home/mll/.local/share/klipper/history3.sqlite
+plasmashell      2868 POSIX READ  0 /home/mll/.local/share/klipper/history3.sqlite-shm
+keepassxc        3177 FLOCK WRITE 0 /tmp...
+plasmashell      2868 POSIX READ  0 /home/mll/.local/share/kactivitymanagerd/resources/database
+plasmashell      2868 POSIX READ  0 /home/mll/.local/share/kactivitymanagerd/resources/database-shm
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Session Storage/LOCK
+containerd      16403 FLOCK WRITE 0 /run...
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/storage/default/https+++gemini.google.com/ls/data.sqlite
+osqueryd         2623 FLOCK WRITE 0 /run...
+kded6            2862 POSIX READ  0 /home/mll/.config/libaccounts-glib/accounts.db-shm
+containerd      16403 FLOCK WRITE 0 /var/tmp...
+dockerd         16432 FLOCK WRITE 0 /var/tmp...
+dockerd         16432 FLOCK WRITE 0 /var/tmp...
+dockerd         16432 FLOCK WRITE 0 /var/tmp...
+dockerd         16432 FLOCK WRITE 0 /var/tmp...
+firefox         50213 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/05d2119f561860c3af1c4e2142b40974/fd7a3a2caf55969c/1fee83e04c0ea4d8.toc
+firefox         50213 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/05d2119f561860c3af1c4e2142b40974/fd7a3a2caf55969c/1fee83e04c0ea4d8.bin
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Partitions/launch-preview-cowork-shared/Local Storage/leveldb/LOCK
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Partitions/launch-preview-cowork-shared/WebStorage/QuotaManager
+dockerd         16432 FLOCK WRITE 0 /var/tmp...
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/.parentlock
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/bounce-tracking-protection.sqlite
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/domain_to_categories.sqlite
+firefox         50213 POSIX READ  0 /home/mll/.cache/mozilla/firefox/w43ibqn9.default-release/remote-settings/quicksuggest-other.sql
+firefox         50213 POSIX READ  0 /home/mll/.cache/mozilla/firefox/w43ibqn9.default-release/remote-settings/quicksuggest-other.sql-shm
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/IndexedDB/https_claude.ai_0.indexeddb.leveldb/LOCK
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/File System/Origins/LOCK
+firefox         50213 POSIX READ  0 /home/mll/.config/mozilla/firefox/Profile Groups/e099233a.sqlite
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Partitions/launch-preview-cowork-shared/DIPS
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Local Storage/leveldb/LOCK
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/WebStorage/QuotaManager
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/cookies.sqlite
+firefox         50213 POSIX READ  0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/suggest.sqlite-shm
+firefox         50213 POSIX WRITE 0 /run/user/1000/psd/mll-firefox-w43ibqn9.default-release/storage/default/https+++localhost+8444/ls/data.sqlite
+plasmashell      2868 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/05d2119f561860c3af1c4e2142b40974/fd7a3a2caf55969c/faec06bd7c3559de.toc
+plasmashell      2868 POSIX WRITE 0 /home/mll/.cache/nvidia/GLCache/05d2119f561860c3af1c4e2142b40974/fd7a3a2caf55969c/faec06bd7c3559de.bin
+claude-desktop   4271 POSIX WRITE 0 /home/mll/.config/Claude/Partitions/launch-preview-cowork-shared/declarative_performance_observer.db
+
+## count by type
+     16 FLOCK
+     61 POSIX
+
+## /proc/locks lines
+77
+
+## locks with no path (lslocks cannot name the file)
+0
+
+## inotify: instances and watches held now, per process
+7 claude-desktop
+6 plasmashell
+6 claude
+5 disclaimer
+5 claude
+4 kded6
+4 disclaimer
+3 wireplumber
+3 kdeconnectd
+3 cowork-linux-he
+2 org_kde_powerde
+1 xdg-desktop-por
+1 xdg-desktop-por
+1 plasma-browser-
+1 obexd
+1 ksecretd
+1 kactivitymanage
+1 journalctl
+1 gmenudbusmenupr
+1 firefox
+1 dbus-broker-lau
+1 dbus-broker-lau
+1 claude-desktop
+1 claude-desktop
+1 claude-desktop
+
+## inotify total instances
+64
+
+## inotify total watches (lines 'inotify wd:' in fdinfo of own-user processes)
+192
+
+## fanotify instances
+0
+
+## limits
+/proc/sys/fs/inotify/max_queued_events 16384
+/proc/sys/fs/inotify/max_user_instances 1024
+/proc/sys/fs/inotify/max_user_watches 524288
+16384
+128
+297706
+0
+
+## audit
+inactive
+/proc/self/loginuid
+1000
+CONFIG_AUDIT=y
+CONFIG_AUDITSYSCALL=y
+CONFIG_BPF_SYSCALL=y
+CONFIG_INOTIFY_USER=y
+CONFIG_FANOTIFY=y
+CONFIG_FANOTIFY_ACCESS_PERMISSIONS=y
+
+## epoll instances (readiness, not change)
+137
+
+## eventfd, signalfd, timerfd
+eventfd 306
+signalfd 10
+timerfd 14
+
+## processes (own user readable)
+400
+
+## interrupts: total lines in /proc/interrupts and MSI lines
+53
+30
+
+## nvme poll queues
+0
+
+## NAPI / busy poll sysctls
+net.core.busy_poll = 0
+net.core.busy_read = 0
+
+## kernel tick
+CONFIG_NO_HZ_FULL=y
+CONFIG_HZ=1000
+
+## CPU wait-on-write instructions
+     12 monitor
+
+## fuser / who holds this user's home files open
+/usr/bin/fuser
+/usr/bin/lsof
+
+## lock holders by program
+     26 firefox
+     20 claude-desktop
+      6 plasmashell
+      6 dockerd
+      3 kwin_wayland
+      3 containerd
+      2 Xwayland
+      2 pipewire
+      2 osqueryd
+      2 kded6
+      2 kactivitymanage
+      1 kwin_wayland_wr
+      1 keepassxc
+      1 arch-update-tra
+
+## locks on sqlite files (path ends .sqlite/.db/-shm/-wal)
+31
+
+## waiters now (/proc/locks lines with ->: a process blocked on a lock)
+0
+
+## processes in uninterruptible sleep (D) now
+0
+
+## regular files held open by own-user processes (lsof, no network)
+10670
+
+## of them opened for writing (mode w or u)
+679
+
+## what the user sees when two hold one file: nothing on Linux - advisory locks; unlink and rename succeed while open

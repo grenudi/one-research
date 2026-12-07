@@ -905,3 +905,78 @@ Scope
 
 Tracked by
 : cpu-told-measured
+
+
+<a id="2026-12-07-a-change-is-told-by-its-owner"></a>
+### 2026-12-07-a-change-is-told-by-its-owner
+
+Date
+: 2026-12-07
+
+Brief
+: A shared state has one owner; a change goes through it and is told by it - who, when and why, the why in the writer's words; locks stay inside one owner; first, ask who acts on a state now
+
+Decision
+: 1. Who acts on a state is a question one answers now, from what the kernel already keeps: each open with its mode, each lock and waiter, each watch and mapping of a path, with pid and program, read from /proc - never from lsof's printout; since and why said not known (who-acts-on, its failing test who_acts_on.rs).
+2. Shared state has one owner (practice 47; 2026-12-02-one-is-the-join-among-owners). Every change goes through it as a declared action - a door - and the owner records it as a change row: who made it, when, and why in the writer's words, because only the writer can state why. Our base does it first (a-change-says-who-and-why).
+3. The owner tells: a change is sent to those who subscribed, with who, when and the action's name, and a subscriber that falls behind is told it lost changes - never silently dropped. Asked instead of told only where volume is high, as the hardware does (owners-tell-by-default; 2026-12-07-state-and-action-the-floor-sending-the-default).
+4. Locks stay, inside one owner, as how it orders its own work; between parties the contract is the owner's queue, which has a name, a holder and an order that can be shown. A lock with no owner to ask is a finding.
+5. The kernel's watchers are the check, not the contract: fanotify with the writer named, or audit, shows a write that went around the owner, as drift (bypass-seen-by-fanotify).
+6. Within one program, Rust's borrow checker stays the model - a static exclusion proof; across programs, ownership moves with a message (Singularity's exchange heap and contracts), not a new language or kernel.
+
+Why
+: The author's turn 2026-12-07-190112, tested claim by claim. Changes are mostly told (29 of 40 ways), but who is carried by 13 and why by 6, each time stated by the writer; no observer recovers why (PASS, 2006); only logs a writer keeps carry all three - event sourcing, Automerge, git (changes-told-who-why-lost-2026-12-07). Locks keep who in places, never why, and rarely show it; 'file in use' is Windows share modes (locks-know-who-never-why-2026-12-07). The borrow checker is a proof that makes telling unnecessary within a process and stops at its edge (borrow-checker-is-a-proof-2026-12-07). Hardware tells where receiving is cheap and polls at volume (hardware-tells-on-clocks-2026-12-07). One owner moves the lock to one named place, and our keeper and practice 47 work so, measured; our gap is that owners are asked, not told (one-owner-moves-the-lock-2026-12-07).
+
+Rejected
+: A kernel that tells everyone every change with why: why is not observable from outside the writer (PASS needed provenance-aware applications), and whole-system attempts stalled on breadth - TxOS 150 of 303 calls, TxF deprecated, WinFS never shipped. Mandatory locks everywhere: that is Windows' share modes, the very 'file in use' the author names; Linux removed mandatory locking in 5.15. File watchers (inotify, fanotify) as the sharing contract: inotify gives no who, fanotify gives it only to privileged listeners, every queue overflows into a rescan, and mmap and io_uring writes pass around them - kept as the drift check only. Telling everything always: at volume being told loses to asking (receive livelock, NAPI, SPDK). A new language or OS where shared change cannot be written (Pony, Singularity, Erlang-only): one is the join among owners on mainline Linux, not a new kernel or language (2026-12-02-one-is-the-join-among-owners). 'No locks are needed': an owner's queue is a lock with a name; RCU writers, MVCC retries and STM aborts show coordination remains.
+
+About
+: event-based-model
+
+Research
+: changes-told-who-why-lost-2026-12-07
+
+Scope
+: one-research's ways for one; the os-data reader (lab-tools), argenv's doors, tad-engine and ikb; binds no program or kernel outside ours
+
+Tracked by
+: who-acts-on
+
+
+<a id="2026-12-07-sharing-is-chosen-from-a-view-of-all"></a>
+### 2026-12-07-sharing-is-chosen-from-a-view-of-all
+
+Date
+: 2026-12-07
+
+Brief
+: No owner by ultimatum: every actor on a state is seen, and each one's way of sharing is chosen from that view - none, subscribe, a hold window - a single writer only where writes conflict, for a term
+
+Decision
+: Amends 2026-12-07-a-change-is-told-by-its-owner after the author's turn 2026-12-07-202032; points 1 (ask who acts on a state now), 5 (the kernel's watchers are the check) and 6 (the borrow checker within a program) stand.
+2'. The ground is a view of every actor on a state: each one, with how it acts on it - read or write, how often, how fresh it must be, how long it may wait - declared with its needs (accesses-declared) and observed running (who-acts-on). Nothing is given to one party in advance.
+3'. Each actor's way is chosen from that view, and the choice is the record: no dependence on the state (a snapshot) for one that needs speed, a subscription for one that must follow it, a hold window (a lease, with its term) for one that must act on it whole, and a single writer only where writes conflict - chosen, bounded to a term, chosen again; monotonic operations first, with no coordination at all (sharing-chosen-from-the-view).
+4'. Whoever writes tells: each change goes to those subscribed with who, when and why in the writer's words, and a subscriber that falls behind is told what it missed (owners-tell-by-default, a-change-says-who-and-why stand, read as 'the writer' for 'the owner').
+4''. The choice is made by one protocol every actor follows, and the kernel enforces it - an access outside what was chosen is refused or reported (2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd; bypass-seen-by-fanotify). On one host we control this is a closed world and holds fully; across machines it meets FLP, CAP and faults, and is said so where it is used.
+Our own owners - practice 47 and the keeper - are an open question to the author (our-owners-workarounds).
+
+Why
+: The author's turn 2026-12-07-202032: ownership is a workaround for not seeing the whole; with all actors visible, their sharing is chosen by consensus, not by one owner's ultimatum. Tested (sharing-chosen-from-all-2026-12-07): choreographies are deadlock-free by construction when every participant is seen; Calvin agrees first and then needs no distributed commit; RCU, leases and CALM are his modes - none, a hold window, no coordination for monotonic work; closed worlds are certified (Liu and Layland, priority ceiling, the time-triggered architecture). Corrected: where writes conflict every such system still has one writer at a time - coherence, Rust, Calvin's ordered locks, Raft's leader per term - so the single writer stays, but as the outcome of the choice, bounded, never an owner fixed by one party.
+
+Rejected
+: Keeping one owner per state fixed in advance (the decision as first written): it is the ultimatum the author names - those waiting do not know what or when - and the evidence shows a view of all often chooses no coordination, a subscription or a lease instead. No single writer ever: wrong wherever writes conflict - every system that sees the whole keeps one writer at a time. Consensus without a protocol all follow: no source achieves it; the protocol is the one sharing system nobody bypasses. Choreographies as the whole answer: roles must be known in advance, projection is restrictive and failures are handled poorly; kept as the model for protocols among known actors. Claiming it for the open world as for one host: FLP, CAP and Byzantine faults bound it there.
+
+About
+: event-based-model
+
+Research
+: sharing-chosen-from-all-2026-12-07
+
+Amends
+: 2026-12-07-a-change-is-told-by-its-owner
+
+Scope
+: one-research's ways for one; the os-data reader (lab-tools), argenv's declarations and doors, tad-engine and ikb; replaces points 2 to 4 of the decision it amends; binds no program or kernel outside ours
+
+Tracked by
+: sharing-chosen-from-the-view

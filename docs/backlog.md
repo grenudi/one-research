@@ -1352,3 +1352,157 @@ Opened
 
 Needs
 : research
+
+
+<a id="who-acts-on"></a>
+### lab-tools: the os-data reader answers who acts on a state now - each open with its mode, each lock and waiter, each watch and mapping of one path, with pid and program, read from /proc/locks and /proc/PID/fd, fdinfo and maps; since and why said not known, never parsed from lsof
+
+Status
+: open
+
+Note
+: The first step of event-based-model: the person met by a stall, or a program before it acts, can ask who else acts on the state. The inverse join of surfaces-held-is-a-table (by target, not by program), plus /proc/locks. Proof: who_acts_on.rs fails today (no os_data::acts_on).
+
+Blocked by
+: surfaces-held-is-a-table
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/event-based-model/2026-12-07/who_acts_on.rs
+
+
+<a id="a-change-says-who-and-why"></a>
+### tad-engine and ikb: every change to a row is kept as a change row - which row, who made it (the session's name), when, and why in the writer's words - so the base's owner tells its changes instead of leaving them to git's diffs
+
+Status
+: open
+
+Note
+: Our own case: backlog rows are replaced in place (8 earlier versions only in git); decisions and turns already append. The owner of a state is the one place that can state why (changes-told-who-why-lost-2026-12-07).
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: test still to write: after ikb set or a replacing record, tad q changes --key K shows the change with who made it, when and the stated why
+
+
+<a id="owners-tell-by-default"></a>
+### argenv: a door's owner sends each change of its state to those who subscribed - who, when, the action's name and the caller's stated why - and says when a subscriber fell behind; asked instead of told only where volume is high
+
+Status
+: open
+
+Blocked by
+: argenv-declares-offered-doors
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a declared door's change reaches a subscribed second program with who, when and the action's name, and a subscriber that falls behind is told it lost changes, not silently dropped
+
+
+<a id="bypass-seen-by-fanotify"></a>
+### Measure fanotify as the check for writes that go around a state's owner: what it sees with the writer named (write, mmap, io_uring, another mount namespace) and when its queue overflows
+
+Status
+: open
+
+Waits
+: root on a lab machine (not a test device)
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a measure: of writes to a watched tree by write(2), mmap, io_uring and another mount namespace, how many fanotify (FAN_REPORT_FID, pidfd) reports with the writer, and the rate at which it overflows
+
+
+<a id="accesses-declared"></a>
+### argenv: each need a program declares says how it acts on its state - read or write, rate, how fresh, how long it may wait - so every actor on one state is seen before any runs
+
+Status
+: open
+
+Blocked by
+: argenv-declares-offered-doors
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a program's declaration names each state it touches with its access - read or write, how often, how fresh it must be, how long it may wait - and tad q lists every actor on one state from the declarations alone
+
+
+<a id="sharing-chosen-from-the-view"></a>
+### Choose each actor's way of sharing a state from the view of all of them - no dependence, a subscription, a hold window, or the single writer for a term only where writes conflict - computed from declarations, checked against the running system
+
+Status
+: open
+
+Blocked by
+: accesses-declared,who-acts-on
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: given the declared accesses of every actor on one state, a query or solver gives each actor its way - none (a snapshot), subscribe, a hold window (lease) or the single writer for a term - monotonic operations first with no coordination, and the choice is checked against what who-acts-on observes
+
+
+<a id="states-with-many-writers"></a>
+### Measure how many states on this machine have more than one actor, and more than one writer, at once - the size of what a view of all would have to choose for
+
+Status
+: open
+
+About
+: event-based-model
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a measure on the author's desktop: how many files and shared mappings have more than one process acting on them at once, how many with more than one writer, read from /proc, with the command
