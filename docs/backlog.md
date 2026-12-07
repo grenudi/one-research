@@ -1025,7 +1025,7 @@ Status
 : open
 
 Note
-: From research/there-is-no-one-offs/2026-12-07/measure.txt. Chesterton's fence: what a worktree holds may be the only copy, so each owner looks before anything goes (decision 2026-12-02-a-run-leaves-nothing-of-its-own: removing another run's files waits on its owner or the author). The timer needs only systemctl --user reset-failed by rust-ide-one's owner. Raised through the Top.
+: From research/there-is-no-one-offs/2026-12-07/measure.txt. Chesterton's fence: what a worktree holds may be the only copy, so each owner looks before anything goes (decision 2026-12-02-a-run-leaves-nothing-of-its-own: removing another run's files waits on its owner or the author). The timer is done: the Top, its maker, cleared it with systemctl --user reset-failed on 2026-12-07, and no rust-ide unit is listed since (read back here). Left: the 13 worktrees, raised through the Top.
 
 About
 : there-is-no-one-offs

@@ -194,37 +194,6 @@ Checked on
 : 2026-12-07
 
 
-<a id="pin-move-timer"></a>
-### pin-move-timer
-
-Kind
-: experiment-left
-
-Act
-: A weekly user timer enabled by a hand-made link in timers.target.wants, with no teardown
-
-Seen
-: 2026-12-03
-
-Cost
-: a leftover gc root removed at retirement; on 2026-12-07 systemd still holds rust-ide-pin-move.timer as not-found, failed (Result: resources) - its file is gone, its state is not
-
-Paid by
-: the author; the next reader of systemctl --failed
-
-Replaced by
-: removed with the flake (rust-ide-one item rust-ide-retire-nix-install); a reset-failed nobody ran
-
-Guard
-: practice
-
-Where seen
-: rust-ide-one decision 2026-12-03-pin-move-weekly; research/there-is-no-one-offs/2026-12-07/measure.txt
-
-Checked on
-: 2026-12-07
-
-
 <a id="tmp-full-old-builds"></a>
 ### tmp-full-old-builds
 
@@ -879,6 +848,37 @@ Guard
 
 Where seen
 : research/there-is-no-one-offs/2026-12-07/measure.txt
+
+Checked on
+: 2026-12-07
+
+
+<a id="pin-move-timer"></a>
+### pin-move-timer
+
+Kind
+: experiment-left
+
+Act
+: A weekly user timer enabled by a hand-made link in timers.target.wants, with no teardown; later removed by a few commands in rust-ide-one's README block, not by a run with an end
+
+Seen
+: 2026-12-03
+
+Cost
+: a leftover gc root removed at retirement; the README removal disabled the timer and deleted its unit files but never cleared systemd's failed record, so on 2026-12-07 rust-ide-pin-move.timer still showed not-found, failed (Result: resources) to every reader of systemctl --failed
+
+Paid by
+: the author; the next reader of systemctl --failed; the Top, who cleared it on 2026-12-07
+
+Replaced by
+: removed with the flake (rust-ide-one item rust-ide-retire-nix-install); the failed record cleared by the Top with systemctl --user reset-failed on 2026-12-07 - no rust-ide unit is listed since
+
+Guard
+: practice
+
+Where seen
+: rust-ide-one decision 2026-12-03-pin-move-weekly; research/there-is-no-one-offs/2026-12-07/measure.txt; the Top's message of 2026-12-07
 
 Checked on
 : 2026-12-07
