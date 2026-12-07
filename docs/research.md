@@ -1479,3 +1479,140 @@ Found
 
 About
 : there-is-no-one-offs
+
+
+<a id="a-distro-that-speaks-for-itself-2026-12-07"></a>
+### a-distro-that-speaks-for-itself-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: A distro answers by SQL and APIs to those who know where to ask, and in prose to developers; nobody answers what a program would duplicate - one's needs, bindings and drift join into it
+
+Question
+: What makes a distro speak for itself to developers, and how does it join one's earlier decisions (needs, actors, os-data, a program's surface)?
+
+Found
+: A distro speaks today mostly to those who already know where to ask: Debian's UDD (every package, bug and upload in a public PostgreSQL), sources.debian.org and codesearch, Fedora's packager dashboard, Bodhi and mdapi, Arch's pacman -Qi and JSON API, nixos-option with every option typed, systemd-analyze and its varlink interfaces, osquery (the OS as SQL tables), Repology across 300+ repositories. To a developer it speaks in prose: Debian's UpstreamGuide, DeVault's guides for upstreams, reproducible-builds docs - advice, not a contract a tool checks. What is missing is the question a developer would ask before acting: 'I need zlib, a user, a port, a config file - who on this machine provides each, and what will I duplicate if I bring my own?' Nobody answers it: Fedora's bundled() is declared by the packager, not observed; Debian keeps its embedded-code-copies list by hand; osquery has file and package tables but no relation from a file to a copy of what a package provides.
+
+one already decided the pieces, and this question joins them rather than redoing them: a program declares its needs once, in Rust (2026-12-07-needs-declared-once-made-true-by-their-owners); each is made true by its owner and every need bound to a provider (2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd); the OS's own state is read live from its owners, first through osquery, and drift is a named query (2026-12-07-the-os-is-described-in-tad-which-grows-five-edges, item os-drift-is-a-query); a program's doors are declared with their semantics (2026-12-07-a-surface-is-declared-doors-transport-a-binding). A distro speaks for itself when these answer a developer: the needs the program declares, the provider the distro has for each, and the copies it carries of what the distro provides - the first symptom asked as a query. Measured on the author's machine (CachyOS, 2026-12-07): five Chromium copies, two of them the distro's electron42 and electron43, three carried by claude-desktop, vscodium and winboat (335 MB to 933 MB each).
+
+Sources
+: debian-udd,debian-upstream-guide,devault-downstreams-2021,osquery-readme,repology-api,fedora-bundling-policy,debian-policy-manual
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="idea-koyaanisqatsi-how-it-stands"></a>
+### idea-koyaanisqatsi-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: Decided 2026-12-07: the mess is the split without a contract at its seam; first step bundled copies as a drift query (failing test bundled_copy_is_drift.rs)
+
+Question
+: How does idea-koyaanisqatsi stand?
+
+Found
+: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract. 13 symptoms as rows (tad q symptoms): 8 point to a missing contract at a seam, 3 to incentive, 1 to ignorance, 1 to real need (symptoms-of-the-mess-2026-12-07). The author's thesis holds as a culture claim (praising ignorance of the ground removes those who would notice), not as the structural cause (the-split-or-the-missing-contract-2026-12-07). One system with options exists at four depths, each paying upkeep; keep diversity of tastes, drop diversity of contracts (one-system-with-options-and-who-tried-2026-12-07). A distro speaks for itself when it answers what a program duplicates; one's needs, actors, surface and os-data decisions join into it (a-distro-that-speaks-for-itself-2026-12-07). Next: bundled-copies-are-a-query (lab-tools, failing test bundled_copy_is_drift.rs, after os-drift-is-a-query), what-would-i-duplicate (argenv), symptoms-measured-on-a-second-distro. Page: docs/idea-koyaanisqatsi.md from tad q idea-koyaanisqatsi.
+
+Sources
+: debian-embedded-code-copies,pep-668,parnas-criteria-1972,hertzog-distributing-apps-2014
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="one-system-with-options-and-who-tried-2026-12-07"></a>
+### one-system-with-options-and-who-tried-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Many saw it: whole systems (Nix, Guix, Plan 9, systemd) and contracts (Debian Policy, os-release); thin contracts spread, the LSB died; options of one base cost upkeep
+
+Question
+: Who saw this and what did they do; what does 'one system, preferences as options' look like where it exists and what does it cost; what is the case for diversity?
+
+Found
+: Many saw it; most answered by building one more whole system, fewer by a contract between systems. Whole systems: Nix and NixOS (Dolstra 2006, 2010: a package a pure function of its inputs, the OS one option tree), Guix (the Nix model in Scheme, built from a seed of a few hundred bytes), Plan 9 and Oberon (one coherent design, stopped by no ecosystem of applications and drivers), systemd (one plumbing layer to remove needless differences; its backlash: Debian's init votes, Devuan). Contracts: the Debian Policy Manual (FHS, maintainer scripts, 4.13 embedded code copies - use the system's copy), Fedora's bundling rule (forbidden 2006-2009, allowed since 2015 when the packager declares Provides: bundled(...)), the kernel's 'we do not break userspace', and the freedesktop files - os-release, XDG, Desktop Entry, AppStream. The thin contracts that ask little spread; the thick one, the LSB (binary compatibility around RPM), died in 2015 because nobody shipped against it. Torvalds at DebConf14: no binary can be built 'for Linux', only per distro release. The fight is live: Fedora's Go packages vendored by default from F43 (2025), Rust still one package per crate in Fedora and Debian; a Debian developer leaving over slow uploads and many parallel ways (Stapelberg 2019); DeVault asking developers to let distros do their job.
+
+One system with preferences as options exists at four depths: NixOS modules (26,194 typed options on nixos-unstable, observed 2026-12-07; 25.11 added 1,778 and removed 807), Gentoo USE flags (options at build; the binary host covers defaults only), images layered on one base (Fedora Atomic, Universal Blue's Bluefin and Bazzite), and derivatives that rebuild a base (Ubuntu flavours, Fedora spins, CachyOS, EndeavourOS and Manjaro on Arch, at least 91 Debian derivatives in 2019). Each pays the same: someone keeps every option, combinations cannot all be tested, and the option layer becomes a language of its own (errors only at evaluation, poor messages - dream2nix 2022); NixOS moved to one typed settings per program (RFC 42) because one option per setting grows without end.
+
+The case for diversity is real: one dominant system is one failure mode for all (Geer et al. 2003); experiments fed back (the Arch Wiki read by all, ChromeOS built with Portage, Clear Linux's tuning living on in CachyOS); a fork is how a community leaves when governance fails (LibreOffice, Devuan). The xz backdoor cut both ways: it came in through a distro-specific patch, and Arch's unpatched sshd was not open. The duplicated effort is real too: about 1,000 uploading Debian Developers, 22 Arch developers and 70 package maintainers (observed 2026-12-07), each team repackaging much the same upstreams. Resolution: diversity of tastes is worth keeping as options and experiments; diversity of contracts is the waste - the skins over one semantics of a-program-composition, at the scale of distros.
+
+Sources
+: dolstra-thesis,nixos-jfp-2010,guix-full-source-bootstrap,plan9-1995,project-oberon,poettering-biggest-myths,debian-policy-manual,fedora-bundling-policy,lwn-fedora-go-vendoring-2025,lwn-packaging-rust-fedora-2022,lwn-debian-vendoring-2021,stapelberg-debian-2019,devault-let-distros-2021,torvalds-no-userspace-break-2012,hertzog-distributing-apps-2014,freedesktop-os-release,lsb-wikipedia,appstream-docs,search-nixos-options-2026,dream2nix-module-problems-2022,gentoo-use-flags,universal-blue,debian-derivatives-census,geer-cyberinsecurity-2003,xz-backdoor-2024,debian-nm-stats,arch-people
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="symptoms-of-the-mess-2026-12-07"></a>
+### symptoms-of-the-mess-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: 13 symptoms with evidence and measures: 8 point to a missing contract, 3 to incentive, 1 to ignorance, 1 to real need; who pays is almost never who chose
+
+Question
+: What are the symptoms of software bloat and mess, each explained with evidence and a measure on our machine where one can be taken; what does each cost, who pays, and which cause does its evidence point to?
+
+Found
+: Thirteen symptoms, each a row (tad q symptoms) with its evidence, a measure on the author's CachyOS machine where one could be taken (2026-12-07), its cost, who pays, and the cause its evidence points to, read per symptom: 8 point to a missing contract between layers (duplicated libraries, language managers beside the distro, containers around it, version drift, config formats, init scripts per distro, one program packaged N ways, copies invisible to tools), 3 to incentive (curl | sh, size growth, unowned critical dependencies), 1 to ignorance of the ground (one-off scripts writing /usr), 1 to a real need (the number of distributions: tastes and experiments are real; the waste is that each brings its own contract). In most symptoms the people who go around the distro know the ground well - Torvalds, PEP 668's distro authors, Flatpak's, Go's and Rust's - and go around it on purpose because no contract holds steady. The machine shows it plainly: five Chromium copies (two the distro's electron42 and electron43, three carried by applications, 335 to 933 MB each), 828 crates in 1,197 versions in one cargo registry (syn in 11), serde compiled 17 times across 47 target trees of 13 GB, nine config syntaxes in /etc plus 213 files with no extension, 662 systemd units against 1 init script - the one place a contract removed the duplication. Who pays is almost never who chose: security teams and users pay for copies and drift, distro maintainers for unbundling and N-way packaging, application developers for N targets. Not known yet: Repology's per-project counts (unreachable that day), the disk cost of duplicated Flatpak runtimes, a count of make install damage, the exact number of init scripts per daemon before systemd.
+
+Sources
+: debian-embedded-code-copies,cve-2002-0059-zlib,lwn-apt-rust-2025,pep-668,zimmermann-npm-2019,left-pad-2016,npm-event-stream-2018,varda-curl-bash-2015,flatpak-introduction,flatkill,shu-docker-hub-2017,cargo-resolver-docs,yin-config-errors-2011,fedora-devel-unit-files-2010,debian-initsystem-debate,distrowatch-2024,prokopov-disenchantment-2018,electron-size-issue-2003,wirth-lean-software-1995
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="the-split-or-the-missing-contract-2026-12-07"></a>
+### the-split-or-the-missing-contract-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: The split of responsibilities is real but not the root: abstraction fails where the seam has no checked contract; every cure that worked was a contract, not teaching
+
+Question
+: Is the separation of responsibilities the cause of software's mess, or a necessary division of labour whose fault is missing contracts between layers? Where does abstraction help, and where does it become ignorance of the ground?
+
+Found
+: The split of responsibilities is real and it shapes the software: systems copy the talk of the people who make them (Conway 1968; tested by MacCormack, Rusnak and Baldwin 2012), and on Windows Vista where ownership was diluted across a seam predicted failures better than any code metric (Nagappan 2008). But the evidence fits the counter-thesis better as the root: abstraction works where the seam carries a declared, checked contract, and turns into ignorance of the ground where it carries none. Every author of abstraction meant a contract - Parnas 1972 hides a decision behind an exactly specified interface; Dijkstra: abstraction makes a level where one is absolutely precise, never vague; Kiczales: the choices clients need belong in a second interface. Where the contract is vague or tolerant, bugs harden into the specification (RFC 9413, Hyrum's law); where cost is hidden, it is paid unseen (Muratori 2023: 10-20x).
+
+The test that decides it: in every case found, the cure that worked was a contract made checkable, not a teaching campaign - Bazel refusing undeclared deps (Seo 2014: 53-65% of Google's build failures were undeclared uses, caught because declared), Nix making undeclared dependencies unusable (Dolstra 2006), PEP 668 (the distro says the environment is its own and pip refuses), semver with API checkers (Ochoa 2022: non-major breaks fell from 67.7% to 16% in 13 years). Specialisation itself reduced harm where it had an owner: projects with build experts cut build upkeep from 27/44% to 22/24% (McIntosh 2011). Even the author's allies cure by contract: Muratori's thirty-million-line fix is a hardware interface; Kay's STEPS a language per layer; Wirth's a discipline and a cost signal. Copying code is common and developers say they would use a manager for it if offered (Jahanshahi 2025) - vendoring as a workaround of a missing tool. Dependency solving is NP-complete (Abate 2020): partly hard in itself.
+
+Where the author is right: knowing nothing of the ground, and being praised for it, removes the people who would notice a contract is missing (Blow 2019, Spolsky: abstractions save working time, not learning time; Smith himself warned that a narrow trade makes a man ignorant and prescribed general education beside the division, not its end); 69% of developers did not know their dependencies were vulnerable (Kula 2018) - ignorance, but from no signal at the boundary. Every developer knowing every layer is not feasible at 30 million lines (Hayek: knowledge is dispersed and coordinated by signals that carry only what each needs); Oberon reached a whole one person can know by refusing hardware variety and features. The defensible demand is one layer down, well enough to read what leaks.
+
+Verdict: the cause is the split without a contract at its seam - between a program and the OS or distro nothing declares what the program needs, which files it writes, which services, users and sockets it makes, which config it reads, and nothing refuses it when it does not. Not knowing the ground is how that gap shows. Who pays: without contracts, users, operators and distro packagers (who reverse-engineer what was never declared), the app developer least; with every developer knowing every layer, the developers; with declared contracts, the layer's owner once and forever (Hyrum), each developer a small declaration. Not known yet: no study measures developers' knowledge of Linux, packaging or services, nor ties a developer's breadth to packaging quality; Blow's thesis is untested in software.
+
+Sources
+: smith-wealth-of-nations-v,hayek-1945-econlib,conway-committees-1968,colfer-baldwin-mirroring-2016,nagappan-org-structure-2008,brooks-no-silver-bullet,parnas-criteria-1972,dijkstra-humble-programmer,spolsky-leaky,kiczales-open-implementation,ousterhout-philosophy,wirth-lean-software-1995,project-oberon,vpri-steps-2012,muratori-thirty-million-lines,muratori-clean-code-2023,blow-collapse-2019,hyrums-law,rfc-9413-robust-protocols,ochoa-semver-2022,lehman-laws-1980,mcintosh-build-maintenance-2011,seo-google-build-errors-2014,kula-dependency-updates-2018,jahanshahi-copy-reuse-2025,abate-dependency-solving-2020,dolstra-thesis,pep-668
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/

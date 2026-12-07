@@ -980,3 +980,63 @@ Aspect
 
 Says
 : First, ideal-agent's tools record an owner and an end for each working copy they make, and the daily clean-up reads them back, so a working copy kept for unfinished work is kept for someone named; its failing test is written. Second, the 13 working copies with unfinished changes and one failed timer found left today go to their owners to look at before anything is removed.
+
+
+### Row 82
+
+About
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Aspect
+: idea
+
+Says
+: Partly. The split is real and needed - nobody can know thirty million lines - and praising ignorance does harm. But in 8 of 13 symptoms the people who go around the system know it well and go around it on purpose, because the seam between a program and the OS has no contract: nothing declares what a program needs, writes or starts, and nothing answers or refuses. Every cure that worked was such a contract made checkable - systemd units ended per-distro init scripts, PEP 668 ended pip breaking the distro. So: keep the division of labour, make each seam declare and answer, and let tastes be options over one declaration, not distributions with contracts of their own.
+
+
+### Row 83
+
+About
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Aspect
+: next
+
+Says
+: First, make the first symptom a question the machine answers: which copies does the software here carry of what the distro already provides - five Chromiums were found by hand on the author's machine, and no tool names them. Then let a developer ask the same before acting: for each thing my program needs, who here provides it, and what would I duplicate. Then measure the symptoms beyond one machine.
+
+
+### Row 84
+
+About
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Aspect
+: not-now
+
+Says
+: No distribution of our own, no cross-distro standard, no teaching campaign: one asks the owners that exist and adds only the questions none answers.
+
+
+### Row 85
+
+About
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Aspect
+: plainly
+
+Says
+: Picture a city where every shop brings its own water pipes, because the city never published where its mains run or what pressure they hold. The fault is not that shopkeepers are not plumbers; it is that the city does not say.
+
+
+### Row 86
+
+About
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Aspect
+: problem
+
+Says
+: Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it all comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath, and so messes it up. Is that the cause, and what would cure it?

@@ -1,0 +1,121 @@
+== host
+NAME="CachyOS Linux"
+PRETTY_NAME="CachyOS"
+ID=cachyos
+7.3.8-1-cachyos
+2026-12-07T17:02:59+01:00
+== pacman packages
+1821
+foreign (AUR/local):
+7
+== flatpak
+== snap
+== docker/podman images
+0
+13
+== appimages
+1
+== language managers
+(eval):9: no matches found: /home/mll/.local/lib/python*
+== language managers
+2,3G	/home/mll/.cargo
+0	/home/mll/.rustup
+722M	/home/mll/.npm
+25M	/home/mll/.cache/pip
+2,0G	/home/mll/go
+2,5G	/home/mll/.cache/go-build
+== rustup toolchains
+== node_modules dirs under ~/Projects
+1
+== cargo target dirs under ~/Projects
+47
+== /usr/local files
+4
+== ~/.local/bin entries
+49
+== docker images
+lpoco-dt-check:2026-11-19 364MB
+lpoco-dt-check:x 364MB
+archlinux:latest 576MB
+mikefarah/yq:4 35.9MB
+mikefarah/yq:latest 35.9MB
+alpine:3.24 28.6MB
+alpine:latest 28.6MB
+debian:trixie 185MB
+fedora:latest 282MB
+ghcr.io/dockur/windows:6.05 797MB
+alpine:edge 28.6MB
+koalaman/shellcheck:stable 20MB
+== python interpreters on PATH
+/bin/python
+/bin/python3
+/bin/python3.14
+/usr/bin/python
+/usr/bin/python3
+/usr/bin/python3.14
+== node binaries
+/usr/bin/node
+/bin/node
+== crates in cargo registry: distinct names / total versions
+828
+1197
+top crates by versions held:
+     11 syn
+      8 cc
+      7 toml_datetime
+      7 toml
+      7 hashbrown
+      6 winnow
+      6 serde_spanned
+      6 serde_json
+== go module cache: distinct modules / versions
+115
+147
+== copies of zlib/openssl/sqlite shared libs outside pacman's paths
+10
+     10 owned
+== bundled chromium (libffmpeg.so / chrome_100_percent.pak copies = electron/CEF apps)
+5
+== bundled python interpreters (libpython*.so) copies
+2
+== /etc config files by extension
+    373 rules
+    178 conf
+    142 yaml
+    120 pem
+     18 driver
+     17 desktop
+     15 sh
+     15 json
+     11 xml
+      8 profile
+      8 example
+      7 rc
+      7 pacnew
+      7 cfg
+      5 properties
+== /etc files with no extension
+213
+== systemd units shipped / init.d scripts
+662
+1
+== chromium copies sizes
+372M	/opt/winboat
+933M	/usr/share/vscodium
+670M	/usr/lib/claude-desktop
+335M	/usr/lib/electron42
+339M	/usr/lib/electron43
+== cargo target dirs total
+13G	total
+== serde copies compiled across target dirs
+17
+== /usr/lib/python3.14 site-packages from pacman vs pip
+278
+== git clones under ~/Projects
+63
+== yaml files in /etc by dir top
+    142 skel
+== /etc rules by dir
+    362 ananicy.d
+      6 ufw
+      4 iptables

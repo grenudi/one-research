@@ -654,3 +654,38 @@ Scope
 
 Tracked by
 : a-made-thing-names-its-owner-and-end
+
+
+<a id="2026-12-07-the-mess-is-the-split-without-a-contract"></a>
+### 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Date
+: 2026-12-07
+
+Brief
+: The mess is the split without a contract at its seam: keep the division of labour, make each seam declare and answer, tastes as options over one declaration - no distro of ours
+
+Decision
+: 1. The cause, as one holds it: the split of responsibilities is real and needed - nobody holds thirty million lines - and praising ignorance of the ground is harmful, because it removes the people who would notice a contract is missing. But the mess comes from the split without a contract at its seam: between a program and the OS or distro nothing declares what the program needs, writes, starts or reads, and nothing answers or refuses. 8 of 13 symptoms point there, 3 to incentive, 1 to ignorance, 1 to real need (symptoms-of-the-mess-2026-12-07). One answers by contracts at the seams, not by asking every developer to know every layer.
+2. The contract is what one already decided, joined: a program's needs declared once in Rust (2026-12-07-needs-declared-once-made-true-by-their-owners), each bound to a provider (2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd), its doors declared with their semantics (2026-12-07-a-surface-is-declared-doors-transport-a-binding), the OS's state read live from its owners and drift a query (2026-12-07-the-os-is-described-in-tad-which-grows-five-edges). Nothing of those is redone here.
+3. What this adds - a distro speaks for itself when it answers before a developer acts: for each declared need, the provider the distro has; and of the software on the machine, the copies it carries of what the distro provides, with carrier, provider and how it is known (soname, identical content, a packager's bundled()) - observed, never kept by hand. First step: bundled copies as a drift query in the os-data reader (bundled-copies-are-a-query, failing test bundled_copy_is_drift.rs); then argenv asks it for a program's needs (what-would-i-duplicate).
+4. One system, preferences as options: a taste is an option over one declaration rendered by each owner - the skins over one semantics of a-program-composition, at the scale of a machine - never a contract of its own. Distros stay as experiments and as providers a need can be bound to; one makes no distro of its own.
+5. The developer's part: one layer down, asked rather than memorised - the query answers what the developer would otherwise have to know.
+
+Why
+: 8 of 13 symptoms point to a missing contract and only 1 to ignorance (symptoms-of-the-mess-2026-12-07); every cure that worked was a contract made checkable - systemd units, PEP 668, Bazel, Nix, semver checkers - and the author's own allies cure by contract (the-split-or-the-missing-contract-2026-12-07); thin contracts spread and thick ones died, options of one base cost upkeep but keep tastes (one-system-with-options-and-who-tried-2026-12-07); nobody answers what a program duplicates, and one's earlier decisions join into it (a-distro-that-speaks-for-itself-2026-12-07). The author's turn 2026-12-07-160105-idea-koyaanisqatsi.
+
+Rejected
+: Every developer learns every layer (the author's thesis read literally): not feasible at thirty million lines (Muratori), knowledge is dispersed and coordinated by signals (Hayek), and Oberon reached a knowable whole only by refusing hardware and features; kept instead as one layer down, asked. One distribution for all: a monoculture is one failure mode for all (Geer 2003), forks are how communities leave failed governance, and experiments fed back. A distro of ours: one more contract, the waste itself. A thick cross-distro standard: the LSB died because nobody shipped against it; only thin declared files spread (os-release, AppStream). Bundled copies declared by hand (Fedora's bundled(), Debian's embedded-code-copies list): a declaration nobody checks drifts; observed instead. Teaching campaigns and prose guides alone (Debian's UpstreamGuide): advice no tool checks; every cure found was a contract made checkable. One option per setting for all tastes (NixOS modules' growth to 26,194): the option layer becomes a language of its own; tastes as typed settings per program, rendered by the owner.
+
+About
+: idea-koyaanisqatsi
+
+Research
+: symptoms-of-the-mess-2026-12-07
+
+Scope
+: one-research; lab-tools (the os-data reader: bundled copies); argenv (what a program would duplicate); the Top; the author's thesis amended
+
+Tracked by
+: bundled-copies-are-a-query

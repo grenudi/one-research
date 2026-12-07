@@ -477,3 +477,22 @@ Text
 
 About
 : there-is-no-one-offs
+
+
+<a id="2026-12-07-160105-idea-koyaanisqatsi"></a>
+### 2026-12-07-160105-idea-koyaanisqatsi
+
+At
+: 2026-12-07T16:01:05+00:00
+
+By
+: author
+
+Text
+: two more composed researches: there-is-no-on-offs one offs are destructive habit of shooting yourself and others in a foot in near future. i think we have inough experience of our own to build this upon, but looking around in world could be informative too.
+and another idea-koyaniskatsy-symptoms-and-the-cause (discord as a koyaniskatsy, if im putting it right. or idea-koyaniskatsy is even better) , the point is that most of the software bloat, hurdles all that mess that we see and deal with comes from one split in the brainset of people - separation of responsibilities, where kernel people deal with kernel, compilators and pl's with them, and developers are considered ok without understanding distributions, operating systems, where its "nice to have, but not necessary" and it results in devs not understanding environment they work in and with, messing around os, kernel , package managment, daemons, units and so on responsibilities, because it is considered allowed and even praised for a dev abstracting away from the grounds that his software, idea is stands upon, starting from being ok not understanding the pl's stack and praised to jump right into coding something , and it results in the wholedeal mess of enourmous amount of duplicating libraries, one off scripts and routines that mess up the environment, duplicating packages, versions, drifts and the whole ordeal that we have seen and keep seing (the whole list should be research and presented, explained) . basically discoordination, misscommunication between people and systems. where people understood and gathered on open software but still hasnt understood that they dont need begillion different oses, that their tastes and prefferences could be options of the same one system like different interchangable syntaxes over the same backend , and should be , otherwise they keep shooting themselves in their foots, devs keep producing bloat, and poor distro maintainers drawn trying to organize and make sense of it, spending little to no effort of making distro selfspeaking for devs so that there could be less bloat. 
+
+what do you think ?
+
+About
+: idea-koyaanisqatsi

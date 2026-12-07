@@ -440,3 +440,19 @@ Status
 
 Asked
 : 2026-12-07
+
+
+<a id="idea-koyaanisqatsi"></a>
+### idea-koyaanisqatsi
+
+Question
+: Is most software bloat and mess - duplicated libraries, language package managers beside the distro, curl-pipe-sh, containers around the distro, drift, one-off scripts - caused by one split in how people think, the separation of responsibilities that lets a developer ignore the OS, distro and stack beneath; or is that split a necessary division of labour whose fault is missing contracts between layers; and what would make one system with preferences as options, and a distro that speaks for itself to developers?
+
+Status
+: open
+
+About
+: one
+
+Asked
+: 2026-12-07

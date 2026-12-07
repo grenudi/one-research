@@ -11093,3 +11093,1046 @@ Author
 
 Takes
 : read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change. Read again 2026-12-07 (there-is-no-one-offs): so a behaviour meant to be temporary gains dependents too.
+
+
+<a id="abate-dependency-solving-2020"></a>
+### Dependency Solving Is Still Hard, but We Are Getting Better at It
+
+Url
+: https://arxiv.org/abs/2011.07851
+
+Author
+: Pietro Abate, Roberto Di Cosmo, Georgios Gousios, Stefano Zacchiroli
+
+Year
+: 2020
+
+Takes
+: Read 2026-12-07: dependency solving is NP-complete; SAT solvers spread, solvers shared across ecosystems mostly did not - partly hard in itself, cured by a declared model and a solver, not by knowledge.
+
+
+<a id="appstream-docs"></a>
+### AppStream specification
+
+Url
+: https://www.freedesktop.org/software/appstream/docs/
+
+Author
+: Matthias Klumpp
+
+Takes
+: Read 2026-12-07: metadata about components, the same across distros, used by GNOME Software, Discover, Flathub.
+
+
+<a id="arch-people"></a>
+### Arch Linux staff
+
+Url
+: https://archlinux.org/people/
+
+Author
+: Arch Linux
+
+Takes
+: Observed 2026-12-07: 22 developers and 70 package maintainers (the lists may overlap).
+
+
+<a id="blow-collapse-2019"></a>
+### Preventing the Collapse of Civilization
+
+Url
+: https://www.youtube.com/watch?v=ZSRHeXYDLko
+
+Author
+: Jonathan Blow
+
+Year
+: 2019
+
+Takes
+: Read in summary 2026-12-07: knowledge is lost across generations when tools hide it; each generation forgets the layers below until none can keep them - the strongest support for the author's thesis, argued from history, not measured.
+
+
+<a id="brooks-no-silver-bullet"></a>
+### No Silver Bullet: Essence and Accident in Software Engineering
+
+Url
+: https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf
+
+Author
+: Fred Brooks
+
+Year
+: 1987
+
+Takes
+: Read 2026-12-07: essential complexity cannot be removed, accidental can; with The Mythical Man-Month's conceptual integrity from one or a few minds - the design owned whole, the work beneath it divided.
+
+
+<a id="cargo-resolver-docs"></a>
+### The Cargo Book: Dependency Resolution
+
+Url
+: https://doc.rust-lang.org/cargo/reference/resolver.html
+
+Author
+: Rust project
+
+Takes
+: Read 2026-12-07: duplicates arise across semver-incompatible versions and cause problems when types cross them; cargo tree -d exists to find them, for build time and binary size.
+
+
+<a id="colfer-baldwin-mirroring-2016"></a>
+### The Mirroring Hypothesis: Theory, Evidence, and Exceptions
+
+Url
+: https://dash.harvard.edu/entities/publication/73120379-10f0-6bd4-e053-0100007fdf3b
+
+Author
+: Lyra Colfer, Carliss Baldwin
+
+Year
+: 2016
+
+Takes
+: Read 2026-12-07: 142 studies; mirroring common in firms, but open collaborative projects break it - shared visible artefacts and modular code coordinate people without an organisational tie: the interface does the coordinating.
+
+
+<a id="conway-committees-1968"></a>
+### How Do Committees Invent?
+
+Url
+: https://www.melconway.com/Home/Committees_Paper.html
+
+Author
+: Melvin Conway
+
+Year
+: 1968
+
+Takes
+: Read 2026-12-07: a system copies the communication structure of the organisation that made it; where people do not talk, the system has no interface either.
+
+
+<a id="cve-2002-0059-zlib"></a>
+### CVE-2002-0059: zlib double free
+
+Url
+: https://nvd.nist.gov/vuln/detail/CVE-2002-0059
+
+Author
+: NVD; CERT VU#368819
+
+Year
+: 2002
+
+Takes
+: Read 2026-12-07: advisories had to chase packages carrying their own zlib or linking it statically (rsync, rrdtool); no final count of the copies was ever published.
+
+
+<a id="debian-derivatives-census"></a>
+### Debian Derivatives Census
+
+Url
+: https://wiki.debian.org/Derivatives/Census
+
+Author
+: Debian
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: at least 91 active derivatives (2019); the census is now inactive, today's count not known yet.
+
+
+<a id="debian-embedded-code-copies"></a>
+### security-tracker data/embedded-code-copies
+
+Url
+: https://salsa.debian.org/security-tracker-team/security-tracker/-/raw/master/data/embedded-code-copies
+
+Author
+: Debian security team
+
+Takes
+: Counted 2026-12-07: 3,985 lines, about 720 source libraries, about 2,049 embedding entries; zlib alone 43; its header: copies are bad for fixing security flaws, the fix must go to many source packages - a list kept by hand.
+
+
+<a id="debian-initsystem-debate"></a>
+### Debate/initsystem/systemd
+
+Url
+: https://wiki.debian.org/Debate/initsystem/systemd
+
+Author
+: Debian Wiki
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07: over 1,000 unit files in Fedora, shareable unchanged across distros - the case where a declared contract removed N-way duplication.
+
+
+<a id="debian-nm-stats"></a>
+### Debian New Members statistics
+
+Url
+: https://nm.debian.org/public/stats/
+
+Author
+: Debian
+
+Takes
+: Observed 2026-12-07: 1,000 uploading Debian Developers, 46 non-uploading, 220 Debian Maintainers.
+
+
+<a id="debian-policy-manual"></a>
+### Debian Policy Manual
+
+Url
+: https://www.debian.org/doc/debian-policy/
+
+Author
+: Debian
+
+Takes
+: Read 2026-12-07: the contract every package meets - FHS (ch. 9), maintainer scripts (ch. 6), embedded code copies (4.13): use the system's copy; written, versioned, at the cost of bending each upstream.
+
+
+<a id="debian-udd"></a>
+### Ultimate Debian Database
+
+Url
+: https://wiki.debian.org/UltimateDebianDatabase
+
+Author
+: Debian
+
+Takes
+: Read 2026-12-07: packages, bugs, uploads, popcon in one public PostgreSQL to ask by SQL - a distro that answers, for those who know to ask.
+
+
+<a id="debian-upstream-guide"></a>
+### UpstreamGuide
+
+Url
+: https://wiki.debian.org/UpstreamGuide
+
+Author
+: Debian Wiki
+
+Takes
+: Read 2026-12-07: a distro's prose for upstream developers - how to be easy to package; prose, not a contract a tool checks.
+
+
+<a id="devault-downstreams-2021"></a>
+### How to make your downstream users happy
+
+Url
+: https://drewdevault.com/2021/02/09/How-to-make-your-downstreams-happy.html
+
+Author
+: Drew DeVault
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07: the same advice from an upstream's side - again prose.
+
+
+<a id="devault-let-distros-2021"></a>
+### Developers: Let distros do their job
+
+Url
+: https://drewdevault.com/2021/09/27/Let-distros-do-their-job.html
+
+Author
+: Drew DeVault
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07: upstream ships a tarball, a standard build and release notes; the distro integrates; language managers go around it (with 'Developers shouldn't distribute their own software', 2019).
+
+
+<a id="dijkstra-humble-programmer"></a>
+### The Humble Programmer (EWD340)
+
+Url
+: https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html
+
+Author
+: Edsger Dijkstra
+
+Year
+: 1972
+
+Takes
+: Read 2026-12-07: the purpose of abstraction is not to be vague but to make a new level where one can be absolutely precise.
+
+
+<a id="distrowatch-2024"></a>
+### Digging into DistroWatch
+
+Url
+: https://www.linux-magazine.com/Issues/2024/280/Digging-into-DistroWatch
+
+Author
+: Linux Magazine
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: 958 distributions listed, 274 active, 47 dormant, 637 discontinued; 323 active in 2011, 285 in 2014 - the active count falling.
+
+
+<a id="dream2nix-module-problems-2022"></a>
+### Problems of the NixOS module system
+
+Url
+: https://dream2nix.dev/development-roundups/2022-april-problems-of-nixos-module-system/
+
+Author
+: dream2nix
+
+Year
+: 2022
+
+Takes
+: Read 2026-12-07: errors found only at evaluation, poor messages, combinations no test matrix covers - the cost of options as one tree.
+
+
+<a id="electron-size-issue-2003"></a>
+### electron/electron issue #2003: app size
+
+Url
+: https://github.com/electron/electron/issues/2003
+
+Author
+: Electron
+
+Takes
+: Read 2026-12-07: a hello-world Electron installer about 48-66 MB on Linux and Windows, 117 MB on macOS - each app carries its own Chromium.
+
+
+<a id="fedora-bundling-policy"></a>
+### Fedora Packaging Guidelines: bundling and duplication of system libraries
+
+Url
+: https://docs.fedoraproject.org/en-US/packaging-guidelines/#bundling
+
+Author
+: Fedora
+
+Takes
+: Read 2026-12-07: bundling forbidden about 2006-2009, allowed since FESCo #1483 (2015) when declared as Provides: bundled(...) - declared by the packager, not observed.
+
+
+<a id="fedora-devel-unit-files-2010"></a>
+### Fedora devel: systemd unit files upstream (2010)
+
+Url
+: https://lists.fedoraproject.org/pipermail/devel/2010-July/139004.html
+
+Author
+: Lennart Poettering, fedora-devel
+
+Year
+: 2010
+
+Takes
+: Read 2026-12-07: upstream init scripts usually had a different implementation per distribution; generic unit files split from Fedora's and other distros asked to send theirs.
+
+
+<a id="flatkill"></a>
+### Flatpak - a security nightmare
+
+Url
+: https://flatkill.org/
+
+Author
+: anonymous (flatkill.org)
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: Flathub apps shipped git 2.9.3 still open to CVE-2018-11235; runtime fixes months behind distros; filesystem=host empties the sandbox.
+
+
+<a id="flatpak-introduction"></a>
+### Introduction to Flatpak
+
+Url
+: https://docs.flatpak.org/en/latest/introduction.html
+
+Author
+: Flatpak
+
+Takes
+: Read 2026-12-07: the stated reason - each distribution has its own package managers and formats, incompatible with each other.
+
+
+<a id="freedesktop-os-release"></a>
+### os-release
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/os-release.html
+
+Author
+: freedesktop.org / systemd
+
+Year
+: 2012
+
+Takes
+: Read 2026-12-07: a small declared file every distro fills - thin contracts that ask little spread (with XDG base dirs, Desktop Entry).
+
+
+<a id="geer-cyberinsecurity-2003"></a>
+### CyberInsecurity: The Cost of Monopoly
+
+Url
+: https://www.schneier.com/essays/archives/2003/09/cyberinsecurity_the.html
+
+Author
+: Dan Geer, Bruce Schneier et al.
+
+Year
+: 2003
+
+Takes
+: Read in summary 2026-12-07: one dominant system is one failure mode for all - the case for diversity.
+
+
+<a id="gentoo-use-flags"></a>
+### USE flag
+
+Url
+: https://wiki.gentoo.org/wiki/USE_flag
+
+Author
+: Gentoo Wiki
+
+Takes
+: Read 2026-12-07: options decided at build; the official binary host (Dec 2023) covers default flags only - combinations do not scale.
+
+
+<a id="guix-full-source-bootstrap"></a>
+### The Full-Source Bootstrap: Building from source all the way down
+
+Url
+: https://guix.gnu.org/en/blog/2023/the-full-source-bootstrap-building-from-source-all-the-way-down/
+
+Author
+: Guix
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: the whole distribution built from a seed of a few hundred bytes - trust and reproducibility as properties of the whole graph.
+
+
+<a id="hertzog-distributing-apps-2014"></a>
+### The problem of distributing applications
+
+Url
+: https://raphaelhertzog.com/2014/09/04/the-problem-of-distributing-applications/
+
+Author
+: Raphaël Hertzog
+
+Year
+: 2014
+
+Takes
+: Read 2026-12-07: Torvalds at DebConf14 - one cannot build one binary 'for Linux', only one per distro release, since glibc and distros break ABI (Subsurface); the exact words only in the video.
+
+
+<a id="jahanshahi-copy-reuse-2025"></a>
+### Beyond Dependencies: The Role of Copy-Based Reuse in Open Source
+
+Url
+: https://arxiv.org/abs/2409.04830
+
+Author
+: Mahmoud Jahanshahi, David Reid, Audris Mockus
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: copying code is common, for several motives; developers said they would use a package manager for copied code if one were offered - vendoring partly works around a missing tool or contract.
+
+
+<a id="kiczales-open-implementation"></a>
+### Beyond the Black Box: Open Implementation
+
+Url
+: https://doi.org/10.1109/52.476287
+
+Author
+: Gregor Kiczales
+
+Year
+: 1996
+
+Takes
+: Read 2026-12-07 (from summaries): black-box abstraction hides choices clients need to control; a module should offer a second, meta-level interface for them - the decisions that matter made part of the contract.
+
+
+<a id="kula-dependency-updates-2018"></a>
+### Do Developers Update Their Library Dependencies?
+
+Url
+: https://arxiv.org/abs/1709.04621
+
+Author
+: Raula Gaikovina Kula et al.
+
+Year
+: 2018
+
+Takes
+: Read 2026-12-07: 81.5% of 4,600 projects kept outdated dependencies; 69% of developers asked did not know they had vulnerable ones - ignorance from no signal at the dependency boundary.
+
+
+<a id="left-pad-2016"></a>
+### How one developer just broke Node, Babel and thousands of projects (left-pad)
+
+Url
+: https://www.infoq.com/news/2016/03/npm
+
+Author
+: InfoQ
+
+Year
+: 2016
+
+Takes
+: Read 2026-12-07: an 11-line package unpublished on 22 March 2016 broke thousands of dependents, Babel and React Native among them; restored the next day.
+
+
+<a id="lehman-laws-1980"></a>
+### Programs, Life Cycles, and Laws of Software Evolution
+
+Url
+: https://doi.org/10.1109/PROC.1980.11805
+
+Author
+: Meir Lehman
+
+Year
+: 1980
+
+Takes
+: Read 2026-12-07 (from summaries): complexity grows unless work is done to reduce it - mess is the default with or without specialists; the question is who pays the upkeep.
+
+
+<a id="lsb-wikipedia"></a>
+### Linux Standard Base
+
+Url
+: https://en.wikipedia.org/wiki/Linux_Standard_Base
+
+Author
+: Wikipedia
+
+Takes
+: Read 2026-12-07: certified binary compatibility around RPM; Debian dropped it 2015 (LWN 658809), last release 2015, called abandoned 2023 - a thick contract nobody shipped against dies.
+
+
+<a id="lwn-apt-rust-2025"></a>
+### APT Rust requirement raises questions
+
+Url
+: https://lwn.net/Articles/1046841/
+
+Author
+: Joe Brockmeier, LWN
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: Debian 13 notes its infrastructure cannot rebuild packages that link statically, so Go and Rust get limited security support; sqv pulls more than 40 crates; Static-Built-Using proposed 2022, not adopted.
+
+
+<a id="lwn-debian-vendoring-2021"></a>
+### Debian discusses vendoring - again
+
+Url
+: https://lwn.net/Articles/842580
+
+Author
+: LWN
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07: the same fight on Debian's side; the Rust team turns each crate into a package (debcargo), vendoring a last resort.
+
+
+<a id="lwn-fedora-go-vendoring-2025"></a>
+### Vendoring Go packages by default in Fedora
+
+Url
+: https://lwn.net/Articles/1005655
+
+Author
+: LWN
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: the Go SIG asked relief from one package per module; F43 'Golang packages vendored by default' - a distro giving up its contract to a language's.
+
+
+<a id="lwn-packaging-rust-fedora-2022"></a>
+### Packaging Rust for Fedora
+
+Url
+: https://lwn.net/Articles/912202
+
+Author
+: Jonathan Corbet
+
+Year
+: 2022
+
+Takes
+: Read 2026-12-07: Fedora kept one package per crate - the cost of holding the contract against a language's own manager.
+
+
+<a id="mcintosh-build-maintenance-2011"></a>
+### An Empirical Study of Build Maintenance Effort
+
+Url
+: https://rebels.cs.uwaterloo.ca/papers/icse2011src_mcintosh.pdf
+
+Author
+: Shane McIntosh et al.
+
+Year
+: 2011
+
+Takes
+: Read 2026-12-07: build upkeep adds up to 27% overhead on source changes and 44% on test changes; projects with dedicated build experts cut it to 22% and 24% - specialising a layer reduced the harm.
+
+
+<a id="muratori-clean-code-2023"></a>
+### Clean Code, Horrible Performance
+
+Url
+: https://www.computerenhance.com/p/clean-code-horrible-performance
+
+Author
+: Casey Muratori
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: textbook polymorphism ran about 10-20x slower than a switch or table on the same problem; with the debate with Robert Martin, the ask is awareness - a working model of one layer down - not mastery of all.
+
+
+<a id="muratori-thirty-million-lines"></a>
+### The Thirty-Million-Line Problem
+
+Url
+: https://caseymuratori.com/blog_0031
+
+Author
+: Casey Muratori
+
+Year
+: 2015
+
+Takes
+: Read 2026-12-07: a simple program stands on about 30 million lines of OS and driver code; his cure is a standard hardware interface - a contract at a lower layer, not universal knowledge.
+
+
+<a id="nagappan-org-structure-2008"></a>
+### The Influence of Organizational Structure on Software Quality
+
+Url
+: https://www.cs.umd.edu/users/basili/publications/proceedings/P125.pdf
+
+Author
+: Nachiappan Nagappan, Brendan Murphy, Victor Basili
+
+Year
+: 2008
+
+Takes
+: Read 2026-12-07: on Windows Vista, organisational metrics (ownership, engineers touching a binary, their distance) predicted failure better than code metrics: quality falls where ownership is diluted across a seam.
+
+
+<a id="nixos-jfp-2010"></a>
+### NixOS: A Purely Functional Linux Distribution
+
+Url
+: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C1ACBA2A51D2E5466820F5B5086EA2CE/S0956796810000195a.pdf
+
+Author
+: Eelco Dolstra, Andres Löh, Nicolas Pierron
+
+Year
+: 2010
+
+Takes
+: Read 2026-12-07: the module system as separation of concerns and extensibility - the whole OS as one option tree.
+
+
+<a id="npm-event-stream-2018"></a>
+### Details about the event-stream incident
+
+Url
+: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+
+Author
+: npm
+
+Year
+: 2018
+
+Takes
+: Read 2026-12-07: a package of about 2 million weekly downloads handed to a stranger, who added flatmap-stream to steal Copay wallet keys.
+
+
+<a id="ochoa-semver-2022"></a>
+### Breaking Bad? Semantic Versioning and Impact of Breaking Changes in Maven Central
+
+Url
+: https://arxiv.org/abs/2110.07889
+
+Author
+: Lina Ochoa et al.
+
+Year
+: 2022
+
+Takes
+: Read 2026-12-07: 83.4% of upgrades comply with semver; non-major breaking releases fell from 67.7% (2005) to 16% (2018) - a declared contract with tools that check it measurably changed behaviour.
+
+
+<a id="ousterhout-philosophy"></a>
+### A Philosophy of Software Design
+
+Url
+: https://web.stanford.edu/~ouster/cgi-bin/book.php
+
+Author
+: John Ousterhout
+
+Year
+: 2018
+
+Takes
+: Read 2026-12-07 (from summaries): deep modules - a simple interface over much function - against shallow ones whose interface costs nearly what it hides.
+
+
+<a id="parnas-criteria-1972"></a>
+### On the Criteria To Be Used in Decomposing Systems into Modules
+
+Url
+: https://dl.acm.org/doi/10.1145/361598.361623
+
+Author
+: David Parnas
+
+Year
+: 1972
+
+Takes
+: Read 2026-12-07: each module hides one decision likely to change, behind an exactly specified interface - abstraction as a contract with something hidden behind it, never hiding without the specification.
+
+
+<a id="pep-668"></a>
+### PEP 668: Marking Python base environments as externally managed
+
+Url
+: https://peps.python.org/pep-0668/
+
+Author
+: Geoffrey Thomas et al.
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07: the distro declares its environment its own and pip refuses to write into it - a mess between language and OS ended by a declared boundary, not by teaching developers.
+
+
+<a id="plan9-1995"></a>
+### Plan 9 from Bell Labs
+
+Url
+: https://9p.io/sys/doc/9.html
+
+Author
+: Rob Pike, Dave Presotto, Sean Dorward et al.
+
+Year
+: 1995
+
+Takes
+: Read 2026-12-07: everything a file over 9P, per-process namespaces - one coherent design; stopped by no ecosystem of applications or drivers.
+
+
+<a id="poettering-biggest-myths"></a>
+### The Biggest Myths
+
+Url
+: https://0pointer.net/blog/projects/the-biggest-myths.html
+
+Author
+: Lennart Poettering
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07: systemd as a common plumbing layer that removes needless differences between distros; the backlash: Debian's init votes (2014, 2019), the Devuan fork.
+
+
+<a id="prokopov-disenchantment-2018"></a>
+### Software disenchantment
+
+Url
+: https://tonsky.me/blog/disenchantment/
+
+Author
+: Nikita Prokopov
+
+Year
+: 2018
+
+Takes
+: Read 2026-12-07: Windows 95 30 MB, Windows 10 4 GB; an Android with no apps nearly 6 GB; a keyboard app 150 MB - growth paid by users, invisible to the maker.
+
+
+<a id="rfc-9413-robust-protocols"></a>
+### RFC 9413: Maintaining Robust Protocols
+
+Url
+: https://www.rfc-editor.org/rfc/rfc9413
+
+Author
+: Martin Thomson, David Schinazi
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: being liberal in what you accept lets bugs harden into a de facto specification; strict checking and active upkeep instead - tolerance where a contract should be is a cause of mess.
+
+
+<a id="search-nixos-options-2026"></a>
+### NixOS options search (nixos-unstable)
+
+Url
+: https://search.nixos.org/options
+
+Author
+: NixOS
+
+Takes
+: Observed 2026-12-07 from its search backend (index latest-53-nixos-unstable): 26,194 options; 25.11 added 1,778 and removed 807 - with RFC 42 (one typed settings per program) because one option per setting grows without end.
+
+
+<a id="seo-google-build-errors-2014"></a>
+### Programmers' Build Errors: A Case Study (at Google)
+
+Url
+: https://research.google/pubs/programmers-build-errors-a-case-study-at-google/
+
+Author
+: Hyunmin Seo, Caitlin Sadowski, Sebastian Elbaum et al.
+
+Year
+: 2014
+
+Takes
+: Read 2026-12-07: dependency errors were the leading cause of build failures (about 53% C++, 65% Java), mostly a use the BUILD file did not declare - visible only because Bazel enforces the declaration.
+
+
+<a id="shu-docker-hub-2017"></a>
+### A Study of Security Vulnerabilities on Docker Hub
+
+Url
+: https://blog.acolyer.org/2017/04/03/a-study-of-security-vulnerabilities-on-docker-hub/
+
+Author
+: Rui Shu, Xiaohui Gu, William Enck
+
+Year
+: 2017
+
+Takes
+: Read in summary 2026-12-07: 356,218 community and 3,802 official images (2016); median :latest image 153 (community) and 76 (official) vulnerabilities; children inherit 80+ from parents.
+
+
+<a id="smith-wealth-of-nations-v"></a>
+### The Wealth of Nations, Book V ch. 1 part III
+
+Url
+: https://www.econlib.org/library/Smith/smWN.html
+
+Author
+: Adam Smith
+
+Year
+: 1776
+
+Takes
+: Read 2026-12-07: division of labour is the source of productivity (Book I), and its own cost - a man on a few simple operations becomes 'as stupid and ignorant as it is possible'; the remedy he gives is general education beside the division, not its end.
+
+
+<a id="stapelberg-debian-2019"></a>
+### Winding down my Debian involvement
+
+Url
+: https://michael.stapelberg.ch/posts/2019-03-10-debian-winding-down/
+
+Author
+: Michael Stapelberg
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: slow uploads, many parallel ways to do one thing in the build stack, change too hard - a maintainer worn out by the organising.
+
+
+<a id="torvalds-no-userspace-break-2012"></a>
+### WE DO NOT BREAK USERSPACE (LKML)
+
+Url
+: https://lkml.org/lkml/2012/12/23/75
+
+Author
+: Linus Torvalds
+
+Year
+: 2012
+
+Takes
+: Read 2026-12-07: the kernel's ABI promise - the one stable contract in Linux.
+
+
+<a id="universal-blue"></a>
+### Universal Blue
+
+Url
+: https://universal-blue.org/
+
+Author
+: Universal Blue
+
+Takes
+: Read 2026-12-07: Bluefin, Bazzite as OCI images layered on one Fedora Atomic base with bootc - a taste as a thin layer over one backend.
+
+
+<a id="varda-curl-bash-2015"></a>
+### Is curl|bash insecure?
+
+Url
+: https://sandstorm.io/news/2015-09-24-is-curl-bash-insecure-pgp-verified-install
+
+Author
+: Kenton Varda
+
+Year
+: 2015
+
+Takes
+: Read 2026-12-07: over HTTPS about as trustworthy as npm; the non-security objections granted (no record of what ran, no clean removal); Sandstorm still moved to a PGP-verified install; a server can detect the pipe and serve another script (ShellDetect).
+
+
+<a id="vpri-steps-2012"></a>
+### STEPS Toward the Reinvention of Programming, final report
+
+Url
+: https://www.vpri.org/pdf/tr2012001_steps.pdf
+
+Author
+: Alan Kay et al., VPRI
+
+Year
+: 2012
+
+Takes
+: Read 2026-12-07: a personal computing system from OS to applications in about 20,000 lines through a language per domain; parts reached (Nile, Frank), never an everyday system - the remedy is better languages per layer, not everyone knowing everything.
+
+
+<a id="wirth-lean-software-1995"></a>
+### A Plea for Lean Software
+
+Url
+: https://doi.org/10.1109/2.348001
+
+Author
+: Niklaus Wirth
+
+Year
+: 1995
+
+Takes
+: Read 2026-12-07 (from summaries): software expands to fill memory and slows faster than hardware speeds up (Wirth's law); the cause he names is features without discipline and no cost signal from cheap hardware.
+
+
+<a id="xz-backdoor-2024"></a>
+### backdoor in upstream xz/liblzma (oss-security)
+
+Url
+: https://www.openwall.com/lists/oss-security/2024/03/29/4
+
+Author
+: Andres Freund
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: it came in through a distro-specific patch (sshd linked to libsystemd on Debian and Fedora); Arch's unpatched sshd was not open - diversity cut both ways.
+
+
+<a id="yin-config-errors-2011"></a>
+### An Empirical Study on Configuration Errors in Commercial and Open Source Systems
+
+Url
+: https://dl.acm.org/doi/10.1145/2043556.2043572
+
+Author
+: Zuoning Yin et al.
+
+Year
+: 2011
+
+Takes
+: Read 2026-12-07: 546 real misconfigurations; 12.2-29.7% of parameter mistakes from inconsistent values across parameters; misconfiguration a dominant cause of failure.
+
+
+<a id="zimmermann-npm-2019"></a>
+### Small World with High Risks: A Study of Security Threats in the npm Ecosystem
+
+Url
+: https://arxiv.org/abs/1902.09217
+
+Author
+: Markus Zimmermann, Cristian-Alexandru Staicu, Cam Tenny, Michael Pradel
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: an average npm package implicitly trusts 79 packages and 39 maintainers; up to 40% depend on code with a known vulnerability; about 140 of 150,000+ maintainers could halve the risk.

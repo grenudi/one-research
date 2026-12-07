@@ -120,3 +120,18 @@ Says
 
 Condenses
 : 2026-12-07-no-one-offs-on-what-others-can-reach, 2026-12-07-there-is-no-one-offs-researched, one-offs-in-our-records, one-offs-in-the-world, the-no-one-offs-claim-weighed, there-is-no-one-offs-how-it-stands, what-a-one-off-is
+
+
+### Row 9
+
+About
+: idea-koyaanisqatsi
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-the-mess-is-the-split-without-a-contract), from the author's turn 2026-12-07-160105-idea-koyaanisqatsi: the mess is the split of responsibilities without a contract at its seam - 8 of 13 symptoms (tad q symptoms) point to a missing contract, 3 to incentive, 1 to ignorance, 1 to real need (symptoms-of-the-mess-2026-12-07, measured on the author's CachyOS: five Chromium copies, 828 crates in 1,197 versions); every cure that worked was a contract made checkable (the-split-or-the-missing-contract-2026-12-07); tastes kept as options over one declaration, not contracts of their own (one-system-with-options-and-who-tried-2026-12-07); a distro speaks for itself when it answers what a program duplicates, joining the needs, actors, surface and os-data decisions (a-distro-that-speaks-for-itself-2026-12-07). Next: bundled-copies-are-a-query (failing test bundled_copy_is_drift.rs), what-would-i-duplicate, symptoms-measured-on-a-second-distro. Page: docs/idea-koyaanisqatsi.md.
+
+Condenses
+: 2026-12-07-the-mess-is-the-split-without-a-contract, a-distro-that-speaks-for-itself-2026-12-07, idea-koyaanisqatsi-how-it-stands, one-system-with-options-and-who-tried-2026-12-07, symptoms-of-the-mess-2026-12-07, the-split-or-the-missing-contract-2026-12-07
