@@ -496,3 +496,41 @@ what do you think ?
 
 About
 : idea-koyaanisqatsi
+
+
+<a id="2026-12-07-161054-idea-koyaanisqatsi"></a>
+### 2026-12-07-161054-idea-koyaanisqatsi
+
+At
+: 2026-12-07T16:10:54+00:00
+
+By
+: author
+
+Text
+: id push too "Splitting work up is also how anything this complex gets built at all: no one person can hold the kernel, compilers and a distro in their head." with current tools, representations, the way things are - no, no one can, but its only a sign to have such one console of iformation, all of this is information and relations between it. im not pushing that one persone should write it all, one wouldnt be able to in forseible time, im pushing that all actors can have the same shared view on the whole knowledge, information, system, and their relations, so that one person better understands needs and responsibilities of another, and so that actors could easily move on the responsibilities, doing a bit of kernel, a bit of process managment and his outlet that does something speciffic that he needs, but his work along the way accumulates, clarifies, helps the whole system as default not as opt in, like what we have in linux-phone-oco, where the goal is a working smartphone but along the way we touch many systems and we had to set the whole flow of how to contribute to them, of how they work, where knowledge is, where nothing tecnically prevents people of having that as a default of the whole - one and rhizome
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-160105-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-161726-idea-koyaanisqatsi"></a>
+### 2026-12-07-161726-idea-koyaanisqatsi
+
+At
+: 2026-12-07T17:17:26+01:00
+
+By
+: author
+
+Text
+: "upstream acceptance, licences, the cost of review." and how rhizome's concept eliminates all that bullshit
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-161054-idea-koyaanisqatsi

@@ -1,0 +1,115 @@
+linux-phone-oco's memory (repository docs), read at origin/main 053404b on 2026-12-07T17:19:02+01:00, read-only, through its own queries:
+
+$ tad q upstreaming-counts --format csv
+upstream,items,carried,in_review,accepted,landed,closed
+alpine-aports,1,1,0,0,0,0
+alsa-ucm-conf,1,1,0,0,0,0
+dri-devel,1,1,0,0,0,0
+git-rhizoid,2,2,0,0,0,0
+ideal-agent,5,1,0,0,4,0
+idealkb,4,0,0,0,4,0
+kmscon,1,0,1,0,0,0
+linux-arm-msm,11,10,0,0,0,1
+linux-input,1,1,0,0,0,0
+linux-pm,1,1,0,0,0,0
+linux-scsi,2,2,0,0,0,0
+linux-sound,3,3,0,0,0,0
+linux-watchdog,3,3,0,0,0,0
+sm7150-mainline,5,5,0,0,0,0
+sxmo-devel,4,0,0,0,1,3
+all,45,31,1,0,9,4
+
+$ tad q upstreams --format csv (id, kind, fork_of)
+id,kind,fork_of
+alpine-aports,distro,NULL
+alsa-ucm-conf,code-project,NULL
+device-template,kb-instance,NULL
+dri-devel,list,NULL
+fork-kmscon,code-project,kmscon
+fork-linux,code-project,sm7150-mainline
+fork-sxmo-utils,code-project,sxmo-devel
+git-rhizoid,code-project,NULL
+ideal-agent,code-project,NULL
+idealkb,kb-instance,NULL
+kmscon,code-project,NULL
+linux-arm-msm,list,NULL
+linux-input,list,NULL
+linux-pm,list,NULL
+linux-scsi,list,NULL
+linux-sound,list,NULL
+linux-watchdog,list,NULL
+nura-pmaports,distro,NULL
+sm7150-mainline,code-project,NULL
+sxmo-devel,list,NULL
+
+$ tad sql (outside = every upstream but ideal-agent, idealkb, git-rhizoid, device-template)
+side,state,n,sent,carried
+ours,draft,3,0,0
+ours,landed,8,0,0
+outside,draft,26,0,18
+outside,held,2,0,1
+outside,landed,1,1,0
+outside,superseded,1,0,0
+outside,under-review,1,1,0
+outside,withdrawn,3,0,3
+
+$ tad q carried --format csv (id, upstream, carried_in, state, last_update)
+id,upstream,carried_in,state,last_update
+sxmo-autosuspend-backoff,sxmo-devel,fork-sxmo-utils/topic/sxmo-autosuspend-backoff,withdrawn,2026-11-19
+sxmo-surya-sensors-suspend,sxmo-devel,fork-sxmo-utils/topic/sxmo-surya-sensors-suspend,withdrawn,2026-11-19
+sxmo-suspend-stop-by-profile,sxmo-devel,fork-sxmo-utils/topic/sxmo-suspend-stop-by-profile,withdrawn,2026-11-19
+pmic-wdt-wake-in-suspend,linux-watchdog,fork-linux/topic/pmic-wdt-wake-in-suspend,held,2026-11-19
+sm7150-va-macro-q6afecc-clock,sm7150-mainline,fork-linux/topic/sm7150-va-macro-q6afecc-clock,draft,2026-11-23
+surya-q6voice-calls,sm7150-mainline,fork-linux/topic/surya-q6voice-calls,draft,2026-11-23
+surya-wcd9375-wireup,sm7150-mainline,fork-linux/topic/surya-wcd9375-wireup,draft,2026-11-23
+ufs-hynix-quirks,linux-scsi,fork-linux/topic/ufs-hynix-quirks,draft,2026-11-23
+ufs-match-android,linux-scsi,fork-linux/topic/ufs-match-android,draft,2026-11-23
+walleye-audio-adsp-q6,linux-sound,fork-linux/topic/walleye-audio-adsp-q6,draft,2026-11-23
+walleye-drv2624,linux-input,fork-linux/topic/walleye-drv2624,draft,2026-11-23
+walleye-fuel-gauge-rfc,linux-pm,fork-linux/topic/walleye-fuel-gauge-rfc,draft,2026-11-23
+walleye-mdss-reset,linux-arm-msm,fork-linux/topic/walleye-mdss-reset,draft,2026-11-23
+walleye-panel-s6e3fa5,dri-devel,fork-linux/topic/walleye-panel-s6e3fa5,draft,2026-11-23
+pmic-wdt-s2-type,linux-watchdog,fork-linux/topic/pmic-wdt-s2-type,draft,2026-11-27
+iommu-arm-smmu-qcom-msm8998-mdss-identity,linux-arm-msm,fork-linux/topic/iommu-arm-smmu-qcom-msm8998-mdss-identity,draft,2026-11-28
+walleye-board,linux-arm-msm,fork-linux/topic/walleye-board,draft,2026-11-29
+walleye-nfc,linux-arm-msm,fork-linux/topic/walleye-nfc,draft,2026-11-30
+walleye-modem,linux-arm-msm,fork-linux/topic/walleye-modem,draft,2026-12-01
+walleye-touch,linux-arm-msm,fork-linux/topic/walleye-touch,draft,2026-12-01
+walleye-ufs,linux-arm-msm,fork-linux/topic/walleye-ufs,draft,2026-12-01
+walleye-pm-wakelocks,linux-arm-msm,fork-linux/topic/walleye-pm-wakelocks,draft,2026-12-02
+
+$ what each unsent item waits on
+id,upstream,state,waits
+alpine-tqftpserv-request,alpine-aports,draft,the author: a request to Alpine is made in his name
+ucm-surya-stereo-patch,alsa-ucm-conf,draft,the tas2562 slot-length fix accepted or at least posted
+walleye-panel-s6e3fa5,dri-devel,draft,"its topic branch on v7.3 made and pushed by walleye's builder, then the author's authorship, sign-off and go; a clean boot of the exact series (walleye's walleye-upstream-panel-series)"
+rhizoid-carries-mail-forks,git-rhizoid,draft,"its owner's look-around (a backlog item in git-rhizoid.github.io, beside send-back-writes-the-upstream-item and cutting-as-cargo-dependency)"
+iommu-arm-smmu-qcom-msm8998-mdss-identity,linux-arm-msm,draft,"the RAM try of image B-r5-smmu-id: the console passes 'Adding to iommu group 0' and the display stays clean"
+pd-mapper-order-finding,linux-arm-msm,draft,"the author's word"
+walleye-board,linux-arm-msm,draft,"a passing proven tag holding it (decision point 4), then the author's go; the qcom tree (arm64-for-next) is its home, the binding patch rides with it"
+walleye-board-dts,linux-arm-msm,draft,"walleye-upstream-board-dts-next (touch, haptics, display, splash, PMIC wdt node, each its own patch), the author's authorship, sign-off and go"
+walleye-mdss-reset,linux-arm-msm,draft,"the display boot proven with it on walleye, then the author's word"
+walleye-modem,linux-arm-msm,draft,"a passing proven tag (the modem-up health check on the image of list ufs-off-modem-part), then the author's go; the board topic goes first"
+walleye-nfc,linux-arm-msm,draft,"a passing proven tag (the nfc-present health check on the image of list ufs-off-nfc), then the author's go; the board topic goes first"
+walleye-pm-wakelocks,linux-arm-msm,draft,"the keeper's root run on proven/2 (awake-wakelock-held passes); then whether it goes upstream at all"
+walleye-touch,linux-arm-msm,draft,"a passing proven tag (the touch health check on the image of list ufs-off-touch), then the author's go; the board topic goes first"
+walleye-ufs,linux-arm-msm,draft,"a passing proven tag (ufs-sustained-read on the image of list ufs-on-board), the UFS series (topic/ufs-match-android) first, then the author's go; the board topic goes first"
+walleye-drv2624,linux-input,draft,"its topic branch on v7.3 made and pushed by walleye's builder, then the author's authorship, sign-off and go"
+walleye-fuel-gauge-rfc,linux-pm,draft,"the fuel gauge's readings checked on walleye (readiness class b), then the author's word for a Tested-by reply"
+ufs-hynix-quirks,linux-scsi,draft,whether it goes at all: decision 2026-11-19-walleye-ufs-no-sync-length-quirk found Android writes neither quirk on this card
+ufs-match-android,linux-scsi,draft,"walleye-ufs-try-2 on the phone (the author's go), then the series split by list (scsi, phy, pinctrl) and the author's word"
+tas2562-slot-length-patch,linux-sound,draft,"the author's word and sign-off"
+tas2562-volume-patch,linux-sound,draft,"the author's word and sign-off"
+walleye-audio-adsp-q6,linux-sound,draft,"its topic branch on v7.3 made and pushed by walleye's builder, then the author's authorship, sign-off and go; the dtsi and board patches go to linux-arm-msm as their own series"
+pmic-wdt-gen2-v1,linux-watchdog,held,"the author's word to send; first re-checked against walleye-wdt-reset-boots-charger-mode, bootstatus after a bite, surya's PM6150 bite (attended-keep-calls4-for-bite) and walleye-wdt-bite-cable-out, as each lands"
+pmic-wdt-wake-in-suspend,linux-watchdog,held,"pmic-wdt-gen2-v1 accepted, then the proof pmic-wdt-wakes-in-suspend on surya and walleye, then the author's word and sign-off"
+sm7150-va-macro-q6afecc-clock,sm7150-mainline,draft,the same split and reproduce as surya-wcd9375-wireup; folded into it if that is not upstream first
+sm7150-wcd-series,sm7150-mainline,draft,"the author's word; patches 2 and 3 apply on feat/surya-wcd937x-mic-headphone"
+surya-q6voice-calls,sm7150-mainline,draft,"pulpoff, whose work it is: whether he sends it to sm7150-mainline; we carry it as it is"
+surya-wcd9375-wireup,sm7150-mainline,draft,"surya's builder splitting the 9 commits into topics until rhizoid assemble --reproduces 29d92793b says equal; then the author's word"
+
+$ records about giving back and licences
+table,row
+research,"{""id"":""giving-back-by-distro"",""brief"":""SourceHut's ToS forbids LLM-written content (since 2026-09-10): sxmo's list is closed to our patches; Debian/Mobian, Fedora, nixpkgs and the kernel allow human-signed AI-assisted work"",""project"":""linux-phone-oco/docs"",""date"":""2026-11-19"",""question"":""For each candidate base distro, where does device work go, who reviews it, and does its AI policy let the author send AI-assisted work under his own sign-off?"",""found"":""Allow: Debian (GR 2026-08; Mobian merged SM7150 images 2025-12), Fedora (2025-10, FPCA), nixpkgs (2026-05, Assisted-by; no LLM text in PR/commit bodies since 2026-11-15), kernel. Forbid: Nura, DanctNix (2026-07), Gentoo (2024-04), anything on SourceHut (ToS since 2026-09-10, verified on man.sr.ht/terms.md), so sxmo's list. Unclear: Alpine (council #697), openSUSE, Arch/ALARM, Manjaro ARM, UBports, Droidian."",""sources"":null,""about"":""upstreams-lane"",""material"":""research/upstream-forks/2026-11-19/"",""supersedes"":null}"
+table,row
+decisions,"{""id"":""2026-11-19-licences-for-our-repositories"",""brief"":""Our code is MIT OR Apache-2.0, our device trees GPL-2.0-only OR BSD-2-Clause, our docs and data CC-BY-SA-4.0; third-party code keeps its own"",""project"":""linux-phone-oco/docs"",""date"":""2026-11-19"",""decision"":""Code (lab-tools, ideal-agent, git-rhizoid, idealkb, tad tooling, and the scripts in every base): MIT OR Apache-2.0, both texts shipped as LICENSE-MIT and LICENSE-APACHE. Device trees and dts patches we write: GPL-2.0-only OR BSD-2-Clause, with SPDX headers (the kernel's own dual licence for dts). Documentation and knowledge-base data (docs, each device base's data, device-template, the software-engineering canon, the ideal-project playbook): CC-BY-SA-4.0. Every repository adds its LICENSE files, SPDX-License-Identifier headers where files carry code, a README line naming the licences, and a check i

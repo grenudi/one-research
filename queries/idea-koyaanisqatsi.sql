@@ -8,7 +8,14 @@
 WITH
 qid AS (SELECT 'idea-koyaanisqatsi' AS id),
 d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
-pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id),
+-- Plain words: per aspect, those of the latest decision that has them (an amendment renews the question and answer).
+pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id QUALIFY row_number() OVER (PARTITION BY p.aspect ORDER BY d.date DESC, (d.amends IS NOT NULL) DESC) = 1),
+-- The three blockers of contributing by default, and what the rhizome does to each (rhizome-and-the-three-blockers-2026-12-07).
+blockers AS (SELECT * FROM (VALUES
+        (1, 'Upstream acceptance', 'eliminates the waiting; moves the acceptance', '22 topics carried in linux-phone-oco''s forks; the phone is built from them, nothing waits. 1 of 34 outside items landed; each carried topic costs at every rebase, lowered by assemble and rerere.', 'android-gki'),
+        (2, 'Licences and a project''s terms', 'leaves them, declared', 'Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo''s list took our 3 patches off; Nura and Gentoo ban AI-made work.', 'sourcehut-terms'),
+        (3, 'The cost of review', 'moves it; today it waits on us', 'Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author''s word or sign-off.', 'rigby-bird-review-2013')
+        ) AS b(n, blocker, does, measured, src)),
 sy AS (SELECT * FROM symptoms),
 roots AS (SELECT * FROM (VALUES
         ('no-contract', 1, 'No contract at the seam', 'nothing declares what crosses between the layers, so each side guesses or goes around'),
@@ -33,13 +40,14 @@ sides AS (SELECT * FROM (VALUES
             'Every cure that worked was a contract made checkable: undeclared dependencies refused (53-65% of Google build failures), semver checked (breaking minor releases 67.7% to 16%), the environment declared owned (PEP 668).', 'seo-google-build-errors-2014')
         ) AS s(n, thesis, thesis_src, counter, counter_src)),
 res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'symptoms-of-the-mess-2026-12-07' THEN 1 WHEN 'the-split-or-the-missing-contract-2026-12-07' THEN 2
-                                                      WHEN 'one-system-with-options-and-who-tried-2026-12-07' THEN 3 ELSE 4 END, id) AS pos
+                                                      WHEN 'one-system-with-options-and-who-tried-2026-12-07' THEN 3 WHEN 'a-distro-that-speaks-for-itself-2026-12-07' THEN 4
+                                                      WHEN 'a-shared-view-across-layers-2026-12-07' THEN 5 WHEN 'linux-phone-oco-as-a-case-2026-12-07' THEN 6 ELSE 7 END, id) AS pos
         FROM research WHERE about = (SELECT id FROM qid) AND id NOT LIKE '%-how-it-stands'),
 cited AS (
     SELECT DISTINCT trim(s) AS sid FROM (
         SELECT unnest(string_split(sources, ',')) AS s FROM research WHERE about = (SELECT id FROM qid) AND sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM sy WHERE sources IS NOT NULL)),
-steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), CASE id WHEN 'bundled-copies-are-a-query' THEN 1 WHEN 'what-would-i-duplicate' THEN 2 ELSE 3 END, opened, id) AS pos FROM backlog
+steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), CASE id WHEN 'the-narrowest-gate-is-seen' THEN 1 WHEN 'bundled-copies-are-a-query' THEN 2 WHEN 'what-would-i-duplicate' THEN 3 ELSE 4 END, opened, id) AS pos FROM backlog
            WHERE status IN ('open', 'in-progress') AND (about = (SELECT id FROM qid) OR id IN (SELECT tracked_by FROM d)))
 
 SELECT 0 AS ord, '# Koyaanisqatsi: software out of balance' || chr(10) || chr(10)
@@ -114,8 +122,30 @@ UNION ALL SELECT 300, '## 3. The cause: the author''s thesis beside the counter-
     || '```' || chr(10) || chr(10)
     || '| | The thesis: the split makes ignorance | The counter-thesis: the split needs a contract |' || chr(10) || '|---|---|---|' || chr(10)
     || string_agg('| ' || s.n || ' | ' || s.thesis || ' ([' || t.title || '](' || t.url || ')) | ' || s.counter || ' ([' || c.title || '](' || c.url || ')) |', chr(10) ORDER BY s.n) || chr(10) || chr(10)
-    || '**Verdict.** Both hold, at different places. The split is real, and it is needed: nobody holds thirty million lines. Praising ignorance of the ground does harm, because it removes the people who would notice what is missing. But the mess comes from the split *without a contract at its seam*. The test: every cure found was a contract made checkable, not a teaching campaign. Even the author''s allies, Muratori, Kay and Wirth, cure by contract or by discipline. What can fairly be asked of a developer is one layer down, well enough to read what leaks, and better still to ask it rather than memorise it.' || chr(10)
+    || '**Verdict.** Both hold, at different places. The split is real, and it is needed: nobody holds thirty million lines. Praising ignorance of the ground does harm, because it removes the people who would notice what is missing. But the mess comes from the split *without a contract at its seam*. The test: every cure found was a contract made checkable, not a teaching campaign. Even the author''s allies, Muratori, Kay and Wirth, cure by contract or by discipline. What can fairly be asked of a developer is one layer down, well enough to read what leaks, and better still to ask it rather than memorise it.' || chr(10) || chr(10) || '**Amended after the author''s sharpening (section 3a).** The harm is not only a matter of culture. That no one can hold the whole is a sign that nothing holds it in one place, and the contract and the shared view are one thing seen twice: the view is every seam''s contract and owner, joined.' || chr(10)
     FROM sides s JOIN sources t ON t.id = s.thesis_src JOIN sources c ON c.id = s.counter_src
+
+-- 3a: the author's sharpening - a shared view, and the rhizome against the three blockers
+UNION ALL SELECT 350, '## 3a. Sharpened: one shared view, and the rhizome' || chr(10) || chr(10)
+    || 'The author answered the counter-thesis. Nobody should have to write it all. But that no one can hold it all is only a sign that nothing holds it in one place. With one shared view of all the knowledge and its relations, anyone sees the others'' needs and responsibilities, moves across layers, and their work adds to the whole by default, not as an opt-in. Asked what stops that (upstream acceptance, licences, the cost of review), he answered: the rhizome''s concept. Both were tested. His own phone project, linux-phone-oco, is the measured case.' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
+    || '    seams["every seam''s contract and owner<br/>(needs, doors, units, packages, MAINTAINERS)"]' || chr(10)
+    || '    view[("one shared view:<br/>the contracts joined,<br/>askable from anywhere")]' || chr(10)
+    || '    seams --> view' || chr(10)
+    || '    view --> cross["an actor moves across layers<br/>linux-phone-oco: 6 layers, 20 places"]' || chr(10)
+    || '    cross --> topic["the change, a topic in an owned fork<br/>22 carried; nothing waits"]' || chr(10)
+    || '    topic --> inside["inside the commons: accumulates by default<br/>8 of 11 landed in our tools"]' || chr(10)
+    || '    topic --> offered["toward the world: offered by default,<br/>an upstream item with a state and an end"]' || chr(10)
+    || '    offered --> gate{{"the owner''s gate:<br/>acceptance, review, terms<br/>1 of 34 landed"}}' || chr(10)
+    || '    sign["our own gate: the author''s sign-off<br/>20 of 31 unsent wait here"] -.-> offered' || chr(10)
+    || '    classDef good fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10) || '    classDef gap fill:#fef3c7,stroke:#b45309,color:#111827' || chr(10)
+    || '    class view,inside good' || chr(10) || '    class gate,sign gap' || chr(10)
+    || '```' || chr(10) || chr(10)
+    || '*What to see: the shared view is not a dashboard beside the contracts. It is the contracts joined. Inside the commons that shares it, work adds up by default. Toward other projects it is offered by default and accepted at their gate. The narrowest gate measured today is our own.*' || chr(10) || chr(10)
+    || '| Blocker | What the rhizome does | Measured | Source |' || chr(10) || '|---|---|---|---|' || chr(10)
+    || (SELECT string_agg('| **' || b.blocker || '** | ' || b.does || ' | ' || b.measured || ' | [' || so.title || '](' || so.url || ') |', chr(10) ORDER BY b.n)
+        FROM blockers b JOIN sources so ON so.id = b.src) || chr(10) || chr(10)
+    || '*So:* the rhizome removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project''s terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).' || chr(10)
 
 -- 4: one system, preferences as options
 UNION ALL SELECT 400, '## 4. One system, preferences as options' || chr(10) || chr(10)
@@ -158,12 +188,14 @@ UNION ALL SELECT 600 + r.pos, '<details><summary>' || r.brief || '</summary>' ||
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 7: the decision
-UNION ALL SELECT 700, '## 7. The decision' || chr(10) || chr(10) || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
+UNION ALL SELECT 700 + row_number() OVER (ORDER BY d.date, (d.amends IS NOT NULL), d.id),
+    CASE WHEN d.amends IS NULL THEN '## 7. The decision' ELSE '### Amended: ' || CAST(d.date AS VARCHAR) || ', after the author''s later turns' END || chr(10) || chr(10)
+    || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || coalesce(', amends `' || d.amends || '`', '') || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
     || '*Binds:* ' || coalesce(d.scope, 'not said') || '.' || chr(10) || chr(10)
-    || coalesce('*Not now.* ' || (SELECT says FROM pl WHERE aspect = 'not-now') || chr(10) || chr(10), '')
-    || coalesce('*Plainly.* ' || (SELECT says FROM pl WHERE aspect = 'plainly') || chr(10), '') FROM d
+    || CASE WHEN d.amends IS NULL THEN coalesce('*Not now.* ' || (SELECT says FROM pl WHERE aspect = 'not-now') || chr(10) || chr(10), '')
+        || coalesce('*Plainly.* ' || (SELECT says FROM pl WHERE aspect = 'plainly') || chr(10), '') ELSE '' END FROM d
 
 -- 8: next
 UNION ALL SELECT 800, '## 8. Next, and what proves each done' || chr(10) || chr(10)
@@ -173,7 +205,7 @@ UNION ALL SELECT 800, '## 8. Next, and what proves each done' || chr(10) || chr(
                  FROM steps s, unnest(string_split(s.blocked_by, ',')) AS u(b) WHERE s.blocked_by IS NOT NULL AND s.blocked_by <> 'none'), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Proof |' || chr(10) || '|---|---|---|' || chr(10)
-    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' ELSE coalesce(needs, '-') END
+    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'lab-tools%' THEN 'lab-tools' WHEN title LIKE 'argenv%' THEN 'argenv' WHEN title LIKE 'linux-phone-oco%' THEN 'linux-phone-oco' ELSE coalesce(needs, '-') END
         || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
     || 'The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs). Ask: `tad q next --about idea-koyaanisqatsi`' || chr(10) FROM steps
 

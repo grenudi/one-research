@@ -689,3 +689,41 @@ Scope
 
 Tracked by
 : bundled-copies-are-a-query
+
+
+<a id="2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default"></a>
+### 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default
+
+Date
+: 2026-12-07
+
+Brief
+: The split's harm is structural: the cure is one shared view of every seam's contract and owner; the rhizome eliminates waiting, moves acceptance and review, leaves licences
+
+Decision
+: Amends 2026-12-07-the-mess-is-the-split-without-a-contract after the author's two later turns (2026-12-07-161054 and 2026-12-07-161726-idea-koyaanisqatsi).
+1. The verdict changes: the split's harm is structural, not only a matter of culture. That no one can hold the whole is a sign that nothing holds it in one place; the view people ask for first is who owns what, who needs what, where things live (a-shared-view-across-layers-2026-12-07). The contract and the view are one thing seen twice: a contract says what crosses one seam; the shared view is every seam's contract and owner joined, askable from anywhere - one as the join among owners (2026-12-02-one-is-the-join-among-owners), now named as the cure of the split. The division of labour stays; moving across it becomes cheap.
+2. Contributing by default: inside the commons that shares the view and the review, work accumulates by default - every step a record, every change a topic - and it worked (8 of 11 items landed in our own tools). Toward the world, the default is that every change is offered: carried as a topic in an owned fork with an upstream item, a state and an end, never forgotten - and accepted at the owner's gate.
+3. The rhizome against the three blockers (rhizome-and-the-three-blockers-2026-12-07): it eliminates waiting on upstream (22 topics carried, the phone built from them); it moves acceptance and review to their own time, at the cost of every rebase (lowered by assemble and rerere, not removed); it leaves licences and a project's terms (SourceHut's and Nura's bans on AI-made work), declared once instead of discovered late.
+4. The narrowest gate measured is ours: 20 of 31 unsent items wait on the author's word or sign-off (linux-phone-oco-as-a-case-2026-12-07). It is made seen first (the-narrowest-gate-is-seen); give-back is measured against Debian's 9% forwarded (give-back-measured-against-debian).
+
+Why
+: Views people ask for are about owners and needs (Codebook: 83% who, 64% where); a view made work flow back by default only under one owner (Google) and not where the owner's gate stays (Debian 9% forwarded, kernel about a third accepted, Wikipedia's reverts) - a-shared-view-across-layers-2026-12-07. In the author's own case one base let work cross six layers and twenty places; 8 of 11 landed in our tools, 1 of 34 in the world's; 22 topics carried; 20 unsent wait on the author - linux-phone-oco-as-a-case-2026-12-07. Each blocker read against git-rhizoid's concepts and measured - rhizome-and-the-three-blockers-2026-12-07. The author's turns 2026-12-07-161054 and 2026-12-07-161726-idea-koyaanisqatsi.
+
+Rejected
+: Keeping the verdict 'a culture claim, not a structural cause': the author's sharpening holds - the missing view is structural, and the contract and the view are one. 'The rhizome eliminates all three': it eliminates waiting, not acceptance, review or licences; a carried topic costs at every rebase (Android's out-of-tree half until GKI), and a project's terms closed sxmo to us whatever we carry. Making accumulation into others' projects the default: Wikipedia shows the gate moves to reverting after the fact and drives newcomers away; offered by default, accepted at the owner's gate. A view alone as the cure: awareness showed no relation to bugs or churn in 25 open projects (Mauerer 2021); the view is the contracts joined, not a dashboard beside them.
+
+About
+: idea-koyaanisqatsi
+
+Research
+: a-shared-view-across-layers-2026-12-07
+
+Amends
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Scope
+: one-research; linux-phone-oco (its upstream items and the author's gate, offered through the Top); git-rhizoid (carried topics); the author's thesis
+
+Tracked by
+: the-narrowest-gate-is-seen

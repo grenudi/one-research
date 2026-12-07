@@ -1508,31 +1508,6 @@ Material
 : research/idea-koyaanisqatsi/2026-12-07/
 
 
-<a id="idea-koyaanisqatsi-how-it-stands"></a>
-### idea-koyaanisqatsi-how-it-stands
-
-Date
-: 2026-12-07
-
-Brief
-: Decided 2026-12-07: the mess is the split without a contract at its seam; first step bundled copies as a drift query (failing test bundled_copy_is_drift.rs)
-
-Question
-: How does idea-koyaanisqatsi stand?
-
-Found
-: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract. 13 symptoms as rows (tad q symptoms): 8 point to a missing contract at a seam, 3 to incentive, 1 to ignorance, 1 to real need (symptoms-of-the-mess-2026-12-07). The author's thesis holds as a culture claim (praising ignorance of the ground removes those who would notice), not as the structural cause (the-split-or-the-missing-contract-2026-12-07). One system with options exists at four depths, each paying upkeep; keep diversity of tastes, drop diversity of contracts (one-system-with-options-and-who-tried-2026-12-07). A distro speaks for itself when it answers what a program duplicates; one's needs, actors, surface and os-data decisions join into it (a-distro-that-speaks-for-itself-2026-12-07). Next: bundled-copies-are-a-query (lab-tools, failing test bundled_copy_is_drift.rs, after os-drift-is-a-query), what-would-i-duplicate (argenv), symptoms-measured-on-a-second-distro. Page: docs/idea-koyaanisqatsi.md from tad q idea-koyaanisqatsi.
-
-Sources
-: debian-embedded-code-copies,pep-668,parnas-criteria-1972,hertzog-distributing-apps-2014
-
-About
-: idea-koyaanisqatsi
-
-Material
-: research/idea-koyaanisqatsi/2026-12-07/
-
-
 <a id="one-system-with-options-and-who-tried-2026-12-07"></a>
 ### one-system-with-options-and-who-tried-2026-12-07
 
@@ -1610,6 +1585,124 @@ Verdict: the cause is the split without a contract at its seam - between a progr
 
 Sources
 : smith-wealth-of-nations-v,hayek-1945-econlib,conway-committees-1968,colfer-baldwin-mirroring-2016,nagappan-org-structure-2008,brooks-no-silver-bullet,parnas-criteria-1972,dijkstra-humble-programmer,spolsky-leaky,kiczales-open-implementation,ousterhout-philosophy,wirth-lean-software-1995,project-oberon,vpri-steps-2012,muratori-thirty-million-lines,muratori-clean-code-2023,blow-collapse-2019,hyrums-law,rfc-9413-robust-protocols,ochoa-semver-2022,lehman-laws-1980,mcintosh-build-maintenance-2011,seo-google-build-errors-2014,kula-dependency-updates-2018,jahanshahi-copy-reuse-2025,abate-dependency-solving-2020,dolstra-thesis,pep-668
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="a-shared-view-across-layers-2026-12-07"></a>
+### a-shared-view-across-layers-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: A shared view is the need people name first and lets work cross layers; it made work flow back by default only under one owner - elsewhere acceptance stays at the owner's gate
+
+Question
+: Is 'no one can hold it all' a sign of a missing shared view of the whole and its relations; who built one, and did it let people move across layers and make their work accumulate into the whole by default?
+
+Found
+: The author's sharpened thesis (turn 2026-12-07-161054-idea-koyaanisqatsi): "no one can hold it all" is a sign of a missing shared view - one console of the whole knowledge and its relations - with which every actor sees the others' needs and responsibilities, moves across layers, and whose work along the way accumulates into the whole by default. Tested against those who built such a view.
+
+The need is real and it is mostly about people: 1,000 Microsoft engineers asked for who the engineers of a feature are (83%), an expert (67%), where another team's code lives (64%), who their change affects (57%) (Codebook 2010); 45 of the 58 barriers newcomers meet are about finding their way - orientation, where to start, docs, environment - and 13 about how they are received (Steinmacher 2015). A view answers the 45. Views exist at scale: Google's one repository read by all (2 billion lines, visibility its users' main reason to prefer it), the kernel's MAINTAINERS (2,116 maintainers, 145 areas orphaned) with lore and Elixir, Debian's whole source searchable with each patch's forwarding status in UDD, nixpkgs as one repository for every ecosystem (83,527 pull requests merged in 2025), Software Heritage's graph of 27 billion files.
+
+But a view alone did not make work flow back by default anywhere outside one owner. Google does it with one owner, one licence, one test system and global approvers who may skip a team's review. Debian, with its whole source one view, forwarded 9% of its 72,279 patches (64% not forwarded). Kernel acceptance is about a third, predicted by the sender's track record, slower the more subsystems a patch crosses (Jiang 2013). Awareness of dependencies helped coordination in firms but showed no relation to bugs or churn in 25 open projects (Mauerer 2021). Where accumulation was made the default - Wikipedia - the gate moved to reverting after the fact, and rejection drove newcomers away (Halfaker 2013). The jump in kernel newcomers (613 in 7.2) came with LLMs, not with a new view. Android's out-of-tree half of device kernels was cured by a contract at the seam (GKI's stable module interface) and upstream-first, not by visibility.
+
+Verdict on the sharpened thesis: right that the view is missing and that its absence is structural, not cultural - knowledge of the ground is unequally held because nothing holds it in one place, and the first-order need people state is the view. And the view and the contract are one thing seen twice: a contract says what crosses one seam; the view is all the contracts and owners joined, so anyone can ask any seam. What the view does not give is acceptance into another's whole: that stays at the owner's gate - review attention, trust in the sender, one owner and one licence on both sides.
+
+Sources
+: begel-codebook-2010,steinmacher-barriers-2015,potvin-google-monorepo-2016,jaspan-monorepo-2018,linux-maintainers-file,debian-udd-patches,jiang-will-my-patch-2013,mauerer-stc-2021,halfaker-rise-decline-2013,lwn-7-2-stats,android-gki
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="linux-phone-oco-as-a-case-2026-12-07"></a>
+### linux-phone-oco-as-a-case-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: linux-phone-oco: one base let work cross six layers and twenty places; 8 of 11 items landed in our tools, 1 of 34 in the world's; 20 unsent wait on the author
+
+Question
+: In the author's own case, linux-phone-oco, how many outside projects did the work touch, what accumulated back, what is carried, and what does the rest wait on?
+
+Found
+: linux-phone-oco, read through its own memory (repository docs, queries upstreaming-counts, upstreams, carried, at origin/main 053404b, 2026-12-07; material linux-phone-oco-upstreaming.txt). The case the author names: the goal is a working phone, and on the way the work touched 20 places - 9 kernel lists and trees (linux-arm-msm, dri-devel, linux-input, linux-pm, linux-scsi, linux-sound, linux-watchdog, sm7150-mainline, and the fork that carries them), alsa-ucm-conf, Alpine's aports, Nura's pmaports, kmscon, sxmo, and our own tools (ideal-agent, idealkb, git-rhizoid, device-template). Six layers: device tree and drivers in the kernel, sound configuration, distro packaging, the console, the phone shell, and the tools that hold it all. One base holds every record of every place, each upstream with its address and how it takes contributions, each item with what it waits on - a shared view of the whole, and agents did cross layers through it.
+
+What accumulated where. Into the base: everything, by default - each step a record. Into our own tools: 8 of 11 items landed (ideal-agent, idealkb), where the review is ours and the view is shared. Into the world's projects: of 34 items, 2 were sent - one landed in sxmo-utils (2026-11-17), one is under review in kmscon (sent 2026-12-02); 26 are drafts never sent, 2 held, 3 withdrawn, 1 superseded. 22 topics are carried in our forks (fork-linux 18, fork-sxmo-utils 3, one held) and the phone is built from them: nothing waits on an upstream to work. What the unsent wait on: 20 of 31 name the author - his word, his authorship and sign-off, his go - and most of the rest a proven tag on the device. The closed doors are not technical: SourceHut's terms forbid LLM-written content since 2026-09-10, so sxmo's list took the 3 withdrawn patches off; Nura (postmarketOS until 2026-09-27) and Gentoo ban AI-made contributions; the kernel, Debian, Fedora and nixpkgs take AI-assisted work under a human's sign-off (giving-back-by-distro, 2026-11-19). Licences were decided once and are declared per path (2026-11-19-licences-for-our-repositories: code MIT OR Apache-2.0, device trees GPL-2.0-only OR BSD-2-Clause, data CC-BY-SA-4.0, third-party code its own).
+
+So the measured case says: a shared view did let the work cross six layers and twenty places, and did make accumulation the default - inside the commons that shares the view. Toward projects outside it, accumulation is still opt-in at their gate, and the gate that holds most of our work today is our own: a person's sign-off.
+
+Sources
+: sourcehut-terms
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="rhizome-and-the-three-blockers-2026-12-07"></a>
+### rhizome-and-the-three-blockers-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: The rhizome eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences and terms, declared
+
+Question
+: Does the rhizome's concept - topics carried in owned forks, tags, following upstream - eliminate, move or leave the blockers of contributing by default: upstream acceptance, licences, the cost of review?
+
+Found
+: The author's answer to the three blockers of contributing by default (turn 2026-12-07-161726-idea-koyaanisqatsi): the rhizome's concept eliminates them. Read from git-rhizoid's own base and measured on linux-phone-oco, each blocker plainly:
+
+Upstream acceptance - eliminated as a wait, moved as a cost. A cutting is an owned fork; our changes are topics assembled onto each new base (rhizoid assemble, rerere shared), a topic upstream rejected stays carried and names its item, and the patch branch against the tracking branch is a clean patch any upstream can take (git-rhizoid design log; the author's 2026-12-03 turn in rust-ide-one: "why do we need to wait on anything?"). Measured: 22 topics carried in linux-phone-oco's forks and the phone is built from them; nothing waits on an upstream to work. What does not go away: the work reaches the world's whole only when the upstream takes it (1 of 34 so far), and each carried topic costs at every rebase - Android's device kernels carried up to half their code out of tree with fixes up to 18 months late until a stable interface and upstream-first cured it (GKI); Desaulniers 2023 models the cost as rebases times conflict. Rhizoid lowers that cost (assemble, rerere, carried apart from on-its-way in status), it does not remove it.
+
+Licences - left, made declared. A licence travels with the code; carrying it changes nothing (Pfeiffer 2022: incompatibilities 2.3% of Cargo to 20.8% of PyPI). What linux-phone-oco did is declare them once per path (2026-11-19-licences-for-our-repositories) and per upstream how it takes work. The walls actually met were not licences but terms: SourceHut forbids LLM-written content since 2026-09-10, so sxmo's list took our 3 patches off; Nura and Gentoo ban AI-made work; the kernel, Debian, Fedora and nixpkgs take it under a human's sign-off. A fork carries such work for us; it does not make it the whole's.
+
+Review - moved, and today it waits on us. Topics are small reviewable units, reviewed once and carried; within the commons that shares the view and the review (ideal-agent, idealkb) 8 of 11 items landed. Toward the world, review is done twice - ours, then the upstream's (Rigby and Bird 2013: about two reviewers a change; the kernel's about 1.3 responses a patch). Measured: 20 of the 31 unsent items in linux-phone-oco wait on the author's word, authorship or sign-off - the Developer Certificate of Origin and the AI policies put one human in the loop of every give-back, and that human is the narrowest gate.
+
+So the rhizome eliminates waiting, and makes give-back a tracked default rather than a forgotten one (every carried topic an item with a state and an end); it moves acceptance and review to where they can be done in their own time; it leaves licences and terms, declared instead of discovered late. "Contributes by default" holds inside the commons; toward the world it becomes "offered by default, accepted at the owner's gate".
+
+Sources
+: git-rhizoid-design-log,android-gki,desaulniers-forking-not-free-2023,pfeiffer-licence-incompat-2022,sourcehut-terms,rigby-bird-review-2013,jiang-will-my-patch-2013,debian-udd-patches
+
+About
+: idea-koyaanisqatsi
+
+Material
+: research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="idea-koyaanisqatsi-how-it-stands"></a>
+### idea-koyaanisqatsi-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: Decided and amended 2026-12-07: the split's harm is a missing contract, and the shared view is the contracts joined; the rhizome removes waiting, moves acceptance and review
+
+Question
+: How does idea-koyaanisqatsi stand?
+
+Found
+: Answered 2026-12-07 by 2026-12-07-the-mess-is-the-split-without-a-contract, amended the same day by 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default after the author's turns 2026-12-07-161054 and 2026-12-07-161726-idea-koyaanisqatsi. 13 symptoms (tad q symptoms): 8 a missing contract, 3 incentive, 1 ignorance, 1 real need (symptoms-of-the-mess-2026-12-07). The split's harm is structural: the shared view people ask for first is who owns and needs what, and it is the contracts joined (a-shared-view-across-layers-2026-12-07); it made work flow back by default only under one owner. In linux-phone-oco one base let work cross six layers and twenty places; 8 of 11 items landed in our tools, 1 of 34 in the world's, 22 topics carried, 20 unsent waiting on the author (linux-phone-oco-as-a-case-2026-12-07). The rhizome eliminates waiting, moves acceptance and review, leaves licences and terms, declared (rhizome-and-the-three-blockers-2026-12-07). Tastes stay options over one declaration (one-system-with-options-and-who-tried-2026-12-07); a distro speaks for itself when it answers what a program duplicates (a-distro-that-speaks-for-itself-2026-12-07). Next: the-narrowest-gate-is-seen, bundled-copies-are-a-query (failing test bundled_copy_is_drift.rs), what-would-i-duplicate, give-back-measured-against-debian, symptoms-measured-on-a-second-distro. Page: docs/idea-koyaanisqatsi.md from tad q idea-koyaanisqatsi.
+
+Sources
+: debian-embedded-code-copies,pep-668,parnas-criteria-1972,hertzog-distributing-apps-2014,git-rhizoid-design-log,debian-udd-patches
 
 About
 : idea-koyaanisqatsi

@@ -1110,3 +1110,44 @@ Needs
 
 Proof
 : a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider
+
+
+<a id="the-narrowest-gate-is-seen"></a>
+### linux-phone-oco: what waits on the author - his word, authorship, sign-off, go - is one ordered view the author opens, so the narrowest gate of give-back is seen and spent first
+
+Status
+: open
+
+Note
+: Measured 2026-12-07 (linux-phone-oco-as-a-case-2026-12-07): 20 of 31 unsent items wait on the author. Raise to the Top: the item belongs in linux-phone-oco's base, offered from here.
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a query in linux-phone-oco's docs base that lists every upstream item and backlog item waiting on the author, oldest first, with what each would unblock; 20 items on 2026-12-07
+
+
+<a id="give-back-measured-against-debian"></a>
+### Measure give-back as the rhizome makes it default: of the topics carried in our forks, how many are sent and how many landed, each month, beside Debian's 9% forwarded
+
+Status
+: open
+
+Note
+: 2026-12-07: 22 carried, 2 of 34 outside items sent, 1 landed. The measure tells whether offered-by-default becomes accepted.
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: research
