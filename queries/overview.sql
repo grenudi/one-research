@@ -283,6 +283,6 @@ UNION ALL SELECT 700, '## 10. What is still open' || chr(10) || chr(10) || (SELE
     || string_agg('- ' || q.question || coalesce(' *(about: ' || (SELECT lower(name) FROM notions n WHERE n.id = q.about) || ')*', ''), chr(10) ORDER BY q.asked, q.id) || chr(10) || chr(10)
     || 'Ask: `tad q questions`' || chr(10)
     FROM questions q WHERE q.status = 'open'
-UNION ALL SELECT 800, '---' || chr(10) || chr(10) || 'How this stands for those working on it: `tad q about --subject one`. The readers'' reports behind the findings, whole: [research/one/2026-12-02/](research/one/2026-12-02/README.md). The research pages, each composed whole from the rows: [docs/composed/](docs/composed/README.md). Every table as a page: [docs/index.md](docs/index.md).' || chr(10)
+UNION ALL SELECT 800, '---' || chr(10) || chr(10) || 'How this stands for those working on it: `tad q about --subject one`. The readers'' reports behind the findings, whole: [research/one/2026-12-02/](research/one/2026-12-02/README.md). The research pages, each composed whole from the rows: [docs/composed/](docs/composed/README.md). Every table, as a page on your own machine: `tad render` writes one per table into docs/.' || chr(10)
 )
 SELECT ord, md FROM blocks ORDER BY ord;

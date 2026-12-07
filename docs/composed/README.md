@@ -1,6 +1,6 @@
 # The composed pages
 
-*Each page here is the answer of one query, written down whole from the rows of this base - never by hand. The pages tad renders one per table are beside this folder: [docs/index.md](../index.md). The front page for any reader is [OVERVIEW.md](../../OVERVIEW.md).*
+*Each page here is the answer of one query, written down whole from the rows of this base - never by hand. The pages one per table are made on demand, not kept: `tad render` writes them into docs/ (or ask `tad q`). The front page for any reader is [OVERVIEW.md](../../OVERVIEW.md).*
 
 | Page | What it holds | Subject | Query |
 |---|---|---|---|
