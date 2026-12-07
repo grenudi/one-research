@@ -26,7 +26,22 @@ Date
 : 2026-12-07
 
 Says
-: Stands 2026-12-07 at 'not yet' (decision 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one): no Lisp now, logic in Rust. Of ten Lisps only Steel lives inside a Rust program (lisp-landscape-2026-12-07); five of the author's six themes are answered by models and stores, the sixth - a REPL over live values - is crius' (lisp-themes-answered); the pasted talk's claims checked (lisp-pasted-claims-checked). Next: lisp-measure-repl-in-crius-shell, waiting for crius' first shell. Page: docs/lisp.md (tad q lisp). Hand-over: a-lisp-for-one-how-it-stands.
+: Stands 2026-12-07 at 'not yet', on the whole field (decision 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius, replacing 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one): no Lisp now, logic in Rust. 113 Lisps are candidate rows grouped by memory; gc-native, own-vm, host-runtime and interpreter ruled out as second runtimes, no-gc learned (lisp-field-2026-12-07); in practice none near Rust has a production user (lisp-in-practice-2026-12-07); Guix's declared value is learned, its Lisp not adopted (declared-value-and-live-values). Next: lisp-measure-repl-in-crius-shell, waiting for crius' first shell; lisp-look-again by 2027-06. Grew into a-script-that-declares-its-needs. Page: docs/lisp.md (tad q lisp). Hand-over: a-lisp-for-one-how-it-stands.
 
 Condenses
-: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one, a-lisp-for-one-how-it-stands, lisp-landscape-2026-12-07, lisp-pasted-claims-checked, lisp-themes-answered
+: 2026-12-07-a-lisp-for-one-researched, 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one, 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius, a-lisp-for-one-how-it-stands, declared-value-and-live-values, lisp-field-2026-12-07, lisp-in-practice-2026-12-07, lisp-landscape-2026-12-07, lisp-pasted-claims-checked, lisp-themes-answered
+
+
+### Row 3
+
+About
+: a-script-that-declares-its-needs
+
+Date
+: 2026-12-07
+
+Says
+: Stands 2026-12-07 decided (2026-12-07-needs-declared-once-made-true-by-their-owners): a program declares its needs once, in Rust (argenv grown), and each is made true by its fact's owner - the distro package, systemd drop-ins - and checked by asking them; OS-wide package management through cargo rejected as a second owner. 136 tools are candidate rows by who makes a need true (needs-field-2026-12-07); nobody made cargo the OS manager (nobody-made-cargo-an-os-package-manager); our setup reinvents the reconciler three times (our-setup-reinvents-the-reconciler). Next: argenv-declares-needs (test in argenv's repository, raised to the Top), setup-is-units-not-scripts, needs-by-capability-measure. Page: docs/needs.md (tad q needs). Hand-over: a-script-that-declares-its-needs-how-it-stands.
+
+Condenses
+: 2026-12-07-needs-declared-once-made-true-by-their-owners, a-script-that-declares-its-needs-how-it-stands, needs-field-2026-12-07, nobody-made-cargo-an-os-package-manager, our-setup-reinvents-the-reconciler

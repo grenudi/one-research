@@ -306,10 +306,10 @@ Status
 : answered
 
 Answer
-: Not yet: no Lisp now, logic in Rust; if crius' shell wants a Lisp REPL, an embedded one (Steel) is tried first against a typed Rust command language, by the measure on lisp-measure-repl-in-crius-shell
+: Not yet, on the whole field of 113 Lisps: gc-native, own-vm, host-runtime and interpreter Lisps ruled out as second runtimes; no-GC learned; only a Lisp inside crius' Rust shell stays open, Steel first, decided by a measure
 
 Answered by
-: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+: 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius
 
 Asked
 : 2026-12-07
@@ -323,6 +323,28 @@ Question
 
 Status
 : open
+
+About
+: one-owner-per-fact
+
+Asked
+: 2026-12-07
+
+
+<a id="a-script-that-declares-its-needs"></a>
+### a-script-that-declares-its-needs
+
+Question
+: Scripts set up most of a system, yet none can declare the programs, libraries and system state it needs and have them made true - the shell is never at home in its distro, and rust-script and cargo stop at crates. How should a program or script of ours say what it needs, who makes each need true, and would OS-wide package management through cargo make sense?
+
+Status
+: answered
+
+Answer
+: Declared once in Rust (argenv grown), made true by each fact's owner - the distro package, systemd drop-ins - and checked by asking them; cargo stays crates-only, no setup scripts
+
+Answered by
+: 2026-12-07-needs-declared-once-made-true-by-their-owners
 
 About
 : one-owner-per-fact

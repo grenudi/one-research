@@ -1,0 +1,10 @@
+# What was measured on the lab machine (grig, CachyOS), 2026-12-07
+
+Read-only: nothing was installed or changed; the scripts ran in the session's scratch directory.
+
+| Measure | Command | Counted |
+|---|---|---|
+| Is cargo's own script support usable? | `cargo -Zscript needs-cargo-script.rs` with cargo 1.100.1 (Arch, 2026-11-05) | refused: "the `-Z` flag is only accepted on the nightly channel"; `cargo needs-cargo-script.rs` alone: "requires `-Zscript`". Cargo script is nightly-only (tracking issue cargo#12207 open, frontmatter stabilization rust#148051 open) |
+| Does rust-script honour a declared system need? | `rust-script needs-rust-script.rs` (rust-script 0.36.0); the manifest declares `[package.metadata.system] commands = ["definitely-not-installed-xyz"]` | built and ran without a word; the program printed `declared command present: false`. The declaration is accepted and ignored: nothing checks it, nothing satisfies it |
+| What is on the machine to answer "which package gives command X"? | `which pkgfile pkcon guix`; `nix --version`; `pacman -Q osquery` | pkgfile present (Arch's file-to-package database); no PackageKit CLI; no Guix; Nix 2.36.0 present (set up by lab-machine `setup/nix.sh`: no channel, no flakes); osquery 5.23.1 present (the read side) |
+| Can the distro's own owner say which package gives each thing osctrl's first start needs? (the "ask by capability" way, on Arch) | for each of 8 commands and 1 pkg-config file: `pacman -Qoq "$(command -v CMD)"`; `pkgfile -b CMD` | **8 of 9 answered** by pacman, the owner of installed files: initdb → postgresql; psql, pg_dump, libpq.pc → postgresql-libs; osqueryd → osquery; openssl → openssl; valkey-server → valkey; systemd-ask-password → systemd. The one not installed (osctrl-cli-db) has **no answer**: pkgfile's database and pacman's files databases (`/var/lib/pacman/sync/*.files`, 0 present) were never fetched, and fetching them needs root (`pkgfile --update`, `pacman -Fy`) - not done here. So on this machine the check half (is the need met, and by whom) is answerable by the owner today; the satisfy-by-capability half needs one root step first |

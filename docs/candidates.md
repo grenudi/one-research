@@ -1004,6 +1004,21 @@ Sources
 Checked on
 : 2026-12-02
 
+Runtime
+: Nix
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/NixOS/nixpkgs
+
+Satisfied by
+: own-store
+
 
 <a id="mobile-nixos"></a>
 ### Mobile NixOS
@@ -1117,6 +1132,21 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Runtime
+: Guile Scheme
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://codeberg.org/guix/guix
+
+Satisfied by
+: own-store
 
 
 <a id="varlink"></a>
@@ -1271,6 +1301,24 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Runtime
+: Rust
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Users
+: Fedora/RHEL image mode
+
+Home
+: https://github.com/bootc-dev/bootc
+
+Satisfied by
+: container-or-image
 
 
 <a id="ostree-composefs"></a>
@@ -1987,6 +2035,21 @@ Sources
 Checked on
 : 2026-12-02
 
+Runtime
+: C++
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Home
+: https://github.com/osquery/osquery
+
+Satisfied by
+: reads-only
+
 
 <a id="kernel-ynl"></a>
 ### YAML netlink specs (YNL)
@@ -2183,6 +2246,24 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Runtime
+: Go
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Fedora CoreOS, Flatcar
+
+Home
+: https://github.com/coreos/ignition
+
+Satisfied by
+: checks-only
 
 
 <a id="snapd-assertions"></a>
@@ -3924,6 +4005,24 @@ Runtime
 With rust
 : through-c
 
+Lineage
+: other-lisp
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: experimental
+
+Home
+: https://github.com/carp-lang/Carp
+
 
 <a id="metacarp"></a>
 ### Metacarp
@@ -3963,6 +4062,24 @@ Runtime
 
 With rust
 : through-c
+
+Lineage
+: other-lisp
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: young
+
+Home
+: https://github.com/cyberwitchery/metacarp
 
 
 <a id="steel"></a>
@@ -4004,6 +4121,27 @@ Runtime
 With rust
 : inside
 
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Users
+: Helix plugin system PR (open, not merged)
+
+Home
+: https://github.com/mattwparas/steel
+
 
 <a id="rust-small-lisps"></a>
 ### Small Lisps in Rust: tulisp, scheme-rs, Ketos, rust_lisp, glisp
@@ -4034,6 +4172,21 @@ Runtime
 
 With rust
 : inside
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
 
 
 <a id="janet"></a>
@@ -4071,6 +4224,27 @@ Runtime
 
 With rust
 : through-c
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Users
+: jwno tiling window manager
+
+Home
+: https://janet-lang.org/
 
 
 <a id="guile"></a>
@@ -4112,6 +4286,27 @@ Runtime
 With rust
 : through-c
 
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: production
+
+Users
+: GNU Guix, GnuCash, LilyPond
+
+Home
+: https://www.gnu.org/software/guile/
+
 
 <a id="clojure-edn"></a>
 ### Clojure, EDN, Babashka, jank
@@ -4149,6 +4344,21 @@ Runtime
 With rust
 : beside
 
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: data-and-facts
+
+Maturity
+: production
+
 
 <a id="racket"></a>
 ### Racket
@@ -4179,6 +4389,27 @@ Runtime
 
 With rust
 : beside
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: How to Design Programs courses; DrRacket
+
+Home
+: https://racket-lang.org/
 
 
 <a id="sbcl-coalton"></a>
@@ -4214,6 +4445,21 @@ Runtime
 With rust
 : beside
 
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: gradual
+
+Purpose
+: proof-and-types
+
+Maturity
+: production
+
 
 <a id="prescheme"></a>
 ### Pre-Scheme restoration
@@ -4248,6 +4494,27 @@ Runtime
 With rust
 : through-c
 
+Lineage
+: scheme
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: experimental
+
+Users
+: Scheme 48 VM
+
+Home
+: https://prescheme.org/
+
 
 <a id="rust-datalog"></a>
 ### Datalog in Rust: ascent, datafrog, crepe, differential-dataflow
@@ -4278,3 +4545,10623 @@ Runtime
 
 With rust
 : inside
+
+
+<a id="comtrya"></a>
+### comtrya (comtrya-lib)
+
+Family
+: system-model
+
+Types
+: manifests of packages, users, groups, files and commands, applied through 14 package providers
+
+Activity
+: pushed 2026-12-01; comtrya-lib 0.13.0 (seen 2026-12-07)
+
+Cost
+: names written per OS by hand; no mapping between distros
+
+Stance
+: learn
+
+Why
+: The nearest Rust program that installs declared system state; its per-OS variants show the missing piece: a name for a need that every distro resolves
+
+Sources
+: comtrya-repo
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust; also a library on crates.io
+
+With rust
+: inside
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://github.com/comtrya/comtrya
+
+Satisfied by
+: distro-manager
+
+
+<a id="metapac"></a>
+### metapac
+
+Family
+: system-model
+
+Types
+: TOML package lists per backend (21 backends), synced and cleaned
+
+Activity
+: pushed 2026-11-15 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: Declared package lists across backends, but each name per backend, and clean with empty lists would remove everything: a second owner of what is installed
+
+Sources
+: metapac-repo
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+With rust
+: beside
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://github.com/ripytide/metapac
+
+Satisfied by
+: distro-manager
+
+
+<a id="system-manager"></a>
+### numtide system-manager
+
+Family
+: system-model
+
+Types
+: NixOS modules - packages, /etc files - applied to Ubuntu or Debian
+
+Activity
+: pushed 2026-12-07 (seen 2026-12-07)
+
+Cost
+: Nix as a second owner of programs beside the distro; other distros unsupported; existing files block activation
+
+Stance
+: learn
+
+Why
+: The OS-as-one-declared-value model carried onto a foreign distro: shows where it rubs against the distro's own owners
+
+Sources
+: system-manager-repo
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Nix
+
+With rust
+: beside
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://github.com/numtide/system-manager
+
+Satisfied by
+: own-store
+
+
+<a id="cargo-deb-rpm"></a>
+### cargo-deb and cargo-generate-rpm
+
+Family
+: store-and-build
+
+Types
+: a crate made into a distro package: dependencies derived from the binary (dpkg-shlibdeps, ldd), systemd units, sysusers and tmpfiles carried
+
+Activity
+: cargo-deb 3.8.0 2026-09-01; cargo-generate-rpm 0.21.1 2026-10-17 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: Declared in Cargo.toml, satisfied by the distro's own owner: the way that keeps one owner per fact; the conveyor does the same for Arch from a PKGBUILD
+
+Sources
+: cargo-deb-readme, cargo-generate-rpm
+
+Checked on
+: 2026-12-07
+
+Runtime
+: cargo subcommands, Rust
+
+With rust
+: inside
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Satisfied by
+: distro-package
+
+
+<a id="systemd-declared-state"></a>
+### systemd drop-ins: sysusers.d, tmpfiles.d, units with conditions
+
+Family
+: system-model
+
+Types
+: users, groups, files, directories, services and one-shot steps as declared files; a step's condition asks whether it is done
+
+Activity
+: systemd v263 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: Already how our packages declare state (osctrl-arch); setup steps as units that ask the fact's owner before acting replace setup scripts with no new language
+
+Sources
+: sysusers-tmpfiles, arch-no-automation, osctrl-arch-first-start
+
+Checked on
+: 2026-12-07
+
+Runtime
+: systemd, C
+
+With rust
+: beside
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Satisfied by
+: distro-package
+
+
+<a id="distro-provides-query"></a>
+### Asking the distro by capability: dnf5 provides, apt-get satisfy, PackageKit, AppStream, pacman -Qo/-F, pkgfile
+
+Family
+: other
+
+Types
+: a need named as a command, a file or a pkg-config name, resolved by the distro to its package
+
+Activity
+: dnf5, apt, PackageKit 1.4.1 (2026-11-20), AppStream 1.2.3 (seen 2026-12-07)
+
+Cost
+: no cross-distro table maps a need to each distro's package
+
+Stance
+: learn
+
+Why
+: The owner of 'which package gives X' already exists in every distro; on our Arch machine pacman answered 8 of 9 of osctrl's needs (measures.md)
+
+Sources
+: distro-provides, packagekit-appstream-provides, arch-no-automation
+
+Checked on
+: 2026-12-07
+
+Runtime
+: each distro's own tools
+
+With rust
+: beside
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Satisfied by
+: reads-only
+
+
+<a id="sbcl"></a>
+### SBCL (Steel Bank Common Lisp)
+
+Family
+: lisp
+
+Types
+: the default CL; monthly releases; type inference from declarations
+
+Activity
+: sbcl-2.6.11 2026-11-29; last commit 2026-12-07 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code, own compiler
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: Google Flights QPX (ex-ITA); Kandria game (2023)
+
+Home
+: https://www.sbcl.org/
+
+
+<a id="ccl"></a>
+### Clozure CL
+
+Family
+: lisp
+
+Types
+: fast compiler, good macOS/ObjC bridge; ACL2 often built on it
+
+Licence
+: Apache-2.0
+
+Activity
+: v1.14 2026-10-28; last commit 2026-12-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code, own compiler
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/Clozure/ccl
+
+
+<a id="ecl"></a>
+### ECL (Embeddable Common Lisp)
+
+Family
+: lisp
+
+Types
+: CL as a C library; compiles to C; runs on Android/iOS/WASM
+
+Activity
+: 26.5.5 2026-05-05; last commit 2026-11-20 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via C, also bytecode
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Home
+: https://ecl.common-lisp.dev/
+
+
+<a id="abcl"></a>
+### ABCL (Armed Bear Common Lisp)
+
+Family
+: lisp
+
+Types
+: full CL on the JVM with Java interop
+
+Activity
+: 1.9.2 (date not read); last commit 2026-11-28 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JVM
+
+Lineage
+: common-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://abcl.org/
+
+
+<a id="clisp"></a>
+### GNU CLISP
+
+Family
+: lisp
+
+Types
+: bytecode CL; commits continue but no release in 16 years
+
+Activity
+: last release 2.49 2010-07-07; last commit 2026-12-07 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own bytecode VM in C
+
+Lineage
+: common-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://gitlab.com/gnu-clisp/clisp
+
+
+<a id="gcl"></a>
+### GCL (GNU Common Lisp)
+
+Family
+: lisp
+
+Types
+: compiles through C; old Kyoto CL lineage
+
+Activity
+: 2.7.1 2025-04-11 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via C
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: Maxima and ACL2 builds historically
+
+Home
+: https://www.gnu.org/software/gcl/
+
+
+<a id="allegro-cl"></a>
+### Allegro CL
+
+Family
+: lisp
+
+Types
+: commercial CL from Franz; ARM on Mac and Linux
+
+Activity
+: 11.0 (date not read) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code, commercial
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: AllegroGraph (Franz Inc.)
+
+Home
+: https://franz.com/products/allegro-common-lisp/
+
+
+<a id="lispworks"></a>
+### LispWorks
+
+Family
+: lisp
+
+Types
+: commercial CL with CAPI GUI; 8.1 adds GTK+3 and Wayland
+
+Activity
+: 8.1.2 Personal Edition 2025-12-18 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code, commercial
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://www.lispworks.com/
+
+
+<a id="clasp"></a>
+### Clasp
+
+Family
+: lisp
+
+Types
+: CL on LLVM that links C++ libraries directly
+
+Activity
+: 3.0.1 2026-06-24; last commit 2026-12-02 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via LLVM, C++ interop
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: Cando molecular design (Schafmeister lab)
+
+Home
+: https://github.com/clasp-developers/clasp
+
+
+<a id="sicl"></a>
+### SICL
+
+Family
+: lisp
+
+Types
+: fresh modular CL; its parts (Eclector, Cleavir, Trucler) reused by Clasp and others
+
+Activity
+: no release; last commit 2026-08-30 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native, bootstrapped on a host CL
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: experimental
+
+Home
+: https://github.com/robert-strandh/SICL
+
+
+<a id="jscl"></a>
+### JSCL
+
+Family
+: lisp
+
+Types
+: CL-to-JS compiler bootstrapped from CL; partial CL
+
+Licence
+: GPL-3.0
+
+Activity
+: v0.9.0-alpha.0 2026-01-21; last commit 2026-11-18 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript
+
+Lineage
+: common-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/jscl-project/jscl
+
+
+<a id="coalton"></a>
+### Coalton
+
+Family
+: lisp
+
+Types
+: Hindley-Milner with type classes, embedded in CL; mixes with untyped CL
+
+Licence
+: MIT
+
+Activity
+: no Coalton release (pre-1.0); last commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: inside Common Lisp (SBCL)
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: static
+
+Purpose
+: proof-and-types
+
+Maturity
+: stable
+
+Users
+: HRL Laboratories quantum compiler work
+
+Home
+: https://github.com/coalton-lang/coalton
+
+
+<a id="acl2"></a>
+### ACL2
+
+Family
+: lisp
+
+Types
+: applicative CL subset that is also a theorem prover; programs and proofs together
+
+Activity
+: tag post-8.7-for-debian-gcl 2026-05-16; last commit 2026-12-06 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on a host CL (CCL, SBCL)
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: proof-and-types
+
+Maturity
+: production
+
+Users
+: AMD, Intel, Centaur: hardware verification
+
+Home
+: https://github.com/acl2/acl2
+
+
+<a id="mezzano"></a>
+### Mezzano
+
+Family
+: lisp
+
+Types
+: whole OS in CL: one address space, live objects, no Unix underneath
+
+Licence
+: MIT
+
+Activity
+: demo5 2020-07-24; last commit 2026-11-23 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bare metal x86-64 / arm64
+
+Lineage
+: common-lisp
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: configuration-and-os
+
+Maturity
+: experimental
+
+Home
+: https://github.com/froggey/Mezzano
+
+
+<a id="chez-scheme"></a>
+### Chez Scheme
+
+Family
+: lisp
+
+Types
+: R6RS, among the fastest Schemes; nanopass compiler
+
+Licence
+: Apache-2.0
+
+Activity
+: v10.4.1 2026-05-12; last commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code, own compiler
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: Racket CS backend; Cisco
+
+Home
+: https://github.com/cisco/ChezScheme
+
+
+<a id="typed-racket"></a>
+### Typed Racket
+
+Family
+: lisp
+
+Types
+: sound gradual typing with occurrence typing; contracts at typed/untyped edges
+
+Activity
+: v9.3 2026-08-10; last commit 2026-11-12 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Racket
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: gradual
+
+Purpose
+: proof-and-types
+
+Maturity
+: stable
+
+Home
+: https://github.com/racket/typed-racket
+
+
+<a id="rhombus"></a>
+### Rhombus
+
+Family
+: lisp
+
+Types
+: Racket's macro power with infix, shrubbery-notation syntax
+
+Activity
+: tag v1.0 2026-06-21; last commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Racket
+
+Lineage
+: lisp-like
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/racket/rhombus
+
+
+<a id="zuo"></a>
+### Zuo
+
+Family
+: lisp
+
+Types
+: tiny Racket for build scripts; replaces make logic
+
+Activity
+: tag v1.16 2026-08-20; last commit 2026-10-23 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: single C file
+
+Lineage
+: scheme
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Users
+: Racket's build system
+
+Home
+: https://github.com/racket/zuo
+
+
+<a id="guix"></a>
+### GNU Guix
+
+Family
+: lisp
+
+Types
+: package manager and OS configured as Scheme data and code
+
+Activity
+: 1.5.0 2026-01-22 (from this base's earlier read) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Guile
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Guix System users; HPC centres (Guix-HPC)
+
+Home
+: https://guix.gnu.org/
+
+
+<a id="hoot"></a>
+### Guile Hoot
+
+Family
+: lisp
+
+Types
+: Scheme to Wasm GC compiler with its own Wasm toolchain in Scheme
+
+Activity
+: v0.10.0 2026-10-28; last commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: WebAssembly with GC
+
+Lineage
+: scheme
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: young
+
+Users
+: Spritely Goblins in the browser
+
+Home
+: https://codeberg.org/spritely/hoot
+
+
+<a id="gambit"></a>
+### Gambit Scheme
+
+Family
+: lisp
+
+Types
+: portable compiler to C; strong threads and FFI
+
+Activity
+: tag v4.9.8 2026-08-09; last commit 2026-11-26 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via C, also JS and others
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: Gerbil; Jazz Scheme
+
+Home
+: https://github.com/gambit/gambit
+
+
+<a id="gerbil"></a>
+### Gerbil Scheme
+
+Family
+: lisp
+
+Types
+: Racket-style modules and macros on Gambit, aimed at systems programming
+
+Licence
+: LGPL-2.1
+
+Activity
+: v0.18.2 2026-04-03; last commit 2026-05-02 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Gambit, native via C
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/mighty-gerbils/gerbil
+
+
+<a id="chicken"></a>
+### CHICKEN Scheme
+
+Family
+: lisp
+
+Types
+: Cheney-on-the-MTA compile to C; large egg library; 6.x is R7RS
+
+Activity
+: 6.1.0 2026-11-05 (release directory date) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via C
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://call-cc.org/
+
+
+<a id="gauche"></a>
+### Gauche
+
+Family
+: lisp
+
+Types
+: R7RS scripting engine, fast start; no release since 2024-04 but daily commits
+
+Activity
+: 0.9.15 2024-04-23; last commit 2026-12-06 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://practical-scheme.net/gauche/
+
+
+<a id="chibi-scheme"></a>
+### Chibi-Scheme
+
+Family
+: lisp
+
+Types
+: small R7RS reference-quality implementation for embedding in C
+
+Activity
+: 0.12 2026-03-18; last commit 2026-11-30 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Home
+: https://github.com/ashinn/chibi-scheme
+
+
+<a id="bigloo"></a>
+### Bigloo
+
+Family
+: lisp
+
+Types
+: optimising Scheme compiler with optional type annotations
+
+Activity
+: v4.7b 2026-09-30; last commit 2026-09-15 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via C, also JVM
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: Hop / Hop.js (Inria)
+
+Home
+: https://github.com/manuel-serrano/bigloo
+
+
+<a id="cyclone"></a>
+### Cyclone
+
+Family
+: lisp
+
+Types
+: R7RS to C with Cheney-on-the-MTA and concurrent GC for native threads
+
+Licence
+: MIT
+
+Activity
+: v0.36.0 2024-02-13; last commit 2026-03-13 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via C
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/justinethier/cyclone
+
+
+<a id="loko"></a>
+### Loko Scheme
+
+Family
+: lisp
+
+Types
+: R6RS/R7RS compiled to machine code; can boot without an OS
+
+Activity
+: v0.13.1 2026-11-29 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native amd64, Linux or bare metal
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://gitlab.com/weinholt/loko
+
+
+<a id="mit-scheme"></a>
+### MIT/GNU Scheme
+
+Family
+: lisp
+
+Types
+: the SICP Scheme; Edwin editor
+
+Activity
+: 12.1 2023-01-07 (release directory date) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code, own compiler
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: stable
+
+Users
+: SICP / MIT courses
+
+Home
+: https://www.gnu.org/software/mit-scheme/
+
+
+<a id="kawa"></a>
+### Kawa
+
+Family
+: lisp
+
+Types
+: Scheme compiled to JVM bytecode with optional type declarations
+
+Activity
+: 3.1.1 2020-01-16; last commit 2026-09-19 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JVM
+
+Lineage
+: scheme
+
+Memory
+: host-runtime
+
+Typing
+: gradual
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://www.gnu.org/software/kawa/
+
+
+<a id="s7"></a>
+### s7
+
+Family
+: lisp
+
+Types
+: embeddable Scheme in one C file, first-class environments
+
+Activity
+: s7.tar.gz Last-Modified 2026-12-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C, one file
+
+Lineage
+: scheme
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: production
+
+Users
+: Snd sound editor; Common Music; Radium tracker
+
+Home
+: https://ccrma.stanford.edu/software/s7/
+
+
+<a id="tinyscheme"></a>
+### TinyScheme
+
+Family
+: lisp
+
+Types
+: tiny embeddable R5RS interpreter; lives on in forks
+
+Activity
+: 1.42 2020-05-30 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Lineage
+: scheme
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
+
+Users
+: GIMP Script-Fu (forked copy)
+
+Home
+: https://tinyscheme.sourceforge.net/
+
+
+<a id="stklos"></a>
+### STklos
+
+Family
+: lisp
+
+Types
+: R7RS with CLOS-like object system; many SRFIs
+
+Licence
+: GPL-2.0
+
+Activity
+: version-26.0 2026-02-10; last commit 2026-12-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/egallesio/STklos
+
+
+<a id="sagittarius"></a>
+### Sagittarius Scheme
+
+Family
+: lisp
+
+Types
+: R6RS/R7RS with large crypto and network library
+
+Activity
+: v0.9.15 2026-08-20; last commit 2026-12-02 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/ktakashi/sagittarius-scheme
+
+
+<a id="ypsilon"></a>
+### Ypsilon
+
+Family
+: lisp
+
+Types
+: R6RS/R7RS; README names LLVM-based features
+
+Licence
+: BSD-2-Clause
+
+Activity
+: v2.0.8 2022-04-16; last commit 2026-05-04 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C++
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/fujita-y/ypsilon
+
+
+<a id="larceny"></a>
+### Larceny
+
+Family
+: lisp
+
+Types
+: R7RS/R6RS research compiler; GC research lineage
+
+Activity
+: v2.0.1 2026-11-29; last commit 2026-12-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code (x86, ARM)
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: stable
+
+Home
+: https://github.com/larcenists/larceny
+
+
+<a id="scheme48"></a>
+### Scheme 48
+
+Family
+: lisp
+
+Types
+: VM written in Pre-Scheme; base of scsh
+
+Activity
+: 1.9.3 2024-11 (month from site) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM written in Pre-Scheme
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: stable
+
+Home
+: https://s48.org/
+
+
+<a id="scsh"></a>
+### scsh (Scheme Shell)
+
+Family
+: lisp
+
+Types
+: Unix process and pipe notation embedded in Scheme; the classic Lisp shell
+
+Activity
+: last commit 2024-03-10 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Scheme 48
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: dormant
+
+Home
+: https://github.com/scheme/scsh
+
+
+<a id="schemesh"></a>
+### schemesh
+
+Family
+: lisp
+
+Types
+: interactive Unix shell and Scheme REPL fused; shell syntax and Lisp mix
+
+Licence
+: GPL-2.0
+
+Activity
+: v1.0.3 2026-11-28; last commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Chez Scheme
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: young
+
+Home
+: https://github.com/cosmos72/schemesh
+
+
+<a id="stalin"></a>
+### Stalin
+
+Family
+: lisp
+
+Types
+: aggressive whole-program optimising R4RS compiler; showed how fast Scheme can be
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: whole-program compiler to C
+
+Lineage
+: scheme
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: historical
+
+Home
+: https://engineering.purdue.edu/~qobi/
+
+
+<a id="foment"></a>
+### Foment
+
+Family
+: lisp
+
+Types
+: R7RS implementation; full Unicode and threads
+
+Licence
+: MIT
+
+Activity
+: v0.4.1 tag; last commit 2022-09-07 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++
+
+Lineage
+: scheme
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/leftmike/foment
+
+
+<a id="owl-lisp"></a>
+### Owl Lisp
+
+Family
+: lisp
+
+Types
+: purely functional Scheme: no mutation
+
+Activity
+: v0.2.2 2023-10-28; last commit 2026-09-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C, or compiled to C
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://gitlab.com/owl-lisp/owl
+
+
+<a id="unsyntax"></a>
+### Unsyntax
+
+Family
+: lisp
+
+Types
+: portable R7RS expander with syntax-case (Marc Nieper-Wisskirchen)
+
+Activity
+: v0.0.3 2020-10-18; last commit 2021-09-01 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: runs on an R7RS Scheme
+
+Lineage
+: scheme
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: dormant
+
+Home
+: https://gitlab.com/nieper/unsyntax
+
+
+<a id="ribbit"></a>
+### Ribbit
+
+Family
+: lisp
+
+Types
+: R4RS in a few KB; the VM is rewritten per target
+
+Licence
+: BSD-3-Clause
+
+Activity
+: v1.0.0 2023-07-27; last commit 2026-09-29 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: tiny VM ported to ~25 host languages
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: stable
+
+Home
+: https://github.com/udem-dlteam/ribbit
+
+
+<a id="lips"></a>
+### LIPS
+
+Family
+: lisp
+
+Types
+: Scheme in the browser and Node with JS interop
+
+Activity
+: 1.0.0-beta.24 2026-11-21 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript
+
+Lineage
+: scheme
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/jcubic/lips
+
+
+<a id="biwascheme"></a>
+### BiwaScheme
+
+Family
+: lisp
+
+Types
+: Scheme interpreter in JS
+
+Licence
+: MIT
+
+Activity
+: v0.8.3 2025-09-01; last commit 2026-09-10 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript
+
+Lineage
+: scheme
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/biwascheme/biwascheme
+
+
+<a id="schism"></a>
+### Schism
+
+Family
+: lisp
+
+Types
+: self-hosting Scheme to Wasm compiler (Google); superseded in spirit by Hoot
+
+Licence
+: Apache-2.0
+
+Activity
+: archived; last commit 2021-08-30 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: WebAssembly
+
+Lineage
+: scheme
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: teaching-and-research
+
+Maturity
+: dormant
+
+Home
+: https://github.com/google/schism
+
+
+<a id="femtolisp"></a>
+### femtolisp
+
+Family
+: lisp
+
+Types
+: small fast Scheme-like Lisp; lives on inside Julia
+
+Licence
+: BSD-3-Clause
+
+Activity
+: last commit 2019-06 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in C
+
+Lineage
+: scheme
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
+
+Users
+: Julia's front end (vendored copy)
+
+Home
+: https://github.com/JeffBezanson/femtolisp
+
+
+<a id="scheme-rs"></a>
+### scheme-rs
+
+Family
+: lisp
+
+Types
+: embedded Scheme for async Rust; tiny use (hundreds of downloads)
+
+Licence
+: MPL-2.0
+
+Activity
+: 0.2.0 2026-05-06 (crates.io); last commit 2026-11-24 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust process
+
+Lineage
+: scheme
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: young
+
+Home
+: https://github.com/maplant/scheme-rs
+
+
+<a id="hackett"></a>
+### Hackett
+
+Family
+: lisp
+
+Types
+: Haskell-like typed Lisp with macros that see types; says WIP
+
+Licence
+: ISC
+
+Activity
+: last commit 2020-08-16 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: on Racket
+
+Lineage
+: other-lisp
+
+Memory
+: gc-native
+
+Typing
+: static
+
+Purpose
+: proof-and-types
+
+Maturity
+: dormant
+
+Home
+: https://github.com/lexi-lambda/hackett
+
+
+<a id="clojure"></a>
+### Clojure
+
+Family
+: lisp
+
+Types
+: persistent immutable data, REPL-driven; strong Java interop
+
+Activity
+: 1.12.8 2026-12-02; 1.13.0-alpha12 2026-12-04 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JVM
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: Nubank
+
+Home
+: https://clojure.org/
+
+
+<a id="clojurescript"></a>
+### ClojureScript
+
+Family
+: lisp
+
+Types
+: Clojure compiled to JS
+
+Licence
+: EPL-1.0
+
+Activity
+: r1.12.145 2026-05-07; last commit 2026-12-06 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript (Google Closure)
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: Logseq
+
+Home
+: https://github.com/clojure/clojurescript
+
+
+<a id="clojure-clr"></a>
+### ClojureCLR
+
+Family
+: lisp
+
+Types
+: official Clojure port to .NET
+
+Activity
+: tag clojure-1.13.0-alpha8 2026-10-02; last push 2026-11-17 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: CLR (.NET)
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/clojure/clojure-clr
+
+
+<a id="babashka"></a>
+### Babashka
+
+Family
+: lisp
+
+Types
+: fast-starting Clojure for shell scripts
+
+Licence
+: EPL-1.0
+
+Activity
+: v1.13.230 2026-11-19 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native binary (GraalVM), SCI interpreter
+
+Lineage
+: clojure
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/babashka/babashka
+
+
+<a id="sci"></a>
+### SCI (Small Clojure Interpreter)
+
+Family
+: lisp
+
+Types
+: configurable Clojure interpreter for DSLs and sandboxed eval
+
+Licence
+: EPL-1.0
+
+Activity
+: v0.15.60 2026-11-17 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JVM, JS or GraalVM native
+
+Lineage
+: clojure
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Users
+: Babashka, nbb, Clerk
+
+Home
+: https://github.com/babashka/sci
+
+
+<a id="jank"></a>
+### jank
+
+Family
+: lisp
+
+Types
+: Clojure dialect with C++ interop and JIT; alpha; startup regression named on its blog 2026-03
+
+Licence
+: MPL-2.0
+
+Activity
+: no release (alpha); last commit 2026-11-27 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via LLVM, C++ interop
+
+Lineage
+: clojure
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: experimental
+
+Home
+: https://github.com/jank-lang/jank
+
+
+<a id="basilisp"></a>
+### Basilisp
+
+Family
+: lisp
+
+Types
+: Clojure-compatible(-ish) on Python with Python interop
+
+Licence
+: EPL-1.0
+
+Activity
+: v0.5.1 2026-04-09; last commit 2026-11-22 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python 3
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/basilisp-lang/basilisp
+
+
+<a id="squint"></a>
+### Squint
+
+Family
+: lisp
+
+Types
+: light ClojureScript dialect using native JS data structures
+
+Licence
+: EPL-1.0
+
+Activity
+: v0.16.214 2026-11-15; last commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript (ES modules)
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/squint-cljs/squint
+
+
+<a id="cherry"></a>
+### Cherry
+
+Family
+: lisp
+
+Types
+: ClojureScript to ES6 modules without Closure; says experimental
+
+Activity
+: v0.6.38 2026-08-10; tag v0.6.39 2026-11-30 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript (ES modules)
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: experimental
+
+Home
+: https://github.com/squint-cljs/cherry
+
+
+<a id="clojuredart"></a>
+### ClojureDart
+
+Family
+: lisp
+
+Types
+: Clojure for Flutter apps
+
+Activity
+: 0.9.20261002 2026-10-02; last commit 2026-11-09 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Dart / Flutter
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/Tensegritics/ClojureDart
+
+
+<a id="let-go"></a>
+### let-go
+
+Family
+: lisp
+
+Types
+: almost-Clojure in Go, boots in ~7 ms (HN 2026-05)
+
+Licence
+: MIT
+
+Activity
+: v1.13.0 2026-09-20; last commit 2026-12-04 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in Go
+
+Lineage
+: clojure
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/nooga/let-go
+
+
+<a id="glojure"></a>
+### Glojure
+
+Family
+: lisp
+
+Types
+: Clojure interpreter hosted on Go with Go interop
+
+Licence
+: EPL-1.0
+
+Activity
+: v0.7.25 2026-11-20; last commit 2026-12-07 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Lineage
+: clojure
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: young
+
+Home
+: https://github.com/glojurelang/glojure
+
+
+<a id="joker"></a>
+### Joker
+
+Family
+: lisp
+
+Types
+: small Clojure interpreter, also a linter and formatter
+
+Licence
+: EPL-1.0
+
+Activity
+: v1.10.0 2026-08-23 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Lineage
+: clojure
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/candid82/joker
+
+
+<a id="clojerl"></a>
+### Clojerl
+
+Family
+: lisp
+
+Types
+: unofficial Clojure on the Erlang VM
+
+Licence
+: EPL-1.0
+
+Activity
+: tag 0.9.1 2026-11-07; last commit 2026-11-08 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: BEAM (Erlang VM)
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/clojerl/clojerl
+
+
+<a id="phel"></a>
+### Phel
+
+Family
+: lisp
+
+Types
+: Clojure-inspired Lisp compiling to PHP
+
+Licence
+: MIT
+
+Activity
+: v0.54.0 2026-10-04; tag v1.0.0-rc3 2026-11-15 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: PHP
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/phel-lang/phel-lang
+
+
+<a id="ferret"></a>
+### Ferret
+
+Family
+: lisp
+
+Types
+: Clojure subset for microcontrollers and real-time control
+
+Licence
+: BSD-2-Clause
+
+Activity
+: last commit 2020-01-29 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: compiles to C++ (reference counting)
+
+Lineage
+: clojure
+
+Memory
+: gc-native
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
+
+Home
+: https://github.com/nakkaya/ferret
+
+
+<a id="typed-clojure"></a>
+### Typed Clojure
+
+Family
+: lisp
+
+Types
+: optional type system checked over ordinary Clojure
+
+Licence
+: EPL-1.0
+
+Activity
+: tag 1.4.0 2026-07-01; last push 2026-11-15 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JVM (checker over Clojure)
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: gradual
+
+Purpose
+: proof-and-types
+
+Maturity
+: stable
+
+Home
+: https://github.com/typedclojure/typedclojure
+
+
+<a id="edn"></a>
+### EDN (Extensible Data Notation)
+
+Family
+: lisp
+
+Types
+: Clojure's data syntax with tagged literals; spec frozen, readers in many languages
+
+Activity
+: spec last commit 2014-01-08 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: data notation, read by many languages
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: data-and-facts
+
+Maturity
+: production
+
+Users
+: Datomic; Clojure deps.edn
+
+Home
+: https://github.com/edn-format/edn
+
+
+<a id="emacs-lisp"></a>
+### Emacs Lisp
+
+Family
+: lisp
+
+Types
+: the Lisp most people meet; bytecode plus native compilation; dynamic and lexical binding
+
+Licence
+: GPL-3.0
+
+Activity
+: Emacs 31.1 2026-08-24; 31.2-rc1 tag 2026-11-28 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bytecode VM in C, native-comp via libgccjit
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: production
+
+Users
+: GNU Emacs and its package archives
+
+Home
+: https://www.gnu.org/software/emacs/
+
+
+<a id="fennel"></a>
+### Fennel
+
+Family
+: lisp
+
+Types
+: compiles to plain Lua with no runtime
+
+Licence
+: MIT
+
+Activity
+: 1.6.1 2025-12-30 (GitHub mirror tag); last commit 2026-02-08 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Lua
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Users
+: TIC-80; LOVE games; Neovim configs
+
+Home
+: https://fennel-lang.org/
+
+
+<a id="urn"></a>
+### Urn
+
+Family
+: lisp
+
+Types
+: Lisp to Lua with optimiser
+
+Licence
+: BSD-3-Clause
+
+Activity
+: archived; last commit 2019-01-08 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Lua
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/SquidDev/urn
+
+
+<a id="lfe"></a>
+### LFE (Lisp Flavoured Erlang)
+
+Family
+: lisp
+
+Types
+: Lisp-2 on the Erlang VM with OTP
+
+Licence
+: Apache-2.0
+
+Activity
+: v2.2.2 2026-08-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: BEAM
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/lfe/lfe
+
+
+<a id="hy"></a>
+### Hy
+
+Family
+: lisp
+
+Types
+: Lisp that compiles to Python AST
+
+Activity
+: 1.3.1 2026-07-31; last commit 2026-11-27 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/hylang/hy
+
+
+<a id="rlisp"></a>
+### rlisp (Rust but Lisp)
+
+Family
+: lisp
+
+Types
+: s-expressions to Rust: Rust ownership plus Lisp macros; README: weekend project
+
+Activity
+: no release; last commit 2026-11-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: generates Rust source
+
+Lineage
+: lisp-like
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: experimental
+
+Home
+: https://github.com/ThatXliner/rust-but-lisp
+
+
+<a id="scopes"></a>
+### Scopes
+
+Family
+: lisp
+
+Types
+: retargetable Lisp-like language with borrow checking, compiles for CPU and GPU (SPIR-V); state not read today
+
+Activity
+: not read (hg.sr.ht answered 502) (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via LLVM, also SPIR-V
+
+Lineage
+: other-lisp
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://hg.sr.ht/~duangle/scopes
+
+
+<a id="cakelisp"></a>
+### Cakelisp
+
+Family
+: lisp
+
+Types
+: C++ semantics in s-expressions with compile-time code generation, no runtime; state not read today
+
+Activity
+: not read (site timed out) (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: generates C/C++
+
+Lineage
+: lisp-like
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://macoy.me/code/macoy/cakelisp
+
+
+<a id="dale"></a>
+### Dale
+
+Family
+: lisp
+
+Types
+: Lisp-flavoured C: manual memory, macros, no GC
+
+Licence
+: BSD-3-Clause
+
+Activity
+: 0.3 2021-01-16; last commit 2024-10-20 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native via LLVM
+
+Lineage
+: lisp-like
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: dormant
+
+Home
+: https://github.com/tomhrr/dale
+
+
+<a id="extempore"></a>
+### Extempore (xtlang)
+
+Family
+: lisp
+
+Types
+: live coding: GC-free typed xtlang plus a Scheme, hot-swapped at runtime
+
+Activity
+: v0.13.0 2026-11-27 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: xtlang via LLVM; Scheme side interpreted
+
+Lineage
+: other-lisp
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: live-coding music performers
+
+Home
+: https://github.com/digego/extempore
+
+
+<a id="opengoal"></a>
+### GOAL / OpenGOAL
+
+Family
+: lisp
+
+Types
+: Naughty Dog's game Lisp revived as a compiler to run the original game code
+
+Licence
+: ISC
+
+Activity
+: v0.3.9 2026-10-15; last commit 2026-11-28 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native x86-64 (PC port of a PS2 language)
+
+Lineage
+: other-lisp
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Jak and Daxter (Naughty Dog, 2001); OpenGOAL PC port players
+
+Home
+: https://github.com/open-goal/jak-project
+
+
+<a id="isle"></a>
+### ISLE (Cranelift)
+
+Family
+: lisp
+
+Types
+: typed s-expression term-rewriting DSL compiled into Rust; a Lisp syntax inside a Rust compiler
+
+Activity
+: cranelift-isle 0.139.0-rc.1 2026-12-05 (crates.io) (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: generates Rust
+
+Lineage
+: lisp-like
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Cranelift / Wasmtime instruction selection
+
+Home
+: https://github.com/bytecodealliance/wasmtime/tree/main/cranelift/isle
+
+
+<a id="shen"></a>
+### Shen
+
+Family
+: lisp
+
+Types
+: optional sequent-calculus type system and Prolog built in; shen-cl repo calls itself unmaintained
+
+Licence
+: BSD-3-Clause
+
+Activity
+: shen-cl v3.2.0 2026-10-16; last commit 2026-12-04 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: many hosts via KLambda (CL, Scheme, JS, ...)
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: gradual
+
+Purpose
+: proof-and-types
+
+Maturity
+: stable
+
+Home
+: https://shenlanguage.org/
+
+
+<a id="pixie"></a>
+### Pixie
+
+Family
+: lisp
+
+Types
+: small Clojure-like Lisp with a tracing JIT
+
+Licence
+: GPL-3.0
+
+Activity
+: last commit 2017-10-05 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: RPython VM with JIT
+
+Lineage
+: clojure
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/pixie-lang/pixie
+
+
+<a id="arc"></a>
+### Arc (and Anarki)
+
+Family
+: lisp
+
+Types
+: Paul Graham's terse Lisp; Anarki is the community fork
+
+Activity
+: arc3.1 2009-08-04; Anarki last commit 2025-05-26 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Racket
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: historical
+
+Users
+: Hacker News (written in Arc)
+
+Home
+: https://github.com/arclanguage/anarki
+
+
+<a id="newlisp"></a>
+### newLISP
+
+Family
+: lisp
+
+Types
+: scripting Lisp with ORO memory (one reference only), no GC; state not read today
+
+Activity
+: not read (newlisp.org did not resolve 2026-12-07) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: scripting
+
+Maturity
+: dormant
+
+Home
+: http://www.newlisp.org/
+
+
+<a id="picolisp"></a>
+### PicoLisp
+
+Family
+: lisp
+
+Types
+: tiny interpreter with built-in database and Prolog (Pilog)
+
+Activity
+: picoLisp-26.9 release; pil21 last commit 2026-12-02 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: interpreter built via LLVM IR
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://software-lab.de/down.html
+
+
+<a id="lux"></a>
+### Lux
+
+Family
+: lisp
+
+Types
+: statically typed functional Lisp with type-level macros
+
+Licence
+: Apache-2.0
+
+Activity
+: 0.9.0 2025-11-01; last commit 2026-12-04 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JVM, also JS, Python, Lua, Ruby
+
+Lineage
+: other-lisp
+
+Memory
+: host-runtime
+
+Typing
+: static
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/LuxLang/lux
+
+
+<a id="opendylan"></a>
+### Open Dylan
+
+Family
+: lisp
+
+Types
+: Lisp semantics with infix syntax; multiple dispatch, optional types
+
+Activity
+: v2026.2.0 2026-07-10; last commit 2026-11-13 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: gc-native): A second runtime with its own collector beside our Rust programs: each value would have two owners and cross a boundary; mature and fast (SBCL runs Hacker News) but for a world that is not ours
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: native code (own backend, LLVM)
+
+Lineage
+: lisp-like
+
+Memory
+: gc-native
+
+Typing
+: gradual
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://opendylan.org/
+
+
+<a id="lone"></a>
+### Lone
+
+Family
+: lisp
+
+Types
+: Lisp interpreter making Linux system calls directly, no libc; public since 2023-02, no release
+
+Licence
+: AGPL-3.0
+
+Activity
+: no release; last commit 2026-06-17 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: freestanding on the Linux kernel, no libc
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: systems
+
+Maturity
+: experimental
+
+Home
+: https://github.com/lone-lang/lone
+
+
+<a id="tulisp"></a>
+### tulisp
+
+Family
+: lisp
+
+Types
+: Emacs-Lisp-like embeddable interpreter for Rust; few downloads
+
+Licence
+: GPL-3.0
+
+Activity
+: 0.32.0 2026-10-09 (crates.io) (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust process
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Home
+: https://github.com/shsms/tulisp
+
+
+<a id="ketos"></a>
+### Ketos
+
+Family
+: lisp
+
+Types
+: scripting and extension Lisp for Rust programs
+
+Licence
+: Apache-2.0
+
+Activity
+: 0.12.0 2019-12-25 (crates.io); last commit 2020-01-17 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust process (bytecode VM)
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
+
+Home
+: https://github.com/murarth/ketos
+
+
+<a id="rust-lisp"></a>
+### rust_lisp
+
+Family
+: lisp
+
+Types
+: small Rust-embeddable Lisp; no crate release since 2022
+
+Licence
+: MIT
+
+Activity
+: 0.18.0 2022-12-24 (crates.io); last commit 2025-09-22 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust process
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Home
+: https://github.com/brundonsmith/rust_lisp
+
+
+<a id="gamelisp"></a>
+### GameLisp
+
+Family
+: lisp
+
+Types
+: Lisp for scripting Rust games, GC tuned for frame budgets
+
+Licence
+: Apache-2.0
+
+Activity
+: last commit 2022-03-08 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust process
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
+
+Home
+: https://github.com/fleabitdev/glsp
+
+
+<a id="glisp"></a>
+### glisp
+
+Family
+: lisp
+
+Types
+: Lisp in Go; zygomys is its continued fork
+
+Licence
+: BSD-2-Clause
+
+Activity
+: 0.4.0 tag; last commit 2016-01-28 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in Go
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: dormant
+
+Home
+: https://github.com/zhemao/glisp
+
+
+<a id="zygomys"></a>
+### zygomys
+
+Family
+: lisp
+
+Types
+: scripting that composes Go struct trees, then calls compiled Go
+
+Licence
+: BSD-2-Clause
+
+Activity
+: tag v9.6.4 2026-10-13 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: own VM in Go
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Home
+: https://github.com/glycerine/zygomys
+
+
+<a id="ulisp"></a>
+### uLisp
+
+Family
+: lisp
+
+Types
+: Lisp REPL on microcontrollers with a few KB RAM
+
+Licence
+: MIT
+
+Activity
+: last commit 2026-03-02 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C on Arduino and other microcontrollers
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: stable
+
+Home
+: http://www.ulisp.com/
+
+
+<a id="lispbm"></a>
+### LispBM
+
+Family
+: lisp
+
+Types
+: concurrent Lisp for microcontrollers with message passing
+
+Licence
+: GPL-3.0
+
+Activity
+: tag 0.41.0 2026-10-16; last commit 2026-12-06 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C, embedded (ChibiOS, Zephyr, bare metal)
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: production
+
+Users
+: VESC motor controller firmware
+
+Home
+: https://github.com/svenssonjoel/lispBM
+
+
+<a id="autolisp"></a>
+### AutoLISP
+
+Family
+: lisp
+
+Types
+: CAD automation Lisp since 1986
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: inside AutoCAD
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: production
+
+Users
+: AutoCAD users
+
+Home
+: https://www.autodesk.com/
+
+
+<a id="cadence-skill"></a>
+### Cadence SKILL
+
+Family
+: lisp
+
+Types
+: proprietary Lisp extension language of chip-design tools
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: interpreter): A small interpreter in C or Go is a foreign dependency for one feature; those written in Rust are dormant or barely used where Steel covers the place
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: inside Cadence EDA tools
+
+Lineage
+: other-lisp
+
+Memory
+: interpreter
+
+Typing
+: dynamic
+
+Purpose
+: embedded-in-host
+
+Maturity
+: production
+
+Users
+: Cadence Virtuoso chip design flows
+
+Home
+: https://www.cadence.com/
+
+
+<a id="wisp"></a>
+### Wisp
+
+Family
+: lisp
+
+Types
+: little Clojure-like Lisp compiled to JS
+
+Activity
+: 0.11.1 2018-08-24; last commit 2019-12-27 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: host-runtime): Lives on another platform's runtime - the JVM, JS, Lua, BEAM, Python, Go, Dart - none of which is ours; their gift (Clojure's immutable values, Datomic's facts) is a data model, taken without the runtime
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: JavaScript
+
+Lineage
+: clojure
+
+Memory
+: host-runtime
+
+Typing
+: dynamic
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/wisp-lang/wisp
+
+
+<a id="medley-interlisp"></a>
+### Medley Interlisp
+
+Family
+: lisp
+
+Types
+: Xerox Interlisp-D environment revived; image-based residential system
+
+Licence
+: MIT
+
+Activity
+: release medley-261130 2026-12-02 (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Maiko VM in C (emulated Lisp machine)
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/Interlisp/medley
+
+
+<a id="genera"></a>
+### Symbolics Genera
+
+Family
+: lisp
+
+Types
+: the Lisp machine OS: every object live and inspectable; commercial, closed
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: leave
+
+Why
+: by its group (memory: own-vm): A bytecode VM with its own heap, usually in C: the same second runtime; only a VM living inside a Rust process (Steel) keeps one owner, and it is weighed on its own
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Lisp machine; Portable Genera emulates Ivory
+
+Lineage
+: other-lisp
+
+Memory
+: own-vm
+
+Typing
+: dynamic
+
+Purpose
+: configuration-and-os
+
+Maturity
+: historical
+
+Home
+: https://en.wikipedia.org/wiki/Genera_(operating_system)
+
+
+<a id="lexpr"></a>
+### lexpr / serde-lexpr
+
+Family
+: lisp
+
+Types
+: Lisp data values and serde mapping in Rust; ~73k recent downloads
+
+Licence
+: MIT OR Apache-2.0
+
+Activity
+: lexpr 0.2.7 2023-03-16 (crates.io); last commit 2026-10-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust crates
+
+Lineage
+: lisp-like
+
+Memory
+: no-gc
+
+Typing
+: static
+
+Purpose
+: data-and-facts
+
+Maturity
+: stable
+
+Home
+: https://github.com/rotty/lexpr-rs
+
+
+<a id="canonical-sexp"></a>
+### Canonical S-expressions (csexp)
+
+Family
+: lisp
+
+Types
+: length-prefixed binary-safe s-expressions; one canonical byte form
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (memory: no-gc): Closest to Rust's ground (no collector, no VM, often ownership), and Metacarp shows a compiler answering its model as data; but every one reaches Rust only through C, brings a second type system for the same values, and none has a production user (Carp: 3 commits a year 2023-2025, an ownership-checker hole open since 2020)
+
+Sources
+: lisp-census-2026-12-07,awesome-lisp-languages,wikipedia-lisp-family-list,schemedoc-implementation-metadata,r7rs-benchmarks
+
+Checked on
+: 2026-12-07
+
+Runtime
+: data notation (Rivest)
+
+Lineage
+: lisp-like
+
+Memory
+: no-gc
+
+Typing
+: dynamic
+
+Purpose
+: data-and-facts
+
+Maturity
+: production
+
+Users
+: SPKI; libgcrypt key data (gcry_sexp)
+
+Home
+: https://people.csail.mit.edu/rivest/Sexp.txt
+
+
+<a id="nix-shebang"></a>
+### Nix shebang (nix-shell -p / nix shell)
+
+Family
+: declared-needs
+
+Types
+: Declares programs and libraries per script; no users, files or services. Not pinned without -I; the new CLI is marked experimental
+
+Licence
+: LGPL-2.1
+
+Activity
+: Nix tag 2.36.0, commit 2026-11-18 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++ (Nix)
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Home
+: https://github.com/NixOS/nix
+
+Satisfied by
+: own-store
+
+
+<a id="guix-shell"></a>
+### guix shell (shebang, manifest.scm)
+
+Family
+: declared-needs
+
+Types
+: Declares packages per script or manifest, pinned with time-machine. Limits: the kernel's 127-byte shebang; the first time-machine run is slow
+
+Activity
+: v1.5.0 tag 2026-01-21; Codeberg activity 2026-12-07 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Guile Scheme
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Home
+: https://codeberg.org/guix/guix
+
+Satisfied by
+: own-store
+
+
+<a id="pkgx"></a>
+### pkgx
+
+Family
+: declared-needs
+
+Types
+: Shebang +pkg declares programs from pkgx's own collection, not the distro's; its docs call a pkgx shebang somewhat limiting
+
+Licence
+: Apache-2.0
+
+Activity
+: v2.11.1 2026-11-20 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/pkgxdev/pkgx
+
+Satisfied by
+: own-store
+
+
+<a id="pixi"></a>
+### pixi
+
+Family
+: declared-needs
+
+Types
+: pixi.toml declares conda-forge programs and libraries, locked per project. [system-requirements] only constrains the solver and is deprecated
+
+Licence
+: BSD-3-Clause
+
+Activity
+: v0.86.0 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/prefix-dev/pixi
+
+Satisfied by
+: own-store
+
+
+<a id="conda"></a>
+### conda (environment.yml)
+
+Family
+: declared-needs
+
+Types
+: Declares programs and libraries per environment from conda channels. Kept beside the distro; no system state
+
+Activity
+: 26.10.0 2026-11-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/conda/conda
+
+Satisfied by
+: own-store
+
+
+<a id="rattler"></a>
+### rattler (Rust crates)
+
+Family
+: declared-needs
+
+Types
+: A library that solves and installs conda environments from Rust: the one crate that satisfies non-Rust programs from a program. conda-forge only
+
+Licence
+: BSD-3-Clause
+
+Activity
+: crate 0.55.11 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: pixi
+
+Home
+: https://github.com/conda/rattler
+
+Satisfied by
+: own-store
+
+
+<a id="homebrew-brewfile"></a>
+### Homebrew Brewfile (also on Linux)
+
+Family
+: declared-needs
+
+Types
+: Declares formulae, casks and services; bundle install/check/cleanup. On Linux it installs into its own prefix, not the distro's
+
+Licence
+: BSD-2-Clause
+
+Activity
+: brew 7.0.19 2026-12-02 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Ruby
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/Homebrew/brew
+
+Satisfied by
+: own-store
+
+
+<a id="flox"></a>
+### flox
+
+Family
+: declared-needs
+
+Types
+: manifest.toml [install] and [services] from Nixpkgs per project; needs a Nix beside the distro
+
+Licence
+: GPL-2.0
+
+Activity
+: v1.21.0 2026-12-01 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust + Nix
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/flox/flox
+
+Satisfied by
+: own-store
+
+
+<a id="devbox"></a>
+### devbox
+
+Family
+: declared-needs
+
+Types
+: devbox.json declares Nixpkgs packages and init hooks per project; no system users or services
+
+Licence
+: Apache-2.0
+
+Activity
+: 0.23.0 2026-11-23 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go + Nix
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/jetify-com/devbox
+
+Satisfied by
+: own-store
+
+
+<a id="devenv"></a>
+### devenv
+
+Family
+: declared-needs
+
+Types
+: devenv.nix declares packages, languages and processes/services per project; services run in a user process manager, not systemd
+
+Licence
+: Apache-2.0
+
+Activity
+: v2.4.0 2026-09-24 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Nix + Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/cachix/devenv
+
+Satisfied by
+: own-store
+
+
+<a id="mise"></a>
+### mise
+
+Family
+: declared-needs
+
+Types
+: mise.toml [tools] declares tool versions (asdf, aqua and ubi backends) plus env and tasks. Tools only; no system libraries or services
+
+Licence
+: MIT
+
+Activity
+: v2026.12.4 2026-12-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/jdx/mise
+
+Satisfied by
+: own-store
+
+
+<a id="asdf"></a>
+### asdf (.tool-versions)
+
+Family
+: declared-needs
+
+Types
+: .tool-versions declares runtime versions installed by plugins. Plugins often need distro build deps they do not install
+
+Licence
+: MIT
+
+Activity
+: v0.20.2 2026-09-22 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/asdf-vm/asdf
+
+Satisfied by
+: own-store
+
+
+<a id="aqua"></a>
+### aqua
+
+Family
+: declared-needs
+
+Types
+: aqua.yaml declares CLI tools by version from its registry of prebuilt binaries; no libraries or system state
+
+Activity
+: v2.66.1 2026-11-04 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/aquaproj/aqua
+
+Satisfied by
+: own-store
+
+
+<a id="proto"></a>
+### proto (moonrepo)
+
+Family
+: declared-needs
+
+Types
+: .prototools declares toolchain versions. Plugins can declare system deps through system_env, which proto installs while building tools
+
+Licence
+: MIT
+
+Activity
+: v0.64.2 2026-12-02 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust (WASM plugins)
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: moon
+
+Home
+: https://github.com/moonrepo/proto
+
+Satisfied by
+: own-store
+
+
+<a id="system-env-crate"></a>
+### system_env (moonrepo crate)
+
+Family
+: declared-needs
+
+Types
+: SystemDependency names packages per manager (apt, dnf, pacman, apk, brew, pkg, choco, scoop), with os/arch/exe_name. Names still written by hand
+
+Licence
+: MIT
+
+Activity
+: crate 0.12.0 2026-11-23 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: young
+
+Users
+: proto
+
+Home
+: https://github.com/moonrepo/proto/tree/master/crates/system-env
+
+Satisfied by
+: distro-manager
+
+
+<a id="hermit"></a>
+### Hermit (Cash App)
+
+Family
+: declared-needs
+
+Types
+: A bin/ of stubs declares per-repo tool versions, fetched on first use. Its own package manifests; no system libraries
+
+Licence
+: Apache-2.0
+
+Activity
+: v0.56.1 2026-11-24 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Users
+: Block/Cash App
+
+Home
+: https://github.com/cashapp/hermit
+
+Satisfied by
+: own-store
+
+
+<a id="organist"></a>
+### Organist (Nickel over Nix)
+
+Family
+: declared-needs
+
+Types
+: Typed Nickel declares dev-shell packages and services through Nix; no release since 0.1
+
+Licence
+: MIT
+
+Activity
+: tag v0.1 2023-11-16; last push 2025-11-21 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Nickel + Nix
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/nickel-lang/organist
+
+Satisfied by
+: own-store
+
+
+<a id="garn"></a>
+### garn
+
+Family
+: declared-needs
+
+Types
+: TypeScript declares Nix dev shells and checks; little activity since
+
+Licence
+: Apache-2.0
+
+Activity
+: no GitHub release; last push 2026-04-14 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: TypeScript + Nix
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/garnix-io/garn
+
+Satisfied by
+: own-store
+
+
+<a id="babashka-bb-edn"></a>
+### Babashka bb.edn
+
+Family
+: declared-needs
+
+Types
+: :deps and :pods declare JVM libraries and pods only; no OS programs
+
+Licence
+: EPL-1.0
+
+Activity
+: v1.13.230 2026-11-19 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Clojure (GraalVM)
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/babashka/babashka
+
+Satisfied by
+: own-store
+
+
+<a id="cargo-script"></a>
+### cargo script (-Zscript, frontmatter)
+
+Family
+: declared-needs
+
+Types
+: Frontmatter declares crates only, never system packages. Still nightly
+
+Activity
+: cargo#12207 open; rust#148051 open (read 2026-12-07) (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: scripting
+
+Maturity
+: experimental
+
+Home
+: https://github.com/rust-lang/cargo/issues/12207
+
+Satisfied by
+: own-store
+
+
+<a id="rust-script"></a>
+### rust-script
+
+Family
+: declared-needs
+
+Types
+: Declares crates in the script; a system declaration in its manifest is accepted and ignored (our measures.md)
+
+Licence
+: Apache-2.0
+
+Activity
+: 0.36.0 2025-08-16 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/fornwall/rust-script
+
+Satisfied by
+: own-store
+
+
+<a id="scriptisto"></a>
+### scriptisto
+
+Family
+: declared-needs
+
+Types
+: A shebang for any compiled language: the script declares its build command; the compiler and libraries are assumed present, or a Docker build is used
+
+Licence
+: Apache-2.0
+
+Activity
+: v2.2.0 2024-06-08; last push 2025-02-08 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: scripting
+
+Maturity
+: dormant
+
+Home
+: https://github.com/igor-petruk/scriptisto
+
+Satisfied by
+: checks-only
+
+
+<a id="uv-pep723"></a>
+### uv run with PEP 723 inline metadata
+
+Family
+: declared-needs
+
+Types
+: # /// script block declares Python version and PyPI deps; uv fetches both. Native libraries come only as wheels
+
+Licence
+: Apache-2.0
+
+Activity
+: uv 0.13.13 2026-12-04 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust (uv) / Python
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Home
+: https://github.com/astral-sh/uv
+
+Satisfied by
+: own-store
+
+
+<a id="jbang"></a>
+### JBang (//DEPS)
+
+Family
+: declared-needs
+
+Types
+: //DEPS and //JAVA lines declare Maven artifacts and the JDK, fetched on run; JVM world only
+
+Licence
+: MIT
+
+Activity
+: v0.144.0 2026-11-30 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Java
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/jbangdev/jbang
+
+Satisfied by
+: own-store
+
+
+<a id="swift-sh"></a>
+### swift-sh
+
+Family
+: declared-needs
+
+Types
+: import X // @user/repo comments declare SwiftPM deps for a script; Swift packages only
+
+Licence
+: Unlicense
+
+Activity
+: 2.5.0 2024-09-11; last push 2026-06-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Swift
+
+Purpose
+: scripting
+
+Maturity
+: dormant
+
+Home
+: https://github.com/mxcl/swift-sh
+
+Satisfied by
+: own-store
+
+
+<a id="deno-specifiers"></a>
+### Deno npm:/jsr: specifiers
+
+Family
+: declared-needs
+
+Types
+: Imports name packages, fetched on run; --allow-run declares which programs may be called but installs none
+
+Licence
+: MIT
+
+Activity
+: v2.9.8 2026-10-21 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust (V8)
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Home
+: https://github.com/denoland/deno
+
+Satisfied by
+: own-store
+
+
+<a id="nushell-use"></a>
+### Nushell use / overlay
+
+Family
+: declared-needs
+
+Types
+: use declares Nushell modules only; nothing declares external programs, which fail at call time. No package satisfaction
+
+Licence
+: MIT
+
+Activity
+: 0.117.0 2026-11-10 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: scripting
+
+Maturity
+: stable
+
+Home
+: https://github.com/nushell/nushell
+
+Satisfied by
+: checks-only
+
+
+<a id="posix-command-v"></a>
+### command -v / which checks in scripts
+
+Family
+: declared-needs
+
+Types
+: The common idiom: test a program on PATH, then print a hint. Package names written by hand per distro
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: POSIX sh
+
+Purpose
+: scripting
+
+Maturity
+: production
+
+Home
+: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html
+
+Satisfied by
+: checks-only
+
+
+<a id="which-rs"></a>
+### which (crate)
+
+Family
+: declared-needs
+
+Types
+: Finds an executable on PATH from a Rust program; no notion of which package provides it
+
+Licence
+: MIT
+
+Activity
+: 8.0.7 2026-12-04 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/harryfei/which-rs
+
+Satisfied by
+: checks-only
+
+
+<a id="rustup-toolchain"></a>
+### rustup rust-toolchain.toml
+
+Family
+: declared-needs
+
+Types
+: Declares the toolchain channel, components and targets per repo; Rust toolchain only, not linkers or system libraries
+
+Licence
+: Apache-2.0
+
+Activity
+: tag 1.29.3, commit 2026-11-02 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/rust-lang/rustup
+
+Satisfied by
+: own-store
+
+
+<a id="zero-install"></a>
+### 0install (feeds)
+
+Family
+: declared-needs
+
+Types
+: XML feeds declare requires and versions; it can choose a distro package through <package-implementation>. A small feed ecosystem
+
+Licence
+: LGPL-2.1
+
+Activity
+: v2.3.17 2025-12-13 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: OCaml
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/0install/0install
+
+Satisfied by
+: own-store
+
+
+<a id="soar"></a>
+### soar (pkgforge)
+
+Family
+: declared-needs
+
+Types
+: Distro-independent installs of static binaries and AppImages; programs only, no libraries or system state
+
+Licence
+: MIT
+
+Activity
+: soar-cli 0.14.2 2026-11-15 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: young
+
+Home
+: https://github.com/pkgforge/soar
+
+Satisfied by
+: own-store
+
+
+<a id="pkgsrc"></a>
+### pkgsrc
+
+Family
+: declared-needs
+
+Types
+: Packages into its own prefix on many OSes; DEPENDS and buildlink declare libraries. A second package tree beside the host's
+
+Activity
+: last push 2026-12-07 (GitHub mirror) (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: BSD make
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: NetBSD, SmartOS
+
+Home
+: https://github.com/NetBSD/pkgsrc
+
+Satisfied by
+: own-store
+
+
+<a id="spack-environments"></a>
+### Spack environments (spack.yaml)
+
+Family
+: declared-needs
+
+Types
+: spack.yaml declares specs (versions, variants, compilers), concretized and locked; builds into its own store
+
+Licence
+: Apache-2.0
+
+Activity
+: v1.2.2 2026-07-20 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: US DOE labs
+
+Home
+: https://github.com/spack/spack
+
+Satisfied by
+: own-store
+
+
+<a id="spack-externals"></a>
+### Spack externals (packages.yaml)
+
+Family
+: declared-needs
+
+Types
+: Declares system-installed packages as externals; spack external find detects them. Detection works only for packages that implement it
+
+Licence
+: Apache-2.0
+
+Activity
+: v1.2.2 2026-07-20 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Home
+: https://spack.readthedocs.io/en/latest/packages_yaml.html
+
+Satisfied by
+: checks-only
+
+
+<a id="easybuild"></a>
+### EasyBuild
+
+Family
+: declared-needs
+
+Types
+: Easyconfigs declare dependencies and toolchains, build software and modulefiles. Sites list OS deps via osdependencies, checked only
+
+Licence
+: GPL-2.0
+
+Activity
+: framework v5.4.2 2026-10-30 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: HPC sites
+
+Home
+: https://github.com/easybuilders/easybuild-framework
+
+Satisfied by
+: own-store
+
+
+<a id="lmod-envmodules"></a>
+### Lmod / Environment Modules
+
+Family
+: declared-needs
+
+Types
+: Modulefiles declare prereq/depends_on on other modules and load them; only from the site's software tree
+
+Activity
+: Lmod last push 2026-11-30; Modules v5.7.0 2026-09-21 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Lua / Tcl
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: TACC, HPC sites
+
+Home
+: https://github.com/TACC/Lmod
+
+Satisfied by
+: own-store
+
+
+<a id="conan"></a>
+### Conan
+
+Family
+: declared-needs
+
+Types
+: conanfile declares C/C++ libraries; its system_requirements and package_manager tools can call apt/dnf/pacman/brew
+
+Licence
+: MIT
+
+Activity
+: 2.35.0 2026-11-30 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/conan-io/conan
+
+Satisfied by
+: own-store
+
+
+<a id="vcpkg-manifest"></a>
+### vcpkg manifest (vcpkg.json)
+
+Family
+: declared-needs
+
+Types
+: vcpkg.json declares C/C++ libraries and features, built from its ports; some ports still need system tools that the ports print but do not install
+
+Licence
+: MIT
+
+Activity
+: vcpkg-tool 2026-11-30 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/microsoft/vcpkg-tool
+
+Satisfied by
+: own-store
+
+
+<a id="vcpkg-rs"></a>
+### vcpkg (crate)
+
+Family
+: declared-needs
+
+Types
+: build.rs finds libraries in a vcpkg tree; cargo-vcpkg (0.1.7, 2022) could build the tree from Cargo.toml metadata
+
+Licence
+: Apache-2.0
+
+Activity
+: 0.2.15 2021-06-19 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: dormant
+
+Home
+: https://github.com/mcgoo/vcpkg-rs
+
+Satisfied by
+: checks-only
+
+
+<a id="system-deps"></a>
+### system-deps
+
+Family
+: declared-needs
+
+Types
+: [package.metadata.system-deps] declares pkg-config libraries with versions. Checks at build; can build or fetch, never calls apt/dnf/pacman
+
+Licence
+: MIT OR Apache-2.0
+
+Activity
+: 10.0.0 2026-12-04 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: gtk-rs
+
+Home
+: https://github.com/gdesmott/system-deps
+
+Satisfied by
+: checks-only
+
+
+<a id="metadeps"></a>
+### metadeps
+
+Family
+: declared-needs
+
+Types
+: The predecessor of system-deps: pkg-config deps declared in Cargo.toml metadata
+
+Licence
+: MIT/Apache-2.0
+
+Activity
+: 1.1.2 2017-05-30 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: historical
+
+Home
+: https://github.com/joshtriplett/metadeps
+
+Satisfied by
+: checks-only
+
+
+<a id="pkg-config-rs"></a>
+### pkg-config (crate)
+
+Family
+: declared-needs
+
+Types
+: build.rs calls pkg-config for a library; a failure prints which .pc file is missing, never which package provides it
+
+Licence
+: MIT OR Apache-2.0
+
+Activity
+: 0.3.34 (crates.io updated 2026-11-10) (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/rust-lang/pkg-config-rs
+
+Satisfied by
+: checks-only
+
+
+<a id="autoconf-pkgconf"></a>
+### autoconf PKG_CHECK_MODULES / AC_CHECK_PROG, pkgconf
+
+Family
+: declared-needs
+
+Types
+: configure checks libraries and programs and stops with a message; nothing installs. Package names are left to the reader
+
+Activity
+: pkgconf-3.0.11 2026-11-14 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: m4/sh, C
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/pkgconf/pkgconf
+
+Satisfied by
+: checks-only
+
+
+<a id="cmake-find-package"></a>
+### CMake find_package / FetchContent
+
+Family
+: declared-needs
+
+Types
+: find_package checks system libraries; FetchContent downloads and builds sources instead. Never asks the distro
+
+Licence
+: BSD-3-Clause
+
+Activity
+: v4.5.1 2026-11-19 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: CMake
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/Kitware/CMake
+
+Satisfied by
+: checks-only
+
+
+<a id="meson-dependency-wraps"></a>
+### Meson dependency() with wraps/WrapDB
+
+Family
+: declared-needs
+
+Types
+: dependency() checks pkg-config/CMake, then falls back to a subproject wrap built in-tree; distros often disable the fallback
+
+Licence
+: Apache-2.0
+
+Activity
+: 1.12.1 2026-09-22 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: GNOME, systemd
+
+Home
+: https://github.com/mesonbuild/meson
+
+Satisfied by
+: checks-only
+
+
+<a id="bazel-buck2-toolchains"></a>
+### Bazel/Buck2 toolchains and modules
+
+Family
+: declared-needs
+
+Types
+: MODULE.bazel and toolchains declare hermetic tools fetched by the build; system_* toolchains in Buck2 fall back to host tools
+
+Licence
+: Apache-2.0
+
+Activity
+: Bazel 9.3.3 2026-11-19; buck2 last push 2026-12-05 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Java / Rust (Starlark)
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/bazelbuild/bazel
+
+Satisfied by
+: own-store
+
+
+<a id="rules-nixpkgs"></a>
+### rules_nixpkgs
+
+Family
+: declared-needs
+
+Types
+: Bazel rules declare Nixpkgs packages and toolchains; needs Nix on the build host
+
+Licence
+: Apache-2.0
+
+Activity
+: v0.14.2 2026-11-27 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Starlark + Nix
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/tweag/rules_nixpkgs
+
+Satisfied by
+: own-store
+
+
+<a id="cargo-binstall"></a>
+### cargo-binstall
+
+Family
+: declared-needs
+
+Types
+: Installs prebuilt Rust binaries from release metadata; Rust programs only
+
+Licence
+: GPL-3.0
+
+Activity
+: v1.29.0 2026-11-28 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/cargo-bins/cargo-binstall
+
+Satisfied by
+: own-store
+
+
+<a id="cargo-dist"></a>
+### cargo-dist (dist)
+
+Family
+: declared-needs
+
+Types
+: [dist.dependencies.apt/homebrew/chocolatey] are installed on CI build machines; at run time only the Homebrew installer carries them
+
+Licence
+: Apache-2.0
+
+Activity
+: v0.34.0 2026-11-02 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/axodotdev/cargo-dist
+
+Satisfied by
+: distro-manager
+
+
+<a id="cargo-deb"></a>
+### cargo-deb
+
+Family
+: declared-needs
+
+Types
+: depends=$auto plus units, sysusers and tmpfiles become a .deb; apt satisfies. Enables and starts units by default
+
+Licence
+: MIT
+
+Activity
+: v3.8.0 2026-09-01 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/kornelski/cargo-deb
+
+Satisfied by
+: distro-package
+
+
+<a id="cargo-generate-rpm"></a>
+### cargo-generate-rpm
+
+Family
+: declared-needs
+
+Types
+: [package.metadata.generate-rpm.requires] and assets become an .rpm; dnf satisfies
+
+Licence
+: MIT
+
+Activity
+: v0.21.1 2026-10-17 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/cat-in-136/cargo-generate-rpm
+
+Satisfied by
+: distro-package
+
+
+<a id="cargo-aur"></a>
+### cargo-aur
+
+Family
+: declared-needs
+
+Types
+: Writes a PKGBUILD for a binary release; dependencies are written by hand
+
+Licence
+: MIT
+
+Activity
+: v1.7.1 2024-03-18; last push 2026-06-23 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: dormant
+
+Home
+: https://github.com/fosskers/cargo-aur
+
+Satisfied by
+: distro-package
+
+
+<a id="fpm"></a>
+### fpm
+
+Family
+: declared-needs
+
+Types
+: One command turns a dir/gem/pip etc. into deb/rpm/apk/pacman with -d deps; names are per target distro
+
+Activity
+: v1.18.0 2026-08-26 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Ruby
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/jordansissel/fpm
+
+Satisfied by
+: distro-package
+
+
+<a id="nfpm"></a>
+### nFPM
+
+Family
+: declared-needs
+
+Types
+: nfpm.yaml declares depends, files and scripts and produces deb/rpm/apk/archlinux; per-format overrides for names
+
+Licence
+: MIT
+
+Activity
+: v2.49.0 2026-11-12 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Users
+: GoReleaser
+
+Home
+: https://github.com/goreleaser/nfpm
+
+Satisfied by
+: distro-package
+
+
+<a id="rpm-spec-requires"></a>
+### RPM spec Requires/BuildRequires (pkgconfig(), file provides)
+
+Family
+: declared-needs
+
+Types
+: Declares by capability: pkgconfig(foo), /usr/bin/x, perl(Mod). Fedora guidelines prefer pkgconfig(). Only inside a package
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: RPM
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Fedora, openSUSE, RHEL
+
+Home
+: https://rpm-software-management.github.io/rpm/manual/dependencies.html
+
+Satisfied by
+: distro-package
+
+
+<a id="debian-control-depends"></a>
+### Debian control Depends / shlibs / virtual packages
+
+Family
+: declared-needs
+
+Types
+: Depends with alternatives and virtual Provides; ${shlibs:Depends} computed from binaries. Package names, not capabilities like pkgconfig()
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: dpkg
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Debian, Ubuntu
+
+Home
+: https://www.debian.org/doc/debian-policy/ch-relationships.html
+
+Satisfied by
+: distro-package
+
+
+<a id="equivs"></a>
+### equivs
+
+Family
+: declared-needs
+
+Types
+: A control file becomes a dummy .deb whose Depends express what a machine or script needs; apt satisfies and tracks it
+
+Activity
+: debian/2.3.3 tag 2026-04-22 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Perl
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://salsa.debian.org/perl-team/modules/packages/equivs
+
+Satisfied by
+: distro-package
+
+
+<a id="alpm-hooks-pkgbuild"></a>
+### PKGBUILD depends + ALPM hooks
+
+Family
+: declared-needs
+
+Types
+: Packages declare depends; hooks apply sysusers/tmpfiles declaratively. Arch devblog 2026 prefers hooks over install scriptlets
+
+Activity
+: pacman v7.1.0 tag 2025-11-01; devblog 2026-08-09 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bash / pacman
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Arch Linux
+
+Home
+: https://devblog.archlinux.page/2026/on-scripts-and-hooks/
+
+Satisfied by
+: distro-package
+
+
+<a id="makepkg-syncdeps"></a>
+### makepkg -s
+
+Family
+: declared-needs
+
+Types
+: Installs the PKGBUILD's depends/makedepends through pacman before building; repo packages only, not AUR
+
+Activity
+: pacman v7.1.0 tag 2025-11-01 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bash / pacman
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Arch Linux
+
+Home
+: https://gitlab.archlinux.org/pacman/pacman
+
+Satisfied by
+: distro-manager
+
+
+<a id="dnf-builddep"></a>
+### dnf builddep
+
+Family
+: declared-needs
+
+Types
+: Installs BuildRequires from a spec or SRPM, including pkgconfig() capabilities
+
+Activity
+: dnf5 5.4.9.0 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++ (dnf5)
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Fedora
+
+Home
+: https://github.com/rpm-software-management/dnf5
+
+Satisfied by
+: distro-manager
+
+
+<a id="dnf5-provides"></a>
+### dnf5 install by provides
+
+Family
+: declared-needs
+
+Types
+: dnf install 'pkgconfig(foo)' or /usr/bin/x resolves capabilities to packages; Fedora-family only
+
+Activity
+: 5.4.9.0 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Fedora
+
+Home
+: https://github.com/rpm-software-management/dnf5
+
+Satisfied by
+: distro-manager
+
+
+<a id="mk-build-deps"></a>
+### mk-build-deps (devscripts)
+
+Family
+: declared-needs
+
+Types
+: Turns Build-Depends into a metapackage and installs it with apt; build deps only
+
+Activity
+: devscripts v2.26.18 tag 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Perl
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Debian
+
+Home
+: https://salsa.debian.org/debian/devscripts
+
+Satisfied by
+: distro-manager
+
+
+<a id="apt-get-satisfy"></a>
+### apt-get satisfy
+
+Family
+: declared-needs
+
+Types
+: Takes raw dependency strings with versions and alternatives and installs; package names, no capability vocabulary
+
+Activity
+: apt 3.3.9 tag 2026-12-04 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Debian, Ubuntu
+
+Home
+: https://salsa.debian.org/apt-team/apt
+
+Satisfied by
+: distro-manager
+
+
+<a id="dpkg-selections"></a>
+### dpkg --set-selections / debconf-set-selections
+
+Family
+: declared-needs
+
+Types
+: A selection list is the machine's declared package set, applied with apt-get dselect-upgrade. No files, users or services
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: dpkg
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Debian
+
+Home
+: https://manpages.debian.org/dpkg
+
+Satisfied by
+: distro-manager
+
+
+<a id="apk-world"></a>
+### Alpine /etc/apk/world
+
+Family
+: declared-needs
+
+Types
+: The world file IS declared state: apk fix/upgrade reconcile to it, removing the rest; packages only
+
+Activity
+: apk-tools v3.0.11 tag 2026-11-24 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C (apk-tools)
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Alpine Linux
+
+Home
+: https://gitlab.alpinelinux.org/alpine/apk-tools
+
+Satisfied by
+: distro-manager
+
+
+<a id="portage-world-sets"></a>
+### Portage @world and sets
+
+Family
+: declared-needs
+
+Types
+: /var/lib/portage/world and /etc/portage/sets declare the machine's packages; emerge --depclean removes the rest
+
+Activity
+: gentoo/portage last push 2026-12-05 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Gentoo
+
+Home
+: https://github.com/gentoo/portage
+
+Satisfied by
+: distro-manager
+
+
+<a id="gentoo-virtuals"></a>
+### Gentoo virtuals
+
+Family
+: declared-needs
+
+Types
+: virtual/editor and similar: any of several packages satisfies; capability by hand-kept list
+
+Activity
+: gentoo/gentoo last push 2026-12-07 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: ebuild (bash)
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: Gentoo
+
+Home
+: https://github.com/gentoo/gentoo/tree/master/virtual
+
+Satisfied by
+: distro-package
+
+
+<a id="xbps"></a>
+### XBPS (Void)
+
+Family
+: declared-needs
+
+Types
+: Packages declare shlib-requires/provides and the solver uses them; no declarative machine list beyond manual-mode packages
+
+Activity
+: 0.60.7 2026-02-09 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Users
+: Void Linux
+
+Home
+: https://github.com/void-linux/xbps
+
+Satisfied by
+: distro-manager
+
+
+<a id="gobolinux"></a>
+### GoboLinux Recipes / Dependencies
+
+Family
+: declared-needs
+
+Types
+: Recipes carry a Dependencies file per program version in /Programs; a separate distro, little release activity
+
+Activity
+: Scripts tag 016.02 2017-08-16; last push 2025-07-30 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere)
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bash/Python
+
+Purpose
+: systems
+
+Maturity
+: dormant
+
+Home
+: https://github.com/gobolinux/Scripts
+
+Satisfied by
+: distro-package
+
+
+<a id="packagekit"></a>
+### PackageKit
+
+Family
+: declared-needs
+
+Types
+: WhatProvides and InstallProvideFiles across backends; provide values are backend-specific; desktop- and session-oriented
+
+Licence
+: GPL-2.0
+
+Activity
+: tag v1.4.1, commit 2026-11-20 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C (D-Bus)
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Users
+: GNOME Software, KDE Discover
+
+Home
+: https://github.com/PackageKit/PackageKit
+
+Satisfied by
+: distro-manager
+
+
+<a id="appstream"></a>
+### AppStream (provides, what-provides)
+
+Family
+: declared-needs
+
+Types
+: <provides><binary>/<library> metadata, queried with appstreamcli what-provides; only components that ship metainfo
+
+Licence
+: LGPL-2.1
+
+Activity
+: tag v1.2.3, commit 2026-11-10 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/ximion/appstream
+
+Satisfied by
+: reads-only
+
+
+<a id="pkgfile"></a>
+### pkgfile
+
+Family
+: declared-needs
+
+Types
+: Maps a command or file to the Arch package that holds it; Arch only
+
+Licence
+: MIT
+
+Activity
+: tag v27, commit 2026-10-18 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C++
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Users
+: Arch Linux
+
+Home
+: https://github.com/falconindy/pkgfile
+
+Satisfied by
+: reads-only
+
+
+<a id="nix-locate"></a>
+### nix-index / nix-locate
+
+Family
+: declared-needs
+
+Types
+: Maps a file to the Nixpkgs attribute that ships it; needs a built index
+
+Activity
+: v0.1.12 2026-12-02 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/nix-community/nix-index
+
+Satisfied by
+: reads-only
+
+
+<a id="rust-apt"></a>
+### rust-apt
+
+Family
+: declared-needs
+
+Types
+: Bindings to libapt-pkg: a Rust program can resolve and install Debian packages; no declaration format
+
+Licence
+: GPL-3.0-or-later
+
+Activity
+: crate 0.11.3 2026-09-14 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Users
+: Nala
+
+Home
+: https://gitlab.com/volian/rust-apt
+
+Satisfied by
+: distro-manager
+
+
+<a id="alpm-rs"></a>
+### alpm.rs
+
+Family
+: declared-needs
+
+Types
+: Bindings to libalpm: install and query pacman packages from Rust; no declaration format
+
+Licence
+: GPL-3.0
+
+Activity
+: crate 5.0.2 2026-01-08 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Users
+: paru
+
+Home
+: https://github.com/archlinux/alpm.rs
+
+Satisfied by
+: distro-manager
+
+
+<a id="pacdef"></a>
+### pacdef
+
+Family
+: declared-needs
+
+Types
+: Multi-backend package groups; README: archived, switch to metapac
+
+Licence
+: GPL-3.0
+
+Activity
+: v1.6.0 2024-04-13; archived (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: configuration-and-os
+
+Maturity
+: historical
+
+Home
+: https://github.com/steven-omaha/pacdef
+
+Satisfied by
+: distro-manager
+
+
+<a id="decman"></a>
+### decman
+
+Family
+: declared-needs
+
+Types
+: Python source declares Arch packages (incl. AUR), files and systemd units; Arch only
+
+Licence
+: GPL-3.0
+
+Activity
+: 1.2.2 2026-07-04 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://github.com/kiviktnm/decman
+
+Satisfied by
+: distro-manager
+
+
+<a id="aconfmgr"></a>
+### aconfmgr
+
+Family
+: declared-needs
+
+Types
+: Bash config declares Arch packages and changed files, and can save the live system into config; Arch only
+
+Activity
+: no releases; last push 2026-12-04 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bash
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/CyberShadow/aconfmgr
+
+Satisfied by
+: distro-manager
+
+
+<a id="dcli"></a>
+### dcli
+
+Family
+: declared-needs
+
+Types
+: NixOS-inspired declarative package management for Arch (per its description); details not read
+
+Activity
+: v0.2.0 tag 2026-01-20; activity 2026-11-14 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: not read
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://gitlab.com/theblackdon/dcli
+
+Satisfied by
+: distro-manager
+
+
+<a id="rebos"></a>
+### rebos
+
+Family
+: declared-needs
+
+Types
+: NixOS-like repeatability for any distro: package lists per manager plus hooks; names per manager
+
+Licence
+: GPL-3.0-or-later
+
+Activity
+: crate 3.5.2 2024-11-01; GitLab activity 2025-11-12 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: configuration-and-os
+
+Maturity
+: dormant
+
+Home
+: https://gitlab.com/Oglo12/rebos
+
+Satisfied by
+: distro-manager
+
+
+<a id="pacmanfile"></a>
+### pacmanfile
+
+Family
+: declared-needs
+
+Types
+: A Brewfile-like package list for pacman, syncing and removing the rest
+
+Activity
+: v0.0.8 2021-07-04; last push 2024-02-10 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: bash
+
+Purpose
+: configuration-and-os
+
+Maturity
+: dormant
+
+Home
+: https://github.com/cloudlena/pacmanfile
+
+Satisfied by
+: distro-manager
+
+
+<a id="cfgd"></a>
+### cfgd
+
+Family
+: declared-needs
+
+Types
+: GitOps-style declarative machine configuration (packages, files) by description; 8 stars, scope not read in depth
+
+Licence
+: MIT OR Apache-2.0
+
+Activity
+: crate 0.12.0 2026-10-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: configuration-and-os
+
+Maturity
+: experimental
+
+Home
+: https://github.com/tj-smith47/cfgd
+
+Satisfied by
+: distro-manager
+
+
+<a id="envhub"></a>
+### envhub
+
+Family
+: declared-needs
+
+Types
+: Dotfiles plus packages (via Nix/devbox/Homebrew) from one config
+
+Licence
+: MIT
+
+Activity
+: crate 0.2.18 2024-04-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust + Nix
+
+Purpose
+: configuration-and-os
+
+Maturity
+: dormant
+
+Home
+: https://github.com/tsirysndr/envhub
+
+Satisfied by
+: own-store
+
+
+<a id="archinstall-config"></a>
+### archinstall --config
+
+Family
+: declared-needs
+
+Types
+: JSON config declares disks, packages, users and services for one install; nothing after install
+
+Licence
+: GPL-3.0
+
+Activity
+: 4.5 2026-09-29 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Users
+: Arch Linux
+
+Home
+: https://github.com/archlinux/archinstall
+
+Satisfied by
+: distro-manager
+
+
+<a id="home-manager"></a>
+### Home Manager
+
+Family
+: declared-needs
+
+Types
+: Per-user packages, dotfiles and user services as Nix modules; no system users or root services
+
+Licence
+: MIT
+
+Activity
+: no releases; last push 2026-12-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Nix
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/nix-community/home-manager
+
+Satisfied by
+: own-store
+
+
+<a id="nix-darwin"></a>
+### nix-darwin
+
+Family
+: declared-needs
+
+Types
+: NixOS-style modules for macOS: packages, launchd services, defaults, Homebrew casks
+
+Licence
+: MIT
+
+Activity
+: no releases; last push 2026-12-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Nix
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/nix-darwin/nix-darwin
+
+Satisfied by
+: own-store
+
+
+<a id="sixos"></a>
+### sixos
+
+Family
+: declared-needs
+
+Types
+: A Nix-built OS without systemd, using s6 and 'infuse'; small user base (38C3 talk)
+
+Activity
+: Codeberg updated 2026-10-28 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Nix + s6
+
+Purpose
+: configuration-and-os
+
+Maturity
+: experimental
+
+Home
+: https://codeberg.org/amjoseph/sixos
+
+Satisfied by
+: own-store
+
+
+<a id="systemd-sysusers-tmpfiles-units"></a>
+### systemd sysusers.d / tmpfiles.d / units
+
+Family
+: declared-needs
+
+Types
+: Drop-ins declare users, groups, files, modes and services; Condition* checks; installs no packages
+
+Licence
+: GPL-2.0
+
+Activity
+: v262.2 2026-11-05 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: distro-package), moved from checks-only by the lead: sysusers and tmpfiles make users and files true, shipped inside the program's own package; they install no packages
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/systemd/systemd
+
+Satisfied by
+: distro-package
+
+
+<a id="systemd-sysext-confext"></a>
+### systemd-sysext / confext
+
+Family
+: declared-needs
+
+Types
+: Overlay images onto /usr, /opt or /etc carry programs or config; images must match the host's os-release
+
+Activity
+: systemd v262.2 2026-11-05 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Users
+: Flatcar
+
+Home
+: https://www.freedesktop.org/software/systemd/man/latest/systemd-sysext.html
+
+Satisfied by
+: container-or-image
+
+
+<a id="mkosi"></a>
+### mkosi
+
+Family
+: declared-needs
+
+Types
+: mkosi.conf declares distro, packages, files and scripts and builds images or sysexts from distro packages
+
+Activity
+: v27.1 2026-09-28 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Users
+: systemd CI
+
+Home
+: https://github.com/systemd/mkosi
+
+Satisfied by
+: container-or-image
+
+
+<a id="bluebuild"></a>
+### BlueBuild recipes
+
+Family
+: declared-needs
+
+Types
+: recipe.yml declares rpm packages, files, systemd units and flatpaks, compiled to a Containerfile for bootc images
+
+Licence
+: Apache-2.0
+
+Activity
+: cli v0.9.42 2026-11-08 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Users
+: Universal Blue users
+
+Home
+: https://github.com/blue-build/cli
+
+Satisfied by
+: container-or-image
+
+
+<a id="rpm-ostree"></a>
+### rpm-ostree (and ostree)
+
+Family
+: declared-needs
+
+Types
+: Treefiles declare an image's packages; layering adds packages to the host; each change needs a reboot or apply-live
+
+Activity
+: v2026.3 2026-09-10; ostree v2026.7 2026-11-13 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust/C++
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Fedora Atomic, CoreOS
+
+Home
+: https://github.com/coreos/rpm-ostree
+
+Satisfied by
+: container-or-image
+
+
+<a id="cloud-init"></a>
+### cloud-init
+
+Family
+: declared-needs
+
+Types
+: #cloud-config declares packages, users, write_files and runcmd; mainly at first boot, no ongoing convergence
+
+Activity
+: 26.2 2026-07-29 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Ubuntu, cloud images
+
+Home
+: https://github.com/canonical/cloud-init
+
+Satisfied by
+: distro-manager
+
+
+<a id="kickstart"></a>
+### Kickstart (pykickstart/Anaconda)
+
+Family
+: declared-needs
+
+Types
+: %packages, user, services, %post declare an install; install time only
+
+Licence
+: GPL-2.0
+
+Activity
+: pykickstart r3.78 2026-08-18 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Fedora, RHEL
+
+Home
+: https://github.com/pykickstart/pykickstart
+
+Satisfied by
+: distro-manager
+
+
+<a id="debian-preseed"></a>
+### Debian preseed
+
+Family
+: declared-needs
+
+Types
+: debconf answers declare packages (pkgsel), users and late_command for an install; install time only
+
+Activity
+: not read (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: debian-installer
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Debian
+
+Home
+: https://www.debian.org/releases/stable/amd64/apb.en.html
+
+Satisfied by
+: distro-manager
+
+
+<a id="ubuntu-autoinstall"></a>
+### Ubuntu autoinstall (subiquity)
+
+Family
+: declared-needs
+
+Types
+: autoinstall YAML declares packages, snaps, users and embeds cloud-init user-data; install time only
+
+Activity
+: subiquity 26.10 2026-10-15 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Ubuntu
+
+Home
+: https://github.com/canonical/subiquity
+
+Satisfied by
+: distro-manager
+
+
+<a id="osbuild-blueprints"></a>
+### Image Builder blueprints (osbuild-composer)
+
+Family
+: declared-needs
+
+Types
+: TOML blueprint declares packages, users, groups, services, files and builds an image; RPM distros only
+
+Licence
+: Apache-2.0
+
+Activity
+: v184 2026-11-11 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go/Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: RHEL, Fedora
+
+Home
+: https://github.com/osbuild/osbuild-composer
+
+Satisfied by
+: container-or-image
+
+
+<a id="kiwi"></a>
+### KIWI NG
+
+Family
+: declared-needs
+
+Types
+: config.xml declares packages, users and scripts to build appliance, ISO or container images
+
+Licence
+: GPL-3.0
+
+Activity
+: tag v11.1.29, commit 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: openSUSE, SUSE
+
+Home
+: https://github.com/OSInside/kiwi
+
+Satisfied by
+: container-or-image
+
+
+<a id="blendos-system-yaml"></a>
+### blendOS system.yaml
+
+Family
+: declared-needs
+
+Types
+: system.yaml declares Arch packages, services and containers built into an immutable image (v4, 2024)
+
+Licence
+: GPL-3.0
+
+Activity
+: blend last push 2026-02-01 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://github.com/blend-os/blend
+
+Satisfied by
+: container-or-image
+
+
+<a id="distrobox-assemble"></a>
+### Distrobox assemble
+
+Family
+: declared-needs
+
+Types
+: INI declares image, additional_packages and hooks; satisfied inside a container; init_hooks run on every start
+
+Licence
+: GPL-3.0
+
+Activity
+: 1.8.2.6 2026-11-23 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: POSIX sh
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/89luca89/distrobox
+
+Satisfied by
+: container-or-image
+
+
+<a id="toolbx"></a>
+### Toolbx
+
+Family
+: declared-needs
+
+Types
+: No declaration file of its own; the image (a Containerfile) carries the packages
+
+Licence
+: Apache-2.0
+
+Activity
+: 0.4 2026-11-27 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: Fedora Atomic
+
+Home
+: https://github.com/containers/toolbox
+
+Satisfied by
+: container-or-image
+
+
+<a id="containerfile"></a>
+### Dockerfile/Containerfile (Docker, Podman)
+
+Family
+: declared-needs
+
+Types
+: RUN apt/dnf lines and USER declare an image's packages and users; imperative steps, not reconciled
+
+Licence
+: Apache-2.0
+
+Activity
+: docker-v29.10.1 2026-11-24; podman v6.2.1 2026-11-24 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: general
+
+Maturity
+: production
+
+Home
+: https://github.com/moby/moby
+
+Satisfied by
+: container-or-image
+
+
+<a id="apptainer"></a>
+### Apptainer definition files
+
+Family
+: declared-needs
+
+Types
+: %post and Bootstrap declare an image's packages; also runs as the user without root
+
+Activity
+: v1.6.0 2026-12-01 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: systems
+
+Maturity
+: production
+
+Users
+: HPC sites
+
+Home
+: https://github.com/apptainer/apptainer
+
+Satisfied by
+: container-or-image
+
+
+<a id="devcontainer-features"></a>
+### Dev Container features (devcontainer.json)
+
+Family
+: declared-needs
+
+Types
+: features declare tools installed by OCI-packaged scripts into a dev container
+
+Licence
+: MIT
+
+Activity
+: cli tag v0.92.0, commit 2026-12-04 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: TypeScript
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Users
+: VS Code, Codespaces
+
+Home
+: https://github.com/devcontainers/cli
+
+Satisfied by
+: container-or-image
+
+
+<a id="flatpak"></a>
+### Flatpak (manifests, runtimes)
+
+Family
+: declared-needs
+
+Types
+: Manifest declares runtime, SDK, modules and finish-args permissions; for desktop apps, not system state
+
+Licence
+: LGPL-2.1
+
+Activity
+: 1.18.6 2026-11-24 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: Flathub
+
+Home
+: https://github.com/flatpak/flatpak
+
+Satisfied by
+: container-or-image
+
+
+<a id="snapcraft"></a>
+### Snapcraft (snapcraft.yaml)
+
+Family
+: declared-needs
+
+Types
+: Declares build-packages and stage-packages (from apt), plugs and daemons; tied to snapd and the Snap Store
+
+Licence
+: GPL-3.0
+
+Activity
+: 9.2.2 2026-11-23 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: general
+
+Maturity
+: production
+
+Users
+: Ubuntu
+
+Home
+: https://github.com/canonical/snapcraft
+
+Satisfied by
+: container-or-image
+
+
+<a id="appimage"></a>
+### AppImage (appimagetool)
+
+Family
+: declared-needs
+
+Types
+: Bundles a program with its libraries into one file; no declaration format; still expects host glibc and FUSE
+
+Activity
+: continuous 2026-11-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: container-or-image): Satisfied inside a container or an image: right for a separate world (a build, an app), not for the machine's own state; bootc and mkosi show image-based state and its /var limit
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: general
+
+Maturity
+: stable
+
+Home
+: https://github.com/AppImage/appimagetool
+
+Satisfied by
+: container-or-image
+
+
+<a id="habitat"></a>
+### Chef Habitat
+
+Family
+: declared-needs
+
+Types
+: plan.sh declares pkg_deps and pkg_build_deps from /hab packages plus service config; its own stack beside the distro
+
+Licence
+: Apache-2.0
+
+Activity
+: 2.1.23 2026-06-11 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: own-store): Nix, Guix, pkgx, conda, Homebrew, Spack: the only ways a script is really at home today, because the store owns its programs - but as a second owner of programs beside the distro's (two answers to 'is X installed'); Nix is on the lab machine for one-off tools, never as the owner of the system
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: systems
+
+Maturity
+: stable
+
+Home
+: https://github.com/habitat-sh/habitat
+
+Satisfied by
+: own-store
+
+
+<a id="ansible"></a>
+### Ansible
+
+Family
+: declared-needs
+
+Types
+: Playbooks declare packages, users, files and services; the package module does not translate names per distro
+
+Licence
+: GPL-3.0
+
+Activity
+: v2.22.1 2026-11-30 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/ansible/ansible
+
+Satisfied by
+: distro-manager
+
+
+<a id="salt"></a>
+### Salt
+
+Family
+: declared-needs
+
+Types
+: States declare pkg, user, file and service with requisites; names per distro via grains/map.jinja
+
+Licence
+: Apache-2.0
+
+Activity
+: v3008.6 2026-12-01 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Users
+: Uyuni/SUSE Manager
+
+Home
+: https://github.com/saltstack/salt
+
+Satisfied by
+: distro-manager
+
+
+<a id="puppet"></a>
+### Puppet
+
+Family
+: declared-needs
+
+Types
+: Resources (package, user, file, service) in a catalog with ordering; Perforce moved builds away from open source, hence OpenVox
+
+Licence
+: Apache-2.0
+
+Activity
+: GitHub release 7.34.0 2024-10-22; last push 2026-08-06 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Ruby
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/puppetlabs/puppet
+
+Satisfied by
+: distro-manager
+
+
+<a id="openvox"></a>
+### OpenVox
+
+Family
+: declared-needs
+
+Types
+: The community fork of open-source Puppet: same resource model
+
+Licence
+: Apache-2.0
+
+Activity
+: 9.5.0 2026-11-19 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Ruby
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Users
+: Vox Pupuli
+
+Home
+: https://github.com/OpenVoxProject/openvox
+
+Satisfied by
+: distro-manager
+
+
+<a id="chef-cinc"></a>
+### Chef Infra / Cinc
+
+Family
+: declared-needs
+
+Types
+: Recipes declare package, user, template and service resources; Chef binaries are commercially licensed, Cinc is the free build
+
+Licence
+: Apache-2.0
+
+Activity
+: chef gem 19.4.46 2026-10-19; Cinc GitLab activity 2026-12-01 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Ruby
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/chef/chef
+
+Satisfied by
+: distro-manager
+
+
+<a id="cfengine"></a>
+### CFEngine
+
+Family
+: declared-needs
+
+Types
+: Promises declare packages, users, files and services, converged by agents; terse own language
+
+Activity
+: core last push 2026-12-07 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: C
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/cfengine/core
+
+Satisfied by
+: distro-manager
+
+
+<a id="rudder"></a>
+### Rudder
+
+Family
+: declared-needs
+
+Types
+: Web-managed techniques declare packages, users, files and services on a CFEngine-based agent; compliance reporting
+
+Licence
+: GPL-3.0
+
+Activity
+: 9.2.2 2026-12-03 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Scala/Rust (CFEngine agent)
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/Normation/rudder
+
+Satisfied by
+: distro-manager
+
+
+<a id="mgmt"></a>
+### mgmt
+
+Family
+: declared-needs
+
+Types
+: Reactive graph in its typed mcl language: pkg (via PackageKit), file, svc, user, converged continuously; small community
+
+Licence
+: GPL-3.0
+
+Activity
+: 1.1.0 2026-06-23 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go (mcl)
+
+Purpose
+: configuration-and-os
+
+Maturity
+: young
+
+Home
+: https://github.com/purpleidea/mgmt
+
+Satisfied by
+: distro-manager
+
+
+<a id="pyinfra"></a>
+### pyinfra
+
+Family
+: declared-needs
+
+Types
+: Python operations (apt.packages, server.user, files.put, systemd.service) over SSH; names per distro module
+
+Licence
+: MIT
+
+Activity
+: v3.11.3 2026-12-02 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/pyinfra-dev/pyinfra
+
+Satisfied by
+: distro-manager
+
+
+<a id="bcfg2"></a>
+### Bcfg2
+
+Family
+: declared-needs
+
+Types
+: Server-side XML bundles of packages, paths and services with client reports; no release since 2014
+
+Activity
+: v1.3.5 2014-09-05 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: historical
+
+Home
+: https://github.com/Bcfg2/bcfg2
+
+Satisfied by
+: distro-manager
+
+
+<a id="propellor"></a>
+### Propellor
+
+Family
+: declared-needs
+
+Types
+: Typed Haskell properties (Apt.installed, User.accountFor, File.hasContent) and reverts; mostly Debian
+
+Activity
+: Hackage 5.18 uploaded 2025-08-10 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Haskell
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://hackage.haskell.org/package/propellor
+
+Satisfied by
+: distro-manager
+
+
+<a id="consfigurator"></a>
+### Consfigurator
+
+Family
+: declared-needs
+
+Types
+: Lisp properties for packages, users, files and services, applied by pushing a Lisp image to the host; Debian-centred
+
+Activity
+: v1.5.5 (tag page 2026-10-25) (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Common Lisp
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://git.spwhitton.name/consfigurator
+
+Satisfied by
+: distro-manager
+
+
+<a id="cdist"></a>
+### cdist
+
+Family
+: declared-needs
+
+Types
+: Shell 'types' (__package, __user, __file) pushed over SSH; status of the primary repo not known yet
+
+Activity
+: GitHub mirror last push 2023-01-15; main repo not read (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: POSIX sh / Python
+
+Purpose
+: configuration-and-os
+
+Maturity
+: dormant
+
+Home
+: https://github.com/ungleich/cdist
+
+Satisfied by
+: distro-manager
+
+
+<a id="rex"></a>
+### Rex
+
+Family
+: declared-needs
+
+Types
+: Perl Rexfile tasks with pkg, account, file and service resources over SSH
+
+Activity
+: tag 1.16.1, commit 2025-07-05 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Perl
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/RexOps/Rex
+
+Satisfied by
+: distro-manager
+
+
+<a id="chezmoi"></a>
+### chezmoi (run_onchange scripts, .chezmoidata)
+
+Family
+: declared-needs
+
+Types
+: Dotfiles, plus package lists in data run through scripts the user writes; packages are not first-class
+
+Licence
+: MIT
+
+Activity
+: v2.74.2 2026-11-22 (seen 2026-12-07)
+
+Stance
+: learn
+
+Why
+: by its group (satisfied_by: distro-manager): Driving the host's own manager keeps one owner of what is installed, but every tool writes names per distro by hand (comtrya, metapac, Ansible: 'will not translate them'); the missing piece is a need named by capability - a command, a library, a file - that each distro resolves
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Go
+
+Purpose
+: configuration-and-os
+
+Maturity
+: production
+
+Home
+: https://github.com/twpayne/chezmoi
+
+Satisfied by
+: distro-manager
+
+
+<a id="dotter"></a>
+### Dotter
+
+Family
+: declared-needs
+
+Types
+: Dotfile templating with 'packages' as config groups, not system packages; hooks are plain scripts
+
+Licence
+: Unlicense
+
+Activity
+: v0.13.5 2026-07-13 (seen 2026-12-07)
+
+Stance
+: adopt
+
+Why
+: by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone
+
+Sources
+: needs-census-2026-12-07,awesome-sysadmin,wikipedia-config-management-comparison
+
+Checked on
+: 2026-12-07
+
+Runtime
+: Rust
+
+Purpose
+: configuration-and-os
+
+Maturity
+: stable
+
+Home
+: https://github.com/SuperCuber/dotter
+
+Satisfied by
+: checks-only

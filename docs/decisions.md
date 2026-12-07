@@ -248,3 +248,96 @@ Scope
 
 Tracked by
 : lisp-measure-repl-in-crius-shell
+
+
+<a id="2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius"></a>
+### 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius
+
+Date
+: 2026-12-07
+
+Brief
+: Still not yet, on the whole field of 113 Lisps: four memory groups ruled out, no-GC learned; only a Lisp inside crius' Rust shell stays open, Steel first, decided by a measure
+
+Decision
+: One takes no Lisp now, and its logic stays in Rust. The decision rests on the whole field - 113 Lisps grouped by how they hold memory - and rules out four of the five groups for one:
+
+- **gc-native** (30), **own-vm** (23), **host-runtime** (28): each brings a second runtime that owns our values beside Rust's, so every value has two owners and crosses a boundary. What they teach (Clojure's immutable values and EDN, Datomic's facts, Guix's declared system, Coalton's types in a live image) is taken as ideas, without the runtime.
+- **interpreter** (20): a foreign dependency for one feature; the ones written in Rust are dormant or barely used.
+- **no-gc** (12): learned, not adopted - closest to Rust's ground, but each reaches Rust through C, brings a second type system for the same values, and only OpenGOAL and ISLE have production users.
+
+One place stays open: **a Lisp embedded in crius' Rust shell**, sharing its values - Steel first, decided by the measure lisp-measure-repl-in-crius-shell (schemesh and scsh read first). What Steel would take: pin 0.8.x in process, register our types by value, no dylib path, our own sandbox. A second shape is noted, not chosen: a Lisp syntax compiled into Rust at build time, as Cranelift's ISLE does - weighed only if a tool of ours needs a DSL.
+
+Guix's model - the OS as one declared value, with extensions and generations - is learned; its Lisp is not adopted, because it replaces the distro's owners instead of joining them, and like every declared-OS model it hands /var back to hand steps. How a script says what it needs is answered apart (decision 2026-12-07-needs-declared-once-made-true-by-their-owners), not by a scripting Lisp.
+
+Why
+: The author asked that the decision rest on the whole field, grouped by what matters (his turn of 2026-12-07). The census counted 113 Lisps: only six run inside a Rust process, four alive, and only Steel has a user of note - Helix's plugin PR, open since 2023-10-31 and waiting on a Helix release (none since 2025-07-18); it has no sandbox and values cross by clone. Carp, the brief's first candidate, had 3 commits a year from 2023 to 2025 and an ownership-checker hole open since 2020; Metacarp is one author's work. Guix's leavers name maintenance time, drivers and slow pulls; NixOS keeps flakes experimental and lost its core team (2026-08-07). The only Lisp in production inside Rust's world is ISLE, a build-time DSL. Nothing in one needs a Lisp yet; the one place that might is crius' REPL, which does not exist.
+
+Rejected
+: - **Carp or Metacarp as one's systems language** - no production user, the C boundary, a second type system for Rust's values; learned, watched (lisp-look-again).
+- **Guix and Guile as one's language and model** - replaces pacman and systemd instead of joining them; Shepherd, nonguix for firmware, slow pulls; the model is learned.
+- **Clojure with Datomic** - the JVM and a closed product; the data model (datoms, history) is taken into tad and Rust (question a-store-of-facts-for-one).
+- **A scripting Lisp (Janet, Fennel, Babashka, Gauche, Zuo)** - a script's trouble is that it cannot declare its needs, which no language fixes; answered by declared needs and their owners.
+- **schemesh or scsh as crius' shell** - a Chez or Scheme 48 runtime under the shell; read as prior art for the REPL.
+- **A Lisp compiled into Rust (rlisp, ISLE's way)** - rlisp is a weekend project, ISLE made for one job; noted for when a DSL is wanted.
+- **S-expressions as one's data notation (lexpr, canonical s-expressions, EDN)** - tad's rows and JSON already carry our data; no gain found.
+- **Yes, a Lisp now** - nothing in one needs it yet, and a second language splits code, tools and reviewers (practice 21).
+
+About
+: a-lisp-for-one
+
+Research
+: lisp-field-2026-12-07
+
+Supersedes
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+Scope
+: one-research; crius when it starts; any tool of ours tempted by an embedded language
+
+Tracked by
+: lisp-measure-repl-in-crius-shell
+
+
+<a id="2026-12-07-needs-declared-once-made-true-by-their-owners"></a>
+### 2026-12-07-needs-declared-once-made-true-by-their-owners
+
+Date
+: 2026-12-07
+
+Brief
+: A program declares its needs once, in Rust (argenv grown); each is made true by its fact's owner - distro package, systemd drop-ins - and checked by asking; no setup scripts; cargo stays crates-only
+
+Decision
+: A program of ours says what it needs **once, in Rust**: argenv grows from what a program is given (arguments, environment) to what it needs - commands, libraries, users, files, services, setup steps. Each need is **made true by the owner of that fact**, never by a script and never by a new owner:
+
+- commands and libraries become the depends of the program's own distro package (the conveyor: PKGBUILD, apk), named by capability where the distro can resolve it (a command, a library's pkg-config name, a file), else by package;
+- users, files and setup steps become systemd drop-ins shipped in that package - sysusers.d, tmpfiles.d, and units that ask the fact's owner before they act (osctrl-arch PR #6's shape);
+- `PROGRAM needs --check` asks each owner (pacman -Qo, pkg-config, systemd) and names what is unmet, before the program runs.
+
+Cargo stays the owner of crates and nothing else: OS-wide package management through cargo is rejected. Nix stays on the lab machine for one-off tools, never as the owner of the system. The failing test lives in argenv's repository (backlog argenv-declares-needs, raised to the Top); a machine's setup as units, not scripts, is proposed to the Top and ideal-agent (setup-is-units-not-scripts).
+
+Why
+: The author's turn (2026-12-07): most of an OS's setup is done by scripts, yet no script can require and satisfy what it calls, because no shell is at home in its distro; would cargo as the OS's package manager make sense, and has someone done it. The census of 136 tools shows only the tools with a store of their own make a script at home - Nix and Guix shebangs, pkgx, uv, JBang, Deno - each by being a second owner of programs beside the distro, so "is X installed" gets two answers. Nobody has made cargo the OS's package manager: a 2019 internals thread ended with no outcome; cargo script declares crates only and is still nightly; rust-script accepts a system need and ignores it (measured); system-deps only checks; Ansible "will not translate" names, and every cross-distro tool writes them per manager by hand. What keeps one owner is already here: the distro package (cargo-deb, cargo-generate-rpm, our conveyor), systemd's sysusers and tmpfiles (which Arch's devblog of 2026-08-09 prefers to install scriptlets), and asking the owner (pacman -Qo answered 8 of 9 of osctrl's needs). Our own setup - osctrl's first start, conveyor init-repo, the lab machine's idempotent scripts - reinvents a reconciler three times by hand. RPM's pkgconfig() and file provides show needs can be named by capability.
+
+Rejected
+: - **OS-wide package management through cargo** (a crate that is a system package, cargo installing them) - a second owner of what is installed, unknown to pacman; nobody has done it, the one discussion ended without an outcome, and cargo's own vision (2026-08) does not mention it.
+- **Nix or Guix shebangs as how our scripts run** - the most finished way, but a second store and owner beside the distro; kept for one-off tools on the lab machine.
+- **A store of our own** (pkgx-, conda- or Homebrew-like, or rattler from Rust) - the same second owner, built by us.
+- **A table of names per distro** (comtrya, metapac, system_env, Ansible, Salt) - keeps the distro as owner but names written by hand per manager; read for what each distro calls a thing, not adopted as the declaration.
+- **Configuration management pushing state** (Ansible, Puppet, Chef, mgmt) - a third party converging the machine; deleting a declaration removes nothing, so the machine drifts from what was said.
+- **Containers or images for the machine's state** (bootc, mkosi, Distrobox) - right for a separate world, not for the machine itself; /var stays outside.
+- **A scripting language that is "at home"** (a better shell, a Lisp) - no language owns the facts; the need must reach the owner.
+- **Keep setup scripts, made idempotent** - what we do now: each script re-asks what an owner already answers, three reconcilers by hand.
+
+About
+: a-script-that-declares-its-needs
+
+Research
+: needs-field-2026-12-07
+
+Scope
+: argenv, the conveyor, osctrl-arch, the lab machine's setup, one-research - proposals to their owners through the Top
+
+Tracked by
+: argenv-declares-needs

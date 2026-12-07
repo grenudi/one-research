@@ -7018,3 +7018,570 @@ Url
 
 Takes
 : Read 2026-12-07: one Rust declaration is at once a program's contract entry, its typed accessor and a compile-checked symbol, so the published contract cannot drift from the code
+
+
+<a id="nix-shell-shebang"></a>
+### nix-shell manual 2.36: use as a #!-interpreter
+
+Url
+: https://nix.dev/manual/nix/2.36/command-ref/nix-shell
+
+Takes
+: Read 2026-12-07: #!/usr/bin/env nix-shell then #! nix-shell -i bash -p ... -I nixpkgs=...; satisfies programs and libraries into /nix/store; unpinned without -I
+
+
+<a id="nix-env-shell-experimental"></a>
+### nix env shell (Nix 2.36 manual)
+
+Url
+: https://nix.dev/manual/nix/2.36/command-ref/new-cli/nix3-env-shell
+
+Takes
+: Read 2026-12-07: the new-CLI shebang form; 'experimental and its interface is subject to change'
+
+
+<a id="guix-shell-manual"></a>
+### Invoking guix shell; guix time-machine
+
+Url
+: https://guix.gnu.org/manual/devel/en/html_node/Invoking-guix-shell.html
+
+Takes
+: Read 2026-12-07: #!/usr/bin/env -S guix shell pkgs -- interp; manifest.scm picked up; the kernel's 127-byte shebang limit; time-machine pinning, first run 'can be expensive'; packages only
+
+
+<a id="cargo-script-tracking"></a>
+### cargo#12207: cargo script tracking issue; rust#148051 Stabilize Frontmatter
+
+Url
+: https://github.com/rust-lang/cargo/issues/12207
+
+Takes
+: Read 2026-12-07: open, S-waiting-on-feedback; rust#148051 open (blocked since 2026-05-17); cargo script nightly-only, crates only; a 2026 project goal
+
+
+<a id="system-deps-docs"></a>
+### system-deps crate documentation
+
+Url
+: https://docs.rs/system-deps/latest/system_deps/
+
+Takes
+: Read 2026-12-07: [package.metadata.system-deps] probed via pkg-config in build.rs; checks, can build or download a library, never calls the OS package manager; 10.0.0 2026-12-04
+
+
+<a id="cargo-deb-readme"></a>
+### cargo-deb README and systemd.md
+
+Url
+: https://github.com/kornelski/cargo-deb
+
+Takes
+: Read 2026-12-07: depends = $auto via dpkg-shlibdeps; carries systemd units, sysusers and tmpfiles; enables and starts units by default; 3.8.0 2026-09-01
+
+
+<a id="cargo-generate-rpm"></a>
+### cargo-generate-rpm
+
+Url
+: https://github.com/cat-in-136/cargo-generate-rpm
+
+Takes
+: Read 2026-12-07: [package.metadata.generate-rpm.requires]; auto-requires via find-requires or ldd; 0.21.1 2026-10-17
+
+
+<a id="cargo-dist-dependencies"></a>
+### cargo-dist config reference: dependencies
+
+Url
+: https://axodotdev.github.io/cargo-dist/book/reference/config.html
+
+Takes
+: Read 2026-12-07: [dist.dependencies.apt|homebrew|chocolatey] with stage build/run; installed on CI build machines; at run time only the Homebrew installer carries them; 0.34.0
+
+
+<a id="rust-internals-external-deps"></a>
+### Rust internals: External dependencies in declarative format (2019)
+
+Url
+: https://internals.rust-lang.org/t/external-dependencies-in-declarative-format/9372
+
+Takes
+: Read 2026-12-07: Fedora's Rust packager asked for system dependencies in Cargo.toml; suggestions of an RFC, a subcommand, metabuild; auto-closed 2019-05-09 with no outcome
+
+
+<a id="comtrya-repo"></a>
+### comtrya
+
+Url
+: https://github.com/comtrya/comtrya
+
+Takes
+: Read 2026-12-07: Rust; manifests declare packages, users, groups, files, commands through 14 providers; per-OS variants by hand, no name mapping; comtrya-lib 0.13.0 on crates.io; pushed 2026-12-01
+
+
+<a id="metapac-repo"></a>
+### metapac
+
+Url
+: https://github.com/ripytide/metapac
+
+Takes
+: Read 2026-12-07: Rust; TOML package lists for 21 backends; sync and clean; names per backend; pushed 2026-11-15
+
+
+<a id="pkgx-scripting"></a>
+### pkgx: scripting
+
+Url
+: https://docs.pkgx.sh/pkgx/scripting.md
+
+Takes
+: Read 2026-12-07: #!/usr/bin/env -S pkgx +openssl deno run; programs from pkgx's own collection; a pkgx shebang is 'somewhat limiting'; 2.11.1
+
+
+<a id="system-manager-repo"></a>
+### numtide system-manager
+
+Url
+: https://github.com/numtide/system-manager
+
+Takes
+: Read 2026-12-07: NixOS modules (packages, /etc files) applied on Ubuntu or Debian; other distros only with allowAnyDistro, unsupported; existing files block activation; pushed 2026-12-07
+
+
+<a id="pixi-homebrew-distrobox"></a>
+### pixi, Homebrew Brewfile, Distrobox assemble, flox
+
+Url
+: https://docs.brew.sh/Brew-Bundle-and-Brewfile
+
+Takes
+: Read 2026-12-07: Brewfile installs (bundle install), checks (bundle check), removes the unlisted (cleanup --force), restart_service; pixi installs conda-forge per project, [system-requirements] deprecated; distrobox additional_packages and init_hooks run every start; flox [install] and [services] from Nixpkgs
+
+
+<a id="sysusers-tmpfiles"></a>
+### systemd sysusers.d, tmpfiles.d, sysext
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/sysusers.d.html
+
+Takes
+: Read 2026-12-07: users, groups, files and directories declared as drop-ins; sysext/confext overlay images on /usr and /etc
+
+
+<a id="arch-no-automation"></a>
+### Arch Linux wiki: Arch Linux; Systemd; PKGBUILD
+
+Url
+: https://wiki.archlinux.org/title/Arch_Linux
+
+Takes
+: Read 2026-12-07: Arch 'does not add automation features such as enabling a service simply because the package was installed'; no systemd presets by default; post_install is for printed notes; ALPM hooks apply sysusers and tmpfiles (20-systemd-sysusers.hook)
+
+
+<a id="ansible-package-no-translate"></a>
+### Ansible ansible.builtin.package
+
+Url
+: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html
+
+Takes
+: Read 2026-12-07: 'this module will not translate them per distribution' (libyaml-dev vs libyaml-devel)
+
+
+<a id="distro-provides"></a>
+### dnf5 specs(7); apt-get satisfy; Gentoo virtual packages
+
+Url
+: https://dnf5.readthedocs.io/en/latest/misc/specs.7.html
+
+Takes
+: Read 2026-12-07: dnf5 matches a spec against name, Provides, file provides and binaries in /usr/bin; pkgconfig(foo); apt-get satisfy takes raw dependency strings; Gentoo virtual/editor
+
+
+<a id="packagekit-appstream-provides"></a>
+### PackageKit WhatProvides / InstallProvideFiles; AppStream provides
+
+Url
+: https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html
+
+Takes
+: Read 2026-12-07: PackageKit WhatProvides values are backend specific; session InstallProvideFiles is interactive; AppStream <provides><binary>/<library> and appstreamcli what-provides: the one cross-distro vocabulary, only for components with metainfo
+
+
+<a id="osctrl-arch-first-start"></a>
+### osctrl-arch: README first start, and PR 6 osctrl.target
+
+Url
+: https://github.com/grenudi/osctrl-arch/pull/6
+
+Takes
+: Read 2026-12-07: main's README first start is eleven hand-run commands; open PR 6 turns each into a systemd oneshot unit that skips what is done (ConditionPathExists, ExecCondition asking osctrl-cli-db), osctrl.target as one switch; proven in a clean Arch container
+
+
+<a id="conveyor-init-repo"></a>
+### Package conveyor README: init-repo
+
+Url
+: https://github.com/linux-package-distribution-oco/conveyor
+
+Takes
+: Read 2026-12-07: conveyor init-repo OWNER/NAME: in order, each step checked first, the whole plan shown, refused before anything changes if a check fails; without now it changes nothing
+
+
+<a id="helix-plugin-language-choice"></a>
+### Helix discussion 3806: why Scheme for plugins
+
+Url
+: https://github.com/helix-editor/helix/discussions/3806#discussioncomment-6686976
+
+Author
+: archseer
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: Scheme is small enough that 'we can own the compiler and the VM'; WASM means a huge ABI with no cross-language memory layout; compiled plugins force Rust and long compiles
+
+
+<a id="helix-releases"></a>
+### Helix releases and PR 8675 comments
+
+Url
+: https://github.com/helix-editor/helix/releases
+
+Takes
+: Read 2026-12-07: last release 25.07.1 (2025-07-18); archseer 2026-06-10: cut a release then land #8675; workspace trust v2 merged 2026-06-20; no sandbox yet (pascalkuthe 2023-12-07)
+
+
+<a id="steel-embedding-docs"></a>
+### Steel book: embedding values; reverse dependencies
+
+Url
+: https://crates.io/crates/steel-core/reverse_dependencies
+
+Takes
+: Read 2026-12-07: 32 reverse dependencies (gantz, scooter-core, small crates); values cross by clone ('functions that take self must take by value'); dylibs via abi_stable, last released 2023-10-12
+
+
+<a id="serokell-carp-svedang"></a>
+### Carp with Erik Svedäng (Serokell interview)
+
+Url
+: https://serokell.io/blog/carp-with-erik-svedang
+
+Year
+: 2022
+
+Takes
+: Read 2026-12-07: 'I have not yet made an actual finished game with Carp'; mentions an unpublished LLVM compiler
+
+
+<a id="carp-commits-per-year"></a>
+### Carp master: commits per year (GitHub search API)
+
+Url
+: https://github.com/carp-lang/Carp/commits/master
+
+Takes
+: Counted 2026-12-07: 2022 36, 2023 3, 2024 3, 2025 3, 2026 98
+
+
+<a id="guix-hpc-report-2025"></a>
+### Guix-HPC Activity Report 2025
+
+Url
+: https://hpc.guix.info/blog/2026/02/guix-hpc-activity-report-2025/
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: UTHSC Octopus cluster, Inria PlaFRIM and Grid'5000; LUMI, MeluXina, Vega run guix pack or Apptainer instead; administrators resist a root daemon
+
+
+<a id="guix-survey-2024"></a>
+### Guix user and contributor survey 2024: results part 1
+
+Url
+: https://guix.gnu.org/en/blog/2025/guix-user-and-contributor-survey-2024-the-results-part-1/
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: ~900 answers, 83 who stopped: maintenance time, missing drivers and proprietary software, slow guix pull, core not reliable enough for a server (shepherd, logging, rollback), contribution flow
+
+
+<a id="nixpkgs-core-team-disbanded"></a>
+### The Nixpkgs core team has disbanded
+
+Url
+: https://discourse.nixos.org/t/the-nixpkgs-core-team-has-disbanded/79413
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 2026-08-07, after ten months; the Steering Committee 'lacks a native instinct for the delegation envisioned by the constitution'
+
+
+<a id="nix-flakes-experimental"></a>
+### Nix experimental-features.cc on master; Determinate Nix 3.0 thread
+
+Url
+: https://github.com/NixOS/nix/blob/master/src/libutil/experimental-features.cc
+
+Takes
+: Read 2026-12-07: Xp::Flakes still experimental upstream; Determinate Nix 3.0 (2025-03) declared flakes stable on its own
+
+
+<a id="voit-end-of-nixos"></a>
+### End of my NixOS
+
+Url
+: https://karl-voit.at/2025/08/30/end-of-my-nixos/
+
+Author
+: Karl Voit
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: NumPy shells broken by upgrades; a firmware boot loop where 'the Nix rollbacks are worth nothing'; outdated docs
+
+
+<a id="replit-tvix-store"></a>
+### Replit: tvix-store
+
+Url
+: https://frontier.replit.com/tvix-store/
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: a ~6 TB Nix store for all user containers, 1.2 TB compressed, served by tvix-store over FUSE
+
+
+<a id="nixos-state-outside-store"></a>
+### NixOS postgresql module docs; system.stateVersion
+
+Url
+: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/postgresql.md
+
+Takes
+: Read 2026-12-07: major upgrades 'require a downtime and a few imperative steps'; stateVersion pins state formats and must not change after install, or data may be lost
+
+
+<a id="bootc-filesystem"></a>
+### bootc filesystem
+
+Url
+: https://github.com/bootc-dev/bootc/blob/main/docs/src/bootc-filesystem.7.md
+
+Takes
+: Read 2026-12-07: /etc 3-way merged; /var content unpacked only from the initial image; tmpfiles.d is the fix
+
+
+<a id="snix-about"></a>
+### Snix: about
+
+Url
+: https://snix.dev/about/
+
+Takes
+: Read 2026-12-07: a Rust Nix (fork of Tvix, 2025), no full-featured drop-in replacement yet, no stable API; commits through 2026-12-04
+
+
+<a id="jepsen-datomic"></a>
+### Jepsen: Datomic Pro 1.0.7075
+
+Url
+: https://jepsen.io/analyses/datomic-pro-1.0.7075
+
+Author
+: Kyle Kingsbury
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: core safety claims hold; operations inside one transaction act as if concurrent; ~94M users at Nubank, Datomic the system of record for almost all products
+
+
+<a id="nubank-cognitect"></a>
+### Nubank: Welcoming Cognitect
+
+Url
+: https://building.nu.com/welcoming-cognitect-nubank/
+
+Year
+: 2020
+
+Takes
+: Read 2026-12-07: ~600 engineers, 2.7M lines of Clojure, 500 services, 2,300 Datomic databases
+
+
+<a id="coalton-quilc"></a>
+### Coalton README; Coalton in the quilc quantum compiler
+
+Url
+: https://coalton-lang.github.io/20220906-quantum-compiler/
+
+Takes
+: Read 2026-12-07: 'used in production to build defense and quantum computing software'; discrete compilation in quilc, credited to HRL's quantum group
+
+
+<a id="hn-arc-to-sbcl"></a>
+### Hacker News now runs on SBCL
+
+Url
+: https://lisp-journey.gitlab.io/blog/hacker-news-now-runs-on-top-of-common-lisp
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07: Arc moved from Racket to SBCL (Clarc) in 2024 for speed and multiple cores
+
+
+<a id="lisp-census-2026-12-07"></a>
+### Census of every Lisp and Lisp-like system (110 rows, JSON Lines)
+
+Url
+: https://github.com/grenudi/one-research/blob/main/research/lisp/2026-12-07/census.jsonl
+
+Year
+: 2026
+
+By
+: research-lead with a researcher subagent
+
+Takes
+: Read 2026-12-07: 110 Lisps with lineage, memory, host, typing, purpose, maturity, last release or commit, named users; dates from the GitHub, GitLab, Codeberg, crates.io APIs and GNU ftp listings; 'not read' where none was read
+
+
+<a id="needs-census-2026-12-07"></a>
+### Census of tools that let a script or a machine declare what it needs (133 rows, JSON Lines)
+
+Url
+: https://github.com/grenudi/one-research/blob/main/research/scripts-and-os-state/2026-12-07/census.jsonl
+
+Year
+: 2026
+
+By
+: research-lead with a researcher subagent
+
+Takes
+: Read 2026-12-07: 133 tools with who satisfies the need (own store, distro manager, distro package, image, checks only, reads only), purpose, maturity, last release; from the GitHub, Codeberg, salsa, gitlab.archlinux, Alpine GitLab, Hackage APIs
+
+
+<a id="awesome-lisp-languages"></a>
+### awesome-lisp-languages
+
+Url
+: https://github.com/dundalek/awesome-lisp-languages
+
+Takes
+: Read 2026-12-07 (last push 2026-06-25): the list of Lisp dialects the census started from
+
+
+<a id="wikipedia-lisp-family-list"></a>
+### List of Lisp-family programming languages
+
+Url
+: https://en.wikipedia.org/wiki/List_of_Lisp-family_programming_languages
+
+Takes
+: Read 2026-12-07 via the API: Lisp dialects, historical ones included
+
+
+<a id="schemedoc-implementation-metadata"></a>
+### schemedoc implementation-metadata
+
+Url
+: https://github.com/schemedoc/implementation-metadata
+
+Takes
+: Read 2026-12-07 (last push 2024-11-29): about 150 Scheme implementation names
+
+
+<a id="r7rs-benchmarks"></a>
+### r7rs-benchmarks (ecraven)
+
+Url
+: https://github.com/ecraven/r7rs-benchmarks
+
+Takes
+: Read 2026-12-07 (last push 2026-02-03): the Scheme implementations benchmarked
+
+
+<a id="awesome-sysadmin"></a>
+### awesome-sysadmin
+
+Url
+: https://github.com/awesome-foss/awesome-sysadmin
+
+Takes
+: Read 2026-12-07: configuration management, build and packaging sections; gave CINC, OpenVox, Rudder, Lmod, EasyBuild
+
+
+<a id="wikipedia-config-management-comparison"></a>
+### Comparison of open-source configuration management software
+
+Url
+: https://en.wikipedia.org/wiki/Comparison_of_open-source_configuration_management_software
+
+Takes
+: Read 2026-12-07: gave cdist, Consfigurator, Rex, Bcfg2 and others
+
+
+<a id="arch-devblog-scripts-and-hooks"></a>
+### On Arch Linux scripts and hooks
+
+Url
+: https://devblog.archlinux.page/2026/on-scripts-and-hooks/
+
+Author
+: David Runge, Arne Christian Beer
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07 (posted 2026-08-09): Arch prefers ALPM hooks that apply sysusers and tmpfiles over install scriptlets
+
+
+<a id="system-env-crate"></a>
+### system_env crate (moonrepo proto)
+
+Url
+: https://github.com/moonrepo/proto/tree/master/crates/system-env
+
+Takes
+: Read 2026-12-07 in source (deps.rs, pm.rs; crate 0.12.0 2026-11-23): SystemDependency names a package per manager - apt, dnf, pacman, apk, brew, pkg, choco, scoop - written by hand; proto installs them while building tools
+
+
+<a id="schemesh-repo"></a>
+### schemesh
+
+Url
+: https://github.com/cosmos72/schemesh
+
+Takes
+: Read 2026-12-07 (v1.0.3 2026-11-28): an interactive Unix shell fused with a Chez Scheme REPL
+
+
+<a id="cranelift-isle"></a>
+### ISLE (Cranelift)
+
+Url
+: https://github.com/bytecodealliance/wasmtime/tree/main/cranelift/isle
+
+Takes
+: Read 2026-12-07 (cranelift-isle 0.139.0-rc.1 2026-12-05): a typed s-expression term-rewriting language compiled into Rust for Cranelift's instruction selection

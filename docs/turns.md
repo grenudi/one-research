@@ -267,3 +267,38 @@ About
 
 After
 : 2026-12-03-225521
+
+
+<a id="2026-12-07-044511"></a>
+### 2026-12-07-044511
+
+At
+: 2026-12-07T04:45:11+01:00
+
+By
+: author
+
+Text
+: the research feels a bit shallow. another tension and resolution to add is resoning about scripts. scripts are considered one-offs when in reality most of the os setup is done with them, yet no scripting language has a proper os state regards, like a package system integration. i mean we write a script in bash and we call cli'es of abc, bcd, blabla, yet the script cannot guarantee and require as a dependency and satisfy them as a dependency because shells are not "at home" even when they are used with one specific distro. same with rust, rust-script when we depend on a program outside of cargo crates, and a consideration falling out from it, would it make sense to make packagemanagment os wise on cargo, so that any rust program rust-script could require system packages , system state as a cargo crate or something, and maybe someone already did that . [relayed by the Top coordinator on 2026-12-07; the moment is when this session received it]
+
+About
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+
+<a id="2026-12-07-045812"></a>
+### 2026-12-07-045812
+
+At
+: 2026-12-07T04:58:12+01:00
+
+By
+: author
+
+Text
+: about research. it should not take any tools from the transcript as the only ones, it should form its own full list of similar tools sorted into tables, like (for example one of) lisps with no gc and vm overhead and so on the rest of them by purposes, structure, application, maturity and so on (again not these fields specifically, its expamples to understand the gist and figureout the best fitting groups and so on) [relayed by the Top coordinator on 2026-12-07; the moment is when this session received it]
+
+About
+: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one
+
+After
+: 2026-12-07-044511
