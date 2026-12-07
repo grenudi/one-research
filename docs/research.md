@@ -941,3 +941,150 @@ Sources
 
 About
 : every-program-an-actor-with-declared-inputs
+
+
+<a id="surfaces-of-a-linux-program"></a>
+### surfaces-of-a-linux-program
+
+Date
+: 2026-12-07
+
+Brief
+: A Linux program has about 130 surfaces in six kinds by what crosses - bytes, pages, rights, events, context, code - placed by when; the kernel gives ~8 transports, schemas live only above them
+
+Question
+: What are all the surfaces of a program - every way bytes enter, leave or are shared with it - and how are they best presented?
+
+Found
+: Recorded as 62 rows of the surfaces table (families merged), each with what crosses, when, who mediates it, reach, how its shape is declared today and whether a region plus a schema describes it. Presented on two axes, what crosses by when, because each surface lands in about one cell and the cells say what can be bound before start (birth) and what needs another kind of check (events, rights, context, code); a second view by layer shows that schema lives almost only in userspace protocols (D-Bus, varlink, Wayland, netlink YAML, AIDL) riding on few kernel transports. Of 62: contract none 15, convention 15, abi 24 (a kernel C struct, fixed but not askable), schema 8 - argv, env, files, pipes, sockets and shared memory have none.
+
+Sources
+: man-execve,man-credentials,man-signal,man-pipe,man-unix,man-netlink,man-shm,man-memfd,man-mmap,man-futex,man-inotify,man-io-uring,man-proc,man-keyrings,man-pty,man-ld-so,man-pidfd-getfd,man-sd-notify,dbus-spec,wayland-protocol,kernel-dma-buf,kernel-netlink-specs
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="a-desktop-holds-regions-uncontracted"></a>
+### a-desktop-holds-regions-uncontracted
+
+Date
+: 2026-12-07
+
+Brief
+: Measured: a running desktop holds more shared mappings (3,635) than sockets and pipes together (2,445), and almost none of what it holds carries a contract anyone can ask
+
+Question
+: What surfaces does a real machine's running software actually hold, and how much of it is contracted?
+
+Found
+: On the author's machine (CachyOS, kernel 7.3.7, systemd 262.2), 637 processes, the user's own readable: 7,341 descriptors - 1,715 sockets, 730 pipes, 672 memfds, 166 in /dev/shm (133 already unlinked, alive only by the descriptor), 849 device nodes, 454 eventfds, 118 pidfds, 21 io_urings; 3,635 shared mappings (1,341 memfd). Contracts that can be asked: 172 well-known D-Bus names (introspection), 30 varlink sockets and a 24-entry varlink registry. The author is right that the region is already the common case and that most of it is uncontracted; root's daemons and what flows through each socket were not counted.
+
+Sources
+: man-proc,man-memfd
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="the-region-thesis-tested"></a>
+### the-region-thesis-tested
+
+Date
+: 2026-12-07
+
+Brief
+: The author's thesis holds for sealed values and breaks on partial failure, backpressure, authority and lifetime; contracts exist beyond HTTP but almost none states those semantics
+
+Question
+: Is every surface a region of memory plus how to read it, with network transport a pluggable piece of the OS - already so, only uncontracted?
+
+Found
+: Holds: the kernel moves buffers (splice, sendfile); the descriptor is already the uniform handle; transport has been an OS plug (Plan 9, QNX Qnet, Mach netmsgserver, Amoeba, Erlang) and is being pulled out of programs now (socket activation, kTLS, sidecars, Dapr); the end-to-end argument favours a dumb transport. Breaks, by dimension: order (a region has none), latency (3-6 orders; fixes change the interface), partial failure (decisive: mmap over NFS gives SIGBUS, Overnet lost its errors), backpressure (streams need it), authority (a descriptor is a capability only on one machine), lifetime (who releases), value vs stream, mutability (torn reads, TOCTOU), evolution. Already so, uncontracted: partly - contracts exist for D-Bus, varlink, gRPC, AsyncAPI, WIT, Wayland, not only HTTP; what lacks them is argv, env, files, pipes and shared memory, and what nearly every contract lacks is failure, order, lifetime and authority. Survives: a surface is a value, a stream or a capability, each with a schema and declared semantics; transport is a plug for what keeps those semantics; local made to behave like remote, never the reverse.
+
+Sources
+: waldo-note-distributed,fallacies-distributed,end-to-end-arguments,treadmarks,farm-nsdi14,cxl-sharing-measured,vinoski-convenience,mach-netmsgserver,qnx-qnet,plan9-aan,erlang-distributed,msg-zerocopy,kernel-ktls,envoy-intro,dapr-perf,asyncapi-3,reactive-streams,lamport-clocks,hardy-confused-deputy,man-memfd,man-mmap
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="systems-that-tried-the-surface"></a>
+### systems-that-tried-the-surface
+
+Date
+: 2026-12-07
+
+Brief
+: 32 systems tried a piece; none made schema'd regions plus a network plug part of an OS: Zenoh comes nearest as a library, Fuchsia tried in an OS and pulled back to an explicit remote end
+
+Question
+: Who has already built 'these bytes, with this schema, served locally or remotely by the OS', and what did they learn?
+
+Found
+: Recorded as candidates (family ipc-and-transport, and the fields passes, contract, transport on those already here), ruled by group. Nearest: Zenoh with iceoryx2 (one API, no schema), Fuchsia (FIDL + VMOs; Overnet could not carry VMOs, replaced by FDomain), Arrow (schema travels with the bytes; metadata and body by separate transports, a draft), Android Binder + FMQ (typed call sets up a shared ring; local), Singularity (typed channels, zero-copy by single ownership; local). Lessons: a remote end must be explicit with its errors (Waldo, CORBA, FDomain); shared memory with untrusted peers is TOCTOU unless sealed or remapped (Varda, MMCaps); zero-copy wants self-contained layouts (ROS 2); transparency came with total trust (Qnet, Erlang); brokers cost 1.4-2.1 ms a call (Dapr).
+
+Sources
+: multics-daley-dennis,plan9-net,liedtke-ukernel,qnx-qnet,amoeba-experiences,twizzler-atc20,singularity-channels,fuchsia-fdomain,fuchsia-overnet,lionsos,genode-core-26-05,redox-everything-url,aosp-fmq-aidl,lpc-ashmem-memfd,lwn-kdbus,varlink-push-fd,capnp-shm-thread,flow-ipc,mmcaps,ipcz-readme,iceoryx2-tunnels,ros2-zero-copy,ros2-kilted-zenoh,zenoh-abstractions,zenoh-shm,arrow-dissociated-ipc,arrow-flight-shm-thread,grpc-inprocess-thread,erlang-distributed,henning-corba,pond-cxl,mesh-overheads
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="argenv-is-the-thesis-in-small"></a>
+### argenv-is-the-thesis-in-small
+
+Date
+: 2026-12-07
+
+Brief
+: argenv already is the thesis in small - one transport-free key, independent doors, parsing in adapters; Rust has every piece to grow it except the declaration of offered doors with semantics
+
+Question
+: Can argenv grow into one declared surface for all of a program's surfaces, and what does Rust offer to build it?
+
+Found
+: argenv's input has a transport-free key and doors (Arg, Env; Cfg designed), and keeps locating and parsing in adapters - the author's 'memory is the adapter, transport the plug' at the scale of argv and env. Grown: each door gets a direction (given or offered), a kind (value, stream, capability) and semantics (order, failure, release, authority), emitted in the same contract document. Served by what exists: zlink emits varlink IDL from Rust and serves it; the memfd crate seals a region; iceoryx2 types shared-memory services by Rust payloads; zenoh carries values local or remote. Hardest: layout and evolution together (zero-copy layouts have no evolution, evolvable formats want an IDL first), a live region's life and trust, one naming rule across the transports.
+
+Sources
+: argenv-architecture,zlink-repo,facet-repo,rkyv-faq,iceoryx2-docs,iceoryx2-tunnels,zenoh-abstractions,man-memfd,nushell-plugin-protocol
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="a-programs-surface-how-it-stands"></a>
+### a-programs-surface-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: A program's surface stands decided: doors declared once in Rust (argenv grown), value/stream/capability with semantics, a sealed region locally, the network an explicit binding chosen by a measure
+
+Question
+: Where does the question of a program's surface stand?
+
+Found
+: Decided 2026-12-07 (2026-12-07-a-surface-is-declared-doors-transport-a-binding): 62 surfaces recorded on two axes (surfaces-of-a-linux-program), the thesis tested (the-region-thesis-tested: holds for sealed values, breaks on partial failure, backpressure, authority, lifetime), a desktop measured (a-desktop-holds-regions-uncontracted), 32 systems ruled (systems-that-tried-the-surface), argenv found to be the thesis in small (argenv-is-the-thesis-in-small). Next: argenv-declares-offered-doors (failing test surface_doors.rs), surfaces-held-is-a-table, our-programs-surfaces-counted, then remote-door-measured. Page: docs/a-programs-surface.md from tad q a-programs-surface.
+
+Sources
+: argenv-architecture,waldo-note-distributed,fuchsia-fdomain
+
+About
+: a-programs-surface

@@ -1,0 +1,34 @@
+What a running desktop holds open, by surface - measured 2026-12-07T14:20+01:00 on the author's machine
+(Arch / CachyOS, kernel 7.3.7-2-cachyos, systemd 262.2), over the 637 processes /proc lists; descriptors and maps
+only of the processes this user may read (root's daemons are not counted). One-off commands, as run:
+
+  for p in /proc/[0-9]*/fd/*; do readlink "$p"; done | (grouped by target kind) | sort | uniq -c
+  cat /proc/[0-9]*/maps | awk '$2 ~ /s$/'          # shared mappings (MAP_SHARED)
+  ss -a -x | wc -l ; ss -a -t -u -w                # sockets by family
+  busctl --system list ; busctl --user list        # D-Bus names
+  ls /run/varlink/registry ; find /run/systemd /run/user/1000/systemd -type s -name 'io.systemd*'
+
+Open descriptors, by what they are (7,341 counted)
+  1715 socket                (1,734 unix sockets on the machine by ss; 111 tcp, 19 udp, 2 icmp6, 0 vsock)
+  1356 file under /home      279 under /usr   17 /var   27 /tmp   324 under /run
+   849 device nodes          (336 /dev/nvidia*, 250 /dev/null, 58 /dev/dri, 5 /dev/snd, 4 /dev/fuse, 1 udmabuf)
+   730 pipe
+   672 memfd                 (anonymous shared memory, mostly Wayland and GPU buffers)
+   166 /dev/shm              (133 of them already unlinked - "(deleted)": a region kept alive only by the descriptor)
+   454 eventfd   275 epoll   121 inotify   118 pidfd   74 sync_file   21 io_uring   15 timerfd   12 signalfd
+    67 dmabuf     29 /proc    7 /sys
+
+Shared mappings (the same pages mapped in more than one process): 3,635
+  1341 memfd   693 files under /home   437 /var   174 /usr   251 /dev/shm   672 /dev/nvidia*   42 io_uring rings
+System V shared memory segments: 2
+
+Contracts on what can be asked
+  D-Bus: 118 names on the system bus (55 well-known), 186 on the user bus (117 well-known); each well-known name
+         answers Introspect with an XML interface description - a schema, but untyped beyond D-Bus signatures.
+  varlink: 30 io.systemd.* sockets under /run; 24 entries in /run/varlink/registry - each answers
+         GetInterfaceDescription with a typed IDL.
+  Everything else counted above - 730 pipes, the unix sockets that are not D-Bus or varlink (not told apart here), 672 memfds,
+  3,635 shared mappings, 849 device nodes - carries no declared shape that a tool can ask.
+
+Read: the region is already the common case - more shared mappings (3,635) than sockets (1,715) and pipes (730)
+together - and almost none of it is contracted. Not counted: root's processes, what flows through each socket.

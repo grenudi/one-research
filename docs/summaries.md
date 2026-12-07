@@ -75,3 +75,18 @@ Says
 
 Condenses
 : 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd, actors-cost-arch-walleye-2026-12-07, actors-field-2026-12-07, actors-fit-with-one-2026-12-07
+
+
+### Row 6
+
+About
+: a-programs-surface
+
+Date
+: 2026-12-07
+
+Says
+: Stands 2026-12-07 decided (2026-12-07-a-surface-is-declared-doors-transport-a-binding): a program's surface is declared once in Rust as doors of argenv's inputs - a value, a stream or a capability, each with its semantics (order, failure, release, who may read). Locally a value is a sealed memfd handed by a typed varlink call; the network is an explicit binding, never transparent, chosen later by a measure (remote-door-measured). Rests on 62 surfaces (surfaces-of-a-linux-program), the thesis tested (the-region-thesis-tested), a desktop measured (a-desktop-holds-regions-uncontracted), 32 systems (systems-that-tried-the-surface) and argenv's shape (argenv-is-the-thesis-in-small). First step: argenv-declares-offered-doors, failing test research/a-programs-surface/2026-12-07/surface_doors.rs.
+
+Condenses
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding, a-desktop-holds-regions-uncontracted, a-programs-surface-how-it-stands, argenv-is-the-thesis-in-small, surfaces-of-a-linux-program, systems-that-tried-the-surface, the-region-thesis-tested

@@ -137,7 +137,7 @@ required = true
 name = "family"
 type = "string"
 required = true
-enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "other"]
+enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "other"]
 
 [[tables.candidates.fields]]
 name = "types"
@@ -274,6 +274,127 @@ enum = ["live", "restart", "rebuild", "test-only", "none"]
 [[tables.candidates.fields]]
 name = "broke"
 type = "string"
+
+# the groups a candidate falls in for a survey of a program's surface (a program's surface): set for the systems
+# weighed for it, left empty elsewhere. passes: what crosses between programs - copy (a message copied from one to
+# the other), shared (one region mapped in both), handle (a capability or descriptor naming a thing), stream (an
+# ordered unbounded flow); contract: where its shape is declared - idl (a schema file of its own language),
+# language-types (the types of one language are the contract), self-describing (each message carries its shape),
+# none; transport: where reaching another machine lives - os-plug (a part of the OS or a system service the program
+# never sees), library (each program links it), broker (a daemon or sidecar between programs), none (local only)
+[[tables.candidates.fields]]
+name = "passes"
+type = "string"
+enum = ["copy", "shared", "handle", "stream"]
+
+[[tables.candidates.fields]]
+name = "contract"
+type = "string"
+enum = ["idl", "language-types", "self-describing", "none"]
+
+[[tables.candidates.fields]]
+name = "transport"
+type = "string"
+enum = ["os-plug", "library", "broker", "none"]
+
+# A surface of a program: one way something crosses between a running program and the rest - bytes, pages, a right,
+# a signal of time, the context it runs in, code - as Linux has it (a program's surface). Two axes place it. group,
+# what crosses: copied (bytes copied in or out), shared (the same pages mapped in both), authority (a right passed: a
+# descriptor, a credential, a capability - not data), event (that something happened: no payload or one word, and
+# synchronisation), ambient (context inherited or set from outside that changes what the other surfaces mean), code
+# (behaviour loaded into the program); phase, when: birth (given at exec), life (while it runs), death (exit, core,
+# reaping), imposed (done to it, seen only as time or a fault). defined: what it is in one sentence; mediator: who
+# holds it (a kernel object, a daemon); rides_on: for a protocol of userspace, the kernel transport it rides on (the
+# id of that surface) - empty for a kernel transport; timing: sync, async or both; reach: process, tree (to its
+# children), machine, vm (across a guest boundary), network; contract: how its shape is declared today - none,
+# convention (a habit or a man page), abi (a C struct of the kernel's uapi, fixed but unasked), schema (a document or
+# IDL a tool can check); contract_how: what declares it, if anything; lifetime: what keeps it alive; fits: whether "a
+# region of memory plus how to read it" describes it whole (yes), leaves out what matters (partly), or misses what it
+# is (no); beyond: what it carries that a region and a schema do not - order, time, failure, authority, lifetime;
+# sources: ids of the sources it was read from
+[tables.surfaces]
+key = ["id"]
+
+[[tables.surfaces.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.surfaces.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.surfaces.fields]]
+name = "group"
+type = "string"
+required = true
+enum = ["copied", "shared", "authority", "event", "ambient", "code"]
+
+[[tables.surfaces.fields]]
+name = "phase"
+type = "string"
+required = true
+enum = ["birth", "life", "death", "imposed"]
+
+[[tables.surfaces.fields]]
+name = "defined"
+type = "string"
+required = true
+
+[[tables.surfaces.fields]]
+name = "mediator"
+type = "string"
+
+[[tables.surfaces.fields]]
+name = "rides_on"
+type = "string"
+
+[[tables.surfaces.fields]]
+name = "timing"
+type = "string"
+enum = ["sync", "async", "both"]
+
+[[tables.surfaces.fields]]
+name = "reach"
+type = "string"
+required = true
+enum = ["process", "tree", "machine", "vm", "network"]
+
+[[tables.surfaces.fields]]
+name = "contract"
+type = "string"
+required = true
+enum = ["none", "convention", "abi", "schema"]
+
+[[tables.surfaces.fields]]
+name = "contract_how"
+type = "string"
+
+[[tables.surfaces.fields]]
+name = "lifetime"
+type = "string"
+
+[[tables.surfaces.fields]]
+name = "fits"
+type = "string"
+required = true
+enum = ["yes", "partly", "no"]
+
+[[tables.surfaces.fields]]
+name = "beyond"
+type = "string"
+
+[[tables.surfaces.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.surfaces.fields]]
+name = "checked_on"
+type = "date"
+required = true
 
 # A question the probing holds open, and its answer once a finding gives one (answered_by: the research or
 # decision id). Open questions are the research queue.
@@ -1616,7 +1737,8 @@ to = ["notions"]
 
 # A ruling on a group of candidates for one question: the whole group is ruled in or out with its reason, so a
 # decision rests on the field, not on the names someone happened to mention. dimension is the candidates field the
-# group is by (memory, purpose, lineage, maturity, typing, satisfied_by, with_rust, boundary, swap); value is that field's value.
+# group is by (memory, purpose, lineage, maturity, typing, satisfied_by, with_rust, boundary, swap, passes, contract,
+# transport); value is that field's value.
 [tables.rulings]
 key = ["question", "dimension", "value"]
 
@@ -1629,7 +1751,7 @@ required = true
 name = "dimension"
 type = "string"
 required = true
-enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap"]
+enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap", "passes", "contract", "transport"]
 
 [[tables.rulings.fields]]
 name = "value"
