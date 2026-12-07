@@ -1,0 +1,135 @@
+Read-only measure on the lab machine (grig), 2026-12-07 ~17:05 CET, by research-lead--one-research--there-is-no-one-offs.
+
+== clones under ~/Projects (path|branch|uncommitted files)
+./h2mm-auto|main|0
+./inno|main|0
+./plasma-theme-lab|main|0
+./kde-plasma-liquid-glass-theme|main|0
+./snapall|main|0
+./lab-agent|main|0
+./evildojo-tmog|master|0
+./lab-machine|main|0
+./unison|trunk|0
+./open-smartphone-commons/.github|docs/point-to-linux-phone-oco|0
+./argenv-opencommons/argenv|main|0
+./Mnemonic-Vocabulary-org/mnemonic-vocabulary-oco|main|0
+./Mnemonic-Vocabulary-org/lens|main|0
+./git-rhizoid/git-rhizoid.github.io|main|0
+./git-rhizoid/rhizoid|main|0
+./rhizome-oco/rhizome|main|0
+./rhizome-oco/lens|main|0
+./linux-package-distribution-oco/conveyor|main|0
+./linux-package-distribution-oco/lens|main|0
+./marshall-oco/marshall-oco.github.io|main|0
+./marshall-oco/conversation|main|0
+./grenudi/ideal-agent|main|0
+./grenudi/ideal-knowledge-base||0
+./grenudi/rust-ide-one|main|0
+./grenudi/one-research|main|0
+./grenudi/logik-one|main|0
+./grenudi/kmscon|main|0
+./grenudi/osctrl-arch|main|0
+./grenudi/arch-repository|main|0
+./surya-audio/clean-upstream|v7.2|0
+./creation-guidelines/lab-agent|main|0
+./creation-guidelines/tad-engine|main|0
+./creation-guidelines/software-engineering-canon|main|0
+./creation-guidelines/ideal-project-playbook|main|0
+./creation-guidelines/essence-oco|main|0
+./creation-guidelines/agent-access-oco|main|0
+./creation-guidelines/text-as-data-template|main|0
+./linux-phone-oco/docs||0
+./linux-phone-oco/surya-lab|main|0
+./linux-phone-oco/sxmo-utils||0
+./linux-phone-oco/lab-tools|main|0
+./linux-phone-oco/sxmo-deviceprofiles|main|0
+./linux-phone-oco/lens|main|0
+./linux-phone-oco/device-template|main|0
+./linux-phone-oco/google-walleye-lab|main|0
+./linux-phone-oco/linux|fix/tas2562-volume|0
+./open-commons-observatory/method|feat/the-method|0
+./open-commons-observatory/open-commons-observatory.github.io|main|0
+./open-commons-observatory/ocoeco|main|0
+./open-commons-observatory/ocoeco-engine|main|0
+./open-commons-observatory/ecosystem|main|0
+./Interface-Commons/.github|docs/interface-commons-research|0
+./learn/rustlings|main|2
+
+== worktrees
+695
+arch-repository 0
+conversation 0
+conveyor 0
+device-template 1
+docs 1
+git-rhizoid.github.io 0
+google-walleye-lab 1
+ideal-agent 0
+ideal-knowledge-base 0
+ideal-project-playbook 0
+kmscon 0
+lab-machine 0
+lab-tools 0
+lanes-read 0
+lanes-waker 0
+lift-1795130028 0
+linux 11
+linux-v7.3 0
+logik-one 0
+ocoeco-engine 0
+one-research 6
+osctrl-arch 7
+osquery-arch 0
+rhizoid 0
+rust-ide-one 0
+software-engineering-canon 0
+surya-lab 1
+sxmo-utils 0
+tad-engine 0
+== worktrees older than 3 days with uncommitted changes
+0 days, 5 changed: /home/mll/.local/share/agent-worktrees/one-research/research-idea-koyaanisqatsi
+14 days, 4 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-z12
+14 days, 4 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-z20
+14 days, 4 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-z8
+14 days, 7 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-display
+14 days, 5 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-drv
+14 days, 9 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-fg
+14 days, 5 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-next
+14 days, 5 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-pmicb
+14 days, 5 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-ufsm
+14 days, 5 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-ufsroot
+14 days, 3 changed: /home/mll/.local/share/agent-worktrees/linux/wt-k-upstream-dts
+0 days, 1 changed: /home/mll/.local/share/agent-worktrees/rust-ide-one/builder/pin-move-2026-12-07-0712
+16 days, 6 changed: /home/mll/.local/share/agent-worktrees/google-walleye-lab/walleye-builder/install-boot-procedure
+14 days, 6 changed: /home/mll/.local/share/agent-worktrees/google-walleye-lab/walleye-builder/display-late-l4-1795096405
+0 days, 7 changed: /home/mll/.local/share/agent-worktrees/one-research/research/there-is-no-one-offs
+== /tmp
+tmpfs            16G  9,2M   16G   1% /tmp
+9,0M	/tmp/claude-1000
+== transient/user units failed or running from runs
+35
+● rust-ide-pin-move.timer not-found failed failed rust-ide-pin-move.timer
+== loop devices
+0
+== timers (user)
+Mon 2026-12-07 17:04:44 CET      33s Mon 2026-12-07 16:00:45 CET            - idealkb-update-pins.timer idealkb-update-pins.service
+Mon 2026-12-07 17:07:59 CET 3min 48s Mon 2026-12-07 17:02:59 CET 1min 11s ago lpoco-host-releases.timer lpoco-host-releases.service
+Mon 2026-12-07 17:16:56 CET    12min Mon 2026-12-07 17:01:56 CET 2min 14s ago lpoco-host-clones.timer   lpoco-host-clones.service
+Mon 2026-12-07 17:16:56 CET    12min Mon 2026-12-07 17:01:56 CET 2min 14s ago lpoco-host-follow.timer   lpoco-host-follow.service
+Mon 2026-12-07 18:00:00 CET    55min Mon 2026-12-07 17:00:23 CET 3min 46s ago psd-resync.timer          psd-resync.service
+Tue 2026-12-08 17:12:49 CET      24h Mon 2026-12-07 16:42:51 CET    21min ago arch-update.timer         arch-update.service
+Mon 2026-12-14 06:01:35 CET   6 days Mon 2026-12-07 06:22:45 CET            - tad-update-pins.timer     tad-update-pins.service
+-                                  - Mon 2026-12-07 17:04:10 CET     15ms ago plasma-health.timer       plasma-health.service
+-                                  - Mon 2026-12-07 07:12:45 CET            - rust-ide-pin-move.timer   -
+== all agent worktrees: total, older than 3 days, older than 3 days and clean, ahead of origin/main with no remote branch
+total 47, older-3d 14, older-3d-clean 1, no-upstream 40
+== rust-ide-pin-move timer
+× rust-ide-pin-move.timer
+     Loaded: not-found (Reason: Unit rust-ide-pin-move.timer not found.)
+     Active: failed (Result: resources)
+ Invocation: d433bab70356447c87a4aa7653b12718
+    Trigger: n/a
+idealkb-update-pins.service
+idealkb-update-pins.timer
+tad-update-pins.service
+tad-update-pins.timer

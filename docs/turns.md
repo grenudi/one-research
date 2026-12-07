@@ -461,3 +461,19 @@ About
 
 After
 : 2026-12-07-134720
+
+
+<a id="2026-12-07-160105-there-is-no-one-offs"></a>
+### 2026-12-07-160105-there-is-no-one-offs
+
+At
+: 2026-12-07T16:01:05.963Z
+
+By
+: author
+
+Text
+: two more composed researches: there-is-no-on-offs one offs are destructive habit of shooting yourself and others in a foot in near future. i think we have inough experience of our own to build this upon, but looking around in world could be informative too.
+
+About
+: there-is-no-one-offs

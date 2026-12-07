@@ -920,3 +920,63 @@ Aspect
 
 Says
 : An idea is not its words. It is a set of parts - the question it answers, its purpose, the concepts it uses, its claims, the reasons and evidence for them, the options it weighed and the objections, the decision, the procedure that carries it out, the test that shows it holds - and the relations between them. Twenty kinds of part and about thirty kinds of relation recur across philosophy, argument theory, design, linguistics and mathematics, though no tradition claims the list is complete. Prose, a diagram or an interactive view are only ways of showing those parts. This knowledge base already keeps most of them as records, and its pages are printed from them. What it lacks is the link from an idea down to the code that carries it out. Mathematicians working in Lean have built that link: each statement names the code that proves it, and the computer checks the link. The decision is to do the same for Rust: an idea names the code that carries it out, and a check reading the code says whether that code exists and is finished.
+
+
+### Row 77
+
+About
+: 2026-12-07-no-one-offs-on-what-others-can-reach
+
+Aspect
+: problem
+
+Says
+: Someone does a thing just once - restarts a service by hand, leaves a test running, types a version number into a file, makes a working copy of a repository and walks away - and the effect stays after they have gone. Nobody owns it, nothing says when it ends, nothing records it. Days later someone else pays: a disk fills, a build fails on the stale number, a check waits two hours, the author's own words sit uncommitted for four days. The author's claim: these one-offs are a destructive habit that shoots yourself and others in the foot. Is that right, and what should be done?
+
+
+### Row 78
+
+About
+: 2026-12-07-no-one-offs-on-what-others-can-reach
+
+Aspect
+: plainly
+
+Says
+: A one-off is an act whose effect outlives it with no owner, no end and no record. A legitimate try is the same act with all three declared when it is made - like a test kernel that falls back by itself, or a feature flag with an expiry date and a named author.
+
+
+### Row 79
+
+About
+: 2026-12-07-no-one-offs-on-what-others-can-reach
+
+Aspect
+: not-now
+
+Says
+: No ban on one-offs, no hand-kept register of them, no automatic deletion of what was left behind (it may hold the only copy of someone's work), and no expiry timers on things that already have an owner and a mover.
+
+
+### Row 80
+
+About
+: 2026-12-07-no-one-offs-on-what-others-can-reach
+
+Aspect
+: idea
+
+Says
+: Mostly right, with a sharper edge. Of 27 one-offs counted in our own records, 22 had a measured cost, and of the 22 whose payer is known, 17 were paid for by someone other than the one who made them. Every costly one touched something others can reach. Hundreds of private scratch scripts that died with their session cost nothing. And writing a rule against one-offs did not stop them: they came back after each such rule, and stopped only where a tool refused the act. So the answer is not discipline but tools: whatever a run makes that outlives it names its owner and its end at the moment it is made, by the tool that makes it, and a check counts what names nobody. Private scratch stays free.
+
+
+### Row 81
+
+About
+: 2026-12-07-no-one-offs-on-what-others-can-reach
+
+Aspect
+: next
+
+Says
+: First, ideal-agent's tools record an owner and an end for each working copy they make, and the daily clean-up reads them back, so a working copy kept for unfinished work is kept for someone named; its failing test is written. Second, the 13 working copies with unfinished changes and one failed timer found left today go to their owners to look at before anything is removed.

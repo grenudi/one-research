@@ -1363,3 +1363,119 @@ About
 
 Material
 : research/a-program-composition/2026-12-07/
+
+
+<a id="one-offs-in-our-records"></a>
+### one-offs-in-our-records
+
+Date
+: 2026-12-07
+
+Brief
+: 27 one-offs read off three bases: 22 with a counted cost, 17 of 22 paid by others than their maker; 12 have no guard today, 9 only a written practice, 3 a hook
+
+Question
+: Which acts in our records were one-offs - no owner, no end, no record - what did each cost later, who paid, what replaced it, and what stops it now?
+
+Found
+: Read at origin/main of ideal-agent, linux-phone-oco/docs and rust-ide-one, plus a live measure on grig (tad q one-offs). 27 cases from 2026-11-10 to 2026-12-07, by kind: experiment-left 9, manual-fix 7, hand-moved-value 4, copied-snippet 3, uncommitted-work 2, script 1, temporary-workaround 1. 22 have a cost the record counts: walleye #1416 stalled 122 minutes; twelve yes loops held every thread 4.5 hours; /tmp filled twice (98%, then 100% with 13.3 GB of five ended scratchpads); 91 GB of build dirs over 282 runs; 9 of 13 clones off main; 54 release runs failed unheard; 15 hours on a retired route lost z3 and z5b; nix gc freed 53.1 GiB after the GPU workaround; the author's turn stranded 4 days. Who paid is known for 22; in 17 of them it was someone other than the maker - another lane, the author's hands, the lab machine, the next reader - and in 5 the maker paid too (the builder, the session on duty). 15 are pain rows already (limits-nobody-owns 6, fact-kept-as-copies 5, model-not-askable 2, place-assumed 1, nearest-instruction-wins 1): a one-off is the act that plants those roots. Guards today: hook 3 (shared-clone git writes, stale reads), check 3, practice 9, none 12. Recurrence: where only a practice stood, the one-off came back - /tmp full on 11-19 and again on 12-02, shell logic after practice 21 (109 of 125 files), Zed windows a day after practice 48, the stuck check again on 12-07, the pin-move timer still failed in systemd on 12-07 after its file went. Where a hook stood, it held for what it covers; the stranded turn slipped past because ikb writes are not git writes. Live on 2026-12-07: 47 agent worktrees, 14 older than 3 days, 13 of those with uncommitted changes, 40 with no upstream branch - nobody can say whose they are or when they end.
+
+About
+: there-is-no-one-offs
+
+Material
+: research/there-is-no-one-offs/2026-12-07/
+
+
+<a id="what-a-one-off-is"></a>
+### what-a-one-off-is
+
+Date
+: 2026-12-07
+
+Brief
+: A one-off is an act whose effect outlives it with no owner, no end and no record; a try differs only in having all three, declared when it is made
+
+Question
+: What is a one-off, what are its kinds, and what separates it from a legitimate try?
+
+Found
+: Defined: a change or act whose effect lasts after the act, made with no owner who answers for it, no end at which it falls back or is removed, and no record another can find. It is defined by what reaches others, not by being done once: a scratch command whose effect dies with its session is not one. Eight kinds, as the one_offs table holds them: a script kept by chance, a manual fix to a running machine or clone, a temporary workaround with no end, an experiment left running, a hand edit of a generated or owned file, a value (pin, version, sum) typed by hand, a copied snippet, work left uncommitted where only one session sees it. A legitimate try has the same act and the three things declared at the moment it is made: practice 10's test kernel falls back by boot counting; docs' 2026-11-23-a-try-ends-by-itself runs a try as systemd-run --collect -p RuntimeMaxSec; a WORKAROUND(item) marker names its way out; an expiring feature flag (Hodgson) or a break-glass account (AWS) carries owner, expiry and log. The world agrees in other words: Fowler's snowflake is state reached by unrecorded hand changes; Google's toil is manual work with no enduring value; Cunningham's debt is code that no longer matches what was learned. The three missing things are not equal: no record makes the others unknowable, no end is what accrues the cost, no owner is why nobody pays it down.
+
+Sources
+: fowler-snowflake-server,sre-eliminating-toil,cunningham-debt-metaphor-2009,hodgson-feature-toggles
+
+About
+: there-is-no-one-offs
+
+Material
+: research/there-is-no-one-offs/2026-12-07/
+
+
+<a id="one-offs-in-the-world"></a>
+### one-offs-in-the-world
+
+Date
+: 2026-12-07
+
+Brief
+: The world measured marked shortcuts, not hand acts: TODOs live a median 18-173 days, many never removed; a forgotten flag and a hand deploy cost Knight 460 million dollars
+
+Question
+: How does the world name and measure one-offs, what do they cost, when are they right, and what is the strongest counter-view?
+
+Found
+: No field names the one-off itself; its neighbours do. Technical debt (Cunningham 1992, 2009; Fowler's quadrant): the gap between code and what is understood, prudent when deliberate and cheap to carry. Snowflake servers, pets and cattle, immutable infrastructure (Fowler 2012, Bias, Chad Fowler 2013): hand changes make a machine nobody can rebuild - replace, never mutate. Toil (Google SRE, 2016): manual, tactical work with no enduring value, capped at 50%; the automation chapter's ladder starts at a failover script in someone's home directory and calls free-form scripts a cholesterol of debt. Measured, for marked shortcuts in code: self-admitted debt sits in 2.4-31% of files and only 26-64% is ever removed (Potdar and Shihab 2014); removal 40.5-90.6%, 54.4% by its own author, median lifetime 18-173 days (Maldonado et al. 2017); 20-50% of removals were accidental and 8% were said in the commit (Zampetti et al. 2018); 17% of Uber's flags were stale (Piranha 2020). Knight Capital (SEC 2013): code unused since 2003, a reused flag and a hand deploy that missed one of eight servers with no second review - 4 million executions, over 460 million dollars in 45 minutes. Broken windows has qualified support (Leven et al. 2022, 29 developers; Spinellis et al. 2024). When a one-off is right: deliberate and prudent, time-boxed with an expiry (Hodgson's time bombs), owned (Piranha mails the flag's author), recorded (postmortem triggers, logged break-glass), a rung on the way to automation (Slimmon's do-nothing script), meant to be thrown away (Brooks). The counter-view: Chesterton's fence - a one-off may hold knowledge written nowhere else, so tearing it out blind is the same error; Hyrum's law - it gains dependents whatever it was meant to be. Both argue for making it legible, not for forbidding it. Not measured anywhere found: the lifetime of operational one-offs (hand fixes, run-once scripts).
+
+Sources
+: cunningham-wycash-1992,cunningham-debt-metaphor-2009,fowler-debt-quadrant,fowler-snowflake-server,bias-pets-vs-cattle,infoq-immutable-servers-2013,sre-eliminating-toil,sre-evolution-of-automation,sre-postmortem-culture,slimmon-do-nothing-scripting,leven-broken-windows-2022,spinellis-broken-windows-2024,chesterton-fence-fsblog,hyrums-law,potdar-shihab-satd-2014,maldonado-satd-removal-2017,zampetti-satd-removal-2018,sec-knight-capital-2013,piranha-uber-2020,hodgson-feature-toggles,aws-break-glass
+
+About
+: there-is-no-one-offs
+
+Material
+: research/there-is-no-one-offs/2026-12-07/
+
+
+<a id="the-no-one-offs-claim-weighed"></a>
+### the-no-one-offs-claim-weighed
+
+Date
+: 2026-12-07
+
+Brief
+: The claim holds for what others can reach and is too strong for scratch that dies with its session; and it is not a habit trained away - one-offs came back wherever only a practice stood
+
+Question
+: Is the author's claim - one-offs are a destructive habit that costs oneself and others soon after - right as stated, too strong, or too weak?
+
+Found
+: Right on cost, for one class: every costly case of the 27 touched something another can reach - a shared clone, the RAM disk, a unit or timer, a loop device, a pin or version others read, a route others follow, a worktree with the only copy of work. Too strong as a ban: docs' 2026-11-18 census counted 97 tracked one-off scripts and 735 loose scratch scripts in 60 scratchpads, most with no recorded cost - those died with their session or grew into tools (build-wdt.sh became the PMIC watchdog series; way-back.sh went into lpoco-health suspend); Slimmon's do-nothing script and Brooks' throw-one-away make the first rough pass a rung, not a sin; Chesterton's fence and Hyrum's law say a one-off can hold knowledge and gain dependents, so blind removal is the same error. Too weak in one word, habit: the record does not show people who would not learn - it shows one-offs recurring after the practice against them was written (/tmp twice, shell logic after practice 21, Zed windows after 48, the stuck check), and holding only where a tool refused them at the moment of the act (the guard on shared-clone git writes). The habit is the tools': nothing asks for an owner and an end when a worktree, a unit, a timer or a pinned value is made. Restated: there are no one-offs on what others can reach - what a run makes that outlives it names its owner and its end when it is made, by the tool that makes it; scratch that dies with the session stays free.
+
+Sources
+: chesterton-fence-fsblog,hyrums-law,fowler-debt-quadrant,slimmon-do-nothing-scripting
+
+About
+: there-is-no-one-offs
+
+Material
+: research/there-is-no-one-offs/2026-12-07/
+
+
+<a id="there-is-no-one-offs-how-it-stands"></a>
+### there-is-no-one-offs-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: There are no one-offs on what others can reach: decided 2026-12-07 from 27 of our cases and 21 sources; first step, a made worktree names its owner and end (one_off_has_an_owner.rs)
+
+Question
+: How does there-is-no-one-offs stand?
+
+Found
+: Decided (2026-12-07-no-one-offs-on-what-others-can-reach) on one-offs-in-our-records (27 cases, 22 counted costs, 17 of 22 paid by others than the maker, 12 with no guard, recurrence wherever only a practice stood), what-a-one-off-is (no owner, no end, no record; a try declares all three), one-offs-in-the-world (debt, snowflakes, toil, SATD lifetimes, Knight Capital, Chesterton) and the-no-one-offs-claim-weighed (right for what others can reach, too strong as a ban, and not a habit trained away). Next: a-made-thing-names-its-owner-and-end (rank 1, ideal-agent, failing test one_off_has_an_owner.rs), leftovers-of-2026-12-07-to-their-owners (rank 2). Page: docs/there-is-no-one-offs.md from tad q there-is-no-one-offs.
+
+About
+: there-is-no-one-offs

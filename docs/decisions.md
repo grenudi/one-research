@@ -623,3 +623,34 @@ Scope
 
 Tracked by
 : realised-by-rust-checked
+
+
+<a id="2026-12-07-no-one-offs-on-what-others-can-reach"></a>
+### 2026-12-07-no-one-offs-on-what-others-can-reach
+
+Date
+: 2026-12-07
+
+Brief
+: No one-offs on what others can reach: what a run makes that outlives it names its owner and its end when it is made, by the tool that makes it; scratch that dies with the session stays free
+
+Decision
+: One takes the author's claim restated by its evidence. (1) A one-off is an act whose effect outlives it with no owner, no end and no record (what-a-one-off-is). (2) Anything a run makes that another can reach - a worktree, a unit or timer, a file in a shared place, a mount or loop device, a pinned value, a route in an instruction - names its owner and its end at the moment it is made, and the tool that makes it asks for them: branch for a worktree, systemd-run --collect with RuntimeMaxSec for a try, a WORKAROUND(item) marker for a workaround, a bump job for a pin, ikb for a record. (3) A check counts what names none, or whose owner has ended, as a sign for that owner; nothing is deleted blind. (4) Scratch that dies with its session - a command, a scratchpad file, a first rough script - stays free; when it is kept, it becomes a tool with an owner (practice 21's line). (5) An emergency act is allowed and becomes a record after, like a postmortem trigger. The first step is the reading that lets the check exist: a-made-thing-names-its-owner-and-end, proved by one_off_has_an_owner.rs.
+
+Why
+: 27 cases in our records (one-offs-in-our-records): 22 with a counted cost, paid by someone other than the maker in 17 of the 22 whose payer is known; the costly ones all touched something shared. Where only a practice stood they came back (/tmp full twice, shell logic after practice 21, Zed windows after practice 48, the stuck check); where a hook refused the act they did not. The world agrees on the conditions of a safe one-off - owned, time-boxed, recorded (Hodgson's expiring toggles, Piranha mailing the flag's author, logged break-glass, postmortem triggers) - and its costliest case, Knight Capital, was a flag nobody owned and a hand deploy nobody recorded. The author, 2026-12-07: one-offs are a destructive habit of shooting yourself and others in the foot.
+
+Rejected
+: A ban on all one-offs: the 735 scratch scripts mostly cost nothing, exploration needs a rough first pass (Brooks, Slimmon), and a ban pushes the act out of sight, which is the record lost. Another written practice alone: practices 10, 21, 24 and 48 already say it, and the record shows recurrence after each. Deleting leftovers automatically: Chesterton's fence - 13 worktrees hold uncommitted work that may be the only copy; removal waits on the owner (2026-12-02-a-run-leaves-nothing-of-its-own). A one-offs register people fill in by hand: that is state kept as text, typed after the fact by the one who forgot; the owner and end are known to the tool at the moment of making, so the tool records them. Time bombs on everything: only things with an end can expire; a bomb on a value that has an owner and a mover (a pin with its bump job) is noise.
+
+About
+: there-is-no-one-offs
+
+Research
+: the-no-one-offs-claim-weighed
+
+Scope
+: ideal-agent (branch, the patrol's reading, practice 48's wording), linux-phone-oco/docs (a try ends by itself, already), ikb (its open item ikb-in-shared-clone), every role that makes something another can reach
+
+Tracked by
+: a-made-thing-names-its-owner-and-end

@@ -3027,19 +3027,6 @@ Takes
 : read 2026-12-02: structuring information so that every data element is edited in only one place and referenced elsewhere; named as critical in electronic health records and content management; master data management and event sourcing as implementations.
 
 
-<a id="hyrums-law"></a>
-### Hyrum's Law
-
-Url
-: https://www.hyrumslaw.com/
-
-Author
-: Hyrum Wright
-
-Takes
-: read 2026-12-02: with a sufficient number of users of an interface, all observable behaviours of the system will be depended on by somebody, whatever the contract promises - an implicit interface that constrains change.
-
-
 <a id="wiktionary-stringly-typed"></a>
 ### stringly typed (Wiktionary, secondary source)
 
@@ -3064,19 +3051,6 @@ Author
 
 Takes
 : read 2026-12-02: programs that do one task well and whose output can serve as the input of other programs; small composable tools since the 1970s.
-
-
-<a id="fowler-snowflake-server"></a>
-### Snowflake Server
-
-Url
-: https://martinfowler.com/bliki/SnowflakeServer.html
-
-Author
-: Martin Fowler
-
-Takes
-: read 2026-12-02: a server changed by hand until it is unique and cannot be reproduced; fragile to modify and debug; the answer is a version-controlled, automated definition of its configuration.
 
 
 <a id="wikipedia-hard-coding"></a>
@@ -10771,3 +10745,354 @@ Year
 
 Takes
 : From the known record (not opened 2026-12-07): preconditions, postconditions and invariants - a specification kept apart from the program that realises it
+
+
+<a id="cunningham-wycash-1992"></a>
+### The WyCash Portfolio Management System (OOPSLA '92 experience report)
+
+Url
+: https://c2.com/doc/oopsla92.html
+
+Author
+: Ward Cunningham
+
+Year
+: 1992
+
+Takes
+: Read 2026-12-07: shipping first-time code is going into debt; the danger is debt not repaid - time on not-quite-right code is the interest.
+
+
+<a id="cunningham-debt-metaphor-2009"></a>
+### Ward explains the debt metaphor (transcript)
+
+Url
+: https://c2wiki.gothdyke.mom/WardExplainsDebtMetaphor.html
+
+Author
+: Ward Cunningham
+
+Year
+: 2009
+
+Takes
+: Read 2026-12-07 (transcript; the video did not render): debt is the gap between the code and what you have learned since; never in favour of writing code poorly.
+
+
+<a id="fowler-debt-quadrant"></a>
+### Technical Debt Quadrant
+
+Url
+: https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
+
+Author
+: Martin Fowler
+
+Year
+: 2009
+
+Takes
+: Read 2026-12-07: debt is reckless or prudent, deliberate or inadvertent; prudent deliberate debt can be right when its interest is low.
+
+
+<a id="fowler-snowflake-server"></a>
+### Snowflake Server
+
+Url
+: https://martinfowler.com/bliki/SnowflakeServer.html
+
+Author
+: Martin Fowler
+
+Year
+: 2012
+
+Takes
+: Read 2026-12-07: hand-applied patches make a server a unique snowflake nobody can reproduce; the cure is recipes in version control and no shell, so every change is logged.
+
+
+<a id="bias-pets-vs-cattle"></a>
+### The History of Pets vs Cattle and How to Use the Analogy Properly
+
+Url
+: https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/
+
+Author
+: Randy Bias
+
+Year
+: 2016
+
+By
+: Bill Baker
+
+Takes
+: Read 2026-12-07: pets are hand-raised and indispensable; cattle are made by automation and replaced at will.
+
+
+<a id="infoq-immutable-servers-2013"></a>
+### Immutable Servers (on Chad Fowler's Trash Your Servers and Burn Your Code)
+
+Url
+: https://www.infoq.com/news/2013/08/immutable-servers
+
+Author
+: Aslan Brooke
+
+Year
+: 2013
+
+By
+: Chad Fowler
+
+Takes
+: Read 2026-12-07 (Fowler's own post answered 404): never change a running node, replace it; servers accumulate change over time.
+
+
+<a id="sre-eliminating-toil"></a>
+### Eliminating Toil (Site Reliability Engineering, ch. 5)
+
+Url
+: https://sre.google/sre-book/eliminating-toil/
+
+Author
+: Vivek Rau
+
+Year
+: 2016
+
+By
+: Google
+
+Takes
+: Read 2026-12-07: toil is manual, repetitive, automatable, tactical, of no enduring value and growing linearly with the service; kept under 50% of an SRE's time.
+
+
+<a id="sre-evolution-of-automation"></a>
+### The Evolution of Automation at Google (SRE book, ch. 7)
+
+Url
+: https://sre.google/sre-book/automation-at-google/
+
+Author
+: Niall Murphy et al.
+
+Year
+: 2016
+
+By
+: Google
+
+Takes
+: Read 2026-12-07: the ladder from a failover script in an SRE's home directory to systems that need none; free-form turnup scripts became a cholesterol of technical debt.
+
+
+<a id="sre-postmortem-culture"></a>
+### Postmortem Culture: Learning from Failure (SRE book, ch. 15)
+
+Url
+: https://sre.google/sre-book/postmortem-culture/
+
+Author
+: John Lunney, Sue Lueder
+
+Year
+: 2016
+
+By
+: Google
+
+Takes
+: Read 2026-12-07: any on-call intervention - a rollback, a reroute - triggers a written, blameless postmortem with actions: the emergency act becomes a record.
+
+
+<a id="slimmon-do-nothing-scripting"></a>
+### Do-nothing scripting: the key to gradual automation
+
+Url
+: https://blog.danslimmon.com/2019/07/15/do-nothing-scripting-the-key-to-gradual-automation/
+
+Author
+: Dan Slimmon
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07: a runbook becomes a script that prompts each step; each step is later replaced by code, lowering the activation energy for automating.
+
+
+<a id="leven-broken-windows-2022"></a>
+### The Broken Windows Theory Applies to Technical Debt
+
+Url
+: https://arxiv.org/abs/2209.01549
+
+Author
+: William Levén, Hampus Broman, Terese Besker, Richard Torkar
+
+Year
+: 2022
+
+Takes
+: Abstract read 2026-12-07: in an experiment with 29 developers, high-debt code led them to re-implement rather than reuse and to add smells.
+
+
+<a id="spinellis-broken-windows-2024"></a>
+### Broken Windows: Exploring the Applicability of a Controversial Theory on Code Quality
+
+Url
+: https://arxiv.org/abs/2410.13480
+
+Author
+: Diomidis Spinellis et al.
+
+Year
+: 2024
+
+Takes
+: Abstract read 2026-12-07: mining histories gives qualified support - developers match the quality of the file they change.
+
+
+<a id="chesterton-fence-fsblog"></a>
+### Chesterton's Fence: A Lesson in Second Order Thinking
+
+Url
+: https://fs.blog/chestertons-fence/
+
+Author
+: Farnam Street
+
+By
+: G.K. Chesterton, The Thing (1929)
+
+Takes
+: Read 2026-12-07 (the primary text could not be fetched): do not take down a fence until you know why it was put up.
+
+
+<a id="hyrums-law"></a>
+### Hyrum's Law
+
+Url
+: https://www.hyrumslaw.com/
+
+Author
+: Hyrum Wright
+
+Year
+: 2012
+
+Takes
+: Read 2026-12-07: with enough users, every observable behaviour is depended on by somebody - a temporary behaviour gains dependents.
+
+
+<a id="potdar-shihab-satd-2014"></a>
+### An Exploratory Study on Self-Admitted Technical Debt (ICSME 2014)
+
+Url
+: https://ieeexplore.ieee.org/document/6976075
+
+Author
+: Aniket Potdar, Emad Shihab
+
+Year
+: 2014
+
+Takes
+: Search result only, 2026-12-07: SATD in 2.4-31% of files; only 26.3-63.5% of it ever removed, in four projects.
+
+
+<a id="maldonado-satd-removal-2017"></a>
+### An Empirical Study On the Removal of Self-Admitted Technical Debt (ICSME 2017)
+
+Url
+: https://aserebre.win.tue.nl/ICSME2017.pdf
+
+Author
+: Everton Maldonado, Rabe Abdalkareem, Emad Shihab, Alexander Serebrenik
+
+Year
+: 2017
+
+Takes
+: Read 2026-12-07: of 5,733 removals in five projects, 40.5-90.6% of SATD removed, 54.4% by its own author; median lifetime 18.2-172.8 days.
+
+
+<a id="zampetti-satd-removal-2018"></a>
+### Was Self-Admitted Technical Debt Removal a real Removal? (MSR 2018)
+
+Url
+: https://aserebre.win.tue.nl/MSR2018-Fiorella.pdf
+
+Author
+: Fiorella Zampetti, Alexander Serebrenik, Massimiliano Di Penta
+
+Year
+: 2018
+
+Takes
+: Read 2026-12-07: 20-50% of removed SATD vanished by accident with whole methods; only 8% of removals are acknowledged in the commit message.
+
+
+<a id="sec-knight-capital-2013"></a>
+### SEC order In the Matter of Knight Capital Americas LLC, Release 34-70694
+
+Url
+: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
+
+Author
+: U.S. Securities and Exchange Commission
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07: Power Peg code left unused since 2003; a reused flag and a hand deploy that missed one of eight servers, with no second review: 4 million executions in 45 minutes, over 460 million dollars lost.
+
+
+<a id="piranha-uber-2020"></a>
+### Piranha: Reducing Feature Flag Debt at Uber (ICSE-SEIP 2020)
+
+Url
+: https://2020.icse-conferences.org/details/icse-2020-Software-Engineering-in-Practice/16/Piranha-Reducing-Feature-Flag-Debt-at-Uber
+
+Author
+: Murali Krishna Ramanathan, Lazaro Clapp, Rajkishore Barik, Manu Sridharan
+
+Year
+: 2020
+
+Takes
+: Search result only, 2026-12-07: cleanup diffs for 1,381 stale flags (17% of all), sent to each flag's author; 65% landed unchanged.
+
+
+<a id="hodgson-feature-toggles"></a>
+### Feature Toggles (aka Feature Flags)
+
+Url
+: https://martinfowler.com/articles/feature-toggles.html
+
+Author
+: Pete Hodgson
+
+Year
+: 2017
+
+Takes
+: Read 2026-12-07: toggles are inventory with a carrying cost; a removal task filed when one is made, expiry dates, time bombs that fail the tests, a cap on their number.
+
+
+<a id="aws-break-glass"></a>
+### SEC03-BP03 Establish emergency access process (AWS Well-Architected)
+
+Url
+: https://docs.aws.amazon.com/wellarchitected/2023-04-10/framework/sec_permissions_emergency_process.html
+
+Author
+: Amazon Web Services
+
+Year
+: 2023
+
+Takes
+: Search result only, 2026-12-07: break-glass access through a dedicated identity, logged and alerted; an undocumented emergency path is an anti-pattern.
