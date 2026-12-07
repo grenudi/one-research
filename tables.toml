@@ -2154,3 +2154,74 @@ required = true
 [[rules.references]]
 field = "one_offs.pain"
 to = ["pains"]
+
+# A symptom of software's mess: one way bloat or disorder shows on a machine or across distributions (duplicated
+# libraries, a second package manager, an installer piped from the web, drift ...), explained, with the evidence
+# the world has (sources) and, where one can be taken, a measure on our own machine with the day and the command
+# (measured_here: a value never kept without its age). cost says what it costs and who_pays who carries it. root is
+# which cause the evidence points to, read per symptom rather than assumed: ignorance (the maker did not know the
+# ground), no-contract (no declared interface between the layers to know), incentive (it pays the maker to go
+# around the layer), necessary (a real need the layer does not meet) - root_why says why.
+[tables.symptoms]
+key = ["id"]
+
+[[tables.symptoms.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.symptoms.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.symptoms.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.symptoms.fields]]
+name = "explained"
+type = "string"
+required = true
+
+[[tables.symptoms.fields]]
+name = "evidence"
+type = "string"
+required = true
+
+[[tables.symptoms.fields]]
+name = "measured_here"
+type = "string"
+
+[[tables.symptoms.fields]]
+name = "cost"
+type = "string"
+required = true
+
+[[tables.symptoms.fields]]
+name = "who_pays"
+type = "string"
+required = true
+
+[[tables.symptoms.fields]]
+name = "root"
+type = "string"
+required = true
+enum = ["ignorance", "no-contract", "incentive", "necessary"]
+
+[[tables.symptoms.fields]]
+name = "root_why"
+type = "string"
+required = true
+
+[[tables.symptoms.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.symptoms.fields]]
+name = "checked_on"
+type = "date"
+required = true

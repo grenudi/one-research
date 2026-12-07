@@ -1041,3 +1041,72 @@ Proof
 
 Rank
 : 2
+
+
+<a id="bundled-copies-are-a-query"></a>
+### lab-tools: bundled copies are a drift query - each copy a program carries of what a distro package provides, with carrier, provider and how it is known (soname, identical content, a packager's bundled()), observed, never kept by hand
+
+Status
+: open
+
+Note
+: Measured 2026-12-07: five Chromium copies on the author's machine, three carried by applications; no tool names them. The reader asks pacman's database (owners, provides) and ELF headers (soname); osquery has file and package tables but no relation between them - raise it to osquery if the reader proves it.
+
+Blocked by
+: os-drift-is-a-query
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/idea-koyaanisqatsi/2026-12-07/bundled_copy_is_drift.rs
+
+
+<a id="symptoms-measured-on-a-second-distro"></a>
+### Measure the symptoms beyond one machine: Repology's per-project counts from a network that reaches it, and the same counts on a Debian and a Fedora image
+
+Status
+: open
+
+Note
+: Repology was unreachable from the lab machine on 2026-12-07; the measures so far are one CachyOS machine.
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+
+<a id="what-would-i-duplicate"></a>
+### argenv: given a program's declared needs, ask the distro which provider answers each and what the program would duplicate - the distro speaking to the developer before acting
+
+Status
+: open
+
+Note
+: The developer's one layer down, asked rather than memorised.
+
+Blocked by
+: argenv-declares-needs,bundled-copies-are-a-query
+
+About
+: idea-koyaanisqatsi
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: a test in argenv: a need the distro provides and the program also carries is reported as a duplicate, with the provider

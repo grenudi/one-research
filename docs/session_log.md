@@ -409,3 +409,24 @@ Rejected
 
 About
 : there-is-no-one-offs
+
+---
+
+
+<a id="2026-12-07-idea-koyaanisqatsi-researched-and-decided"></a>
+### idea-koyaanisqatsi researched and decided
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turn and the question; three read-only surveys (symptoms, cause against division of labour, the world and one system with options) and read-only measures on the CachyOS lab machine; 13 symptoms as rows of a new table symptoms (record symptom, query symptoms), 4 research rows, 70 sources, a decision, 3 backlog items, a failing test; the page docs/idea-koyaanisqatsi.md rendered from tad q idea-koyaanisqatsi.
+
+Considered
+: Recording the symptoms as pains (they are ours) or candidates (they are systems) - neither fits, so a table of their own; a candidate row per option system (most are already candidates: nixos-modules, guix-system, fedora-silverblue).
+
+Rejected
+: Assuming the author's cause and mapping every symptom to ignorance - each symptom's cause was read from its own evidence; Repology counts given from memory - unreachable that day, written not known yet.
+
+About
+: idea-koyaanisqatsi

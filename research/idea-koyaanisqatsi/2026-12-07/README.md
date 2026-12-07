@@ -1,0 +1,12 @@
+Material for the question idea-koyaanisqatsi (2026-12-07): the measures taken on the author's machine and the failing
+test handed on. The page docs/idea-koyaanisqatsi.md quotes these files; the rows (tad q symptoms, tad q about --subject
+idea-koyaanisqatsi) say what each finding is. The three surveys behind it (symptoms, cause, the world) were read-only
+research; their findings are the rows, their sources in tad q row.
+
+- `measures-cachyos.txt` - read-only counts on the CachyOS lab machine, 2026-12-07, with the commands that took them:
+  packages, container images, language managers' trees, cargo and Go caches (versions per crate), copies of zlib,
+  OpenSSL and SQLite and whether pacman owns them, Chromium copies (chrome_100_percent.pak) and their size, /etc by
+  extension, systemd units against init scripts. Permission errors of the /etc walk are left out; nothing else edited.
+- `bundled_copy_is_drift.rs` - the failing test: the os-data reader names each copy a program carries of what a
+  distro package provides, with carrier, provider and how it is known; the Chromium carried by claude-desktop beside
+  the distro's electron packages must be named. It fails today: no `os_data::drift::bundled_copies`.
