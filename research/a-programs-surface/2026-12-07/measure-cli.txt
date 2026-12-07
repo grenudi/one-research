@@ -1,0 +1,25 @@
+Which surfaces the installed programs declare, and how much of the command line is written down - measured
+2026-12-07 on the author's machine (CachyOS, 1,798 packages, man-pages 6.20, systemd 262.2). One-off commands, by
+sorted lists compared with comm (no parsing of command output):
+
+  ls /usr/bin | sort -u                                   > bin      (/usr/sbin is the same directory on Arch)
+  ls /usr/share/man/man1 /usr/share/man/man8 | strip suffix > man
+  ls /usr/share/bash-completion/completions, fish, zsh     > completions
+  comm -12 / -23 between them; ls /usr/share/dbus-1/interfaces, services; /run/varlink/registry;
+  /usr/share/applications/*.desktop (grep Actions=, DBusActivatable=true)
+
+The command line - the surface every executable has
+  4,002 executables in /usr/bin
+  2,430 have a man page in section 1 or 8; 1,572 (39%) have none
+    525 have a completion for bash, zsh or fish (13%); 12 of 295 bash completions name a command not installed
+      0 declare their arguments in a form a tool can check (no argenv contract, no clap or cobra JSON shipped)
+
+The typed surfaces - few programs, each declared
+    253 D-Bus interface descriptions (XML) in /usr/share/dbus-1/interfaces; 108 activatable D-Bus services
+     24 varlink interfaces in systemd's registry
+    202 desktop entries (the GUI surface); 14 declare actions; 4 are D-Bus activatable
+      3 language servers installed (LSP); 2 executables named for MCP
+
+Read: every program has a command line and almost none declares it - 39% not even in a man page, 87% without
+completion, none checkable. The typed surfaces exist for a few hundred services and are declared where they exist.
+Not measured: drift between --help and the man page per program; what each GUI exposes to scripting.

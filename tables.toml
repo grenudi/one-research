@@ -137,7 +137,7 @@ required = true
 name = "family"
 type = "string"
 required = true
-enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "syntax-view", "language-workbench", "polyglot-runtime", "decompiler", "other"]
+enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "interaction-surface", "syntax-view", "language-workbench", "polyglot-runtime", "decompiler", "other"]
 
 [[tables.candidates.fields]]
 name = "types"
@@ -311,6 +311,14 @@ type = "string"
 name = "views"
 type = "string"
 enum = ["round-trip", "one-way", "read-only", "one"]
+
+# for the same survey (a program's surface), how the command line stands to a program's typed surface: first (the
+# CLI is the surface, everything else derived from or beside it), rendered (a typed surface is declared and the
+# CLI is one client or rendering of it), beside (both exist, declared apart), none (no command line at all)
+[[tables.candidates.fields]]
+name = "cli"
+type = "string"
+enum = ["first", "rendered", "beside", "none"]
 
 # A layer of composition: one form a program takes between its source and the running bytes, as one toolchain has it
 # (a program's composition). pos orders the layers of one toolchain; stage groups them: front (text to a checked,
@@ -1921,7 +1929,7 @@ required = true
 name = "dimension"
 type = "string"
 required = true
-enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap", "passes", "contract", "transport", "views"]
+enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap", "passes", "contract", "transport", "views", "cli"]
 
 [[tables.rulings.fields]]
 name = "value"

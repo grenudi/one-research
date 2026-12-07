@@ -615,6 +615,9 @@ Contract
 Transport
 : os-plug
 
+Cli
+: beside
+
 
 <a id="inferno"></a>
 ### Inferno (Styx, Limbo)
@@ -837,6 +840,9 @@ Sources
 Checked on
 : 2026-12-02
 
+Cli
+: none
+
 
 <a id="genera-mezzano"></a>
 ### Lisp machines (Genera) and Mezzano
@@ -873,6 +879,9 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Cli
+: rendered
 
 
 <a id="urbit-arvo"></a>
@@ -1325,6 +1334,9 @@ Contract
 
 Transport
 : library
+
+Cli
+: rendered
 
 
 <a id="systemd-typed-tools"></a>
@@ -3783,6 +3795,9 @@ Contract
 
 Transport
 : none
+
+Cli
+: first
 
 
 <a id="libxo-jc"></a>
@@ -16691,6 +16706,9 @@ Contract
 Transport
 : broker
 
+Cli
+: rendered
+
 
 <a id="mojo-ipcz"></a>
 ### Chromium Mojo and ipcz
@@ -17825,3 +17843,365 @@ Home
 
 Holds
 : rustc's MIR, behind a public API
+
+
+<a id="unix-cli"></a>
+### The Unix command line (argv, env, text streams)
+
+Family
+: interaction-surface
+
+Types
+: a program's start as strings, its output as text, composed by pipes
+
+Stance
+: adopt
+
+Why
+: Composition, automation, a record of what was done, thin remote links, CI, and agents; none of it needs a weak computer - kept, but as a rendering
+
+Sources
+: ritchie-unix-evolution,mcilroy-unix-foreword,pike-kernighan-program-design,stephenson-command-line,taoup-ch11
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Broke
+: Printed text became a contract nobody signed (Hyrum, Snover); precedence of flags, env and files re-coded per program (clig.dev); secrets in ps and /proc; ARG_MAX; quoting from the first pipe syntax
+
+Cli
+: first
+
+
+<a id="git-porcelain"></a>
+### git porcelain and plumbing
+
+Family
+: interaction-surface
+
+Types
+: two outputs per command: for people (may change) and for scripts (--porcelain, -z, stable)
+
+Stance
+: learn
+
+Why
+: The CLI-first world's own repair: a second, machine output bolted beside the human one
+
+Sources
+: git-status-porcelain,hyrums-law-site
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://git-scm.com/
+
+Broke
+: Each command needs its own stable twin; the default stays unstable by promise
+
+Cli
+: first
+
+
+<a id="jc-libxo"></a>
+### jc and libxo
+
+Family
+: interaction-surface
+
+Types
+: structure recovered from text after the fact (jc, ~200 parsers) or emitted by the tool on request (libxo)
+
+Stance
+: leave
+
+Why
+: Evidence of the drift: JSON reconstructed from what tools print
+
+Sources
+: jc-parsers
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://github.com/kellyjonbrazil/jc
+
+Broke
+: A parser per tool per version, always behind
+
+Cli
+: first
+
+
+<a id="powershell"></a>
+### PowerShell
+
+Family
+: interaction-surface
+
+Types
+: cmdlets as .NET types; objects in the pipeline; help and parameters read from metadata
+
+Stance
+: learn
+
+Why
+: The strongest test of the claim: Microsoft set out to replace the text model and kept a command line - typed, rendered from the cmdlet's type
+
+Sources
+: monad-manifesto,snover-text-not-contract,crescendo-readme
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://learn.microsoft.com/powershell/
+
+Broke
+: Objects stop at the process edge (remote gives property bags); wrapping native CLIs one by one (Crescendo) was archived
+
+Cli
+: rendered
+
+
+<a id="lsp-dap-mcp"></a>
+### LSP, DAP and MCP
+
+Family
+: interaction-surface
+
+Types
+: a tool's surface as a JSON-RPC protocol for editors and agents, declared by a specification or JSON Schema per tool
+
+Stance
+: learn
+
+Why
+: Editors went from M x N plugins to M + N servers; agents get typed tools - argv shrinks to 'start me'
+
+Sources
+: lsp-implementors,anthropic-code-execution-mcp,pubnub-mcp-cli,scale-mcp-vs-cli
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://microsoft.github.io/language-server-protocol/
+
+Broke
+: Compilers kept their command lines; MCP schemas loaded all at once cost context, and frontier agents did about as well through a CLI (Scale)
+
+Cli
+: beside
+
+
+<a id="jupyter-kernels"></a>
+### Jupyter kernels and notebooks
+
+Family
+: interaction-surface
+
+Types
+: a kernel messaging protocol and a stateful document
+
+Stance
+: learn
+
+Why
+: A rich interactive surface; papermill and nbconvert are its command-line clients
+
+Sources
+: jupyter-reproducibility
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://jupyter.org/
+
+Broke
+: About 24% of 1.4M notebooks ran, about 4% reproduced: hidden state and no record
+
+Cli
+: beside
+
+
+<a id="applescript-sdef"></a>
+### AppleScript scripting dictionaries and Apple Events
+
+Family
+: interaction-surface
+
+Types
+: an app's object model declared in an sdef XML dictionary, driven by Apple Events
+
+Stance
+: leave
+
+Why
+: A GUI program's typed surface declared by hand beside the code
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://developer.apple.com/library/archive/documentation/AppleScript/Conceptual/AppleScriptLangGuide/
+
+Broke
+: Dictionaries written apart from the code were thin or wrong; kept alive, not grown
+
+Cli
+: beside
+
+
+<a id="app-intents"></a>
+### Apple App Intents
+
+Family
+: interaction-surface
+
+Types
+: intents and entities as Swift types, metadata extracted at build time
+
+Stance
+: learn
+
+Why
+: Declared once in the source language, every surface (Shortcuts, Siri, Spotlight, widgets) rendered from it - argenv's shape, shipped
+
+Sources
+: app-intents
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://developer.apple.com/documentation/appintents
+
+Broke
+: One vendor's platform
+
+Cli
+: rendered
+
+
+<a id="android-intents"></a>
+### Android intents and content providers
+
+Family
+: interaction-surface
+
+Types
+: actions with a URI and extras between apps; providers as URI plus rows
+
+Stance
+: learn
+
+Why
+: A program's surface to others declared in its manifest, not its command line
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://developer.android.com/guide/components/intents-filters
+
+Broke
+: Extras are an untyped bundle: spoofing and crashes; providers, the typed table-shaped part, work
+
+Cli
+: beside
+
+
+<a id="com-automation"></a>
+### Windows COM and OLE automation
+
+Family
+: interaction-surface
+
+Types
+: interfaces described by type libraries, driven by any automation client
+
+Stance
+: leave
+
+Why
+: Type libraries made generic clients possible
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://learn.microsoft.com/windows/win32/com/
+
+Broke
+: Remote transparency (DCOM) and macro security failed
+
+Cli
+: beside
+
+
+<a id="generated-clis"></a>
+### CLIs generated from types (clap derive, AWS CLI, kubectl explain, gh api)
+
+Family
+: interaction-surface
+
+Types
+: the command line derived from a Rust struct or an API model
+
+Stance
+: adopt
+
+Why
+: The CLI as a rendering is everyday practice; argenv already renders help, man and completions from its declaration
+
+Sources
+: clap-derive,aws-cli-botocore,gh-api-manual
+
+Checked on
+: 2026-12-07
+
+With rust
+: inside
+
+Maturity
+: production
+
+Broke
+: A fully generated CLI is complete but not humane: AWS added hand-written s3 verbs over s3api
+
+Cli
+: rendered

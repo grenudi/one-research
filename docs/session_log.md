@@ -346,3 +346,24 @@ Rejected
 
 About
 : a-program-composition
+
+---
+
+
+<a id="2026-12-07-the-cli-as-a-rendering"></a>
+### The command line as a rendering, researched
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's second turn recorded (after 2026-12-07-131716); two researches in parallel (history, value and drift of the CLI; systems with a typed surface first); the machine's command line measured (4,002 executables, 39% without a man page); a cli field on candidates, 11 systems, 4 rulings; decision 2026-12-07-the-command-line-is-a-rendering amending 2026-12-07-a-surface-is-declared-doors-transport-a-binding; backlog argenv-renders-its-doors with failing test render_doors.rs; page section 7 and the decisions listed in order.
+
+Considered
+: Dropping the command line for typed calls only; keeping it first with --json beside.
+
+Rejected
+: Superseding the first decision whole: only its rank of arg and env changes, so it is amended.
+
+About
+: a-programs-surface

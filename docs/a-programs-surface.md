@@ -2,13 +2,13 @@
 
 **The question.** A running program takes and gives in dozens of ways: its arguments and environment, files, pipes, sockets, shared memory, signals, buses. Each has its own rules, and almost none says what its bytes mean - on the author's machine 3,635 shared memory mappings and 730 pipes are open, and nothing can be asked what is in them. The author asks whether all of it is one thing - a piece of memory plus how to read it - and whether reaching another machine should be a part of the OS rather than of every program.
 
-**The answer.** Half right, and the half that holds is enough. Underneath, the kernel does move pieces of memory around, and most of that is unlabelled. So a program should say, once in its own code, what it offers and takes - a value, a stream of values, or a reference it lets others call - and also what happens when the other side fails, who may read it and who frees it. On one machine the kernel already hands a sealed piece of memory to another program; nothing new is needed. Reaching another machine is a separate, explicit choice, because a network can fail halfway and memory cannot - every system that hid that difference had to undo it.
+**The answer.** Half right, and the half that holds is enough. Underneath, the kernel does move pieces of memory around, and most of that is unlabelled. So a program should say, once in its own code, what it offers and takes - a value, a stream of values, or a reference it lets others call - and also what happens when the other side fails, who may read it and who frees it. On one machine the kernel already hands a sealed piece of memory to another program; nothing new is needed. Reaching another machine is a separate, explicit choice, because a network can fail halfway and memory cannot. And the command line, the surface every program has today, stops being the definition: it becomes one rendering of that declaration, kept because people, scripts and agents use it, never again the only contract.
 
-**What comes next.** argenv, the crate that already declares a program's arguments and environment, grows a door a program offers, with its kind and its semantics; a test written today fails until it does. Then a program's real open surfaces are read as a table, so what it holds can be compared with what it declares. Then our own programs' surfaces are counted, and only if some must cross machines is the network plug measured.
+**What comes next.** argenv, the crate that already declares a program's arguments and environment, grows a door a program offers, with its kind and its semantics; a test written today fails until it does. Then the command line becomes one rendering of that declaration - beside a typed varlink door and a description an agent reads door by door - so it can no longer drift. Then a program's real open surfaces are read as a table and compared with what it declares; then our own programs' surfaces are counted, and only if some must cross machines is the network plug measured.
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-programs-surface`, 2026-12-07) - 62 surfaces, 32 systems, 126 sources, each read on the day it names. It builds on [what a script needs](needs.md), [the OS described as data](os-data.md) and [every program an actor](actors.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-programs-surface`, 2026-12-07) - 62 surfaces, 45 systems, 152 sources, each read on the day it names. It builds on [what a script needs](needs.md), [the OS described as data](os-data.md) and [every program an actor](actors.md).*
 
 ## 1. The thesis, and what survives of it
 
@@ -331,13 +331,56 @@ Ask: `tad q candidates --family ipc-and-transport`, `tad q rulings --question a-
 
 </details>
 
-## 7. What was found
+## 7. The command line: the first door, or a rendering?
+
+The author's second point: putting arguments and environment first is a remnant of weak computers, and adds more friction than it gives. Tested the same way.
+
+**The CLI's form was made by teletypes and kilobytes; what keeps it - composition, automation, a record, thin links, agents - is not weakness; the friction is argv being the only declared contract**
+
+History right on the form: Unix was written when 150 baud was fast and terminals used paper, in 24K bytes of core (Ritchie, Pike & Kernighan); Snover: the text model reflects the technology of its time. Cause not all weakness: pipes, 'expect the output to become another program's input' and 'don't insist on interactive input' (McIlroy 1978) were design for composition, and hold on fast machines. What the CLI gives today: composition, automation, a record a command line is, thin remote links, CI and containers, and agents (Claude Code: CLIs are the most context-efficient; Scale 2026: frontier agents about equal through CLI or MCP, CLI 20-40% slower). Where it rubs, with evidence: printed text becomes a contract nobody signed (Hyrum, Snover), so machine twins get bolted on (git --porcelain, --json, jc's 200 parsers, libxo); precedence of flags, env and files re-coded by every program (clig.dev); secrets visible in ps and /proc; ARG_MAX; one sealed value at start, so no streams, live state or capabilities. Measured here: 4,002 executables, 39% without a man page, 87% without completion, none with a checkable declaration. Verdict: right that the CLI must not be first, wrong that it is friction to remove - the friction is its being the only declared contract.
+
+**Measured: of 4,002 executables, 39% have no man page and 87% no completion, none declares its command line checkably; the typed surfaces (253 D-Bus, 24 varlink) are few and declared** The counts: [measure-cli.txt](../research/a-programs-surface/2026-12-07/measure-cli.txt).
+
+```mermaid
+flowchart LR
+    decl[("one declaration, in Rust<br/>key · type · domain · doors · semantics")]
+    decl --> argv["argument and variable<br/>--help · man · completion"]
+    decl --> vl["varlink interface<br/>same keys, typed"]
+    decl --> agent["one door read alone<br/>by an agent"]
+    decl --> verbs["hand-written verbs<br/>checked against the doors"]
+    argv --> people["people, scripts, CI,<br/>ssh, strangers"]
+    vl --> progs["programs, crius"]
+    agent --> agents["agents"]
+    text["printed text"] -.->|"a rendering, never the contract"| people
+    classDef new fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    class decl new
+```
+
+*What to see: the command line stays - it is what most callers use - but it is drawn from the declaration like every other door, so it cannot drift from it.*
+
+| How the command line stands | Systems | Ruled |
+|---|---|---|
+| **first - the CLI is the surface** | Nushell · The Unix command line (argv, env, text streams) · git porcelain and plumbing · jc and libxo | leave: The CLI as the declaration is where the drift comes from: printed text a contract nobody signed, precedence re-coded per program, a machine twin bolted on (git porcelain, jc). Kept as a door, never as the source. |
+| **rendered from a typed surface** | Apple App Intents · CLIs generated from types (clap derive, AWS CLI, kubectl explain, gh api) · D-Bus (dbus-broker) · Lisp machines (Genera) and Mezzano · PowerShell · systemd Varlink interfaces (io.systemd.*) | adopt: What lasted at scale: systemd's ctl tools as clients of varlink, PowerShell's parameters from the cmdlet's type, CLIM's command line from typed commands, App Intents, clap derive, AWS from service models. One declaration, the command line one rendering of it. |
+| **beside a typed surface, declared apart** | Android intents and content providers · AppleScript scripting dictionaries and Apple Events · Jupyter kernels and notebooks · LSP, DAP and MCP · Plan 9 / 9front · Windows COM and OLE automation | learn: LSP, MCP, Jupyter, AppleScript, COM: a typed surface declared apart from the command line works, but two declarations drift - AppleScript dictionaries written beside the code were thin or wrong. |
+| **none - no command line** | Pharo / Squeak images | leave: Smalltalk images, Genera as a whole, notebooks: no command line only inside one closed world, at the cost of text, diffs and reproducibility - each added files or a command line back. |
+
+**What lasted made a typed surface primary and the command line one rendered client - systemd's ctl tools over varlink, PowerShell, CLIM, App Intents, AWS; no-CLI worlds added one back**
+
+Three patterns. (a) CLI first survives at the boundary between programs that know nothing of each other, and for agents, because it is cheap to discover lazily. (b) Typed surface first, CLI rendered: systemd's resolvectl, udevadm, networkctl moved onto their own varlink (261-263), PowerShell renders its parameters from the cmdlet's .NET type, Genera's CLIM generated its command line from typed commands also invoked by menu or click, Apple's App Intents are Swift types rendered by Shortcuts and Siri, the AWS CLI is generated from service models. (c) No CLI - Smalltalk images, Genera as a whole, notebooks - worked only in one closed world and lost text and reproducibility (about 4% of notebooks reproduce); each added a command line back. Lessons: a generated CLI is complete but not humane, so hand-written verbs go on top (AWS s3 over s3api); a typed surface declared beside the code drifts (AppleScript dictionaries); a typed surface loses for agents only when loaded all at once - lazily read, door by door, it wins (Anthropic code execution: 150k to 2k tokens).
+
+Ask: `tad q rulings --question a-programs-surface`, `tad q candidates --family interaction-surface`
+
+## 8. What was found
 
 1. **Measured: a running desktop holds more shared mappings (3,635) than sockets and pipes together (2,445), and almost none of what it holds carries a contract anyone can ask**
-2. **argenv already is the thesis in small - one transport-free key, independent doors, parsing in adapters; Rust has every piece to grow it except the declaration of offered doors with semantics**
-3. **A Linux program has about 130 surfaces in six kinds by what crosses - bytes, pages, rights, events, context, code - placed by when; the kernel gives ~8 transports, schemas live only above them**
-4. **32 systems tried a piece; none made schema'd regions plus a network plug part of an OS: Zenoh comes nearest as a library, Fuchsia tried in an OS and pulled back to an explicit remote end**
-5. **The author's thesis holds for sealed values and breaks on partial failure, backpressure, authority and lifetime; contracts exist beyond HTTP but almost none states those semantics**
+2. **Measured: of 4,002 executables, 39% have no man page and 87% no completion, none declares its command line checkably; the typed surfaces (253 D-Bus, 24 varlink) are few and declared**
+3. **argenv already is the thesis in small - one transport-free key, independent doors, parsing in adapters; Rust has every piece to grow it except the declaration of offered doors with semantics**
+4. **A Linux program has about 130 surfaces in six kinds by what crosses - bytes, pages, rights, events, context, code - placed by when; the kernel gives ~8 transports, schemas live only above them**
+5. **32 systems tried a piece; none made schema'd regions plus a network plug part of an OS: Zenoh comes nearest as a library, Fuchsia tried in an OS and pulled back to an explicit remote end**
+6. **The CLI's form was made by teletypes and kilobytes; what keeps it - composition, automation, a record, thin links, agents - is not weakness; the friction is argv being the only declared contract**
+7. **The author's thesis holds for sealed values and breaks on partial failure, backpressure, authority and lifetime; contracts exist beyond HTTP but almost none states those semantics**
+8. **What lasted made a typed surface primary and the command line one rendered client - systemd's ctl tools over varlink, PowerShell, CLIM, App Intents, AWS; no-CLI worlds added one back**
 
 <details><summary>Measured: a running desktop holds more shared mappings (3,635) than sockets and pipes together (2,445), and almost none of what it holds carries a contract anyone can ask</summary>
 
@@ -348,6 +391,18 @@ On the author's machine (CachyOS, kernel 7.3.7, systemd 262.2), 637 processes, t
 *Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
 
 Ask: `tad q row --id a-desktop-holds-regions-uncontracted`
+
+</details>
+
+<details><summary>Measured: of 4,002 executables, 39% have no man page and 87% no completion, none declares its command line checkably; the typed surfaces (253 D-Bus, 24 varlink) are few and declared</summary>
+
+*Asked:* How much of the installed command line is written down, beside the typed surfaces?
+
+On the author's machine (1,798 packages): 4,002 executables in /usr/bin; 2,430 with a man page in sections 1 or 8, 1,572 (39%) with none; 525 (13%) with a completion for bash, zsh or fish, 12 of 295 bash completions naming a command not installed; none ships a checkable declaration of its arguments. Typed surfaces: 253 D-Bus interface descriptions, 108 activatable D-Bus services, 24 varlink interfaces, 202 desktop entries (14 with actions), 3 language servers. Not measured: drift between --help and the man page per program.
+
+*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+
+Ask: `tad q row --id a-machines-cli-is-undeclared`
 
 </details>
 
@@ -387,6 +442,18 @@ Ask: `tad q row --id systems-that-tried-the-surface`
 
 </details>
 
+<details><summary>The CLI's form was made by teletypes and kilobytes; what keeps it - composition, automation, a record, thin links, agents - is not weakness; the friction is argv being the only declared contract</summary>
+
+*Asked:* Is putting the invocation surface (argv, env, the CLI) first a remnant of weak computers, adding more friction than benefit to modern software?
+
+History right on the form: Unix was written when 150 baud was fast and terminals used paper, in 24K bytes of core (Ritchie, Pike & Kernighan); Snover: the text model reflects the technology of its time. Cause not all weakness: pipes, 'expect the output to become another program's input' and 'don't insist on interactive input' (McIlroy 1978) were design for composition, and hold on fast machines. What the CLI gives today: composition, automation, a record a command line is, thin remote links, CI and containers, and agents (Claude Code: CLIs are the most context-efficient; Scale 2026: frontier agents about equal through CLI or MCP, CLI 20-40% slower). Where it rubs, with evidence: printed text becomes a contract nobody signed (Hyrum, Snover), so machine twins get bolted on (git --porcelain, --json, jc's 200 parsers, libxo); precedence of flags, env and files re-coded by every program (clig.dev); secrets visible in ps and /proc; ARG_MAX; one sealed value at start, so no streams, live state or capabilities. Measured here: 4,002 executables, 39% without a man page, 87% without completion, none with a checkable declaration. Verdict: right that the CLI must not be first, wrong that it is friction to remove - the friction is its being the only declared contract.
+
+*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+
+Ask: `tad q row --id the-cli-claim-tested`
+
+</details>
+
 <details><summary>The author's thesis holds for sealed values and breaks on partial failure, backpressure, authority and lifetime; contracts exist beyond HTTP but almost none states those semantics</summary>
 
 *Asked:* Is every surface a region of memory plus how to read it, with network transport a pluggable piece of the OS - already so, only uncontracted?
@@ -399,9 +466,25 @@ Ask: `tad q row --id the-region-thesis-tested`
 
 </details>
 
-## 8. The decision
+<details><summary>What lasted made a typed surface primary and the command line one rendered client - systemd's ctl tools over varlink, PowerShell, CLIM, App Intents, AWS; no-CLI worlds added one back</summary>
 
-**Declared once in Rust as doors of argenv's inputs - value, stream or capability, with semantics; locally a sealed region by a typed call; the network an explicit binding, never transparent** (`2026-12-07-a-surface-is-declared-doors-transport-a-binding`, 2026-12-07)
+*Asked:* Who made something other than the command line a program's primary declared surface, and what did they learn?
+
+Three patterns. (a) CLI first survives at the boundary between programs that know nothing of each other, and for agents, because it is cheap to discover lazily. (b) Typed surface first, CLI rendered: systemd's resolvectl, udevadm, networkctl moved onto their own varlink (261-263), PowerShell renders its parameters from the cmdlet's .NET type, Genera's CLIM generated its command line from typed commands also invoked by menu or click, Apple's App Intents are Swift types rendered by Shortcuts and Siri, the AWS CLI is generated from service models. (c) No CLI - Smalltalk images, Genera as a whole, notebooks - worked only in one closed world and lost text and reproducibility (about 4% of notebooks reproduce); each added a command line back. Lessons: a generated CLI is complete but not humane, so hand-written verbs go on top (AWS s3 over s3api); a typed surface declared beside the code drifts (AppleScript dictionaries); a typed surface loses for agents only when loaded all at once - lazily read, door by door, it wins (Anthropic code execution: 150k to 2k tokens).
+
+*Material:* [research/a-programs-surface/2026-12-07/](../research/a-programs-surface/2026-12-07/)
+
+Ask: `tad q row --id typed-surface-first-cli-rendered`
+
+</details>
+
+## 9. The decision
+
+2 records: the decision, then what amends it in part.
+
+### Decided: Declared once in Rust as doors of argenv's inputs - value, stream or capability, with semantics; locally a sealed region by a typed call; the network an explicit binding, never transparent
+
+(`2026-12-07-a-surface-is-declared-doors-transport-a-binding`, 2026-12-07)
 
 Yes to the author's thesis where it holds, and a narrower form where it breaks:
 
@@ -432,14 +515,44 @@ Order: argenv's offered door with its failing test (research/a-programs-surface/
 
 *Not now.* Not now: choosing a network transport (zenoh, varlink over ssh), shared memory that two programs both write, and any memory-centric OS of our own. Each waits on a measure or was ruled out.
 
-## 9. Next, and what proves each done
+### Amended: The command line stops being first: it is one rendering of the declared surface, beside a varlink door and an agent's per-door reading - kept, rendered well, never the source
+
+(`2026-12-07-the-command-line-is-a-rendering`, 2026-12-07; amends `2026-12-07-a-surface-is-declared-doors-transport-a-binding`)
+
+The author's second point, amending 2026-12-07-a-surface-is-declared-doors-transport-a-binding in part:
+
+- **The declaration is the surface; the command line is rendered from it.** argenv keeps arg and env as doors, but no longer as the first or the defining ones. From the one Rust declaration are rendered: the argument and the variable, --help, the man page, completions, a varlink interface of the same keys (the typed door systemd's own tools moved to), and a description of each door an agent can read alone. Printed text is a rendering for people and is never the contract; a script or another program takes the typed door.
+- **The command line is kept, and rendered well.** It is what strangers, scripts, CI, thin remote links and agents use; dropping it repeats what Smalltalk images and notebooks had to undo. A program may add hand-written verbs over the generated ones (the AWS lesson); a verb passes check only over declared doors.
+- **Precedence is declared once.** Which of flag, variable, file or a live call wins for a key is part of the declaration, no longer re-coded by each program.
+- **crius calls doors, not command lines.** Its shell reads the declarations, calls a program's typed doors directly and passes typed values between them; text is its last rendering, and argv only the way it reaches a program that declares nothing.
+
+Order: argenv's offered doors first (argenv-declares-offered-doors), then the renderings (argenv-renders-its-doors, failing test research/a-programs-surface/2026-12-07/render_doors.rs).
+
+*Why.* The CLI's form was made by teletypes and small memory, but what keeps it - composition, automation, a record, thin links, agents - is not weakness (the-cli-claim-tested). Its friction comes from being the only declared contract: printed text depended on by scripts, machine twins bolted on, precedence re-coded per program; on the author's machine 39% of executables have no man page and none declares its arguments checkably (a-machines-cli-is-undeclared). What lasted made a typed surface first and the command line one rendered client - systemd's ctl over varlink, PowerShell, CLIM, App Intents, the AWS CLI (typed-surface-first-cli-rendered). The author's words, 2026-12-07T14:00Z.
+
+<details><summary>What was weighed and not chosen</summary>
+
+- **The command line stays first, the rest derived from it** (today's practice): keeps the drift - printed text as contract, a --json twin per tool, precedence per program.
+- **No command line at all, typed calls only** (varlink, MCP): Smalltalk images, Genera and notebooks lived only in closed worlds and each added files or a command line back; it loses strangers, scripts, CI and thin links; exec still needs a start value.
+- **A typed surface declared beside the command line** (AppleScript dictionaries, COM type libraries, MCP servers written apart): two declarations drift.
+- **A fully generated command line with nothing hand-written**: complete but not humane (AWS s3api needed s3 on top).
+- **One schema of the whole surface loaded at once for agents**: costs context; read door by door instead (Anthropic code execution, 150k to 2k tokens).
+
+</details>
+
+*Binds:* one-research; argenv (renders its doors, raised to its owner through the Top); crius when it starts (calls doors, renders text last); every program of ours with a command line.
+
+
+## 10. Next, and what proves each done
 
 ```mermaid
 flowchart LR
     argenv_declares_offered_doors["argenv declares offered doors"]
+    argenv_renders_its_doors["argenv renders its doors"]
     surfaces_held_is_a_table["surfaces held is a table"]
     our_programs_surfaces_counted["our programs surfaces counted"]
     remote_door_measured["remote door measured"]
+    argenv_declares_offered_doors --> argenv_renders_its_doors
     our_programs_surfaces_counted --> remote_door_measured
     argenv_declares_offered_doors --> remote_door_measured
 ```
@@ -447,28 +560,38 @@ flowchart LR
 | Step | For | Proof |
 |---|---|---|
 | argenv: an input gets an offered door - direction, kind (value, stream, capability), a local binding (a sealed memfd handed by a typed varlink call) and semantics (order, failure, release, authority) - emitted in the contract; a remote door must declare its failure | argenv | research/a-programs-surface/2026-12-07/surface_doors.rs passes in argenv's tests |
+| argenv: the command line becomes a rendering - argument, variable, --help, man page, completion, a varlink IDL and one door an agent reads alone, all rendered from the one declaration; hand-written verbs on top pass check only over declared doors | argenv | research/a-programs-surface/2026-12-07/render_doors.rs passes in argenv's tests |
 | lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query | lab-tools | tad q on one lab machine lists a service's held surfaces beside its declared doors, and names one held but undeclared |
 | Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine | one-research | a measures row: counts by kind and by reach, read from the programs' code and their running descriptors |
 | Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say | one-research | a measures row for both, and a decision choosing the remote binding or none |
 
 The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/surface_doors.rs). Ask: `tad q next --about a-programs-surface`
 
-## 10. Where it came from
+## 11. Where it came from
 
 *The author, 2026-12-07T13:17:16+00:00:* "another research with a composed .md result. a-programs-surface . what are all the programs surfaces (like ipc, memory buffers, ip , argenv and so on(need to actually find out and define them on in the research, presented in the most appropriate way)), and am i right to resume that basically any programs surface is memory - ram/disk and all that was build on top is messed up understanding of it, where people bring args envs ip , sockets, ipc and so on into a program when in reality its just different ways to pass a region of memmory around (over internet, between processes(and bigillion ways to do it between processes because of no proper alignment of abstractions)) where passing over ip should be a separate pluggable protocol, like a plug, where memory is adapter, and a plug can be used by any program, its just a way to pass a region of memory, bites and say how to read them, and it should not be a piece of a program or its libs, where every program redefines how to work with ip,internet, sockets and so on, its a piece of os, where say if it was written in rust every program just says that these bites are awailable to other processes and defines common scheme of what they are(like argenv contract but more detailed as a memmory contract) and uses one rust lib to serve it over internet protocols. basically it is how it already works ? just unorganized , not contracted mess, where we have http api contracting like swagger and the rest is neglected . again, all to research" (`tad q row --id 2026-12-07-131716`)
 
-<details><summary>The 126 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T14:00:11+00:00:* "and another point to research and add (if it isnt done already) that prioritizing one programs surface - the invocation surface - argenv is actually a remnant of past, where computers were too weak to actually have more complex interface surfaces like 2d interface and not to mention 3d interface of interacting with a program or multiple programms including ide , and so the whole world mostly settled on cli as a main interface surface for programms , when with advancment of technologies, growth of complexity of programs that surface actully introduces more friction than benefits, it lags behind, drifts, it cannot reflect all the complexity involved in interaction with modern software. for research consideration and enchancment" (`tad q row --id 2026-12-07-140011`)
+
+<details><summary>The 152 sources, each with what was taken and the day it was read</summary>
 
 - [Experiences with the Amoeba Distributed Operating System](https://www.cs.fsu.edu/~awang/courses/cop5611_s2020/amoeba.pdf) - read 2026-12-07: location-transparent RPC named by sparse capabilities; point-to-point RPC was not always enough - they needed multicast
+- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) - read 2026-12-07: tools presented as files an agent reads on demand cut 150k tokens to 2k - a typed surface loses only when loaded all at once
 - [Fast Message Queue with AIDL](https://source.android.com/docs/core/architecture/aidl/fmq) - read 2026-12-07: a typed call over binder hands over a queue's descriptor; data then flows through shared memory with no kernel involvement; readers' write permission stripped
+- [App Intents](https://developer.apple.com/documentation/appintents) - from the known record, not re-read 2026-12-07: intents declared as Swift types, metadata extracted at build time, rendered by Shortcuts, Siri, Spotlight and widgets
 - [argenv ARCHITECTURE.md and README.md](https://github.com/argenv-opencommons/argenv) - read 2026-12-07 in the local checkout: an input has a transport-free key and independent bindings (Arg, Env; Cfg designed as the third); locating and parsing stays in adapters - the thesis in small
 - [Dissociated IPC Protocol (Apache Arrow)](https://arrow.apache.org/docs/format/DissociatedIPC.html) - read 2026-12-07: a schema-carrying message whose metadata and body buffers travel by separate transports (shared memory, UCX); a draft; no backpressure specified
 - [Arrow dev list: Flight and shared memory](https://mail-archive.com/dev@arrow.apache.org/msg31274.html) - read 2026-12-07: there is no real way to use Flight with shared memory - why the body was split from the metadata
 - [AsyncAPI Specification 3.0.0](https://www.asyncapi.com/docs/reference/specification/v3.0.0) - read 2026-12-07: messages and channels described in a contract; the protocol kept out of it as bindings - the contract's shape when transport is a plug
+- [AWS CLI](https://github.com/aws/aws-cli) - from the known record, not re-read 2026-12-07: commands generated from JSON service models (s3api), with hand-written verbs (s3 cp, sync) on top because the generated ones are complete but not humane
 - [Cap'n Proto: RPC Protocol](https://capnproto.org/rpc.html) - read 2026-12-02: interface references are first-class capabilities that designate an object and confer permission; promise pipelining collapses chained calls into one round trip; protocol levels 1 to 4.
 - [Shared memory transport (Cap'n Proto list)](https://groups.google.com/g/capnproto/c/pD6X53pkUOM) - read 2026-12-07: shared memory should be switched on automatically over unix sockets; even with memfd seals, time-of-check-to-time-of-use stays a big problem with untrusted peers
+- [clap derive reference (4.6.10)](https://docs.rs/clap/latest/clap/_derive/index.html) - read 2026-12-07: the command line derived from a Rust struct; doc comments become --help; an env attribute binds a variable
+- [Command Line Interface Guidelines](https://clig.dev/) - read 2026-12-07: precedence flags > env > project > user > system config, re-coded by every program; secrets leak from flags (ps, history) and env (children, logs); offer --json and --plain; humans first
+- [CLIM: commands and presentation types (McCLIM)](https://mcclim.common-lisp.dev/) - from the known record of the CLIM 2 specification, not re-read 2026-12-07; McCLIM's home reached that day: a command declared once with typed arguments, invoked from a generated command line, a menu or by clicking an output of the right type
 - [crates.io API: versions, dates and licences of Rust crates](https://crates.io/api/v1/crates/trustfall) - read 2026-12-02: ra_ap_hir 0.0.369 (2026-11-30), salsa 0.28.7, trustfall 0.8.2, rustdoc-types 0.61.0, cozo 0.7.6 (2023-12-11), ascent 0.8.1, crepe 0.2.0, datafrog 2.0.1, dbsp 0.394.0, automerge 0.12.0, loro 1.19.1, yrs 0.28.2, wasmtime 51.0.0, capnp 0.28.3, adapton 0.3.31 (2019).
 - [The WebAssembly Component Model: Introduction](https://component-model.bytecodealliance.org/introduction.html) - read 2026-12-02: an architecture for interoperable Wasm libraries, applications and environments; current stable WASI is 0.3.2 with native async via future and stream.
+- [PowerShell Crescendo](https://github.com/PowerShell/Crescendo) - read 2026-12-07: wrapping native CLIs in typed cmdlets from JSON descriptions is 'considered archived from an engineering standpoint'; last release December 2022
 - [CXL shared memory measured across hosts](https://arxiv.org/abs/2503.23611) - searched 2026-12-07: CXL 3 specifies coherence across hosts, but pool devices reported so far are not coherent across hosts
 - [Dapr service invocation performance](https://docs.dapr.io/operations/performance-and-scalability/perf-service-invocation) - read 2026-12-07: the sidecar adds about 1.4 ms at p90 and 2.1 ms at p99
 - [D-Bus Specification](https://dbus.freedesktop.org/doc/dbus-specification.html) - a message bus over unix sockets; values typed by signatures, descriptors passed as UNIX_FD, each object answers Introspect with an XML interface description
@@ -499,13 +622,18 @@ The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/s
 - [Genode release notes index](https://genode.org/documentation/release-notes/index) - read 2026-12-02: latest release listed is 26.11; PinePhone work appears in 21.11 to 23.08 notes; no Qualcomm mention.
 - [First system image of mobile Sculpt OS](https://genodians.org/nfeske/2023-02-01-mobile-sculpt) - read 2026-12-02: PinePhone image with voice calls, mobile data, Chromium-based browser, camera, later Wi-Fi; History and Contacts tabs are mock-ups; SMS not mentioned.
 - [GitHub repository metadata (pushed_at, licence, description) for the listed projects](https://api.github.com/repos/oxidecomputer/hubris) - read 2026-12-02: last-push dates and detected licences for Theseus, RedLeaf, Tock, Hubris, seL4, Microkit, Mirage, Irmin, Barrelfish mirror, Redox mirror, Mezzano, Twizzler, Phantom, Urbit, CapROS, Arcan, Nanos, Unikraft, Pharo, osquery, Genode (archived, moved to Codeberg).
+- [gh api](https://cli.github.com/manual/gh_api) - read 2026-12-07: the API exposed raw under a hand-written CLI, with --jq and --paginate - the typed surface as the escape hatch
+- [git-status(1)](https://git-scm.com/docs/git-status) - read 2026-12-07: --porcelain is guaranteed stable for scripts, the default long format may change at any time - a second output added for machines
 - [grpc-io: in-process and shared-memory transport](https://groups.google.com/g/grpc-io/c/eaxWjgDAOBc/m/FlnAEmFKBAAJ) - read 2026-12-07: a shared-memory transport for gRPC waits for someone to sign up; in-process works only inside one process
 - [The Confused Deputy](https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf) - searched 2026-12-07: authority taken from names in a global namespace gets misused; capabilities carried with the request prevent it
 - [The Rise and Fall of CORBA](https://queue.acm.org/detail.cfm?id=1142044) - read 2026-12-07: location transparency was among CORBA's failures
+- [Hyrum's Law](https://www.hyrumslaw.com/) - read 2026-12-07: with enough users, every observable behaviour is depended on by somebody - printed text becomes a contract nobody signed
 - [iceoryx2 (docs.rs) and ZeroCopySend](https://docs.rs/iceoryx2/latest/iceoryx2/) - read 2026-12-07: a service is a name plus a pattern (publish-subscribe, request-response, event, blackboard); its payload a repr(C) self-contained Rust type with a type_name across languages; 0.10.1 on 2026-11-20
 - [iceoryx2: Gateways and Tunnels](https://ekxide.github.io/iceoryx2-book/main/fundamentals/gateways-and-tunnels.html) - read 2026-12-07: a tunnel forwards raw payload bytes between hosts (zenoh backend, pub-sub and events only), a gateway translates to other middleware
 - [ipcz](https://chromium.googlesource.com/chromium/src.git/+/main/third_party/ipcz) - read 2026-12-07: Mojo's core gives each pair of nodes a private shared-memory pool; not intended for use outside Chromium
+- [jc](https://github.com/kellyjonbrazil/jc) - read 2026-12-07: about 200 parsers turning other tools' printed text into JSON - structure recovered after the fact
 - [Native Journal Protocol](https://systemd.io/JOURNAL_NATIVE_PROTOCOL/) - a program's log is KEY=VALUE fields as datagrams to journald, MESSAGE_ID naming a kind of message - a convention, not a schema (canonical page, not re-read 2026-12-07)
+- [A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks](https://doi.org/10.1109/MSR.2019.00077) - from the known record, not re-read 2026-12-07: of 1.4M notebooks about 24% ran without error and about 4% gave the same results - the cost of a stateful surface with no record
 - [The Android binderfs Filesystem](https://docs.kernel.org/admin-guide/binderfs.html) - binder devices on mainline Linux: typed RPC between processes, with object references and descriptor passing, the receiver's buffer mapped by the kernel
 - [Compute Express Link (driver API)](https://docs.kernel.org/driver-api/cxl/index.html) - CXL memory appears as DAX devices or NUMA nodes; regions can be shared or pooled across hosts
 - [Buffer Sharing and Synchronization (dma-buf)](https://docs.kernel.org/driver-api/dma-buf.html) - device buffers shared between drivers and processes as descriptors, synchronised by fences (sync_file) - pages, a handle and an event in one
@@ -516,6 +644,7 @@ The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/s
 - [On µ-Kernel Construction](https://cgi.cse.unsw.edu.au/~cs9242/22/papers/Liedtke_95.pdf) - read 2026-12-07: slow IPC held microkernels back; L3 about ten times faster than Mach - transparency in the IPC path cost speed
 - [LionsOS: a static, verifiable OS on seL4](https://arxiv.org/pdf/2501.06234) - read 2026-12-07: shared memory plus notifications, set up once from a declarative system description, is both the fast path and the simple one
 - [Transitioning Android from ashmem to memfd (LPC 2025)](https://lpc.events/event/19/contributions/2117/) - read 2026-12-07: Android moves its shared memory to memfd; vendor code that cannot move in step slows it
+- [LSP implementations: servers](https://microsoft.github.io/language-server-protocol/implementors/servers/) - from the known record, not re-read 2026-12-07: hundreds of servers; editor plugins went from M x N to M + N; compilers kept their command lines
 - [Kdbus meets linux-kernel](https://lwn.net/Articles/619068/) - read 2026-12-07: a typed bus in the kernel was proposed and never merged (kdbus, later bus1)
 - [Mach NetMsgServer design document](https://discmaster.textfiles.com/view/32596/THE_SOURCE_CODE_CD_ROM.iso/mach/doc/unpublished/netmsgserver.doc.Z/netmsgserver.doc) - searched 2026-12-07 (full text not read): a user-level server proxied Mach ports across machines, independent of protocol - the transport plug, built in the 1980s
 - [credentials(7), capabilities(7), namespaces(7), cgroups(7)](https://man7.org/linux/man-pages/man7/credentials.7.html) - read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: the ambient context a process inherits - uids and groups, capability sets, eight namespaces, cgroup membership - which changes what every other surface means
@@ -536,19 +665,25 @@ The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/s
 - [sysvipc(7), shm_overview(7), mq_overview(7)](https://man7.org/linux/man-pages/man7/shm_overview.7.html) - read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: System V and POSIX shared memory, message queues and semaphores - named regions and queues that outlive the process until removed
 - [signal(7), sigqueue(3), wait(2), pidfd_open(2)](https://man7.org/linux/man-pages/man7/signal.7.html) - read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: standard signals coalesce and carry nothing, realtime signals queue with one word (sigval); the exit status is 8 bits or the killing signal; a pidfd is a stable handle to a process
 - [unix(7), socket(7), vsock(7), packet(7)](https://man7.org/linux/man-pages/man7/unix.7.html) - read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: unix sockets (stream, datagram, seqpacket; path, abstract or unnamed), passing descriptors (SCM_RIGHTS) and the peer's credentials (SO_PEERCRED, SCM_CREDENTIALS) - authority, not bytes; the socket families beside it
+- [UNIX Time-Sharing System: Foreword (BSTJ 57:6)](https://danluu.com/mcilroy-unix/) - read 2026-12-07 (transcription): do one thing well; expect the output of every program to become the input to another, as yet unknown, program; don't insist on interactive input
 - [Dissecting Overheads of Service Mesh Sidecars](https://arxiv.org/pdf/2207.00592.pdf) - read 2026-12-07: sidecar meshes add up to 185% latency
 - [Microkit manual](https://raw.githubusercontent.com/seL4/microkit/main/docs/manual.md) - read 2026-12-02: system description is an XML file with protection_domain, memory_region, channel, domains; board list has i.MX8, Odroid, Raspberry Pi 4B/5B, ROCKPro64, ROCK 3B, STM32MP2, ZCU102, x86-64, RISC-V boards; no Qualcomm.
 - [Microkit releases](https://github.com/seL4/microkit/releases) - read 2026-12-02: latest release 2.4.0 dated 30 Oct, year not shown on the page.
 - [MMCaps: MMU-checked capabilities for shared-memory IPC](https://www.ibr.cs.tu-bs.de/vss/Publications/2026/gollenstede_26_mmcaps.pdf) - read 2026-12-07: shared-memory IPC pays either synchronisation or time-of-check-to-time-of-use; remapping the page on send fixes both, 63% to 221% faster than pipes
+- [Monad Manifesto](https://mail.jsnover.com/Docs/MonadManifesto.pdf) - read 2026-12-07: the text model 'reflects the state of the technology available when it emerged'; prayer-based parsing of output; the parser driven by the request object's attributes, the same cmdlets driving GUI consoles
 - [MSG_ZEROCOPY](https://docs.kernel.org/networking/msg_zerocopy.html) - from the known record, not re-read 2026-12-07: a zero-copy send needs a completion notice before its buffer may be reused - lifetime leaks into the API
 - [Virtual Memory, Processes, and Sharing in Multics](https://multicians.org/daley-dennis.html) - read 2026-12-07: segments replace files as the one unit of stored information, named the same in every process - one machine, no network
 - [Nushell blog index](https://www.nushell.sh/blog/) - read 2026-12-02: latest release post is 0.117.0 on 2026-11-09; the only 1.0 roadmap post is from 2023-06-27.
+- [Nushell Book: Externs and Running externals](https://www.nushell.sh/book/externs.html) - read 2026-12-07: external commands stay text; an extern declares a foreign command's flags, and @structured adds its machine-format flag and a parse block
 - [Nushell contributor book: Plugin protocol reference](https://www.nushell.sh/contributor-book/plugin_protocol_reference.html) - read 2026-12-02: plugins speak JSON or MsgPack over stdio (optional local socket), exchange Hello, Call, CallResponse and PipelineData with signatures; protocol versions must be semver-compatible.
+- [Program design in the UNIX environment](https://www.ratfactor.com/papers/unix_prog_design.pdf) - read 2026-12-07: Unix was written when 150 baud was fast and terminals used paper; options should not pile onto a program (cat -v); a program that checks for a terminal behaves two ways
 - [PipeWire documentation](https://docs.pipewire.org/) - a graph of media nodes: control over a unix socket, typed by SPA POD; the media itself in memfd or dmabuf buffers - control copied, data shared
 - [aan(8) - always available network (Plan 9)](https://9p.io/magic/man2html/8/aan) - from the known record, not re-read 2026-12-07: 9P over the network needed a separate tool to survive dropped links
+- [acme(4)](https://9fans.github.io/plan9port/man/man4/acme.html) - from the known record, not re-read 2026-12-07: the editor's windows served as 9P files (body, tag, ctl, event), so any program drives it - uniform reach, no types
 - [The Use of Name Spaces in Plan 9](https://9p.io/sys/doc/names.html) - read 2026-12-02: every resource is a file tree; per-process namespaces via mount, bind, rfork; 9P has 17 messages and moves bytes; file formats are per-service convention, mostly text.
 - [The Organization of Networks in Plan 9](https://src.rcs.uwaterloo.ca/xref/plan9/sys/doc/net/net.ms) - read 2026-12-07: networks are file trees mounted into a namespace; on slow links users run their work on the CPU server
 - [Pond: CXL-Based Memory Pooling Systems for Cloud Platforms](https://arxiv.org/abs/2203.00241) - searched 2026-12-07: pooling across 8-16 sockets gets most of the gain; CXL is slower than local NUMA, so placement is predicted and corrected
+- [MCP vs CLI context window cost](https://www.pubnub.com/blog/mcp-vs-cli-context-window-cost-blocks-ai) - read 2026-12-07: the real axis is eager versus lazy loading of the interface, not protocol versus command line
 - [Using Qnet for Transparent Distributed Processing (QNX 7.1)](https://www.qnx.com/developers/docs/7.1/com.qnx.doc.neutrino.user_guide/topic/qnet.html) - read 2026-12-07: remote nodes under /net, the same message-passing code local and remote; for trusted machines only - remote requests are not authenticated
 - [rdma-core](https://github.com/linux-rdma/rdma-core) - the verbs API: registered memory regions another machine reads or writes without this CPU (one-sided), completions on queues
 - [Reactive Streams](https://www.reactive-streams.org/) - from the known record, not re-read 2026-12-07: a stream across a boundary needs backpressure, an explicit request(n)
@@ -557,20 +692,27 @@ The failing test: [surface_doors.rs](../research/a-programs-surface/2026-12-07/s
 - [Everything is a URL (Redox book)](https://doc.redox-os.org/book/ch05-04-everything-is-a-url.html) - read 2026-12-07: a URL names a scheme plus a reference; each scheme interprets its own paths - no common shape
 - [Redox OS news index](https://www.redox-os.org/news/) - read 2026-12-02: newest post 2026-11-08; monthly reports through October 2026; capability post Namespace and CWD as capabilities on 2026-03-17.
 - [This Month in Redox - October 2026](https://www.redox-os.org/news/this-month-261031/) - read 2026-12-02: ARM64 and RISC-V boot in QEMU needs the livedisk image; x86-64, ARM64, RISC-V and i586 package lists exist.
+- [The Evolution of the Unix Time-sharing System](https://pdos.csail.mit.edu/6.828/2005/readings/ritchie79evolution.html) - read 2026-12-07: the first PDP-11 Unix had 24K bytes of core, 8K for user programs; its users typed on Model 37 teletypes; pipes went in in 1972 at McIlroy's urging, and quoting was a problem from the first syntax
 - [rkyv and its FAQ](https://rkyv.org/faq.html) - read 2026-12-07: zero-copy reads of archived Rust values, validated by bytecheck; nothing on schema evolution
 - [ROS 2 Kilted Kaiju release](https://discourse.ros.org/t/ros-2-kilted-kaiju-release/43902) - read 2026-12-07: Zenoh became a Tier 1 middleware beside DDS
 - [Zero Copy via Loaned Messages (ROS 2 design)](https://design.ros2.org/articles/zero_copy.html) - read 2026-12-07: loaned shared-memory samples; users report only fixed-size types can use it (Image, PointCloud2 cannot)
+- [MCP vs. CLI](https://labs.scale.com/blog/mcp-vs-cli) - read 2026-12-07: 50 long tasks; frontier models did about equally well through a CLI or MCP, CLI runs 20-40% slower; no universal CLI advantage
 - [[PATCH net-next v7 0/4] Add SCM_PIDFD and SO_PEERPIDFD](https://lore.kernel.org/lkml/20230901205145.10640-A-hca@linux.ibm.com/T/) - read 2026-12-07: the peer of a unix socket named by a pidfd, so a reused PID cannot be mistaken for it - identity as a handle
 - [seL4 Foundation](https://sel4.systems/Foundation/) - read 2026-12-02: Swiss association with a Governing Board and a Technical Steering Committee; seL4 Project a Series of LF Projects, LLC.
 - [seL4 supported hardware](https://docs.sel4.systems/Hardware/) - read 2026-12-02: AArch64 boards include i.MX8, Odroid C2/C4, Raspberry Pi 4/5, ROCKPro64, Rock3b, TX1/TX2, ZCU102, STM32MP25; no Qualcomm and no phones.
 - [seL4 licensing](https://sel4.systems/Legal/license.html) - read 2026-12-02: kernel under GPL version 2; the GPL stops at the kernel/user boundary so user code can have any licence.
 - [Singularity: Rethinking the Software Stack](https://www.microsoft.com/en-us/research/publication/singularity-rethinking-the-software-stack/) - read 2026-12-02: abstract names three features: software-isolated processes, contract-based channels, manifest-based programs.
 - [Language Support for Fast and Reliable Message-based Communication in Singularity OS](https://www.read.seas.harvard.edu/~kohler/class/aosref/fahndrich06language.pdf) - read 2026-12-07: channel contracts as typed state machines checked statically; zero-copy on the exchange heap safe because a block has one owner at a time
+- [Text Output Is Not a Contract](https://devblogs.microsoft.com/powershell/?p=5531) - read 2026-12-07: what a command prints for people is not a contract; scripts must take objects
+- [In the Beginning... Was the Command Line](https://web.stanford.edu/class/cs81n/command.txt) - read 2026-12-07 (first half): the command line descends from the telegraph's teletype - an interface a century older than computers
 - [System and Service Credentials](https://systemd.io/CREDENTIALS/) - secrets and settings handed to a service as read-only files in $CREDENTIALS_DIRECTORY, by convention (cited from the canonical page, not re-read 2026-12-07)
 - [systemd NEWS (main) and src/shared varlink interface list](https://raw.githubusercontent.com/systemd/systemd/main/NEWS) - read 2026-12-02: 262 released, 263 in preparation; 261 turned io.systemd.Unit string fields into enums, added StartTransient and ListUnitsByNames, networkctl prefers Varlink over D-Bus; 52 varlink-io.systemd.* definition files in src/shared.
+- [systemd NEWS (260-263)](https://raw.githubusercontent.com/systemd/systemd/main/NEWS) - read 2026-12-07: resolvectl uses Varlink throughout and udevadm unconditionally (262), networkctl prefers it (261), updatectl to follow (263); /run/varlink/registry (260) - the hand-written ctl tools kept, their body a typed IPC client
 - [systemd: Varlink API style guide](https://systemd.io/VARLINK/) - read 2026-12-02: rules for io.systemd interfaces: camelCase fields, context versus runtime split, context output reusable as input, enums as strings with normalised output.
 - [varlinkctl(1), systemd 262](https://www.freedesktop.org/software/systemd/man/latest/varlinkctl.html) - read 2026-12-02: commands info, list-interfaces, list-methods, introspect, call, list-registry, list-sockets, validate-idl; replies as JSON with --json=pretty|short.
+- [The Art of Unix Programming, chapter 11: Interfaces](https://www.catb.org/~esr/writings/taoup/html/ch11s06.html) - read 2026-12-07 in part: the cantrip (start conditions and an exit status) is the most scriptable interface; a GUI is best a front end over a scriptable engine
 - [TreadMarks: Distributed Shared Memory on Standard Workstations](https://infoscience.epfl.ch/record/55805/files/keleher94treadmark.pdf) - searched 2026-12-07: shared memory across machines needs release consistency and multiple writers against false sharing - consistency leaks into the program; message passing won
+- [The Twelve-Factor App: Config](https://12factor.net/config) - read 2026-12-07: configuration in the environment because it changes between deploys without code and is language- and OS-agnostic
 - [Twizzler: About](https://twizzler.io/about/) - read 2026-12-02: data-centric model where persistent data is the primary citizen; persistent objects shared via invariant pointers in a global address space.
 - [Twizzler: a Data-Centric OS for Non-Volatile Memory](https://par.nsf.gov/servlets/purl/10222952) - read 2026-12-07: pointers as (object table index, offset) mean the same in every address space; distribution left as future work, 'a rendezvous problem'
 - [Twizzler README](https://raw.githubusercontent.com/twizzler-operating-system/twizzler/main/README.md) - read 2026-12-02: research OS around invariant data references and long-lived pointers; kernel rebuilt in pure Rust; not quite production ready.

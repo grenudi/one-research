@@ -7,6 +7,6 @@ SELECT r.question, r.dimension, r.value, r.stance,
             WHEN 'satisfied_by' THEN c.satisfied_by WHEN 'with_rust' THEN c.with_rust
             WHEN 'boundary' THEN c.boundary WHEN 'swap' THEN c.swap
             WHEN 'passes' THEN c.passes WHEN 'contract' THEN c.contract WHEN 'transport' THEN c.transport
-            WHEN 'views' THEN c.views END = r.value) AS candidates,
+            WHEN 'views' THEN c.views WHEN 'cli' THEN c.cli END = r.value) AS candidates,
        r.why
   FROM rulings r WHERE ($question IS NULL OR r.question = $question) ORDER BY r.question, r.dimension, r.value;

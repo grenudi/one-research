@@ -423,3 +423,22 @@ Text
 
 About
 : a-program-composition
+
+
+<a id="2026-12-07-140011"></a>
+### 2026-12-07-140011
+
+At
+: 2026-12-07T14:00:11+00:00
+
+By
+: author
+
+Text
+: and another point to research and add (if it isnt done already) that prioritizing one programs surface - the invocation surface - argenv is actually a remnant of past, where computers were too weak to actually have more complex interface surfaces like 2d interface and not to mention 3d interface of interacting with a program or multiple programms including ide , and so the whole world mostly settled on cli as a main interface surface for programms , when with advancment of technologies, growth of complexity of programs that surface actully introduces more friction than benefits, it lags behind, drifts, it cannot reflect all the complexity involved in interaction with modern software. for research consideration and enchancment
+
+About
+: a-programs-surface
+
+After
+: 2026-12-07-131716

@@ -1075,16 +1075,16 @@ Date
 : 2026-12-07
 
 Brief
-: A program's surface stands decided: doors declared once in Rust (argenv grown), value/stream/capability with semantics, a sealed region locally, the network an explicit binding chosen by a measure
+: A program's surface stands decided and amended: doors declared once in Rust with their semantics, the network an explicit binding, the command line one rendering of the declaration
 
 Question
 : Where does the question of a program's surface stand?
 
 Found
-: Decided 2026-12-07 (2026-12-07-a-surface-is-declared-doors-transport-a-binding): 62 surfaces recorded on two axes (surfaces-of-a-linux-program), the thesis tested (the-region-thesis-tested: holds for sealed values, breaks on partial failure, backpressure, authority, lifetime), a desktop measured (a-desktop-holds-regions-uncontracted), 32 systems ruled (systems-that-tried-the-surface), argenv found to be the thesis in small (argenv-is-the-thesis-in-small). Next: argenv-declares-offered-doors (failing test surface_doors.rs), surfaces-held-is-a-table, our-programs-surfaces-counted, then remote-door-measured. Page: docs/a-programs-surface.md from tad q a-programs-surface.
+: Decided 2026-12-07 (2026-12-07-a-surface-is-declared-doors-transport-a-binding), amended the same day (2026-12-07-the-command-line-is-a-rendering) on the author's second turn. 62 surfaces on two axes (surfaces-of-a-linux-program); the region thesis tested (the-region-thesis-tested); a desktop measured (a-desktop-holds-regions-uncontracted); 32 systems by transport (systems-that-tried-the-surface); argenv the thesis in small (argenv-is-the-thesis-in-small); the CLI claim tested (the-cli-claim-tested), the machine's command line measured (a-machines-cli-is-undeclared) and the systems that put a typed surface first (typed-surface-first-cli-rendered). Next: argenv-declares-offered-doors (surface_doors.rs), argenv-renders-its-doors (render_doors.rs), surfaces-held-is-a-table, our-programs-surfaces-counted, then remote-door-measured. Page: docs/a-programs-surface.md from tad q a-programs-surface.
 
 Sources
-: argenv-architecture,waldo-note-distributed,fuchsia-fdomain
+: argenv-architecture,waldo-note-distributed,fuchsia-fdomain,systemd-news-varlink,monad-manifesto
 
 About
 : a-programs-surface
@@ -1213,3 +1213,78 @@ About
 
 Material
 : research/a-program-composition/2026-12-07/
+
+
+<a id="the-cli-claim-tested"></a>
+### the-cli-claim-tested
+
+Date
+: 2026-12-07
+
+Brief
+: The CLI's form was made by teletypes and kilobytes; what keeps it - composition, automation, a record, thin links, agents - is not weakness; the friction is argv being the only declared contract
+
+Question
+: Is putting the invocation surface (argv, env, the CLI) first a remnant of weak computers, adding more friction than benefit to modern software?
+
+Found
+: History right on the form: Unix was written when 150 baud was fast and terminals used paper, in 24K bytes of core (Ritchie, Pike & Kernighan); Snover: the text model reflects the technology of its time. Cause not all weakness: pipes, 'expect the output to become another program's input' and 'don't insist on interactive input' (McIlroy 1978) were design for composition, and hold on fast machines. What the CLI gives today: composition, automation, a record a command line is, thin remote links, CI and containers, and agents (Claude Code: CLIs are the most context-efficient; Scale 2026: frontier agents about equal through CLI or MCP, CLI 20-40% slower). Where it rubs, with evidence: printed text becomes a contract nobody signed (Hyrum, Snover), so machine twins get bolted on (git --porcelain, --json, jc's 200 parsers, libxo); precedence of flags, env and files re-coded by every program (clig.dev); secrets visible in ps and /proc; ARG_MAX; one sealed value at start, so no streams, live state or capabilities. Measured here: 4,002 executables, 39% without a man page, 87% without completion, none with a checkable declaration. Verdict: right that the CLI must not be first, wrong that it is friction to remove - the friction is its being the only declared contract.
+
+Sources
+: ritchie-unix-evolution,mcilroy-unix-foreword,pike-kernighan-program-design,stephenson-command-line,taoup-ch11,monad-manifesto,snover-text-not-contract,clig-dev,twelve-factor-config,git-status-porcelain,hyrums-law-site,jc-parsers,scale-mcp-vs-cli,man-execve
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="typed-surface-first-cli-rendered"></a>
+### typed-surface-first-cli-rendered
+
+Date
+: 2026-12-07
+
+Brief
+: What lasted made a typed surface primary and the command line one rendered client - systemd's ctl tools over varlink, PowerShell, CLIM, App Intents, AWS; no-CLI worlds added one back
+
+Question
+: Who made something other than the command line a program's primary declared surface, and what did they learn?
+
+Found
+: Three patterns. (a) CLI first survives at the boundary between programs that know nothing of each other, and for agents, because it is cheap to discover lazily. (b) Typed surface first, CLI rendered: systemd's resolvectl, udevadm, networkctl moved onto their own varlink (261-263), PowerShell renders its parameters from the cmdlet's .NET type, Genera's CLIM generated its command line from typed commands also invoked by menu or click, Apple's App Intents are Swift types rendered by Shortcuts and Siri, the AWS CLI is generated from service models. (c) No CLI - Smalltalk images, Genera as a whole, notebooks - worked only in one closed world and lost text and reproducibility (about 4% of notebooks reproduce); each added a command line back. Lessons: a generated CLI is complete but not humane, so hand-written verbs go on top (AWS s3 over s3api); a typed surface declared beside the code drifts (AppleScript dictionaries); a typed surface loses for agents only when loaded all at once - lazily read, door by door, it wins (Anthropic code execution: 150k to 2k tokens).
+
+Sources
+: systemd-news-varlink,monad-manifesto,crescendo-readme,clim-commands,app-intents,aws-cli-botocore,clap-derive,gh-api-manual,lsp-implementors,anthropic-code-execution-mcp,pubnub-mcp-cli,nushell-externs,jupyter-reproducibility,plan9-acme
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/
+
+
+<a id="a-machines-cli-is-undeclared"></a>
+### a-machines-cli-is-undeclared
+
+Date
+: 2026-12-07
+
+Brief
+: Measured: of 4,002 executables, 39% have no man page and 87% no completion, none declares its command line checkably; the typed surfaces (253 D-Bus, 24 varlink) are few and declared
+
+Question
+: How much of the installed command line is written down, beside the typed surfaces?
+
+Found
+: On the author's machine (1,798 packages): 4,002 executables in /usr/bin; 2,430 with a man page in sections 1 or 8, 1,572 (39%) with none; 525 (13%) with a completion for bash, zsh or fish, 12 of 295 bash completions naming a command not installed; none ships a checkable declaration of its arguments. Typed surfaces: 253 D-Bus interface descriptions, 108 activatable D-Bus services, 24 varlink interfaces, 202 desktop entries (14 with actions), 3 language servers. Not measured: drift between --help and the man page per program.
+
+Sources
+: man-execve,dbus-spec,systemd-varlink-style
+
+About
+: a-programs-surface
+
+Material
+: research/a-programs-surface/2026-12-07/

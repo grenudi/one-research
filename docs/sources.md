@@ -9847,3 +9847,365 @@ By
 
 Takes
 : From the known record (not opened 2026-12-07): rust-analyzer parses Rust into a lossless rowan tree - every token, whitespace and comment kept - and builds its semantic model (HIR, types, names) over it; published as ra_ap_syntax and ra_ap_hir
+
+
+<a id="ritchie-unix-evolution"></a>
+### The Evolution of the Unix Time-sharing System
+
+Url
+: https://pdos.csail.mit.edu/6.828/2005/readings/ritchie79evolution.html
+
+Author
+: Dennis M. Ritchie
+
+Year
+: 1979
+
+Takes
+: read 2026-12-07: the first PDP-11 Unix had 24K bytes of core, 8K for user programs; its users typed on Model 37 teletypes; pipes went in in 1972 at McIlroy's urging, and quoting was a problem from the first syntax
+
+
+<a id="mcilroy-unix-foreword"></a>
+### UNIX Time-Sharing System: Foreword (BSTJ 57:6)
+
+Url
+: https://danluu.com/mcilroy-unix/
+
+Author
+: M. D. McIlroy, E. N. Pinson, B. A. Tague
+
+Year
+: 1978
+
+Takes
+: read 2026-12-07 (transcription): do one thing well; expect the output of every program to become the input to another, as yet unknown, program; don't insist on interactive input
+
+
+<a id="pike-kernighan-program-design"></a>
+### Program design in the UNIX environment
+
+Url
+: https://www.ratfactor.com/papers/unix_prog_design.pdf
+
+Author
+: Rob Pike, Brian W. Kernighan
+
+Year
+: 1984
+
+Takes
+: read 2026-12-07: Unix was written when 150 baud was fast and terminals used paper; options should not pile onto a program (cat -v); a program that checks for a terminal behaves two ways
+
+
+<a id="stephenson-command-line"></a>
+### In the Beginning... Was the Command Line
+
+Url
+: https://web.stanford.edu/class/cs81n/command.txt
+
+Author
+: Neal Stephenson
+
+Year
+: 1999
+
+Takes
+: read 2026-12-07 (first half): the command line descends from the telegraph's teletype - an interface a century older than computers
+
+
+<a id="monad-manifesto"></a>
+### Monad Manifesto
+
+Url
+: https://mail.jsnover.com/Docs/MonadManifesto.pdf
+
+Author
+: Jeffrey Snover
+
+Year
+: 2002
+
+Takes
+: read 2026-12-07: the text model 'reflects the state of the technology available when it emerged'; prayer-based parsing of output; the parser driven by the request object's attributes, the same cmdlets driving GUI consoles
+
+
+<a id="snover-text-not-contract"></a>
+### Text Output Is Not a Contract
+
+Url
+: https://devblogs.microsoft.com/powershell/?p=5531
+
+Author
+: Jeffrey Snover
+
+Year
+: 2008
+
+Takes
+: read 2026-12-07: what a command prints for people is not a contract; scripts must take objects
+
+
+<a id="clig-dev"></a>
+### Command Line Interface Guidelines
+
+Url
+: https://clig.dev/
+
+Takes
+: read 2026-12-07: precedence flags > env > project > user > system config, re-coded by every program; secrets leak from flags (ps, history) and env (children, logs); offer --json and --plain; humans first
+
+
+<a id="twelve-factor-config"></a>
+### The Twelve-Factor App: Config
+
+Url
+: https://12factor.net/config
+
+Takes
+: read 2026-12-07: configuration in the environment because it changes between deploys without code and is language- and OS-agnostic
+
+
+<a id="git-status-porcelain"></a>
+### git-status(1)
+
+Url
+: https://git-scm.com/docs/git-status
+
+By
+: Git
+
+Takes
+: read 2026-12-07: --porcelain is guaranteed stable for scripts, the default long format may change at any time - a second output added for machines
+
+
+<a id="hyrums-law-site"></a>
+### Hyrum's Law
+
+Url
+: https://www.hyrumslaw.com/
+
+Author
+: Hyrum Wright
+
+Takes
+: read 2026-12-07: with enough users, every observable behaviour is depended on by somebody - printed text becomes a contract nobody signed
+
+
+<a id="jc-parsers"></a>
+### jc
+
+Url
+: https://github.com/kellyjonbrazil/jc
+
+Author
+: Kelly Brazil
+
+Takes
+: read 2026-12-07: about 200 parsers turning other tools' printed text into JSON - structure recovered after the fact
+
+
+<a id="clap-derive"></a>
+### clap derive reference (4.6.10)
+
+Url
+: https://docs.rs/clap/latest/clap/_derive/index.html
+
+By
+: clap
+
+Takes
+: read 2026-12-07: the command line derived from a Rust struct; doc comments become --help; an env attribute binds a variable
+
+
+<a id="gh-api-manual"></a>
+### gh api
+
+Url
+: https://cli.github.com/manual/gh_api
+
+By
+: GitHub
+
+Takes
+: read 2026-12-07: the API exposed raw under a hand-written CLI, with --jq and --paginate - the typed surface as the escape hatch
+
+
+<a id="scale-mcp-vs-cli"></a>
+### MCP vs. CLI
+
+Url
+: https://labs.scale.com/blog/mcp-vs-cli
+
+Author
+: Hou et al. (Scale Labs)
+
+Year
+: 2026
+
+Takes
+: read 2026-12-07: 50 long tasks; frontier models did about equally well through a CLI or MCP, CLI runs 20-40% slower; no universal CLI advantage
+
+
+<a id="anthropic-code-execution-mcp"></a>
+### Code execution with MCP
+
+Url
+: https://www.anthropic.com/engineering/code-execution-with-mcp
+
+Year
+: 2025
+
+By
+: Anthropic
+
+Takes
+: read 2026-12-07: tools presented as files an agent reads on demand cut 150k tokens to 2k - a typed surface loses only when loaded all at once
+
+
+<a id="pubnub-mcp-cli"></a>
+### MCP vs CLI context window cost
+
+Url
+: https://www.pubnub.com/blog/mcp-vs-cli-context-window-cost-blocks-ai
+
+By
+: PubNub
+
+Takes
+: read 2026-12-07: the real axis is eager versus lazy loading of the interface, not protocol versus command line
+
+
+<a id="crescendo-readme"></a>
+### PowerShell Crescendo
+
+Url
+: https://github.com/PowerShell/Crescendo
+
+By
+: Microsoft
+
+Takes
+: read 2026-12-07: wrapping native CLIs in typed cmdlets from JSON descriptions is 'considered archived from an engineering standpoint'; last release December 2022
+
+
+<a id="nushell-externs"></a>
+### Nushell Book: Externs and Running externals
+
+Url
+: https://www.nushell.sh/book/externs.html
+
+By
+: Nushell
+
+Takes
+: read 2026-12-07: external commands stay text; an extern declares a foreign command's flags, and @structured adds its machine-format flag and a parse block
+
+
+<a id="systemd-news-varlink"></a>
+### systemd NEWS (260-263)
+
+Url
+: https://raw.githubusercontent.com/systemd/systemd/main/NEWS
+
+By
+: systemd
+
+Takes
+: read 2026-12-07: resolvectl uses Varlink throughout and udevadm unconditionally (262), networkctl prefers it (261), updatectl to follow (263); /run/varlink/registry (260) - the hand-written ctl tools kept, their body a typed IPC client
+
+
+<a id="lsp-implementors"></a>
+### LSP implementations: servers
+
+Url
+: https://microsoft.github.io/language-server-protocol/implementors/servers/
+
+By
+: Microsoft
+
+Takes
+: from the known record, not re-read 2026-12-07: hundreds of servers; editor plugins went from M x N to M + N; compilers kept their command lines
+
+
+<a id="app-intents"></a>
+### App Intents
+
+Url
+: https://developer.apple.com/documentation/appintents
+
+By
+: Apple
+
+Takes
+: from the known record, not re-read 2026-12-07: intents declared as Swift types, metadata extracted at build time, rendered by Shortcuts, Siri, Spotlight and widgets
+
+
+<a id="aws-cli-botocore"></a>
+### AWS CLI
+
+Url
+: https://github.com/aws/aws-cli
+
+By
+: Amazon
+
+Takes
+: from the known record, not re-read 2026-12-07: commands generated from JSON service models (s3api), with hand-written verbs (s3 cp, sync) on top because the generated ones are complete but not humane
+
+
+<a id="jupyter-reproducibility"></a>
+### A Large-Scale Study About Quality and Reproducibility of Jupyter Notebooks
+
+Url
+: https://doi.org/10.1109/MSR.2019.00077
+
+Author
+: J. F. Pimentel et al.
+
+Year
+: 2019
+
+Takes
+: from the known record, not re-read 2026-12-07: of 1.4M notebooks about 24% ran without error and about 4% gave the same results - the cost of a stateful surface with no record
+
+
+<a id="plan9-acme"></a>
+### acme(4)
+
+Url
+: https://9fans.github.io/plan9port/man/man4/acme.html
+
+By
+: Plan 9 from User Space
+
+Takes
+: from the known record, not re-read 2026-12-07: the editor's windows served as 9P files (body, tag, ctl, event), so any program drives it - uniform reach, no types
+
+
+<a id="taoup-ch11"></a>
+### The Art of Unix Programming, chapter 11: Interfaces
+
+Url
+: https://www.catb.org/~esr/writings/taoup/html/ch11s06.html
+
+Author
+: Eric S. Raymond
+
+Year
+: 2003
+
+Takes
+: read 2026-12-07 in part: the cantrip (start conditions and an exit status) is the most scriptable interface; a GUI is best a front end over a scriptable engine
+
+
+<a id="clim-commands"></a>
+### CLIM: commands and presentation types (McCLIM)
+
+Url
+: https://mcclim.common-lisp.dev/
+
+By
+: McCLIM
+
+Takes
+: from the known record of the CLIM 2 specification, not re-read 2026-12-07; McCLIM's home reached that day: a command declared once with typed arguments, invoked from a generated command line, a menu or by clicking an output of the right type

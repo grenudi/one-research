@@ -80,21 +80,6 @@ Condenses
 ### Row 6
 
 About
-: a-programs-surface
-
-Date
-: 2026-12-07
-
-Says
-: Stands 2026-12-07 decided (2026-12-07-a-surface-is-declared-doors-transport-a-binding): a program's surface is declared once in Rust as doors of argenv's inputs - a value, a stream or a capability, each with its semantics (order, failure, release, who may read). Locally a value is a sealed memfd handed by a typed varlink call; the network is an explicit binding, never transparent, chosen later by a measure (remote-door-measured). Rests on 62 surfaces (surfaces-of-a-linux-program), the thesis tested (the-region-thesis-tested), a desktop measured (a-desktop-holds-regions-uncontracted), 32 systems (systems-that-tried-the-surface) and argenv's shape (argenv-is-the-thesis-in-small). First step: argenv-declares-offered-doors, failing test research/a-programs-surface/2026-12-07/surface_doors.rs.
-
-Condenses
-: 2026-12-07-a-surface-is-declared-doors-transport-a-binding, a-desktop-holds-regions-uncontracted, a-programs-surface-how-it-stands, argenv-is-the-thesis-in-small, surfaces-of-a-linux-program, systems-that-tried-the-surface, the-region-thesis-tested
-
-
-### Row 7
-
-About
 : a-program-composition
 
 Date
@@ -105,3 +90,18 @@ Says
 
 Condenses
 : 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured, a-program-composition-how-it-stands, languages-by-where-they-join, rust-to-bytes-followed, syntax-as-a-view-systems, the-front-end-thesis-tested
+
+
+### Row 7
+
+About
+: a-programs-surface
+
+Date
+: 2026-12-07
+
+Says
+: Stands 2026-12-07 decided (2026-12-07-a-surface-is-declared-doors-transport-a-binding) and amended (2026-12-07-the-command-line-is-a-rendering): a program's surface is declared once in Rust as doors of argenv's inputs - a value, a stream or a capability, each with its semantics; locally a value is a sealed memfd handed by a typed varlink call; the network is an explicit binding chosen later by a measure (remote-door-measured). The command line stops being first: argv, env, --help, man, completions, a varlink interface and an agent's per-door reading are all rendered from the declaration, hand-written verbs checked against it (the-cli-claim-tested, typed-surface-first-cli-rendered, a-machines-cli-is-undeclared). First steps: argenv-declares-offered-doors (surface_doors.rs), then argenv-renders-its-doors (render_doors.rs).
+
+Condenses
+: 2026-12-07-a-programs-surface-researched, 2026-12-07-a-surface-is-declared-doors-transport-a-binding, 2026-12-07-the-cli-as-a-rendering, 2026-12-07-the-command-line-is-a-rendering, a-desktop-holds-regions-uncontracted, a-machines-cli-is-undeclared, a-programs-surface-how-it-stands, argenv-is-the-thesis-in-small, surfaces-of-a-linux-program, systems-that-tried-the-surface, the-cli-claim-tested, the-region-thesis-tested, typed-surface-first-cli-rendered

@@ -897,3 +897,28 @@ Needs
 
 Proof
 : the cranelift-clif and gcc-libgccjit layers carry excerpts from a run
+
+
+<a id="argenv-renders-its-doors"></a>
+### argenv: the command line becomes a rendering - argument, variable, --help, man page, completion, a varlink IDL and one door an agent reads alone, all rendered from the one declaration; hand-written verbs on top pass check only over declared doors
+
+Status
+: open
+
+Note
+: argenv already renders usage, man pages and completions from arg and env; what is new is the varlink method of the same key (zlink's shape), reading one door alone, and verbs. Proposed to argenv's owner through the Top.
+
+Blocked by
+: argenv-declares-offered-doors
+
+About
+: a-programs-surface
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/a-programs-surface/2026-12-07/render_doors.rs passes in argenv's tests

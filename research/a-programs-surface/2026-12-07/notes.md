@@ -50,3 +50,17 @@ method / socket / remote, each with direction (given or offered) and semantics. 
 together; a live region's life and trust; transparency only partly real (naming across iceoryx2, zenoh, varlink,
 systemd must be one rule). Versions read on crates.io 2026-12-07: iceoryx2 0.10.1, zenoh 1.10.2, zlink 0.9.1,
 zbus 6.6.0, capnp 0.28.4, rkyv 0.8.18, zerocopy 0.8.66, memfd 0.6.6, nu-plugin 0.117.0.
+
+## 5. The author's second turn: the command line as a remnant (two more researches, same day)
+History: the line-at-a-time, text-on-paper form came from 150-baud teletypes and kilobytes of core (Ritchie;
+Pike & Kernighan 1984; Stephenson); Snover 2002: the text model reflects the technology of its time. But pipes and
+McIlroy's maxims were a design for composition, not a limit. What the CLI gives now: composition, automation, a
+record, thin links, CI, agents (Scale 2026: frontier agents about equal via CLI or MCP). Where it rubs: printed
+text as an unsigned contract (Hyrum; Snover 2008) - git porcelain, --json, jc, libxo bolted on; precedence re-coded
+per program (clig.dev); secrets in ps and /proc; ARG_MAX; one sealed value at start. Verdict: history right on the
+form, wrong that the surface is friction to remove; right that it must not be first or the source of truth.
+Who moved past it: (b) typed surface first, CLI rendered, is what lasted - systemd *ctl over varlink (NEWS
+261-263), PowerShell, CLIM, App Intents, AWS CLI, clap derive; (c) no CLI (Smalltalk, Genera, notebooks) lived only
+in closed worlds and added one back; (a) CLI first holds at the boundary between strangers. Lessons: generated is
+complete but not humane (AWS s3 over s3api); declared beside the code drifts (AppleScript); a typed surface loses
+for agents only when loaded eagerly (Anthropic code execution: 150k to 2k tokens).

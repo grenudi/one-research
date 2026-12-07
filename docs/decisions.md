@@ -544,3 +544,48 @@ Scope
 
 Tracked by
 : skin-round-trip-measured
+
+
+<a id="2026-12-07-the-command-line-is-a-rendering"></a>
+### 2026-12-07-the-command-line-is-a-rendering
+
+Date
+: 2026-12-07
+
+Brief
+: The command line stops being first: it is one rendering of the declared surface, beside a varlink door and an agent's per-door reading - kept, rendered well, never the source
+
+Decision
+: The author's second point, amending 2026-12-07-a-surface-is-declared-doors-transport-a-binding in part:
+
+- **The declaration is the surface; the command line is rendered from it.** argenv keeps arg and env as doors, but no longer as the first or the defining ones. From the one Rust declaration are rendered: the argument and the variable, --help, the man page, completions, a varlink interface of the same keys (the typed door systemd's own tools moved to), and a description of each door an agent can read alone. Printed text is a rendering for people and is never the contract; a script or another program takes the typed door.
+- **The command line is kept, and rendered well.** It is what strangers, scripts, CI, thin remote links and agents use; dropping it repeats what Smalltalk images and notebooks had to undo. A program may add hand-written verbs over the generated ones (the AWS lesson); a verb passes check only over declared doors.
+- **Precedence is declared once.** Which of flag, variable, file or a live call wins for a key is part of the declaration, no longer re-coded by each program.
+- **crius calls doors, not command lines.** Its shell reads the declarations, calls a program's typed doors directly and passes typed values between them; text is its last rendering, and argv only the way it reaches a program that declares nothing.
+
+Order: argenv's offered doors first (argenv-declares-offered-doors), then the renderings (argenv-renders-its-doors, failing test research/a-programs-surface/2026-12-07/render_doors.rs).
+
+Why
+: The CLI's form was made by teletypes and small memory, but what keeps it - composition, automation, a record, thin links, agents - is not weakness (the-cli-claim-tested). Its friction comes from being the only declared contract: printed text depended on by scripts, machine twins bolted on, precedence re-coded per program; on the author's machine 39% of executables have no man page and none declares its arguments checkably (a-machines-cli-is-undeclared). What lasted made a typed surface first and the command line one rendered client - systemd's ctl over varlink, PowerShell, CLIM, App Intents, the AWS CLI (typed-surface-first-cli-rendered). The author's words, 2026-12-07T14:00Z.
+
+Rejected
+: - **The command line stays first, the rest derived from it** (today's practice): keeps the drift - printed text as contract, a --json twin per tool, precedence per program.
+- **No command line at all, typed calls only** (varlink, MCP): Smalltalk images, Genera and notebooks lived only in closed worlds and each added files or a command line back; it loses strangers, scripts, CI and thin links; exec still needs a start value.
+- **A typed surface declared beside the command line** (AppleScript dictionaries, COM type libraries, MCP servers written apart): two declarations drift.
+- **A fully generated command line with nothing hand-written**: complete but not humane (AWS s3api needed s3 on top).
+- **One schema of the whole surface loaded at once for agents**: costs context; read door by door instead (Anthropic code execution, 150k to 2k tokens).
+
+About
+: a-programs-surface
+
+Research
+: the-cli-claim-tested
+
+Amends
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Scope
+: one-research; argenv (renders its doors, raised to its owner through the Top); crius when it starts (calls doors, renders text last); every program of ours with a command line
+
+Tracked by
+: argenv-renders-its-doors
