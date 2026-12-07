@@ -330,7 +330,10 @@ Rank
 ### Record the author's crius turns of 2026-12-03 and 2026-12-04 here, verbatim, as turns about the notion crius
 
 Status
-: open
+: done
+
+Note
+: Done 2026-12-07: turns 2026-12-03-225521 and 2026-12-03-231118 (UTC; the second is 00:11 on 2026-12-04 local time), verbatim from the Top coordinator's note author-crius-turns.md.
 
 Waits
 : the Top coordinator, which holds the transcript
