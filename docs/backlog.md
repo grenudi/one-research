@@ -549,13 +549,13 @@ Proof
 
 
 <a id="systemd-answers-as-a-table"></a>
-### lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored
+### lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored
 
 Status
 : open
 
 Note
-: For the lab-tools lane, passed by the Top. osquery's table plugin, made typed and referable: the adapter answers when asked, read-only, point-in-time; its age is the moment of the answer. pacman's next, through libalpm, not pacman -Q text.
+: For the lab-tools lane, passed by the Top. Decision 2026-12-07-osquery-is-the-first-reader: a tad table answered by its owner names an osqueryi --json select (systemd_units, users, groups, user_groups, kernel_info, kernel_modules, mounts); the select maps osquery's names to our declared shape once. A Rust adapter of ours only where osquery lacks the table or the fact: pacman's dependencies and file lists through libalpm, argenv surfaces, a kernel config fragment.
 
 Blocked by
 : tad-joins-another-owners-answer
@@ -570,7 +570,7 @@ Needs
 : build
 
 Proof
-: the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by the adapter instead of the recorded file, and tad check there passes
+: the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes
 
 
 <a id="os-drift-is-a-query"></a>
@@ -596,3 +596,25 @@ Needs
 
 Proof
 : on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand
+
+
+<a id="osquery-5-24-on-arch"></a>
+### osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)
+
+Status
+: open
+
+Note
+: For the osctrl-arch lane, passed by the Top. Upstream merged pacman_packages on 2026-08-13 (PR 9035), in 5.24.0, 5.24.1 and 5.25.0; Arch extra and CachyOS still ship 5.23.1. Either the Arch package is flagged out of date and moves, or osctrl-arch carries osquery itself in its signed repository (its own choice). Dependencies and file lists are not in that table: those stay for a Rust adapter over libalpm.
+
+About
+: the-os-described-as-data
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe | wc -l (262 on 2026-12-07)

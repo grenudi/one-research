@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q needs`, 2026-12-07) - 136 tools in 6 groups, 41 sources each read on the day it names. It grew out of [a Lisp for one](lisp.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q needs`, 2026-12-07) - 136 tools in 6 groups, 45 sources each read on the day it names. It grew out of [a Lisp for one](lisp.md).*
 
 ## 1. Who makes a need true
 
@@ -215,7 +215,7 @@ flowchart LR
 | Tool | Written in | For | Maturity | Seen | What it declares, and where it breaks | Stance |
 |---|---|---|---|---|---|---|
 | Asking the distro by capability: dnf5 provides, apt-get satisfy, PackageKit, AppStream, pacman -Qo/-F, pkgfile | each distro's own tools | systems | production | dnf5, apt, PackageKit 1.4.1 (2026-11-20), AppStream 1.2.3 (seen 2026-12-07) | a need named as a command, a file or a pkg-config name, resolved by the distro to its package | learn ★ |
-| [osquery](https://github.com/osquery/osquery) | C++ | systems | production | 5.24.1 on 2026-10-29 (seen 2026-12-02) | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | learn ★ |
+| [osquery](https://github.com/osquery/osquery) | C++ | systems | production | 5.25.0 of 2026-12-03 upstream; Arch packages 5.23.1; pacman_packages since 5.24.0 (seen 2026-12-07) | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | adopt ★ |
 | [AppStream (provides, what-provides)](https://github.com/ximion/appstream) | C | systems | stable | tag v1.2.3, commit 2026-11-10 (seen 2026-12-07) | <provides><binary>/<library> metadata, queried with appstreamcli what-provides; only components that ship metainfo | adopt |
 | [nix-index / nix-locate](https://github.com/nix-community/nix-index) | Rust | systems | stable | v0.1.12 2026-12-02 (seen 2026-12-07) | Maps a file to the Nixpkgs attribute that ships it; needs a built index | adopt |
 | [pkgfile](https://github.com/falconindy/pkgfile) | C++ | systems | stable | tag v27, commit 2026-10-18 (seen 2026-12-07) | Maps a command or file to the Arch package that holds it; Arch only; used by Arch Linux | adopt |
@@ -344,7 +344,7 @@ Ask: `tad q next --about a-script-that-declares-its-needs`
 
 *The author, 2026-12-07T04:45:11+01:00:* "the research feels a bit shallow. another tension and resolution to add is resoning about scripts. scripts are considered one-offs when in reality most of the os setup is done with them, yet no scripting language has a proper os state regards, like a package system integration. i mean we write a script in bash and we call cli'es of abc, bcd, blabla, yet the script cannot guarantee and require as a dependency and satisfy them as a dependency because shells are not "at home" even when they are used with one specific distro. same with rust, rust-script when we depend on a program outside of cargo crates, and a consideration falling out from it, would it make sense to make packagemanagment os wi ..." (`tad q row --id 2026-12-07-044511`)
 
-<details><summary>The 41 sources, each with what was taken and the day it was read</summary>
+<details><summary>The 45 sources, each with what was taken and the day it was read</summary>
 
 - [Ansible ansible.builtin.package](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/package_module.html) - Read 2026-12-07: 'this module will not translate them per distribution' (libyaml-dev vs libyaml-devel)
 - [On Arch Linux scripts and hooks](https://devblog.archlinux.page/2026/on-scripts-and-hooks/) - Read 2026-12-07 (posted 2026-08-09): Arch prefers ALPM hooks that apply sysusers and tmpfiles over install scriptlets
@@ -376,6 +376,10 @@ Ask: `tad q next --about a-script-that-declares-its-needs`
 - [NixOS manual source: Modular Services](https://raw.githubusercontent.com/NixOS/nixpkgs/master/nixos/doc/manual/development/modular-services.md) - read 2026-12-02: status in development since 25.11; system.services.<name> is attrsOf submodule with a portable module (process.argv) and a systemd-specific module; other service managers can declare their own options.
 - [nixpkgs nixos/modules/system/service/README.md (design decision log)](https://raw.githubusercontent.com/NixOS/nixpkgs/master/nixos/modules/system/service/README.md) - read 2026-12-02: records the naming choices, no enable option for now, all process options under a process tree; portable directory holds service.nix and config-data modules.
 - [osctrl-arch: README first start, and PR 6 osctrl.target](https://github.com/grenudi/osctrl-arch/pull/6) - Read 2026-12-07: main's README first start is eleven hand-run commands; open PR 6 turns each into a systemd oneshot unit that skips what is done (ConditionPathExists, ExecCondition asking osctrl-cli-db), osctrl.target as one switch; proven in a clean Arch container
+- [osctrl-arch: osctrl for Arch Linux](https://github.com/grenudi/osctrl-arch) - read 2026-12-07: osctrl and osquery from a signed pacman repository, one machine watching itself on 127.0.0.1; osqueryd enrolled as osctrl-osqueryd.service
+- [osquery: creating tables and the SDK](https://osquery.readthedocs.io/en/stable/development/creating-tables/) - read 2026-12-07: one table plugin per OS subsystem whose generate() builds rows at query time from the query's constraints; required columns; extensions as separate processes over Thrift; no Rust SDK; read-only, point-in-time, joins but no references
+- [osquery PR 9035: Add a pacman_packages table](https://github.com/osquery/osquery/pull/9035) - read 2026-12-07: merged 2026-08-13, in 5.24.0 and later; reads pacman's local desc files, no libalpm; columns name, version, source, install_reason and others; no depends, no file list. Closes issue 6477 (open since 2020)
+- [osquery-rust-ng: osquery extensions in Rust](https://github.com/withzombies/osquery-rust) - read 2026-12-07: crate 2.0.0, last push 2026-01-15, 9 stars, 5 recent downloads - alive but barely used; the official SDKs are Go (pushed 2026-06-30) and Python (pushed 2024-07)
 - [osquery docs: SDK and extensions](https://osquery.readthedocs.io/en/stable/development/osquery-sdk/) - read 2026-12-02: extensions are separate processes registering tables, config and logger plugins over Thrift on a UNIX socket; Python and Go bindings linked, any Thrift language possible.
 - [osquery repository: specs directory, LICENSE, foundation repository](https://github.com/osquery/osquery/tree/master/specs) - read 2026-12-02: 56 cross-platform, 46 Linux and 57 POSIX .table specs; licence Apache-2.0 OR GPL-2.0-only; AArch64 CI badge; an osquery/foundation repository holds a charter.
 - [PackageKit WhatProvides / InstallProvideFiles; AppStream provides](https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html) - Read 2026-12-07: PackageKit WhatProvides values are backend specific; session InstallProvideFiles is interactive; AppStream <provides><binary>/<library> and appstreamcli what-provides: the one cross-distro vocabulary, only for components with metainfo

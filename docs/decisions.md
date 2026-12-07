@@ -393,3 +393,39 @@ Scope
 
 Tracked by
 : tad-joins-another-owners-answer
+
+
+<a id="2026-12-07-osquery-is-the-first-reader"></a>
+### 2026-12-07-osquery-is-the-first-reader
+
+Date
+: 2026-12-07
+
+Brief
+: The read side starts with osquery where it has the owner's table, answering tad tables with no code of ours; Rust adapters only where it lacks: pacman deps and files, argenv, kernel config
+
+Decision
+: The read side starts with osquery, where it has the owner's table. A table answered by its owner (tad-joins-another-owners-answer) may name an osqueryi --json select as its answer: systemd_units, users, groups, user_groups, kernel_info, kernel_modules, mounts, file and hash are read through the osquery already installed and enrolled here through osctrl, with no code of ours. The select is where osquery's names become our declared shape, written once in the table's declaration. Our own Rust adapter, over the owner's interface, is written only where osquery has no table or not the fact needed: pacman's dependencies and file lists (libalpm), argenv surfaces, a kernel config fragment, and pacman's packages until Arch ships osquery 5.24 or later. Questions are still joined in tad on DuckDB, never in osquery. History over time - osquery's scheduled differential queries - stays in osctrl, read when asked, not copied into tad.
+
+This amends the point "Observed: read live through one adapter per owner" only; the rest stands.
+
+Why
+: The author asked how osquery could be used (through the Top, 2026-12-07). Research osquery-as-the-read-side-2026-12-07: its table per owner, filled when asked and read-only, is the adapter pattern itself; 153 tables here, systemd's 410 units in 0.69 s; it holds none of our values, so the ruling against runtimes beside Rust does not bite; pacman_packages exists upstream since 5.24.0 but not in Arch's 5.23.1.
+
+Rejected
+: osquery as the place questions are joined: no references between rows, comma strings for lists, and a second SQL beside DuckDB. osquery extensions written in Rust: osquery-rust-ng is alive but barely used (5 recent downloads); the official SDKs are Go and Python. A Rust adapter for every owner first: code for facts osquery already answers. Copying osctrl's differential history into tad: a second owner of it.
+
+About
+: the-os-described-as-data
+
+Research
+: osquery-as-the-read-side-2026-12-07
+
+Amends
+: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
+
+Scope
+: lab-tools (the adapters), osctrl-arch, tad-engine (owner-answered tables)
+
+Tracked by
+: systemd-answers-as-a-table

@@ -712,25 +712,13 @@ About
 : 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
 
 Aspect
-: idea
-
-Says
-: Keep what a person decides about a machine as typed rows in tad, the database our knowledge bases already use: each row has an id and points at others by id, which is the graph. Each owner of a part of the system - systemd, pacman, the kernel - gets one small Rust program that writes its native files from those rows, and reads its live state back as rows when asked, so that state is never copied. Comparing the two is a query. We read 23 formats and engines; each would have added a second language or runtime. tad needs to grow five small abilities - mainly pointing into another database and reading a live answer as a table - not to be replaced.
-
-
-### Row 60
-
-About
-: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
-
-Aspect
 : next
 
 Says
 : First, tad learns to point a row at a row of another database and to treat an owner's live answer as a table; a prepared test fails until it does. Then a reference may hold a list, and any row can be read with what it points to, or with what points at it. Then one lab machine's systemd units and users are written as rows and turned into real files by a Rust generator, checked against the files they replace.
 
 
-### Row 61
+### Row 60
 
 About
 : 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
@@ -742,7 +730,7 @@ Says
 : The names the author asked for. Entity-attribute-value facts, or datoms (Datomic's word): each fact is one thing's id, an attribute, and a value. A reference: a value that is another thing's id, so a change to that thing is seen everywhere. Datalog: a language of rules over such facts, where a rule may build on itself (everything that depends on X, through others). Pull: reading a thing with what it refers to nested inside, built when read. Property graph and RDF: two other ways to store the same nodes and edges. All of these are one model; it is a property of the data - stable ids and declared references - and SQL or Datalog is only the spelling of a question over it.
 
 
-### Row 62
+### Row 61
 
 About
 : 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
@@ -752,3 +740,15 @@ Aspect
 
 Says
 : A Datalog notation for asking questions over tad, compiled to the same SQL, stays open for later; so do graph patterns (DuckPGQ) and Nickel for defaults and merging. None is a second store, and none is needed for the first steps.
+
+
+### Row 62
+
+About
+: 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges
+
+Aspect
+: idea
+
+Says
+: Keep what a person decides about a machine as typed rows in tad, the database our knowledge bases already use: each row has an id and points at others by id, which is the graph. Each owner of a part of the system - systemd, pacman, the kernel - gets one small Rust program that writes its native files from those rows. What the machine is doing is read back as rows when asked, never copied: first through osquery, already installed here, which has a table for systemd's units, users, the kernel and mounts; our own Rust reader only where osquery has none. Comparing the two is a query. We read 23 formats and engines; each would have added a second language or runtime. tad needs to grow five small abilities - mainly pointing into another database and reading a live answer as a table - not to be replaced.

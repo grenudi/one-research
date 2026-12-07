@@ -2048,22 +2048,22 @@ Governance
 : osquery foundation charter repository exists; Linux Foundation affiliation null
 
 Activity
-: 5.24.1 on 2026-10-29 (seen 2026-12-02)
+: 5.25.0 of 2026-12-03 upstream; Arch packages 5.23.1; pacman_packages since 5.24.0 (seen 2026-12-07)
 
 Cost
 : C++ daemon; tables are flat with joins by value; Rust bindings are third-party (osquery-rust-ng 2.0.0)
 
 Stance
-: learn
+: adopt
 
 Why
-: closest existing thing to tad for live system facts; the table-spec idea transfers
+: its table per owner, filled when asked and read-only, is the adapter pattern the OS description needs; used as the first reader of the owners it has tables for, never as the place questions are joined (research osquery-as-the-read-side-2026-12-07)
 
 Sources
-: osquery-sdk, osquery-specs, crates-io, gh-repo-metadata
+: osquery-sdk,osquery-specs,crates-io,gh-repo-metadata,osquery-creating-tables,osquery-pr-9035-pacman-packages,osquery-rust-ng,osctrl-arch-readme
 
 Checked on
-: 2026-12-02
+: 2026-12-07
 
 Runtime
 : C++

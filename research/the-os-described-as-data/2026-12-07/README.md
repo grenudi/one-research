@@ -12,6 +12,7 @@ was run on the lab machine (Arch, CachyOS kernel, systemd 262, tad 0.8.0 with Du
   all is well; today it reports 5 problems.
 - `probe/dangling-list/` - the second failing test: a list naming a missing row must be refused by that element;
   today the whole list's text is compared (2 problems, neither naming `u-missing`).
+- `osquery.txt` - osquery 5.23.1 as the read side on this machine: its tables, the pacman table upstream, the Rust SDKs, one timing.
 - `machine-counts.txt` - how many facts this desktop declares and how many its owners hold.
 
 ## Scale, read off times.txt

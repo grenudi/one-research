@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 356 systems of the world, 545 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 356 systems of the world, 548 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -1785,9 +1785,9 @@ For every system we looked at: what kind of knowledge it keeps in checked form, 
 
 ```mermaid
 pie showData title Our stance on 356 systems
-    "learn" : 189
+    "learn" : 188
     "leave" : 122
-    "adopt" : 39
+    "adopt" : 40
     "unknown" : 4
     "contribute" : 2
 ```
@@ -1837,6 +1837,7 @@ mindmap
       DuckDB recursive CTEs and DuckPGQ
       ascent crepe datafrog
       cargo metadata
+      osquery
       systemd analyze udev database sysext and confext repart mkosi
     store-and-build
       Alpine apk-tools v3 ADB format
@@ -1879,6 +1880,7 @@ mindmap
 | **metadeps** | adopt | The predecessor of system-deps: pkg-config deps declared in Cargo.toml metadata | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **nFPM** | adopt | nfpm.yaml declares depends, files and scripts and produces deb/rpm/apk/archlinux; per-format overrides for names | by its group (satisfied_by: distro-package): The declaration becomes a package of the distro and the distro satisfies it - one owner per fact; already our way (the conveyor's PKGBUILDs, osctrl-arch with units, sysusers and tmpfiles; cargo-deb, cargo-generate-rpm elsewhere) |
 | **nix-index / nix-locate** | adopt | Maps a file to the Nixpkgs attribute that ships it; needs a built index | by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner |
+| **osquery** | adopt | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | its table per owner, filled when asked and read-only, is the adapter pattern the OS description needs; used as the first reader of the owners it has tables for, never as the place questions are joined (research osquery-as-the-read-side-2026-12-07) |
 | **pkg-config (crate)** | adopt | build.rs calls pkg-config for a library; a failure prints which .pc file is missing, never which package provides it | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **pkgfile** | adopt | Maps a command or file to the Arch package that holds it; Arch only | by its group (satisfied_by: reads-only): The read side of the join: osquery, pacman -Q/-F, pkgfile, nix-locate answer what is, from its owner |
 | **rust-analyzer crates and rustdoc JSON** | adopt | Rust items, types and references (ra_ap_hir); API surface as JSON (rustdoc-types); SCIP export from rust-analyzer | the only sources of typed Rust facts; rhizome already names ra_ap_hir |
@@ -2121,6 +2123,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **DuckDB recursive CTEs and DuckPGQ** | SQL tables; WITH RECURSIVE with USING KEY; SQL/PGQ property graphs via extension | embeddable from Rust (duckdb crate); already under tad | MIT | adopt |
 | **ascent, crepe, datafrog** | Datalog rules as Rust macros or library calls over in-memory relations | Rust-embeddable; pure Rust | ascent MIT; crepe MIT OR Apache-2.0; datafrog Apache-2.0/MIT | adopt |
 | **cargo metadata** | packages, targets, features and resolve graph as versioned JSON; typed crate cargo_metadata | n/a |  | adopt |
+| **osquery** | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | AArch64 CI exists; no phone-specific tables found | Apache-2.0 OR GPL-2.0-only | adopt |
 | **systemd analyze, udev database, sysext and confext, repart, mkosi** | systemd-analyze verify, security and dot; udevadm info --export-db --json; extension-release matching; repart.d partition declarations; mkosi summary --json | arm64 generic | systemd repository labelled GPL-2.0 on GitHub; mkosi null | adopt |
 | **BTF and drgn** | kernel types as data in 22 BTF kinds; drgn exposes types and variables of a running kernel to Python | needs BTF enabled in our kernel configs; arm64 support of drgn null | drgn LGPL-2.1-or-later; libbpf null | learn |
 | **Barrelfish System Knowledge Base** | hardware and system facts in ECLiPSe Prolog with constraints; PCI, resource and interrupt configuration as queries; Sockeye decoding nets compiled to facts | none | MIT | learn |
@@ -2137,7 +2140,6 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Ubuntu Core / snapd assertions** | signed documents with typed headers, primary key and revision; snap known <type> queries |  | GPL-3.0 | learn |
 | **YAML netlink specs (YNL)** | netlink families, attribute sets and operations in YAML with JSON Schema; generates uAPI headers, policies and docs | applies to any mainline kernel | specs GPL-2.0 with syscall note or BSD-3-Clause | learn |
 | **Zephyr devicetree to generated macros** | dts plus binding YAML through edtlib to devicetree_generated.h at build time | none | Apache-2.0 | learn |
-| **osquery** | system state as SQL tables declared in .table specs (46 Linux, 57 POSIX, 56 cross-platform); extensions add tables over Thrift | AArch64 CI exists; no phone-specific tables found | Apache-2.0 OR GPL-2.0-only | learn |
 | **CozoDB** | stored relations with recursive Datalog, graph algorithms, time travel | Rust-embeddable; README says it runs embedded on phones | MPL-2.0 | leave |
 | **IndraDB** | property graph of vertices and edges with UUIDs; traversal, no rules |  | MPL-2.0 | leave |
 | **Oxigraph** | RDF triples, SPARQL 1.1 | Rust library on RocksDB | MIT OR Apache-2.0 | leave |
@@ -2515,10 +2517,11 @@ The steps, in order:
 15. For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
 16. lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
 17. lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
-18. lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored
-19. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
-20. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
-21. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
+18. osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)
+19. lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored
+20. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
+21. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
+22. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
 
 ```mermaid
 flowchart TD
@@ -2564,10 +2567,11 @@ flowchart TD
 | 15 | **For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)** (`facts-name-their-stage`) | a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down |  |
 | 16 | **lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)** (`os-declared-rows-rendered-by-their-owner`) | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |  |
 | 17 | **lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers** (`os-drift-is-a-query`) | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |  Blocked by: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table |
-| 18 | **lab-tools: systemd's units read live as rows in a declared shape, through one Rust adapter over its own interface (D-Bus or varlink), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by the adapter instead of the recorded file, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
-| 19 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
-| 20 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
-| 21 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
+| 18 | **osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)** (`osquery-5-24-on-arch`) | on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe / wc -l (262 on 2026-12-07) |  |
+| 19 | **lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
+| 20 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
+| 21 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
+| 22 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
 
 Ask: `tad q next`
 

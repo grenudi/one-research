@@ -7685,3 +7685,33 @@ Url
 
 Takes
 : read 2026-12-07: Guix System 1.5.0, early 2026; the system declared as Scheme records whose service types extend each other in a graph
+
+
+<a id="osquery-pr-9035-pacman-packages"></a>
+### osquery PR 9035: Add a pacman_packages table
+
+Url
+: https://github.com/osquery/osquery/pull/9035
+
+Takes
+: read 2026-12-07: merged 2026-08-13, in 5.24.0 and later; reads pacman's local desc files, no libalpm; columns name, version, source, install_reason and others; no depends, no file list. Closes issue 6477 (open since 2020)
+
+
+<a id="osquery-rust-ng"></a>
+### osquery-rust-ng: osquery extensions in Rust
+
+Url
+: https://github.com/withzombies/osquery-rust
+
+Takes
+: read 2026-12-07: crate 2.0.0, last push 2026-01-15, 9 stars, 5 recent downloads - alive but barely used; the official SDKs are Go (pushed 2026-06-30) and Python (pushed 2024-07)
+
+
+<a id="osctrl-arch-readme"></a>
+### osctrl-arch: osctrl for Arch Linux
+
+Url
+: https://github.com/grenudi/osctrl-arch
+
+Takes
+: read 2026-12-07: osctrl and osquery from a signed pacman repository, one machine watching itself on 127.0.0.1; osqueryd enrolled as osctrl-osqueryd.service

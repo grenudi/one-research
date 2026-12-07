@@ -3,10 +3,10 @@
 # Index
 
 - [Answers](answers.md): 77
-- [Backlog](backlog.md): 23
+- [Backlog](backlog.md): 24
 - [Boundaries](boundaries.md): 13
 - [Candidates](candidates.md): 356
-- [Decisions](decisions.md): 11
+- [Decisions](decisions.md): 12
 - [Examples](examples.md): 18
 - [Hardware](hardware.md): 0
 - [Kinds](kinds.md): 7
@@ -18,10 +18,10 @@
 - [Proposal Changes](proposal_changes.md): 18
 - [Proposals](proposals.md): 6
 - [Questions](questions.md): 22
-- [Research](research.md): 28
+- [Research](research.md): 29
 - [Rulings](rulings.md): 22
-- [Session Log](session_log.md): 13
-- [Sources](sources.md): 545
+- [Session Log](session_log.md): 14
+- [Sources](sources.md): 548
 - [Stages](stages.md): 16
 - [Summaries](summaries.md): 4
 - [Teachings](teachings.md): 226
