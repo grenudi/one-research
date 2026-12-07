@@ -629,3 +629,19 @@ About
 
 After
 : 2026-12-07-172443-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-190334-the-tree-of-needs"></a>
+### 2026-12-07-190334-the-tree-of-needs
+
+At
+: 2026-12-07T19:03:34+01:00
+
+By
+: author
+
+Text
+: and all computer specific needs should be researched discovered and listed, all basic needs bottom up, like displaying something on a something and more specific detailes: on a screen, something more specific like 2d, 3d graphics, objects, drawings and so on, ; interactive visuals , and their lower needs of knowing how to work with some hardware, whats the screen resolution, send something to something, read something from something. again all of the needs bottom up gathered, reasoned about and gathered into one basic tree with a diagram where it will suite, with visual icons where they will suit. and this as an example that if all this were transparent and "one click away" to for being discovered on ones own machine (instead of bigillion stackoverflows, googling hours, tutorials, videos, pages, documentations and so on) far less if any would make 100 duplicating ways of laying out 2d layout like bootstrap, react, vue, latex, libreoffice, docs, markdowns and all that mess where people confuse states, data, with representation, where representation is what is composed on demand the moment someone looks, but its not data, its not a source of truth, needs to be an idiot to parse representation for data instead of its underlying data composition layer, and so on.
+
+About
+: the-tree-of-needs

@@ -1,0 +1,243 @@
+== 2026-12-07T19:05:50+01:00 7.3.8-1-cachyos
+== packages
+1821
+== session
+wayland KDE wayland-1
+by-path
+card1
+renderD128
+== gpu
+card1
+card1-DP-1
+card1-DP-2
+card1-DVI-D-1
+card1-HDMI-A-1
+card1-HDMI-A-2
+renderD128
+version
+/sys/class/drm/card1-DP-1/modes: 
+/sys/class/drm/card1-DP-2/modes: 
+/sys/class/drm/card1-DVI-D-1/modes: 
+/sys/class/drm/card1-HDMI-A-1/modes: 
+/sys/class/drm/card1-HDMI-A-2/modes: 1920x1080
+== toolkits pkgs
+glfw
+gtk2
+gtk3
+gtk4
+kirigami
+libadwaita
+qt5-base
+qt6-base
+sdl3
+== libs
+20
+== dev
+by-id
+by-path
+event0
+24
+by-id by-path controlC0 controlC1 controlC2 hwC0D0 hwC1D0 pcmC0D3p pcmC0D7p pcmC0D8p pcmC0D9p pcmC1D0c pcmC1D0p pcmC1D1p pcmC1D2c pcmC2D0c pcmC2D0p seq timer 
+(eval):1: no matches found: /dev/video*
+ls: cannot access '/sys/bus/iio/devices': No such file or directory
+== gpu driver
+08:00.0 VGA compatible controller: NVIDIA Corporation GP104 [GeForce GTX 1080] (rev a1)
+	Subsystem: ASUSTeK Computer Inc. Device 8592
+	Kernel driver in use: nvidia
+	Kernel modules: nouveau, nvidia_drm, nvidia
+nvidia_icd.json
+mesa 3:26.3.1-5
+== compositor
+2853 /usr/bin/kwin_wayland_wrapper --xwayland
+2857 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --x
+2963 /usr/bin/Xwayland :0 -auth /run/user/1000/xauth_GUXZvW 
+== audio
+2926 /usr/bin/pipewire
+2927 /usr/bin/wireplumber
+3087 /usr/bin/pipewire-pulse
+== ipc
+880 dbus-broker --log 10 --controller 9 --machine-id 3419045
+2843 dbus-broker --log 11 --controller 10 --machine-id 34190
+3043 dbus-broker --log 10 --controller 9 --machine-id 341904
+13858 dbus-broker --log 11 --controller 10 --machine-id 3419
+/run/systemd/io.systemd.AskPassword
+/run/systemd/io.systemd.BootControl
+/run/systemd/io.systemd.Credentials
+/run/systemd/io.systemd.CryptEnroll
+/run/systemd/io.systemd.FactoryReset
+/run/systemd/io.systemd.Hostname
+/run/systemd/io.systemd.Import
+/run/systemd/io.systemd.JournalAccess
+/run/systemd/io.systemd.Login
+/run/systemd/io.systemd.ManagedOOM
+registry
+== net
+active inactive active inactive inactive
+== time
+active inactive inactive
+== doc/layout cmds
+have groff
+have firefox
+== tls
+botan
+gnutls
+nss
+openssl
+s2n-tls
+wolfssl
+== json
+boost-libs
+cjson
+jansson
+jq
+json-c
+json-glib
+jsoncpp
+nlohmann-json
+qt6-base
+simdjson
+yyjson
+== image
+gdk-pixbuf2
+giflib
+graphicsmagick
+imagemagick
+imlib2
+kimageformats
+libavif
+libheif
+libjpeg-turbo
+libjxl
+libpng
+libraw
+librsvg
+libtiff
+libwebp
+openjpeg2
+qt6-imageformats
+== 2d raster/vector
+cairo
+fontconfig
+freetype2
+fribidi
+graphite
+harfbuzz
+libunibreak
+pango
+pixman
+qt6-svg
+== audio stacks
+alsa-lib
+ffmpeg
+gstreamer
+jack2
+libao
+libcanberra
+libpulse
+openal
+phonon-qt6
+pipewire
+pipewire-pulse
+portaudio
+qt6-multimedia
+sdl2-compat
+sdl3
+== resolution answerers
+have kscreen-doctor
+have xrandr
+have wayland-info
+have xdpyinfo
+have hwinfo
+have inxi
+have edid-decode
+== hw enumeration
+have lspci
+have lsusb
+have lsblk
+have lscpu
+have hwinfo
+have inxi
+have dmidecode
+have udevadm
+have fwupdmgr
+have fastfetch
+have lsmod
+have sensors
+== secrets
+keepassxc
+kwallet
+kwalletmanager
+== search tools
+have man
+have apropos
+have whatis
+have pkg-config
+have pkgconf
+have ldconfig
+have busctl
+have gdbus
+have osqueryi
+have appstreamcli
+have pkgfile
+have nix
+== discover: 'screen resolution'
+apropos resolution hits: 31
+apropos display hits: 271
+13
+pkg-config modules: 1541
+pkg-config with 'layout|text' in desc: 11
+xkbregistry                    xkbregistry - XKB API to query available rules, models, layouts, variants and options
+absl_layout                    absl_layout - Abseil layout library
+raqm                           raqm - A library for complex text layout
+Qt6QuickLayouts                Qt6 QuickLayouts - Qt QuickLayouts module
+ldconfig libs: 4478
+dbus user names: 168  system: 105
+man pages: 29863
+== osquery tables
+  => acpi_tables
+  => apparmor_events
+153
+== portals
+gtk.portal
+kde.portal
+kwallet.portal
+plasmanotify.portal
+28
+Account Background Camera Clipboard DynamicLauncher Email FileChooser GameMode GlobalShortcuts Inhibit InputCapture Location MemoryMonitor NetworkMonitor Notification OpenURI PowerProfileMonitor Print ProxyResolver Realtime RemoteDesktop ScreenCast Screenshot Secret Settings Trash Usb Wallpaper
+== more
+fonts: 1345
+accountsservice at-spi2-core bluez brotli bzip2 ffmpeg fwupd geoclue glibc gnupg gpgme gstreamer gvfs icu kio kirigami krb5 libdrm libei libevdev libgcrypt libgit2 libglvnd libgudev libinput libnotify libsecret libsodium libva libvdpau libwacom libxcrypt libxkbcommon lmdb lz4 mesa modemmanager nettle openssh pciutils polkit power-profiles-daemon qt6-declarative rocksdb sqlite systemd tzdata udisks2 upower usbutils v4l-utils vulkan-icd-loader wl-clipboard xclip xdg-desktop-portal xz zlib-ng zstd
+== compression libs present: 12
+== crypto libs: botan gnutls libgcrypt libsodium nettle nss openssl s2n-tls wolfssl
+== db libs: db5.3 gdbm lmdb postgresql-libs rocksdb sqlite tdb valkey
+== http clients: curl libsoup3 neon python-requests qt6-base wget
+== text editors/markup renderers: md4c qt6-webengine
+== containers: bubblewrap containerd docker
+== lang pkg mgrs: npm cargo go nix 
+    358 ~/.local/share
+      2 /usr/share/steam/compatibilitytools.d
+      1 /usr/share/wine/nls
+      1 /usr/share/vscodium/libvulkan.so.1
+      1 /usr/share/vscodium/libffmpeg.so
+      1 /usr/share/vscodium/libEGL.so
+      1 /usr/share/vscodium/icudtl.dat
+      1 /usr/lib/webkitgtk-6.0/injected-bundle
+      1 /usr/lib/webkit2gtk-4.1/injected-bundle
+      1 /usr/lib/libwebkitgtk-6.0.so.4.19.7
+      1 /usr/lib/libwebkit2gtk-4.1.so.0.24.7
+      1 /usr/lib/libvulkan.so.1.4.363
+      1 /usr/lib/libssl.so.4
+      1 /usr/lib/libssl.so.3
+      1 /usr/lib/libsqlite3.so.3.54.1
+      1 /usr/lib/libSDL2-2.0.so.0.3200.74
+      1 /usr/lib/libQt6WebEngineCore.so.6.140.0
+      1 /usr/lib/libpng16.so.16.59.0
+      1 /usr/lib/libnss3.so
+      1 /usr/lib/libicuuc.so.78.3
+      1 /usr/lib/libharfbuzz.so.0.61520.0
+      1 /usr/lib/libgnutls.so.30.43.0
+      1 /usr/lib/libfreetype.so.6.20.7
+      1 /usr/lib/libEGL.so.1.1.0
+      1 /usr/lib/libcurl.so.4.8.0
+== structured output, 2026-12-07: ok = exits 0
+lsblk --json, lscpu --json, fwupdmgr get-devices --json, fastfetch --format json, kscreen-doctor -j, lspci -vmm, udevadm info --json=short: ok; inxi --output json: not without a file

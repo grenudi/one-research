@@ -1076,3 +1076,39 @@ Aspect
 
 Says
 : Mostly yes, with one correction. In 8 of 13 symptoms the people who go around the system know it well; they go around it because the seam between a program and the OS has no contract - nothing declares what a program needs, writes or starts. And the shared view the author asks for is those contracts joined: every seam's owner and promise, askable from one place. That is structural, not a matter of attitude. Inside a commons that shares the view, work does add up by default - in the author's phone project 8 of 11 changes to our own tools landed. Toward other projects rhizoid, the rhizome's present-day moment, removes the waiting - 22 changes are carried and the phone is built from them - but acceptance and review still happen at the owner's gate, and licences and a project's terms stay. The default becomes: every change offered, none forgotten.
+
+
+### Row 90
+
+About
+: 2026-12-07-needs-are-rows-providers-are-asked
+
+Aspect
+: problem
+
+Says
+: A program needs many things from the computer it runs on: to keep data, to talk to other programs and machines, to read the keyboard, to put text and pictures on a screen, to play sound. Nobody has written these needs down as one list. Each part of the system names its own few, in its own words. And when a developer wants to know what on their own machine already meets a need - lay out a page, say - nothing on the machine can answer; they search the web for hours, and often build their own. On one desktop we counted 14 different things that lay out text and boxes, 9 toolkits for buttons and windows, and 412 copies of 22 common libraries.
+
+
+### Row 91
+
+About
+: 2026-12-07-needs-are-rows-providers-are-asked
+
+Aspect
+: next
+
+Says
+: First a reader that answers "what here provides this need" from the machine's own declarations, with a test written now that fails until it exists. Then programs name their needs from the same tree, so the machine can tell a developer what they would duplicate before they build. Then the tree is checked by counting every name in the world's lists against it, and our own tools stop reading other programs' printed output where they can ask the program.
+
+
+### Row 92
+
+About
+: 2026-12-07-needs-are-rows-providers-are-asked
+
+Aspect
+: idea
+
+Says
+: Write the needs down once, as a tree: from "change some state" - what every program does - to the most specific, such as "know the screen's resolution" or "lay out a page", each need under the broader one it is a case of: 76 needs today. Then ask the computer, for each need, which of its parts provide it: not from a list someone keeps by hand, but from what the parts themselves declare. A page like this one is not the data either: it is put together from the records each time it is made, and nothing reads data back from it.

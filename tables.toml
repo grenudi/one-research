@@ -2225,3 +2225,80 @@ pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
 name = "checked_on"
 type = "date"
 required = true
+
+# The tree of needs (question the-tree-of-needs): every need a computer program has, one row per node, joined to the
+# need it is a case of - from the floor (state and action) to the most specific; what a need rests on is not this link. What provides it on this machine is observed,
+# so it carries observed_on and observed_from (the command); providers counts the distinct ones found doing the same
+# job, duplicates names them. named_by: which of the world's taxonomies name the need (syscalls, portal, android,
+# wasi, fidl, w3c, systemd, wayland), the leads it was found from.
+[tables.program_needs]
+key = ["id"]
+
+[[tables.program_needs.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.program_needs.fields]]
+name = "parent"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.program_needs.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.program_needs.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.program_needs.fields]]
+name = "icon"
+type = "string"
+
+[[tables.program_needs.fields]]
+name = "meaning"
+type = "string"
+required = true
+
+[[tables.program_needs.fields]]
+name = "named_by"
+type = "string"
+
+[[tables.program_needs.fields]]
+name = "provided_here"
+type = "string"
+
+[[tables.program_needs.fields]]
+name = "providers"
+type = "integer"
+minimum = 0
+
+[[tables.program_needs.fields]]
+name = "duplicates"
+type = "string"
+
+[[tables.program_needs.fields]]
+name = "observed_on"
+type = "date"
+
+[[tables.program_needs.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.program_needs.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.program_needs.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "program_needs.parent"
+to = ["program_needs"]

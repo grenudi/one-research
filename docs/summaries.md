@@ -135,3 +135,18 @@ Says
 
 Condenses
 : 2026-12-07-a-layer-is-made-only-with-a-transparent-seam, 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default, 2026-12-07-idea-koyaanisqatsi-amended-the-shared-view-and, 2026-12-07-idea-koyaanisqatsi-researched-and-decided, 2026-12-07-idea-koyaanisqatsi-rhizoid-apart-from-the, 2026-12-07-idea-koyaanisqatsi-the-layers-above-the-os-and, 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns, 2026-12-07-state-and-action-the-floor-sending-the-default, 2026-12-07-the-mess-is-the-split-without-a-contract, a-distro-that-speaks-for-itself-2026-12-07, a-natural-layer-has-a-transparent-seam-2026-12-07, a-shared-view-across-layers-2026-12-07, browsers-and-vms-moved-the-cause-up-2026-12-07, communication-opt-in-and-the-flow-2026-12-07, idea-koyaanisqatsi-how-it-stands, linux-phone-oco-as-a-case-2026-12-07, one-system-with-options-and-who-tried-2026-12-07, rhizome-and-licences-2026-12-07, rhizome-and-the-three-blockers-2026-12-07, state-and-action-is-the-floor-2026-12-07, symptoms-of-the-mess-2026-12-07, the-rhizome-reads-the-same-cause-2026-12-07, the-split-or-the-missing-contract-2026-12-07
+
+
+### Row 10
+
+About
+: the-tree-of-needs
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-needs-are-rows-providers-are-asked), from the author's turn 2026-12-07-190334-the-tree-of-needs (he gave no name; the Top named it). A program's needs are one tree of 76 rows in ten branches under act-on-state (tad q program-needs; needs-tree-2026-12-07), found from twelve of the world's lists, none of which covers it. On the author's desktop the floor has one provider and the needs near the person many: 2D layout 14, sound reached 15 ways, widgets 9, 412 copies of 22 libraries on disk. Nothing on the machine finds a provider by need - every index is keyed by a name (needs-not-findable-2026-12-07). A representation is composed on demand; read the composing layer where it can be reached, keep a representation only as a cache or a record of what was shown (representation-not-data-2026-12-07). Next: providers-of-a-need (the failing test research/the-tree-of-needs/2026-12-07/providers_of_a_need.rs, in the os-data reader), needs-named-from-the-tree (argenv), the-tree-checked-by-count, representation-says-its-kind. Page: docs/the-tree-of-needs.md (tad q the-tree-of-needs). Hand-over: the-tree-of-needs-how-it-stands.
+
+Condenses
+: 2026-12-07-needs-are-rows-providers-are-asked, needs-not-findable-2026-12-07, needs-tree-2026-12-07, representation-not-data-2026-12-07, the-tree-of-needs-how-it-stands

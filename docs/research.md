@@ -1893,3 +1893,103 @@ About
 
 Material
 : research/idea-koyaanisqatsi/2026-12-07/
+
+
+<a id="needs-tree-2026-12-07"></a>
+### needs-tree-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: A program's needs are one tree of 76 under act-on-state in ten branches; no world list covers it; duplication grows with height - 2D layout 14 providers here, the floor 1
+
+Question
+: Every need a computer program has, bottom up as one tree, with what provides each on this machine and how many duplicate it
+
+Found
+: A program's needs form one tree of 76 nodes under one floor, act on state (state and action, idea-koyaanisqatsi), in ten branches: compute, keep state, send and read, sense, express, know, be trusted, live, work with people, be watched (tad q program-needs). It was found from twelve of the world's lists, read as leads: strace's syscall classes (9 of 17 are needs), POSIX.1-2024's options, 33 XDG portals, 15 Android permission groups and about 50 HAL families, 30 WASI proposals, 272 Fuchsia FIDL libraries in about 98 families, MDN's 149 web APIs, systemd's unit types and resource groups, Wayland's protocols and freedesktop's 34 specs. No list covers the whole: each sees a program from where it sits - the kernel (run, memory, files, IPC, clocks), the gatekeeper (portals, permissions, systemd: what must be granted), the device maker (HAL, fuchsia.hardware), the web (closest to everything, ungrouped). Only Wayland splits showing into its lower needs (buffers, frame timing, colour, windows). The real hierarchies of needs (Google's SRE pyramid, Rogati's for AI) rank a team's maturity, not a program's needs; they gave only "bottom first" and the be-watched branch. The author's example holds and widens: show something on something -> on a screen -> know the screen, own the display, a window, GPU buffers, 2D, 3D, text, layout, widgets, interactive visuals, video, documents, frame timing, colour.
+Measured on the author's CachyOS desktop 2026-12-07 (research/the-tree-of-needs/2026-12-07/measures-cachyos.txt): one kernel answers the floor; above it duplication grows with the need's height. Lay out in 2D has 14 providers (Blink carried 9 times - electron42, electron43, claude-desktop, vscodium, winboat, Steam's CEF, BeamNG's three, beside QtWebEngine - Gecko, WebKitGTK twice, GTK 2, 3 and 4, Qt Widgets and Quick, Pango, groff, md4c); widgets 9 toolkits; sound one server reached 15 ways; images 17 decoder packages under four layers; know the screen 11 ways to ask, know the hardware 12; JSON 11 parsers; TLS 6 and crypto 9 libraries; 5 package managers. 412 copies of 22 common libraries lie on disk (libSDL2 35, libgnutls 30, libssl 29, libfreetype 28, libcairo 28, libsqlite3 24, libharfbuzz 22). Where an owner sits at the seam the count is 1: the kernel, PipeWire's server, kwin's Wayland globals, the portals, systemd, journald.
+
+Sources
+: strace-classes, posix-2024-conformance, xdg-portals-api, android-permission-groups, android-hal-interfaces, wasi-proposals, wasi-0-3, fuchsia-fidl-reference, mdn-web-apis, systemd-resource-control, wayland-explorer, freedesktop-specs, sre-reliability-hierarchy, rogati-ai-hierarchy
+
+About
+: the-tree-of-needs
+
+Material
+: research/the-tree-of-needs/2026-12-07/
+
+
+<a id="needs-not-findable-2026-12-07"></a>
+### needs-not-findable-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: No index on the machine is keyed by a need: man, pkg-config, ldconfig, busctl, osquery, AppStream answer names; debtags had needs and died of hand-tagging
+
+Question
+: What exists to find, one step away on one's own machine, what provides a need - and why it fails; what searching and duplication cost
+
+Found
+: Nothing on a Linux machine answers "what here provides need X". Every index is keyed by something else: man -k by page names (29863 here; "screen resolution" returns 0, and of 31 pages for "resolution" none is about the screen; kscreen-doctor, the tool of the running compositor, has no page), pkg-config by library names (1541), ldconfig by sonames (4478), pacman -F and apt-file by file names, busctl by vendor-chosen bus names (105 system, 168 user), osquery by facts about the machine (153 tables), AppStream by apps and their file types (its provides answers "which app opens image/png", never an API), Nix search by attribute and option names, devdocs, Zeal and Dash by symbols of a library already chosen. Two came near: Debian's debtags had a vocabulary of needs (use::, works-with::, interface::) and was retired in November 2023 because no one would keep the hand tags; Hoogle searches by type, a need stated formally, inside Haskell only. The portals are the one place a need is named and a provider chosen for it, for 33 needs of sandboxed apps.
+The cost is measured: 61% of professional developers search more than 30 minutes a day, 22% more than an hour (Stack Overflow 2024); half lose more than 10 hours a week to friction (Atlassian 2025); design intent and program behaviour are the needs most deferred (Ko 2007). The duplication the author names is counted in the world on 2026-12-07: 377 static site generators, 218 front-end frameworks in one benchmark, 49 CSS frameworks, 73 CommonMark implementations, 84 document markup languages, 120 to 130 widget toolkits, 7647 crates in crates.io's gui category, 24 JSON implementations for Java alone; 82% of files in non-fork GitHub projects appear in another (Lopes 2017). Whether the duplication is caused by not finding is not measured by anyone found: the studies count copying and searching, not a rebuild that a search would have prevented. The author's claim is therefore a hypothesis with strong circumstantial support, not a measured cause.
+
+Sources
+: appstream-docs, hoogle, debtags-sunset-2023, xdg-portals-api, osquery-specs, so-survey-2024, atlassian-devex-2025, ko-2007-info-needs, xia-2017-dev-web-search, lopes-2017-dejavu, jamstack-generators, js-framework-benchmark, awesome-css-frameworks, commonmark-impls, wp-doc-markup, wp-widget-toolkits, wp-browser-engines, json-org, crates-io-keywords, xkcd-927
+
+About
+: the-tree-of-needs
+
+Material
+: research/the-tree-of-needs/2026-12-07/
+
+
+<a id="representation-not-data-2026-12-07"></a>
+### representation-not-data-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: A representation is a position in a chain, not a kind: read the composing layer where it can be reached; parsing costs F1 0.47 on PDF tables, 37 breaks in 27 scrapers a year
+
+Question
+: Is a representation data? The history and evidence of mixing state and data with how they are shown, and where one holds the line
+
+Found
+: The author's claim - a representation is composed on demand when someone looks; it is not data and not a source of truth; parsing it for data instead of reading the layer that composes it is the mistake - was named early and holds as a rule of direction. Engelbart's viewspecs (1968) changed the view and never the file; Reenskaug's MVC (1979) made the model the knowledge and the views many and disposable; Codd (1970) protected users from the internal representation, so storage too is a representation of the logical data; Nelson called the WYSIWYG screen a simulation of paper; McIlroy (1978) wanted output to be input, which works only while output is near its data. The costs of the mistake are measured: the best table extraction from PDF scores F1 0.47 (Meuschke 2023); 52% of 25398 public PDFs carry no structure (Luxembourg 2023); 27 scrapers met 37 breaking changes in a year (Lerman 2003); a spreadsheet's display parsing corrupted gene names in 19.6% of papers, 30.9% in 2021 (Ziemann 2016). The cures go two ways: the composing layer emits data (libxo, PowerShell's objects, ip -json, systemd's JSON, nushell; the web's JSON-LD beside the page on 51% of 2.4 billion pages), or the output is parsed from outside (jc, about 200 parsers, a stopgap by its author's words) - the mistake made a tool.
+Where the line breaks: when the composing layer is gone or not ours (an old PDF, a foreign site, a letter) the representation is the only data and parsing it is right; when the question is "what was shown" (contracts, evidence, archives) the frozen representation is the record; when nothing composes it (plain text, a Markdown source, a poem) it is the source; and one layer's representation is the next one's data (TeX's DVI, a server's HTML). So representation is a position in a chain, not a kind of thing. The rule, amended: read the composing layer where it can be reached; a stored representation is a rebuildable cache or a record of what was shown, and says which. tad already holds it - rows are data, pages are rendered by queries and never edited; the-cli-claim-tested, 2026-12-02-one-is-the-join-among-owners, systemd-answers-as-a-table and actor-view-is-a-table each say "never parsed from text output". It is half held here today: of the 12 ways to know the hardware, six emit a JSON or key-value form of their own when asked (lsblk, lscpu, fwupdmgr, fastfetch, udevadm, lspci -vmm), each in its own schema, the rest only text; of the 11 ways to know the screen, kscreen-doctor -j emits JSON, xrandr, xdpyinfo, wayland-info and hwinfo text - while their owners (sysfs, udev, wl_registry) answer typed, measured 2026-12-07.
+
+Sources
+: engelbart-viewspecs, reenskaug-mvc-1979, codd-1970, nelson-paper-simulation, mcilroy-unix-foreword, knuth-literate, meuschke-2023-pdf, lu-pdf-2023, lerman-2003, ziemann-2016, wdc-2024, zen-garden, libxo-intro, monad-manifesto, snover-text-not-contract, jc-parsers, brazil-2019-jc, wooledge-parsingls, elm-architecture, fowler-event-sourcing
+
+About
+: the-tree-of-needs
+
+Material
+: research/the-tree-of-needs/2026-12-07/
+
+
+<a id="the-tree-of-needs-how-it-stands"></a>
+### the-tree-of-needs-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: The tree of needs answered and decided 2026-12-07: 76 needs as rows, providers to be asked of owners (failing test handed on), representation composed not read back
+
+Question
+: How does the-tree-of-needs stand, for whoever takes it next?
+
+Found
+: Decided 2026-12-07 (2026-12-07-needs-are-rows-providers-are-asked), from the author's turn 2026-12-07-190334-the-tree-of-needs (he gave no name; the Top named it). A program's needs are one tree of 76 rows in ten branches under act-on-state (tad q program-needs; needs-tree-2026-12-07), found from twelve of the world's lists, none of which covers it. On the author's desktop the floor has one provider and the needs near the person many: 2D layout 14, sound reached 15 ways, widgets 9, 412 copies of 22 libraries on disk. Nothing on the machine finds a provider by need - every index is keyed by a name (needs-not-findable-2026-12-07). A representation is composed on demand; read the composing layer where it can be reached, keep a representation only as a cache or a record of what was shown (representation-not-data-2026-12-07). Next: providers-of-a-need (the failing test research/the-tree-of-needs/2026-12-07/providers_of_a_need.rs, in the os-data reader), needs-named-from-the-tree (argenv), the-tree-checked-by-count, representation-says-its-kind. Page: docs/the-tree-of-needs.md (tad q the-tree-of-needs). Hand-over: the-tree-of-needs-how-it-stands.
+
+About
+: the-tree-of-needs
+
+Material
+: research/the-tree-of-needs/2026-12-07/

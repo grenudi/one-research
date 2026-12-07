@@ -514,3 +514,24 @@ Rejected
 
 About
 : idea-koyaanisqatsi
+
+---
+
+
+<a id="2026-12-07-the-tree-of-needs-researched"></a>
+### the-tree-of-needs researched and decided
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turn and the question; added table program_needs (record program-need, bulk program-needs-surveyed, query program-needs); measured providers on the CachyOS desktop (GPU, outputs, compositor, buses, toolkits, libraries and their 412 copies, local search tools); three read-only surveys (twelve taxonomies; discoverability and duplication in the world; representation and data) recorded as three research rows and 41 sources; the decision, four backlog items, the failing test providers_of_a_need.rs, the page docs/the-tree-of-needs.md composed by tad q the-tree-of-needs.
+
+Considered
+: Taking one taxonomy whole; debtags revived; AppStream provides grown upstream; Hoogle-style search by type; a parent link meaning 'serves' versus 'is a case of'.
+
+Rejected
+: One taxonomy (each sees one seat); hand tags (debtags died of them); parsing tools' output to fill providers (the mistake the author names); 'serves' as the tree's link (needs form a graph: the page draws rests-on for the screen branch apart).
+
+About
+: the-tree-of-needs

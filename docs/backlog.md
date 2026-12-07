@@ -1220,3 +1220,88 @@ Needs
 
 Proof
 : a query in linux-phone-oco's base: carried topics with no upstream item and no local mark is zero; the give-back measure before and after
+
+
+<a id="providers-of-a-need"></a>
+### lab-tools: the os-data reader answers what provides a need here - providers(need) read live from the owners that declare provision (kernel, Wayland globals, portals, packages, units), with how each was asked; never parsed from a listing
+
+Status
+: open
+
+Note
+: Fails today: no os_data::needs. First rows: know-the-screen from wl_registry and /sys/class/drm, secure-channel from pacman and pkg-config. Then program_needs.provided_here becomes a query, not a field.
+
+Blocked by
+: systemd-answers-as-a-table
+
+About
+: the-tree-of-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/the-tree-of-needs/2026-12-07/providers_of_a_need.rs
+
+
+<a id="needs-named-from-the-tree"></a>
+### argenv: a program's declared needs name the tree's needs (program_needs ids), so a declaration and the question what provides it share one vocabulary
+
+Status
+: open
+
+Note
+: Joins what-would-i-duplicate: given the declared needs, the distro says which provider answers each and what the program would duplicate.
+
+Blocked by
+: argenv-declares-needs,providers-of-a-need
+
+About
+: the-tree-of-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+
+<a id="the-tree-checked-by-count"></a>
+### Check the tree's coverage by counting: every name of the twelve lists (about 700 - syscall classes, portals, Android groups and HALs, WASI, FIDL families, web APIs, systemd groups, Wayland protocols, freedesktop specs) tagged with a need; an untagged name is a gap
+
+Status
+: open
+
+Note
+: Today the tree was drawn by judgment from the lists' groups (needs-tree-2026-12-07); counting makes its completeness a measure.
+
+About
+: the-tree-of-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+
+<a id="representation-says-its-kind"></a>
+### Measure where our own tools parse another program's printed output instead of asking its owner, and mark each: a workaround with an upstream item asking for structured output, or a record of what was shown
+
+Status
+: open
+
+Note
+: From representation-not-data-2026-12-07: six of the twelve hardware tools here already emit JSON of their own when asked; libxo's one emitting site is the pattern for our Rust tools.
+
+About
+: the-tree-of-needs
+
+Opened
+: 2026-12-07
+
+Needs
+: research

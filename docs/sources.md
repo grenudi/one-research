@@ -13152,3 +13152,643 @@ Author
 
 Takes
 : Read 2026-12-07: any store path signed by a trusted key is served from a substituter - bytes shared by hash under trust, the binary cache.
+
+
+<a id="strace-classes"></a>
+### strace(1): -e trace=%class
+
+Url
+: https://github.com/strace/strace/blob/master/doc/strace.1.in
+
+Author
+: strace project
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: syscalls grouped into 17 classes, nine of them needs - %file %process %network %signal %ipc %desc %memory %creds %clock; syscalls(2) itself is a flat list of about 484
+
+
+<a id="posix-2024-conformance"></a>
+### POSIX.1-2024 Base Definitions, chapter 2: Conformance
+
+Url
+: https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap02.html
+
+Author
+: The Open Group, IEEE
+
+Year
+: 2024
+
+Takes
+: Read 2026-12-07: 30 optional system-interface options and 8 utility options - memory locking, message passing, shared memory, scheduling, spawn, IPv6
+
+
+<a id="xdg-portals-api"></a>
+### XDG Desktop Portal API reference
+
+Url
+: https://flatpak.github.io/xdg-desktop-portal/docs/api-reference.html
+
+Author
+: Flatpak, freedesktop.org
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 33 org.freedesktop.portal interfaces, each one thing a sandboxed app must ask for; 28 answered on the author's desktop by the gtk, kde, kwallet and plasmanotify backends
+
+
+<a id="android-permission-groups"></a>
+### Manifest.permission_group
+
+Url
+: https://developer.android.com/reference/android/Manifest.permission_group
+
+Author
+: Google
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 15 groups - people's data (contacts, calendar, SMS, calls), senses (camera, microphone, location, sensors), storage, nearby devices, notifications
+
+
+<a id="android-hal-interfaces"></a>
+### AOSP platform/hardware/interfaces
+
+Url
+: https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/main
+
+Author
+: AOSP
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 56 directories, about 50 HAL families - audio, camera, graphics, sensors, vibrator, keymaster, neuralnetworks
+
+
+<a id="wasi-proposals"></a>
+### WASI Proposals
+
+Url
+: https://github.com/WebAssembly/WASI/blob/main/docs/Proposals.md
+
+Author
+: W3C WASI Subgroup
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 30 proposals; phase 3 clocks, random, filesystem, sockets, cli, http; phase 2 keyvalue, nn, webgpu, i2c, messaging, runtime-config, timezone
+
+
+<a id="fuchsia-fidl-reference"></a>
+### Fuchsia FIDL reference
+
+Url
+: https://fuchsia.dev/reference/fidl
+
+Author
+: Google Fuchsia
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 272 libraries in about 98 families; hardware 70, ui 18, net 11, bluetooth 11; families of their own for intl, fonts, accessibility, memory pressure, tracing
+
+
+<a id="mdn-web-apis"></a>
+### Web APIs
+
+Url
+: https://developer.mozilla.org/en-US/docs/Web/API
+
+Author
+: MDN, Mozilla
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 149 APIs in one alphabetical list, ungrouped - the widest list of a program's needs
+
+
+<a id="systemd-resource-control"></a>
+### systemd.resource-control(5), systemd.exec(5), systemd(1)
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+
+Author
+: systemd
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07 (systemd 262): 11 unit types; exec in 13 option groups, resource-control in 7 (memory, processes, network, devices, cgroups, pressure, coredump)
+
+
+<a id="wayland-explorer"></a>
+### Wayland Explorer: protocols
+
+Url
+: https://wayland.app/protocols/
+
+Author
+: wayland-protocols, freedesktop.org
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: core 1, stable 5, staging 31; the only list that splits showing into buffers, frame timing, colour, scale and windows; kwin offered 68 globals here
+
+
+<a id="freedesktop-specs"></a>
+### freedesktop.org specifications
+
+Url
+: https://specifications.freedesktop.org/
+
+Author
+: freedesktop.org
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 34 specifications - where to keep things (basedir), being found (desktop entry, MIME, autostart), the desktop's gestures (notification, clipboard, trash, secret)
+
+
+<a id="sre-reliability-hierarchy"></a>
+### Site Reliability Engineering, Part III: the service reliability hierarchy
+
+Url
+: https://sre.google/sre-book/part-III-practices/
+
+Author
+: Google SRE
+
+Year
+: 2016
+
+Takes
+: Maslow applied to a service: seven levels with monitoring at the base and the product at the top - about a team's maturity, not a program's needs
+
+
+<a id="rogati-ai-hierarchy"></a>
+### The AI Hierarchy of Needs
+
+Url
+: https://www.scribd.com/document/586602716/The-AI-Hierarchy-of-Needs
+
+Author
+: Monica Rogati
+
+Year
+: 2017
+
+Takes
+: Collect, move and store, explore, label, learn - bottom first; read from a copy, the original was not reached
+
+
+<a id="so-survey-2024"></a>
+### 2024 Developer Survey: professional developers
+
+Url
+: https://survey.stackoverflow.co/2024/professional-developers
+
+Author
+: Stack Overflow
+
+Year
+: 2024
+
+Takes
+: Time spent searching for answers a day (n=3803): 61% over 30 minutes, 22% over an hour; 63% over 30 minutes in 2023
+
+
+<a id="ko-2007-info-needs"></a>
+### Information Needs in Collocated Software Development Teams
+
+Url
+: https://faculty.washington.edu/ajko/papers/Ko2007InformationNeeds.pdf
+
+Author
+: Andrew J. Ko, Robert DeLine, Gina Venolia
+
+Year
+: 2007
+
+Takes
+: 17 developers watched for two months: 21 kinds of information need; design intent and program behaviour the most deferred, often because only an absent coworker knew
+
+
+<a id="xia-2017-dev-web-search"></a>
+### What do developers search for on the web?
+
+Url
+: https://doi.org/10.1007/s10664-017-9514-4
+
+Author
+: Xin Xia, Lingfeng Bao, David Lo, Pavneet Singh Kochhar, Ahmed E. Hassan, Zhenchang Xing
+
+Year
+: 2017
+
+Takes
+: 60 developers' queries and 235 engineers surveyed: 34 search tasks in 7 groups, one of them reusing third-party code
+
+
+<a id="atlassian-devex-2025"></a>
+### State of Developer Experience 2025
+
+Url
+: https://www.atlassian.com/blog/developer/developer-experience-report-2025
+
+Author
+: Atlassian
+
+Year
+: 2025
+
+Takes
+: 3500 developers: 50% lose more than 10 hours a week to friction (33% a year before); searching for information named among the causes
+
+
+<a id="lopes-2017-dejavu"></a>
+### DéjàVu: a map of code duplicates on GitHub
+
+Url
+: https://doi.org/10.1145/3133908
+
+Author
+: Cristina V. Lopes et al.
+
+Year
+: 2017
+
+Takes
+: 428 million files in 4.5 million non-fork projects, about 85 million unique; duplicated files: JavaScript 94%, C++ 73%, Python 71%, Java 40%
+
+
+<a id="debtags-sunset-2023"></a>
+### Sunsetting Debtags
+
+Url
+: https://lists.debian.org/debian-devel/2023/11/msg00226.html
+
+Author
+: Enrico Zini
+
+Year
+: 2023
+
+Takes
+: Debian's faceted tags - use::, works-with::, interface:: - a vocabulary of needs tagged by hand, retired when no maintainer came forward
+
+
+<a id="jamstack-generators"></a>
+### Static site generators
+
+Url
+: https://jamstack.org/generators/
+
+Author
+: Jamstack community
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 377 static site generators listed (a hand count)
+
+
+<a id="commonmark-impls"></a>
+### List of CommonMark implementations
+
+Url
+: https://github.com/commonmark/commonmark-spec/wiki/List-of-CommonMark-Implementations
+
+Author
+: CommonMark
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 73 implementations of one Markdown in 33 languages, 49 maintained
+
+
+<a id="wp-widget-toolkits"></a>
+### List of widget toolkits (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/List_of_widget_toolkits
+
+Author
+: Wikipedia
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: about 160 entries, 120 to 130 distinct toolkits
+
+
+<a id="wp-browser-engines"></a>
+### Comparison of browser engines (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Comparison_of_browser_engines
+
+Author
+: Wikipedia
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 4 stable layout engines (Blink, Gecko, WebKit, NetSurf), 3 experimental, 8 discontinued
+
+
+<a id="wp-doc-markup"></a>
+### List of document markup languages (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/List_of_document_markup_languages
+
+Author
+: Wikipedia
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 84 document markup languages - TeX, LaTeX, ConTeXt, troff, Typst, Lout among them; 20 lightweight markups compared
+
+
+<a id="awesome-css-frameworks"></a>
+### awesome-css-frameworks
+
+Url
+: https://github.com/troxler/awesome-css-frameworks
+
+Author
+: troxler
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 49 CSS frameworks, 13 marked stalled
+
+
+<a id="js-framework-benchmark"></a>
+### js-framework-benchmark: frameworks/keyed
+
+Url
+: https://github.com/krausest/js-framework-benchmark
+
+Author
+: Stefan Krause
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07 through the GitHub API: 218 keyed front-end framework implementations of one benchmark
+
+
+<a id="json-org"></a>
+### Introducing JSON
+
+Url
+: https://www.json.org/json-en.html
+
+Author
+: json.org
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: 24 JSON implementations listed for Java, 22 for C
+
+
+<a id="crates-io-keywords"></a>
+### crates.io API: keywords and categories
+
+Url
+: https://crates.io/api/v1/keywords/json
+
+Author
+: Rust Foundation
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: crates tagged json 2280, markdown 2220, gui 3822, layout 640; the gui category holds 7647 crates
+
+
+<a id="xkcd-927"></a>
+### Standards
+
+Url
+: https://xkcd.com/927/
+
+Author
+: Randall Munroe
+
+Year
+: 2011
+
+Takes
+: The folk statement: 14 competing standards, one more to unite them, now 15
+
+
+<a id="reenskaug-mvc-1979"></a>
+### The original MVC reports (Thing-Model-View-Editor)
+
+Url
+: https://duo.uio.no/handle/10852/9621
+
+Author
+: Trygve Reenskaug
+
+Year
+: 1979
+
+Takes
+: The model holds the knowledge; views present it, many to one model; his own page answered 404 on 2026-12-07
+
+
+<a id="engelbart-viewspecs"></a>
+### View control: viewspecs
+
+Url
+: https://dougengelbart.org/content/view/218
+
+Author
+: Doug Engelbart Institute
+
+Year
+: 1968
+
+Takes
+: NLS's viewspecs change how the structure is shown and have no effect on the file - the line between data and representation, demonstrated in 1968
+
+
+<a id="nelson-paper-simulation"></a>
+### Project Xanadu (Wikipedia, secondary source)
+
+Url
+: https://en.wikipedia.org/wiki/Project_Xanadu
+
+Author
+: Ted Nelson, via Wikipedia
+
+Year
+: 2005
+
+Takes
+: Nelson: software simulates paper; transclusion keeps a quote a reference to its source, never a copy of how it looked
+
+
+<a id="wooledge-parsingls"></a>
+### ParsingLs
+
+Url
+: https://mywiki.wooledge.org/ParsingLs
+
+Author
+: Greg's Wiki
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07: ls output cannot be split back into names, as names may hold newlines; ask the filesystem (globs, find -print0, stat)
+
+
+<a id="brazil-2019-jc"></a>
+### Bringing the Unix Philosophy to the 21st Century
+
+Url
+: https://blog.kellybrazil.com/2019/11/26/bringing-the-unix-philosophy-to-the-21st-century/
+
+Author
+: Kelly Brazil
+
+Year
+: 2019
+
+Takes
+: jc parses about 200 commands' text into JSON - by its author's words a stopgap until the tools emit JSON themselves
+
+
+<a id="meuschke-2023-pdf"></a>
+### A Benchmark of PDF Information Extraction Tools
+
+Url
+: https://arxiv.org/abs/2303.09957
+
+Author
+: Norman Meuschke et al.
+
+Year
+: 2023
+
+Takes
+: The best table extraction from PDF scored F1 0.47 (Adobe Extract), Camelot 0.30, Tabula 0.28; tables the worst element for every tool
+
+
+<a id="lu-pdf-2023"></a>
+### PDFs often inaccessible on most visited websites
+
+Url
+: https://accessibilite.public.lu/en/news/2023-04-28-des-pdf-majoritairement-inaccessibles
+
+Author
+: Government of Luxembourg
+
+Year
+: 2023
+
+Takes
+: 52% of 25398 public-sector PDFs carried no tags: their structure was not in the file
+
+
+<a id="wdc-2024"></a>
+### WDC JSON-LD, Microdata, RDFa Data Corpus 2024
+
+Url
+: https://www.uni-mannheim.de/dws/news/wdc-json-ld-microdata-rdfa-data-corpus-2024-published
+
+Author
+: Brinkmann et al., University of Mannheim
+
+Year
+: 2024
+
+Takes
+: 51% of 2.4 billion pages carry structured data (5.7% in 2010); JSON-LD, 70% of it, is a block of data beside the page, not woven into it
+
+
+<a id="lerman-2003"></a>
+### Wrapper Maintenance: A Machine Learning Approach
+
+Url
+: https://arxiv.org/abs/1106.4872
+
+Author
+: Kristina Lerman, Steven Minton, Craig Knoblock
+
+Year
+: 2003
+
+Takes
+: 27 scrapers watched a year met 37 changes of their sources that broke them
+
+
+<a id="ziemann-2016"></a>
+### Gene name errors are widespread in the scientific literature
+
+Url
+: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-1044-7
+
+Author
+: Mark Ziemann, Yotam Eren, Assam El-Osta
+
+Year
+: 2016
+
+Takes
+: A spreadsheet's display parsing turned gene names (SEPT2) into dates and stored them: errors in 19.6% of papers with gene lists, 30.9% in 2021's follow-up
+
+
+<a id="zen-garden"></a>
+### CSS Zen Garden
+
+Url
+: https://csszengarden.com/
+
+Author
+: Dave Shea
+
+Year
+: 2003
+
+Takes
+: One HTML document, hundreds of stylesheets: one structure, many representations
