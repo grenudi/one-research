@@ -715,3 +715,94 @@ Needs
 
 Proof
 : the three CONFIG values read from the built config and recorded with the day and the build they came from
+
+
+<a id="argenv-declares-offered-doors"></a>
+### argenv: an input gets an offered door - direction, kind (value, stream, capability), a local binding (a sealed memfd handed by a typed varlink call) and semantics (order, failure, release, authority) - emitted in the contract; a remote door must declare its failure
+
+Status
+: open
+
+Note
+: The failing test is written against argenv's real Input, to_record and document; it moves to crates/argenv/tests/surface_doors.rs. Additive, as ARCHITECTURE.md's 'third binding' seam allows. Proposed to argenv's owner through the Top; nothing built here.
+
+About
+: a-programs-surface
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/a-programs-surface/2026-12-07/surface_doors.rs passes in argenv's tests
+
+
+<a id="surfaces-held-is-a-table"></a>
+### lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query
+
+Status
+: open
+
+Note
+: The read side of the decision, as actor-view-is-a-table is for the actors decision; osquery is already the first reader (2026-12-07-osquery-is-the-first-reader).
+
+About
+: a-programs-surface
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: tad q on one lab machine lists a service's held surfaces beside its declared doors, and names one held but undeclared
+
+
+<a id="our-programs-surfaces-counted"></a>
+### Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine
+
+Status
+: open
+
+Note
+: Decides how far the remote door is needed at all before a transport is chosen.
+
+About
+: a-programs-surface
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a measures row: counts by kind and by reach, read from the programs' code and their running descriptors
+
+
+<a id="remote-door-measured"></a>
+### Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say
+
+Status
+: open
+
+Note
+: Not now: only after the local door works and the count says a remote one is wanted.
+
+Blocked by
+: argenv-declares-offered-doors,our-programs-surfaces-counted
+
+About
+: a-programs-surface
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a measures row for both, and a decision choosing the remote binding or none

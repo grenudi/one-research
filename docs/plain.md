@@ -812,3 +812,63 @@ Aspect
 
 Says
 : No virtual machine per program (too much memory, and the phone cannot run them); no Snap, Flatpak or Nix as the way to wrap everything (each brings a second package store); no rewriting programs for a new OS.
+
+
+### Row 68
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: problem
+
+Says
+: A running program takes and gives in dozens of ways: its arguments and environment, files, pipes, sockets, shared memory, signals, buses. Each has its own rules, and almost none says what its bytes mean - on the author's machine 3,635 shared memory mappings and 730 pipes are open, and nothing can be asked what is in them. The author asks whether all of it is one thing - a piece of memory plus how to read it - and whether reaching another machine should be a part of the OS rather than of every program.
+
+
+### Row 69
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: idea
+
+Says
+: Half right, and the half that holds is enough. Underneath, the kernel does move pieces of memory around, and most of that is unlabelled. So a program should say, once in its own code, what it offers and takes - a value, a stream of values, or a reference it lets others call - and also what happens when the other side fails, who may read it and who frees it. On one machine the kernel already hands a sealed piece of memory to another program; nothing new is needed. Reaching another machine is a separate, explicit choice, because a network can fail halfway and memory cannot - every system that hid that difference had to undo it.
+
+
+### Row 70
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: next
+
+Says
+: argenv, the crate that already declares a program's arguments and environment, grows a door a program offers, with its kind and its semantics; a test written today fails until it does. Then a program's real open surfaces are read as a table, so what it holds can be compared with what it declares. Then our own programs' surfaces are counted, and only if some must cross machines is the network plug measured.
+
+
+### Row 71
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: plainly
+
+Says
+: A program declares what it offers like what it is given: one name, several doors, each saying what it is and what happens when it fails.
+
+
+### Row 72
+
+About
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Aspect
+: not-now
+
+Says
+: Not now: choosing a network transport (zenoh, varlink over ssh), shared memory that two programs both write, and any memory-centric OS of our own. Each waits on a measure or was ruled out.

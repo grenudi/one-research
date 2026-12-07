@@ -389,3 +389,22 @@ About
 
 Asked
 : 2026-12-07
+
+
+<a id="a-programs-surface"></a>
+### a-programs-surface
+
+Question
+: What are all the surfaces of a program - every way bytes enter, leave or are shared with it - and is each one a region of memory plus a statement of how to read it, with network transport a pluggable piece of the OS rather than of each program?
+
+Status
+: answered
+
+Answer
+: Partly: underneath, surfaces move memory and most is uncontracted, but 21 of 62 are not data and the network cannot be hidden; declare doors (value, stream, capability) with semantics, the network an explicit binding
+
+Answered by
+: 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Asked
+: 2026-12-07

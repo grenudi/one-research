@@ -2,7 +2,7 @@
 -- field read from a source; what was not read is left out, never guessed.
 -- --id          string    a-short-name
 -- --name        string    what it is called
--- --family      string    store-and-build | capability-os | language-os | image-system | single-level-store | typed-shell | namespace-os | fact-database | dataflow | code-database | structure-editor | live-environment | local-first | component-model | system-model | lisp | declared-needs | other
+-- --family      string    store-and-build | capability-os | language-os | image-system | single-level-store | typed-shell | namespace-os | fact-database | dataflow | code-database | structure-editor | live-environment | local-first | component-model | system-model | lisp | declared-needs | ipc-and-transport | other
 -- --types       string    what it types and relates
 -- --kernel      string?   its kernel and the hardware it runs on
 -- --phone-fit   string?   how it fits a phone and our Qualcomm bring-up
@@ -27,6 +27,9 @@
 -- --declares   string?   where and how a program says what it takes from others
 -- --swap       string?   live | restart | rebuild | test-only | none: how far a dependency can be replaced by a mock, a pinned version or another provider
 -- --broke      string?   where it broke for its users, read from them
+-- --passes     string?   copy | shared | handle | stream: what crosses between programs
+-- --contract   string?   idl | language-types | self-describing | none: where its shape is declared
+-- --transport  string?   os-plug | library | broker | none: where reaching another machine lives
 DELETE FROM candidates WHERE id = $id;
-INSERT INTO candidates (id, name, family, types, kernel, phone_fit, licence, governance, activity, cost, stance, why, sources, runtime, with_rust, lineage, memory, typing, purpose, maturity, users, home, satisfied_by, boundary, declares, swap, broke, checked_on)
-VALUES ($id, $name, $family, $types, $kernel, $phone_fit, $licence, $governance, $activity, $cost, $stance, $why, $sources, $runtime, $with_rust, $lineage, $memory, $typing, $purpose, $maturity, $users, $home, $satisfied_by, $boundary, $declares, $swap, $broke, current_date);
+INSERT INTO candidates (id, name, family, types, kernel, phone_fit, licence, governance, activity, cost, stance, why, sources, runtime, with_rust, lineage, memory, typing, purpose, maturity, users, home, satisfied_by, boundary, declares, swap, broke, passes, contract, transport, checked_on)
+VALUES ($id, $name, $family, $types, $kernel, $phone_fit, $licence, $governance, $activity, $cost, $stance, $why, $sources, $runtime, $with_rust, $lineage, $memory, $typing, $purpose, $maturity, $users, $home, $satisfied_by, $boundary, $declares, $swap, $broke, $passes, $contract, $transport, current_date);

@@ -391,3 +391,19 @@ Text
 
 About
 : every-program-an-actor-with-declared-inputs
+
+
+<a id="2026-12-07-131716"></a>
+### 2026-12-07-131716
+
+At
+: 2026-12-07T13:17:16+00:00
+
+By
+: author
+
+Text
+: another research with a composed .md result. a-programs-surface . what are all the programs surfaces (like ipc, memory buffers, ip , argenv and so on(need to actually find out and define them on in the research, presented in the most appropriate way)), and am i right to resume that basically any programs surface is memory - ram/disk and all that was build on top is messed up understanding of it, where people bring args envs ip , sockets, ipc and so on into a program when in reality its just different ways to pass a region of memmory around (over internet, between processes(and bigillion ways to do it between processes because of no proper alignment of abstractions)) where passing over ip should be a separate pluggable protocol, like a plug, where memory is adapter, and a plug can be used by any program, its just a way to pass a region of memory, bites and say how to read them, and it should not be a piece of a program or its libs, where every program redefines how to work with ip,internet, sockets and so on, its a piece of os, where say if it was written in rust every program just says that these bites are awailable to other processes and defines common scheme of what they are(like argenv contract but more detailed as a memmory contract) and uses one rust lib to serve it over internet protocols. basically it is how it already works ? just unorganized , not contracted mess, where we have http api contracting like swagger and the rest is neglected . again, all to research
+
+About
+: a-programs-surface

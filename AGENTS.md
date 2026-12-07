@@ -12,6 +12,7 @@ they emerge, the systems of the world that hold a piece, the open questions, the
 | how each question is answered on Linux today, per nature of thing | `tad q answers` (`--nature N`, `--form asked\|text\|scattered\|nobody`) |
 | who in the world grasps each of our notions best - practice, science, mathematics, traditions - with why | `tad q best` (`--notion N`); every way found: `tad q teachings` (`--tradition FIELD`, `--feeds NOTION`); the notions: `tad q notions --kind insight` |
 | the systems looked at, and our stance on each | `tad q candidates` (`--family F`, `--stance S`) |
+| every surface of a program - what crosses, when, how it is declared, whether it is a region plus a schema | `tad q surfaces` (`--group G`, `--contract C`, `--fits yes\|partly\|no`) |
 | what is still open | `tad q questions` |
 | whether string joins and copies shrink, place by place | `tad q shrinking` |
 | the proposals for the ways, as one document | [WAYS.md](WAYS.md), the answer of `tad q ways` written down |
@@ -19,6 +20,7 @@ they emerge, the systems of the world that hold a piece, the open questions, the
 | what a script or program needs and who makes it true - cargo, Nix, the distro, systemd - and why needs are declared once in Rust | [docs/needs.md](docs/needs.md), the answer of `tad q needs` written down; `tad q about --subject a-script-that-declares-its-needs` |
 | what the description of a whole OS as data is, and its stack - tad rows, one Rust crate per owner (render, read live, check), drift a query, and the five edges tad grows - with the field of formats and engines | [docs/os-data.md](docs/os-data.md), the answer of `tad q os-data` written down; `tad q about --subject the-os-described-as-data` |
 | whether every program should run as an isolated actor with declared, swappable inputs (real, mock, pinned, changed live), and who built it - 25 systems by what isolates a program and when an input can be swapped, the decision (needs bound to providers, the view rendered by systemd) and its failing test | [docs/actors.md](docs/actors.md), the answer of `tad q actors` written down; `tad q about --subject every-program-an-actor-with-declared-inputs` |
+| what all the surfaces of a program are - arguments to shared memory, sockets, signals, rights - and whether each is a region of memory plus how to read it, with the network a plug of the OS; 32 systems that tried, the decision (doors declared once in Rust, value, stream or capability with their semantics; the network an explicit binding) and its failing test | [docs/a-programs-surface.md](docs/a-programs-surface.md), the answer of `tad q a-programs-surface` written down; `tad q about --subject a-programs-surface` |
 | the whole as one document for people | [OVERVIEW.md](OVERVIEW.md), the answer of `tad q overview` written down (decision `2026-12-02-the-overview-is-a-query`) |
 
 Record a notion, pain, candidate or question with `ikb notion|notion-explained|notion-in-the-world|notion-links|answer|teaching|teaching-ranked|example|pain|candidate|question|measure|ours|plain`; a finding is `ikb research`,

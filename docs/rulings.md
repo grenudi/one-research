@@ -672,3 +672,255 @@ Why
 
 Decided
 : 2026-12-07
+
+
+### Row 33
+
+Question
+: a-programs-surface
+
+Dimension
+: transport
+
+Value
+: os-plug
+
+Stance
+: learn
+
+Why
+: Plan 9, QNX, Mach, Amoeba, Erlang, Fuchsia's Overnet: transport as a part of the OS worked each time, and each time only for trusted machines or by hiding failure - Overnet was replaced by an explicit remote endpoint, Qnet does not authenticate, Erlang's nodes trust each other fully. We take the shape (the program never sees the wire) and leave the transparency. Socket activation is the plug that holds today, for binding.
+
+Decided
+: 2026-12-07
+
+
+### Row 34
+
+Question
+: a-programs-surface
+
+Dimension
+: transport
+
+Value
+: library
+
+Stance
+: learn
+
+Why
+: Zenoh, iceoryx2's tunnel, DDS, gRPC, Cap'n Proto, varlink over ssh: one library in each program, local or remote by configuration - the nearest working form of the thesis. None carries the schema and the semantics together (Zenoh carries an encoding tag). The remote binding is chosen among them by a measure, not now.
+
+Decided
+: 2026-12-07
+
+
+### Row 35
+
+Question
+: a-programs-surface
+
+Dimension
+: transport
+
+Value
+: broker
+
+Stance
+: leave
+
+Why
+: Sidecars and buses between programs: transport pulled out, at 1.4-2.1 ms a call (Dapr) and up to 185% latency (meshes); remote D-Bus never matured. A broker in every path is the cost the thesis wants to avoid.
+
+Decided
+: 2026-12-07
+
+
+### Row 36
+
+Question
+: a-programs-surface
+
+Dimension
+: transport
+
+Value
+: none
+
+Stance
+: adopt
+
+Why
+: The local half needs no transport of ours: Android's FMQ, seL4's LionsOS, Singularity and sealed memfd over SCM_RIGHTS show a region set up once by a typed call and then read in place. This is where one starts.
+
+Decided
+: 2026-12-07
+
+
+### Row 37
+
+Question
+: a-programs-surface
+
+Dimension
+: passes
+
+Value
+: shared
+
+Stance
+: adopt
+
+Why
+: Adopted for values that are sealed (memfd seals, single ownership as in Singularity) and set up by a typed call (Android FMQ); a shared mutable region stays inside one program's failure domain - TOCTOU (Varda, MMCaps) and DSM's history say so.
+
+Decided
+: 2026-12-07
+
+
+### Row 38
+
+Question
+: a-programs-surface
+
+Dimension
+: passes
+
+Value
+: copy
+
+Stance
+: adopt
+
+Why
+: Copying is what crosses machines, what WASI chose at every boundary and what varlink and nushell do; for small values it costs less than setting up a region.
+
+Decided
+: 2026-12-07
+
+
+### Row 39
+
+Question
+: a-programs-surface
+
+Dimension
+: passes
+
+Value
+: handle
+
+Stance
+: adopt
+
+Why
+: A descriptor passed is a capability: Fuchsia, Mojo, Binder and Unix fds carry authority with the reference - the answer to who may read, which no region can carry.
+
+Decided
+: 2026-12-07
+
+
+### Row 40
+
+Question
+: a-programs-surface
+
+Dimension
+: passes
+
+Value
+: stream
+
+Stance
+: learn
+
+Why
+: Plan 9 and Redox made everything a stream of file operations and lost the shape: each service's format was its own convention. A stream door must declare its schema and backpressure.
+
+Decided
+: 2026-12-07
+
+
+### Row 41
+
+Question
+: a-programs-surface
+
+Dimension
+: contract
+
+Value
+: idl
+
+Stance
+: learn
+
+Why
+: An IDL written first (FIDL, .capnp, .proto, AIDL, WIT) gives the best evolution rules but is a second artifact beside the code; argenv's rule is one artifact. Emit an IDL from the Rust declaration (as zlink and zbus do), never write one by hand.
+
+Decided
+: 2026-12-07
+
+
+### Row 42
+
+Question
+: a-programs-surface
+
+Dimension
+: contract
+
+Value
+: language-types
+
+Stance
+: adopt
+
+Why
+: The Rust type is the contract, as in iceoryx2, Singularity, zlink and argenv - emitted as a document other languages can check.
+
+Decided
+: 2026-12-07
+
+
+### Row 43
+
+Question
+: a-programs-surface
+
+Dimension
+: contract
+
+Value
+: self-describing
+
+Stance
+: learn
+
+Why
+: Arrow carries the schema with the data: the reader needs no prior contract, at a size and parse cost; useful for a remote value, not needed locally.
+
+Decided
+: 2026-12-07
+
+
+### Row 44
+
+Question
+: a-programs-surface
+
+Dimension
+: contract
+
+Value
+: none
+
+Stance
+: leave
+
+Why
+: Plan 9, Redox, Zenoh, Twizzler, raw memfd: bytes without a declared shape is the mess the author names.
+
+Decided
+: 2026-12-07

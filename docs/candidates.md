@@ -51,7 +51,16 @@ Swap
 : restart
 
 Broke
-: every program is ported to Genode; few machines run it (PinePhone, no Qualcomm); editing a route restarts the child that holds it
+: Local only; shared memory is a quota-bounded session resource (genode-core-26-05)
+
+Passes
+: shared
+
+Contract
+: language-types
+
+Transport
+: none
 
 
 <a id="sel4-microkit"></a>
@@ -92,6 +101,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Broke
+: Payload layout untyped; shared memory plus notifications set up once from a system description is the fast and the simple path (lionsos)
+
+Passes
+: shared
+
+Contract
+: none
+
+Transport
+: none
 
 
 <a id="fuchsia"></a>
@@ -140,7 +161,16 @@ Swap
 : test-only
 
 Broke
-: every program is rewritten as a component; Linux programs come in through Starnix; on a running product the routes are fixed in manifests, so a mock or another version means a rebuild - Realm Builder swaps them only inside a test
+: Overnet proxied channels over QUIC but could not carry VMOs; errors collapsed to PEER_CLOSED; replaced by FDomain, an explicit remote endpoint with rich errors (fuchsia-fdomain)
+
+Passes
+: handle
+
+Contract
+: idl
+
+Transport
+: os-plug
 
 
 <a id="theseus"></a>
@@ -327,6 +357,18 @@ Sources
 Checked on
 : 2026-12-02
 
+Broke
+: 'Everything is a URL' only names a scheme; each scheme interprets its own paths - no common shape (redox-everything-url)
+
+Passes
+: stream
+
+Contract
+: none
+
+Transport
+: none
+
 
 <a id="singularity-midori"></a>
 ### Singularity and Midori
@@ -366,6 +408,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Broke
+: Zero-copy channels safe only with a verified safe language end to end; never reached a network; Midori went 'asynchronous everything' (singularity-channels)
+
+Passes
+: shared
+
+Contract
+: language-types
+
+Transport
+: none
 
 
 <a id="oberon-a2"></a>
@@ -550,7 +604,16 @@ Swap
 : live
 
 Broke
-: never left research; Linux took per-process mount namespaces, but setting one up stays a privileged act, so ordinary programs never got their own view
+: 9P moves bytes, never maps memory; file formats are each service's convention; dropped links needed aan(8); on slow links users ran their work on the CPU server (plan9-net, plan9-aan)
+
+Passes
+: stream
+
+Contract
+: none
+
+Transport
+: os-plug
 
 
 <a id="inferno"></a>
@@ -690,6 +753,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Broke
+: Location-independent object references; distribution left as future work, 'a rendezvous problem' (twizzler-atc20)
+
+Passes
+: shared
+
+Contract
+: none
+
+Transport
+: none
 
 
 <a id="eros-capros"></a>
@@ -1240,7 +1315,16 @@ Swap
 : restart
 
 Broke
-: nothing here: another service answering the same interface at the same socket is a mock or another version, picked up when the caller next connects
+: Same call local or over ssh: addresses, but descriptors - and so shared memory - pass on unix sockets only (varlink-push-fd)
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: library
 
 
 <a id="systemd-typed-tools"></a>
@@ -3652,6 +3736,18 @@ Sources
 Checked on
 : 2026-12-02
 
+Broke
+: Plugin values copied as JSON or MsgPack over stdio; a custom value is a handle the plugin keeps; streams with Ack flow control (nushell-plugin-protocol)
+
+Passes
+: copy
+
+Contract
+: language-types
+
+Transport
+: none
+
 
 <a id="libxo-jc"></a>
 ### libxo and jc
@@ -3797,6 +3893,18 @@ Sources
 Checked on
 : 2026-12-02
 
+Broke
+: Values copied at every component boundary by the canonical ABI, chosen over shared memory; streams and futures only in WASI 0.3
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: none
+
 
 <a id="capnproto"></a>
 ### Cap'n Proto
@@ -3833,6 +3941,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Broke
+: No shared-memory transport in the core; a third party built one (Flow-IPC); TOCTOU with untrusted peers even with seals (capnp-shm-thread, flow-ipc)
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: library
 
 
 <a id="schema-idl-tools"></a>
@@ -16232,4 +16352,804 @@ Swap
 : restart
 
 Broke
-: another runtime beside every service; the API is the lowest common denominator of its backends
+: The sidecar adds about 1.4 ms p90, 2.1 ms p99 (dapr-perf); meshes up to 185% latency (mesh-overheads)
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: broker
+
+
+<a id="multics"></a>
+### Multics single-level store
+
+Family
+: ipc-and-transport
+
+Types
+: segments as the one unit of stored information, named the same in every process
+
+Stance
+: learn
+
+Why
+: The region thesis on one machine: no files, only segments; nothing about networks
+
+Sources
+: multics-daley-dennis
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Home
+: https://multicians.org/
+
+Broke
+: One machine; segments are raw words with no schema
+
+Passes
+: shared
+
+Contract
+: none
+
+Transport
+: none
+
+
+<a id="mach-netmsgserver"></a>
+### Mach ports and the netmsgserver
+
+Family
+: ipc-and-transport
+
+Types
+: messages, out-of-line memory as copy-on-write, port rights
+
+Stance
+: learn
+
+Why
+: Literally the transport plug: a user-level server proxied ports between machines, protocol-independent
+
+Sources
+: mach-netmsgserver,liedtke-ukernel
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Broke
+: Transparency in the IPC path cost speed; L3 was about ten times faster (Liedtke); services moved back into the kernel
+
+Passes
+: handle
+
+Contract
+: idl
+
+Transport
+: os-plug
+
+
+<a id="qnx-qnet"></a>
+### QNX Neutrino and Qnet
+
+Family
+: ipc-and-transport
+
+Types
+: synchronous send-receive-reply messages, remote nodes under /net
+
+Stance
+: learn
+
+Why
+: Shipping network transparency as an OS plug - for trusted machines
+
+Sources
+: qnx-qnet
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.qnx.com/
+
+Broke
+: Remote requests are not authenticated; one Qnet per node; transparency holds only on a trusted local network
+
+Passes
+: copy
+
+Contract
+: none
+
+Transport
+: os-plug
+
+
+<a id="amoeba"></a>
+### Amoeba
+
+Family
+: ipc-and-transport
+
+Types
+: location-transparent RPC, objects named by sparse capabilities
+
+Stance
+: learn
+
+Why
+: Authority carried with the name across machines
+
+Sources
+: amoeba-experiences
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Broke
+: Point-to-point RPC was not enough, they needed multicast; stayed a research system
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: os-plug
+
+
+<a id="erlang-distribution"></a>
+### Erlang / BEAM distribution
+
+Family
+: ipc-and-transport
+
+Types
+: terms copied between processes, pids location-transparent
+
+Stance
+: learn
+
+Why
+: Works because local behaves like remote: async sends, links, monitors, nodedown - never remote like local
+
+Sources
+: erlang-distributed
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.erlang.org/
+
+Broke
+: Ambient total trust: the cookie is not security, a connected node has full access; full mesh by default
+
+Passes
+: copy
+
+Contract
+: none
+
+Transport
+: os-plug
+
+
+<a id="android-binder-fmq"></a>
+### Android Binder, AIDL and Fast Message Queue
+
+Family
+: ipc-and-transport
+
+Types
+: typed calls with object references; a shared ring handed over by its descriptor
+
+Stance
+: learn
+
+Why
+: The pattern proven at scale: a typed call sets up, a shared ring carries the data, readers cannot write
+
+Sources
+: aosp-fmq-aidl,lpc-ashmem-memfd,kernel-binderfs
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://source.android.com/
+
+Broke
+: Local only; ashmem left mainline, the move to memfd is slowed by vendor code
+
+Passes
+: shared
+
+Contract
+: idl
+
+Transport
+: none
+
+
+<a id="dbus"></a>
+### D-Bus (dbus-broker)
+
+Family
+: ipc-and-transport
+
+Types
+: messages on named objects through a broker, descriptors passed
+
+Stance
+: learn
+
+Why
+: Local IPC with introspection; already the desktop's bus
+
+Sources
+: dbus-spec,lwn-kdbus
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.freedesktop.org/wiki/Software/dbus/
+
+Broke
+: Remote D-Bus never matured (unencrypted TCP, 'behind a firewall'); kdbus and bus1 never merged
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: broker
+
+
+<a id="mojo-ipcz"></a>
+### Chromium Mojo and ipcz
+
+Family
+: ipc-and-transport
+
+Types
+: message pipes, shared buffers, handles, mojom IDL
+
+Stance
+: learn
+
+Why
+: Typed pipes with a private shared-memory pool per pair of nodes
+
+Sources
+: ipcz-readme
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://chromium.googlesource.com/chromium/src/+/main/mojo/
+
+Broke
+: Not intended for use outside Chromium
+
+Passes
+: handle
+
+Contract
+: idl
+
+Transport
+: none
+
+
+<a id="flow-ipc"></a>
+### Flow-IPC
+
+Family
+: ipc-and-transport
+
+Types
+: Cap'n Proto structures in shared memory, end-to-end zero-copy
+
+Stance
+: learn
+
+Why
+: Shows a schema'd region over shared memory works - and that its owner had to build it
+
+Sources
+: flow-ipc
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Home
+: https://flow-ipc.github.io/
+
+Broke
+: Local only, C++
+
+Passes
+: shared
+
+Contract
+: idl
+
+Transport
+: none
+
+
+<a id="iceoryx2"></a>
+### iceoryx2
+
+Family
+: ipc-and-transport
+
+Types
+: loaned samples in shared memory; services named by a string and typed by a Rust payload
+
+Stance
+: learn
+
+Why
+: Rust-native zero-copy with typed services; a tunnel (zenoh) for other hosts
+
+Sources
+: iceoryx2-docs,iceoryx2-tunnels,ros2-zero-copy
+
+Checked on
+: 2026-12-07
+
+With rust
+: inside
+
+Maturity
+: young
+
+Home
+: https://github.com/eclipse-iceoryx/iceoryx2
+
+Broke
+: Zero-copy only for fixed-size self-contained types; the tunnel carries pub-sub and events only
+
+Passes
+: shared
+
+Contract
+: language-types
+
+Transport
+: library
+
+
+<a id="zenoh"></a>
+### Eclipse Zenoh
+
+Family
+: ipc-and-transport
+
+Types
+: put, get, subscribe on key expressions; shared memory for large payloads on one host
+
+Stance
+: learn
+
+Why
+: The nearest working instance of the thesis: one API, shared memory or network by configuration
+
+Sources
+: zenoh-abstractions,zenoh-shm,ros2-kilted-zenoh
+
+Checked on
+: 2026-12-07
+
+With rust
+: inside
+
+Maturity
+: production
+
+Home
+: https://zenoh.io/
+
+Broke
+: No schema, only an encoding tag; shared-memory classes marked unstable; discovery wants a router
+
+Passes
+: copy
+
+Contract
+: none
+
+Transport
+: library
+
+
+<a id="dds-ros2"></a>
+### DDS and ROS 2
+
+Family
+: ipc-and-transport
+
+Types
+: typed samples by IDL, QoS; the middleware layer switches transport
+
+Stance
+: learn
+
+Why
+: Same typed code over shared memory or network, at production scale
+
+Sources
+: ros2-zero-copy,ros2-kilted-zenoh
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.ros.org/
+
+Broke
+: Loaning works only for fixed-size types; discovery pain is part of why Zenoh became Tier 1
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: library
+
+
+<a id="arrow-ipc-flight"></a>
+### Apache Arrow IPC, Flight and Dissociated IPC
+
+Family
+: ipc-and-transport
+
+Types
+: schema plus columnar buffers readable in place; Flight over gRPC
+
+Stance
+: learn
+
+Why
+: Literally 'these bytes, with this schema'; Dissociated IPC splits metadata from body so each takes its own transport
+
+Sources
+: arrow-dissociated-ipc,arrow-flight-shm-thread
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://arrow.apache.org/
+
+Broke
+: No way to use Flight with shared memory (Topol 2024); Dissociated IPC a draft; no backpressure specified
+
+Passes
+: shared
+
+Contract
+: self-describing
+
+Transport
+: library
+
+
+<a id="grpc-protobuf"></a>
+### gRPC and protobuf
+
+Family
+: ipc-and-transport
+
+Types
+: serialized messages over HTTP/2 by .proto
+
+Stance
+: learn
+
+Why
+: The strongest schema evolution of the RPC kind
+
+Sources
+: grpc-inprocess-thread
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://grpc.io/
+
+Broke
+: Always serializes; a shared-memory transport waits for a volunteer
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: library
+
+
+<a id="openapi-asyncapi"></a>
+### OpenAPI and AsyncAPI
+
+Family
+: ipc-and-transport
+
+Types
+: contracts for HTTP calls (OpenAPI) and for messages and channels (AsyncAPI), with protocol bindings
+
+Stance
+: learn
+
+Why
+: AsyncAPI keeps the protocol out of the contract as bindings - the shape of a transport plug
+
+Sources
+: asyncapi-3
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.asyncapi.com/
+
+Broke
+: Describes, carries nothing; semantics (failure, order) mostly prose
+
+Passes
+: copy
+
+Contract
+: idl
+
+Transport
+: none
+
+
+<a id="rdma-cxl"></a>
+### RDMA and CXL shared memory
+
+Family
+: ipc-and-transport
+
+Types
+: remote memory regions read without the CPU (RDMA); pooled memory by load and store (CXL)
+
+Stance
+: leave
+
+Why
+: The region thesis in hardware, inside one rack; not our machines
+
+Sources
+: rdma-core,farm-nsdi14,pond-cxl,cxl-sharing-measured
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Broke
+: One failure domain only; CXL slower than local NUMA, cross-host coherence not in shipping devices
+
+Passes
+: shared
+
+Contract
+: none
+
+Transport
+: os-plug
+
+
+<a id="service-mesh"></a>
+### Service meshes (Envoy, Linkerd, Istio ambient)
+
+Family
+: ipc-and-transport
+
+Types
+: retries, TLS and routing in a proxy beside or under the program
+
+Stance
+: leave
+
+Why
+: Evidence transport is already pulled out of programs - at a latency price
+
+Sources
+: envoy-intro,mesh-overheads
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.envoyproxy.io/
+
+Broke
+: Up to 185% more latency (mesh-overheads)
+
+Passes
+: copy
+
+Contract
+: none
+
+Transport
+: broker
+
+
+<a id="unix-fds-memfd"></a>
+### Unix descriptors: sealed memfd passed by SCM_RIGHTS
+
+Family
+: ipc-and-transport
+
+Types
+: a handle to a sealed region or a stream, passed as a capability
+
+Stance
+: adopt
+
+Why
+: Every piece of the local half is in the kernel today: seal, pass, map; Android converges on it
+
+Sources
+: man-memfd,man-unix,lpc-ashmem-memfd
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Broke
+: Nothing carries the schema; descriptors do not cross the network
+
+Passes
+: handle
+
+Contract
+: none
+
+Transport
+: none
+
+
+<a id="mmcaps"></a>
+### MMCaps
+
+Family
+: ipc-and-transport
+
+Types
+: a page granted by an MMU-checked capability, remapped on send
+
+Stance
+: learn
+
+Why
+: Answers the TOCTOU of shared memory by remapping on send
+
+Sources
+: mmcaps
+
+Checked on
+: 2026-12-07
+
+Maturity
+: experimental
+
+Home
+: https://www.ibr.cs.tu-bs.de/
+
+Broke
+: A prototype (EuroSec 2026)
+
+Passes
+: shared
+
+Contract
+: none
+
+Transport
+: none
+
+
+<a id="service-sockets"></a>
+### Socket activation and kTLS (transport handed to the program)
+
+Family
+: ipc-and-transport
+
+Types
+: the OS opens and holds the socket; the program receives a descriptor; record crypto in the kernel
+
+Stance
+: adopt
+
+Why
+: Already the OS plug for local binding; it is how the actor decision binds a service
+
+Sources
+: man-sd-notify,kernel-ktls
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Broke
+: Hands over a descriptor, not a contract: the bytes on it are still unsaid
+
+Passes
+: handle
+
+Contract
+: none
+
+Transport
+: os-plug

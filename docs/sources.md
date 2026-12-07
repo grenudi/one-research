@@ -7858,3 +7858,1162 @@ By
 
 Takes
 : the framework declares the HALs it needs with version ranges, the device manifest the HALs it provides; an update installs only when both match both ways; kernel config and sepolicy versions are matched too (read 2026-12-07, with the match-rules page)
+
+
+<a id="man-execve"></a>
+### execve(2), getauxval(3), vdso(7), environ(7)
+
+Url
+: https://man7.org/linux/man-pages/man2/execve.2.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: what a program is given at exec - argv and envp copied onto the new stack, the auxiliary vector (AT_* keys, AT_RANDOM, the vDSO's address), which attributes survive exec and which are reset
+
+
+<a id="man-credentials"></a>
+### credentials(7), capabilities(7), namespaces(7), cgroups(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/credentials.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: the ambient context a process inherits - uids and groups, capability sets, eight namespaces, cgroup membership - which changes what every other surface means
+
+
+<a id="man-signal"></a>
+### signal(7), sigqueue(3), wait(2), pidfd_open(2)
+
+Url
+: https://man7.org/linux/man-pages/man7/signal.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: standard signals coalesce and carry nothing, realtime signals queue with one word (sigval); the exit status is 8 bits or the killing signal; a pidfd is a stable handle to a process
+
+
+<a id="man-pipe"></a>
+### pipe(7), fifo(7), splice(2), sendfile(2)
+
+Url
+: https://man7.org/linux/man-pages/man7/pipe.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: a pipe is a kernel buffer with one reader end and one writer end, blocking when full (backpressure) and giving EOF/SIGPIPE when an end closes; splice and sendfile move pages between descriptors without user copies
+
+
+<a id="man-unix"></a>
+### unix(7), socket(7), vsock(7), packet(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/unix.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: unix sockets (stream, datagram, seqpacket; path, abstract or unnamed), passing descriptors (SCM_RIGHTS) and the peer's credentials (SO_PEERCRED, SCM_CREDENTIALS) - authority, not bytes; the socket families beside it
+
+
+<a id="man-netlink"></a>
+### netlink(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/netlink.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: a socket family between the kernel and userspace for routing, uevents, audit; messages are type-length-value records
+
+
+<a id="man-shm"></a>
+### sysvipc(7), shm_overview(7), mq_overview(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/shm_overview.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: System V and POSIX shared memory, message queues and semaphores - named regions and queues that outlive the process until removed
+
+
+<a id="man-memfd"></a>
+### memfd_create(2), memfd_secret(2), fcntl(2) file seals
+
+Url
+: https://man7.org/linux/man-pages/man2/memfd_create.2.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: an anonymous file that lives only while a descriptor or mapping holds it; seals (no grow, shrink, write, future write) exist so a receiver can trust a shared region will not change under it
+
+
+<a id="man-mmap"></a>
+### mmap(2), userfaultfd(2), process_vm_readv(2), ptrace(2)
+
+Url
+: https://man7.org/linux/man-pages/man2/mmap.2.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: MAP_SHARED maps the same pages in several processes, and a truncated file mapping raises SIGBUS - a region cannot say it failed; userfaultfd lets a process fill its own faults; another's memory can be read only with ptrace access
+
+
+<a id="man-futex"></a>
+### futex(2), eventfd(2), timerfd_create(2), signalfd(2), epoll(7), flock(2)
+
+Url
+: https://man7.org/linux/man-pages/man2/futex.2.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: synchronisation and events - waiting on a word in shared memory, a 64-bit counter, timer expiries, signals as reads, readiness of other descriptors, advisory locks: protocols about a region, not regions
+
+
+<a id="man-inotify"></a>
+### inotify(7), fanotify(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/inotify.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: filesystem events delivered as reads; fanotify can also grant or deny access and hands over a descriptor of the file
+
+
+<a id="man-io-uring"></a>
+### io_uring(7)
+
+Url
+: https://man7.org/linux/man-pages/man7/io_uring.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: submission and completion rings shared between the process and the kernel - the kernel's own interface reached as shared memory plus an ABI
+
+
+<a id="man-proc"></a>
+### proc(5), sysfs(5), ioctl(2)
+
+Url
+: https://man7.org/linux/man-pages/man5/proc.5.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: synthetic filesystems the kernel answers - procfs ad hoc text, sysfs one value per file by convention - and ioctl, a command per driver on a device node, its argument a C struct
+
+
+<a id="man-keyrings"></a>
+### keyrings(7), xattr(7), bpf(2)
+
+Url
+: https://man7.org/linux/man-pages/man7/keyrings.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: kernel-held secrets by id, name/value pairs on an inode, and eBPF programs and maps attached to processes
+
+
+<a id="man-pty"></a>
+### pty(7), termios(3)
+
+Url
+: https://man7.org/linux/man-pages/man7/pty.7.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: the terminal is a pair of devices with a line discipline; its window size and modes are ioctls, and the escape codes in its bytes are a protocol inside the stream
+
+
+<a id="man-ld-so"></a>
+### ld.so(8), core(5)
+
+Url
+: https://man7.org/linux/man-pages/man8/ld.so.8.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: the dynamic linker loads code into the program from paths the environment can change (LD_PRELOAD, LD_LIBRARY_PATH); on a crash the kernel writes the memory image to a file or a pipe (core_pattern)
+
+
+<a id="man-pidfd-getfd"></a>
+### pidfd_getfd(2), seccomp_unotify(2), open_tree(2), landlock(7)
+
+Url
+: https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html
+
+By
+: Linux man-pages project
+
+Takes
+: read 2026-12-07 in the local Linux man-pages 6.20 for kernel 7.3.7: rights passed between processes - taking a descriptor out of another process, a supervisor answering a process's syscalls and injecting descriptors, detached mounts, a sandbox ruleset
+
+
+<a id="man-sd-notify"></a>
+### sd_notify(3), sd_listen_fds(3), systemd.exec(5)
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/sd_listen_fds.html
+
+By
+: systemd
+
+Takes
+: read 2026-12-07 in the local pages of systemd 262.2: socket activation hands the program ready descriptors (LISTEN_FDS) - transport set up by the OS; NOTIFY_SOCKET takes READY=1, STATUS=, WATCHDOG=1, FDSTORE=1; the exec environment sets credentials, directories, namespaces
+
+
+<a id="systemd-credentials"></a>
+### System and Service Credentials
+
+Url
+: https://systemd.io/CREDENTIALS/
+
+By
+: systemd
+
+Takes
+: secrets and settings handed to a service as read-only files in $CREDENTIALS_DIRECTORY, by convention (cited from the canonical page, not re-read 2026-12-07)
+
+
+<a id="journal-native-protocol"></a>
+### Native Journal Protocol
+
+Url
+: https://systemd.io/JOURNAL_NATIVE_PROTOCOL/
+
+By
+: systemd
+
+Takes
+: a program's log is KEY=VALUE fields as datagrams to journald, MESSAGE_ID naming a kind of message - a convention, not a schema (canonical page, not re-read 2026-12-07)
+
+
+<a id="dbus-spec"></a>
+### D-Bus Specification
+
+Url
+: https://dbus.freedesktop.org/doc/dbus-specification.html
+
+By
+: freedesktop.org
+
+Takes
+: a message bus over unix sockets; values typed by signatures, descriptors passed as UNIX_FD, each object answers Introspect with an XML interface description
+
+
+<a id="wayland-protocol"></a>
+### Wayland protocol documentation
+
+Url
+: https://wayland.freedesktop.org/docs/html/
+
+By
+: freedesktop.org
+
+Takes
+: an object protocol over a unix socket, declared in protocol XML; pixel buffers are shared memory (wl_shm, memfd) or GPU buffers (linux-dmabuf) passed as descriptors; the clipboard offers MIME types and moves the data through a pipe
+
+
+<a id="x11-xcb"></a>
+### X Window System protocol and XCB
+
+Url
+: https://www.x.org/releases/current/doc/
+
+By
+: X.Org
+
+Takes
+: a request/reply protocol declared in XCB XML, local or over the network; MIT-SHM and DRI3 share pages; selections per ICCCM
+
+
+<a id="pipewire-docs"></a>
+### PipeWire documentation
+
+Url
+: https://docs.pipewire.org/
+
+By
+: PipeWire
+
+Takes
+: a graph of media nodes: control over a unix socket, typed by SPA POD; the media itself in memfd or dmabuf buffers - control copied, data shared
+
+
+<a id="ecma-48"></a>
+### ECMA-48: Control Functions for Coded Character Sets
+
+Url
+: https://ecma-international.org/publications-and-standards/standards/ecma-48/
+
+By
+: Ecma International
+
+Takes
+: the escape sequences inside a terminal's bytes - a protocol carried in-band, described as a state machine, not a layout
+
+
+<a id="kernel-dma-buf"></a>
+### Buffer Sharing and Synchronization (dma-buf)
+
+Url
+: https://docs.kernel.org/driver-api/dma-buf.html
+
+By
+: Linux kernel
+
+Takes
+: device buffers shared between drivers and processes as descriptors, synchronised by fences (sync_file) - pages, a handle and an event in one
+
+
+<a id="kernel-watch-queue"></a>
+### General notification mechanism (watch_queue)
+
+Url
+: https://docs.kernel.org/core-api/watch_queue.html
+
+By
+: Linux kernel
+
+Takes
+: read 2026-12-07: kernel notifications (key changes) delivered into a special pipe
+
+
+<a id="scm-pidfd-patch"></a>
+### [PATCH net-next v7 0/4] Add SCM_PIDFD and SO_PEERPIDFD
+
+Url
+: https://lore.kernel.org/lkml/20230901205145.10640-A-hca@linux.ibm.com/T/
+
+Author
+: Alexander Mikhalitsyn
+
+Year
+: 2023
+
+Takes
+: read 2026-12-07: the peer of a unix socket named by a pidfd, so a reused PID cannot be mistaken for it - identity as a handle
+
+
+<a id="rdma-core"></a>
+### rdma-core
+
+Url
+: https://github.com/linux-rdma/rdma-core
+
+By
+: linux-rdma
+
+Takes
+: the verbs API: registered memory regions another machine reads or writes without this CPU (one-sided), completions on queues
+
+
+<a id="kernel-cxl"></a>
+### Compute Express Link (driver API)
+
+Url
+: https://docs.kernel.org/driver-api/cxl/index.html
+
+By
+: Linux kernel
+
+Takes
+: CXL memory appears as DAX devices or NUMA nodes; regions can be shared or pooled across hosts
+
+
+<a id="kernel-binderfs"></a>
+### The Android binderfs Filesystem
+
+Url
+: https://docs.kernel.org/admin-guide/binderfs.html
+
+By
+: Linux kernel
+
+Takes
+: binder devices on mainline Linux: typed RPC between processes, with object references and descriptor passing, the receiver's buffer mapped by the kernel
+
+
+<a id="waldo-note-distributed"></a>
+### A Note on Distributed Computing
+
+Url
+: https://waldo.scholars.harvard.edu/publications/note-distributed-computing
+
+Author
+: Jim Waldo, Geoff Wyant, Ann Wollrath, Sam Kendall
+
+Year
+: 1994
+
+Takes
+: searched 2026-12-07: latency, memory access, partial failure and concurrency make a remote call a different thing from a local one; interfaces that hide the difference fail
+
+
+<a id="fallacies-distributed"></a>
+### Fallacies of Distributed Computing Explained
+
+Url
+: https://lasr.cs.ucla.edu/classes/188_winter15/readings/fallacies.pdf
+
+Author
+: Arnon Rotem-Gal-Oz
+
+Takes
+: searched 2026-12-07: the network is not reliable, not zero-latency, not secure - exactly what a transparent plug assumes
+
+
+<a id="end-to-end-arguments"></a>
+### End-to-End Arguments in System Design
+
+Url
+: https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.txt
+
+Author
+: J. H. Saltzer, D. P. Reed, D. D. Clark
+
+Year
+: 1984
+
+Takes
+: searched 2026-12-07: correctness belongs at the endpoints; a lower layer only adds performance - the case for a dumb, pluggable transport
+
+
+<a id="treadmarks"></a>
+### TreadMarks: Distributed Shared Memory on Standard Workstations
+
+Url
+: https://infoscience.epfl.ch/record/55805/files/keleher94treadmark.pdf
+
+Author
+: P. Keleher et al.
+
+Year
+: 1994
+
+Takes
+: searched 2026-12-07: shared memory across machines needs release consistency and multiple writers against false sharing - consistency leaks into the program; message passing won
+
+
+<a id="farm-nsdi14"></a>
+### FaRM: Fast Remote Memory
+
+Url
+: https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87
+
+Author
+: A. Dragojević et al.
+
+Year
+: 2014
+
+Takes
+: from the known record, not re-read 2026-12-07: one-sided RDMA reads make shared memory viable within one rack-sized failure domain
+
+
+<a id="pond-cxl"></a>
+### Pond: CXL-Based Memory Pooling Systems for Cloud Platforms
+
+Url
+: https://arxiv.org/abs/2203.00241
+
+Author
+: H. Li et al.
+
+Year
+: 2023
+
+Takes
+: searched 2026-12-07: pooling across 8-16 sockets gets most of the gain; CXL is slower than local NUMA, so placement is predicted and corrected
+
+
+<a id="cxl-sharing-measured"></a>
+### CXL shared memory measured across hosts
+
+Url
+: https://arxiv.org/abs/2503.23611
+
+Year
+: 2025
+
+Takes
+: searched 2026-12-07: CXL 3 specifies coherence across hosts, but pool devices reported so far are not coherent across hosts
+
+
+<a id="vinoski-convenience"></a>
+### Convenience Over Correctness
+
+Url
+: https://steve.vinoski.net/blog/?p=77
+
+Author
+: Steve Vinoski
+
+Year
+: 2008
+
+Takes
+: searched 2026-12-07: RPC persists because it is convenient, not because it handles partial failure
+
+
+<a id="mach-netmsgserver"></a>
+### Mach NetMsgServer design document
+
+Url
+: https://discmaster.textfiles.com/view/32596/THE_SOURCE_CODE_CD_ROM.iso/mach/doc/unpublished/netmsgserver.doc.Z/netmsgserver.doc
+
+By
+: CMU Mach project
+
+Takes
+: searched 2026-12-07 (full text not read): a user-level server proxied Mach ports across machines, independent of protocol - the transport plug, built in the 1980s
+
+
+<a id="liedtke-ukernel"></a>
+### On µ-Kernel Construction
+
+Url
+: https://cgi.cse.unsw.edu.au/~cs9242/22/papers/Liedtke_95.pdf
+
+Author
+: Jochen Liedtke
+
+Year
+: 1995
+
+Takes
+: read 2026-12-07: slow IPC held microkernels back; L3 about ten times faster than Mach - transparency in the IPC path cost speed
+
+
+<a id="qnx-qnet"></a>
+### Using Qnet for Transparent Distributed Processing (QNX 7.1)
+
+Url
+: https://www.qnx.com/developers/docs/7.1/com.qnx.doc.neutrino.user_guide/topic/qnet.html
+
+By
+: QNX
+
+Takes
+: read 2026-12-07: remote nodes under /net, the same message-passing code local and remote; for trusted machines only - remote requests are not authenticated
+
+
+<a id="plan9-aan"></a>
+### aan(8) - always available network (Plan 9)
+
+Url
+: https://9p.io/magic/man2html/8/aan
+
+By
+: Bell Labs
+
+Takes
+: from the known record, not re-read 2026-12-07: 9P over the network needed a separate tool to survive dropped links
+
+
+<a id="plan9-net"></a>
+### The Organization of Networks in Plan 9
+
+Url
+: https://src.rcs.uwaterloo.ca/xref/plan9/sys/doc/net/net.ms
+
+Author
+: Dave Presotto, Phil Winterbottom
+
+Takes
+: read 2026-12-07: networks are file trees mounted into a namespace; on slow links users run their work on the CPU server
+
+
+<a id="erlang-distributed"></a>
+### Distributed Erlang
+
+Url
+: https://www.erlang.org/doc/system/distributed.md
+
+By
+: Ericsson
+
+Takes
+: read 2026-12-07: Pid ! Msg works across nodes; failure is explicit (monitor, nodedown); the cookie is not cryptographic security and a connected node has full access
+
+
+<a id="amoeba-experiences"></a>
+### Experiences with the Amoeba Distributed Operating System
+
+Url
+: https://www.cs.fsu.edu/~awang/courses/cop5611_s2020/amoeba.pdf
+
+Author
+: A. S. Tanenbaum et al.
+
+Year
+: 1990
+
+Takes
+: read 2026-12-07: location-transparent RPC named by sparse capabilities; point-to-point RPC was not always enough - they needed multicast
+
+
+<a id="msg-zerocopy"></a>
+### MSG_ZEROCOPY
+
+Url
+: https://docs.kernel.org/networking/msg_zerocopy.html
+
+By
+: Linux kernel
+
+Takes
+: from the known record, not re-read 2026-12-07: a zero-copy send needs a completion notice before its buffer may be reused - lifetime leaks into the API
+
+
+<a id="kernel-ktls"></a>
+### Kernel TLS
+
+Url
+: https://docs.kernel.org/networking/tls.html
+
+By
+: Linux kernel
+
+Takes
+: from the known record, not re-read 2026-12-07: TLS record crypto moved into the kernel, the handshake left in userspace
+
+
+<a id="envoy-intro"></a>
+### What is Envoy
+
+Url
+: https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy
+
+By
+: Envoy
+
+Takes
+: from the known record, not re-read 2026-12-07: retries, TLS and routing moved out of the program into a sidecar
+
+
+<a id="dapr-perf"></a>
+### Dapr service invocation performance
+
+Url
+: https://docs.dapr.io/operations/performance-and-scalability/perf-service-invocation
+
+By
+: Dapr
+
+Takes
+: read 2026-12-07: the sidecar adds about 1.4 ms at p90 and 2.1 ms at p99
+
+
+<a id="mesh-overheads"></a>
+### Dissecting Overheads of Service Mesh Sidecars
+
+Url
+: https://arxiv.org/pdf/2207.00592.pdf
+
+Author
+: X. Zhu et al.
+
+Year
+: 2022
+
+Takes
+: read 2026-12-07: sidecar meshes add up to 185% latency
+
+
+<a id="asyncapi-3"></a>
+### AsyncAPI Specification 3.0.0
+
+Url
+: https://www.asyncapi.com/docs/reference/specification/v3.0.0
+
+By
+: AsyncAPI Initiative
+
+Takes
+: read 2026-12-07: messages and channels described in a contract; the protocol kept out of it as bindings - the contract's shape when transport is a plug
+
+
+<a id="reactive-streams"></a>
+### Reactive Streams
+
+Url
+: https://www.reactive-streams.org/
+
+Takes
+: from the known record, not re-read 2026-12-07: a stream across a boundary needs backpressure, an explicit request(n)
+
+
+<a id="lamport-clocks"></a>
+### Time, Clocks, and the Ordering of Events in a Distributed System
+
+Url
+: https://lamport.azurewebsites.net/pubs/time-clocks.pdf
+
+Author
+: Leslie Lamport
+
+Year
+: 1978
+
+Takes
+: from the known record: across machines there is only happened-before, no global order
+
+
+<a id="hardy-confused-deputy"></a>
+### The Confused Deputy
+
+Url
+: https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf
+
+Author
+: Norm Hardy
+
+Year
+: 1988
+
+Takes
+: searched 2026-12-07: authority taken from names in a global namespace gets misused; capabilities carried with the request prevent it
+
+
+<a id="henning-corba"></a>
+### The Rise and Fall of CORBA
+
+Url
+: https://queue.acm.org/detail.cfm?id=1142044
+
+Author
+: Michi Henning
+
+Year
+: 2006
+
+Takes
+: read 2026-12-07: location transparency was among CORBA's failures
+
+
+<a id="fuchsia-fdomain"></a>
+### RFC-0228: FDomain
+
+Url
+: https://fuchsia.dev/docs/contribute/governance/rfcs/0228_fdomain
+
+By
+: Fuchsia
+
+Takes
+: read 2026-12-07: Overnet's handle emulation was necessarily imperfect, VMOs over the network almost impossible, errors collapsed to PEER_CLOSED; FDomain makes the remote end explicit with rich errors
+
+
+<a id="fuchsia-overnet"></a>
+### Overnet architecture
+
+Url
+: https://fuchsia.googlesource.com/fuchsia/+/main/src/connectivity/overnet/docs/architecture.md
+
+By
+: Fuchsia
+
+Takes
+: read 2026-12-07: channels, sockets and events proxied over QUIC between devices - a transport plug in an OS
+
+
+<a id="singularity-channels"></a>
+### Language Support for Fast and Reliable Message-based Communication in Singularity OS
+
+Url
+: https://www.read.seas.harvard.edu/~kohler/class/aosref/fahndrich06language.pdf
+
+Author
+: M. Fähndrich et al.
+
+Year
+: 2006
+
+Takes
+: read 2026-12-07: channel contracts as typed state machines checked statically; zero-copy on the exchange heap safe because a block has one owner at a time
+
+
+<a id="twizzler-atc20"></a>
+### Twizzler: a Data-Centric OS for Non-Volatile Memory
+
+Url
+: https://par.nsf.gov/servlets/purl/10222952
+
+Author
+: D. Bittman et al.
+
+Year
+: 2020
+
+Takes
+: read 2026-12-07: pointers as (object table index, offset) mean the same in every address space; distribution left as future work, 'a rendezvous problem'
+
+
+<a id="lionsos"></a>
+### LionsOS: a static, verifiable OS on seL4
+
+Url
+: https://arxiv.org/pdf/2501.06234
+
+Author
+: Gernot Heiser et al.
+
+Year
+: 2025
+
+Takes
+: read 2026-12-07: shared memory plus notifications, set up once from a declarative system description, is both the fast path and the simple one
+
+
+<a id="genode-core-26-05"></a>
+### Genode Foundations 26.05: Core
+
+Url
+: https://genode.org/documentation/genode-foundations/26.05/architecture/Core_-_the_root_of_the_component_tree.html
+
+By
+: Genode Labs
+
+Takes
+: read 2026-12-07: a dataspace is memory delegated by capability, accounted by quota per session
+
+
+<a id="redox-everything-url"></a>
+### Everything is a URL (Redox book)
+
+Url
+: https://doc.redox-os.org/book/ch05-04-everything-is-a-url.html
+
+By
+: Redox
+
+Takes
+: read 2026-12-07: a URL names a scheme plus a reference; each scheme interprets its own paths - no common shape
+
+
+<a id="aosp-fmq-aidl"></a>
+### Fast Message Queue with AIDL
+
+Url
+: https://source.android.com/docs/core/architecture/aidl/fmq
+
+By
+: Android Open Source Project
+
+Takes
+: read 2026-12-07: a typed call over binder hands over a queue's descriptor; data then flows through shared memory with no kernel involvement; readers' write permission stripped
+
+
+<a id="lpc-ashmem-memfd"></a>
+### Transitioning Android from ashmem to memfd (LPC 2025)
+
+Url
+: https://lpc.events/event/19/contributions/2117/
+
+Takes
+: read 2026-12-07: Android moves its shared memory to memfd; vendor code that cannot move in step slows it
+
+
+<a id="lwn-kdbus"></a>
+### Kdbus meets linux-kernel
+
+Url
+: https://lwn.net/Articles/619068/
+
+By
+: LWN
+
+Takes
+: read 2026-12-07: a typed bus in the kernel was proposed and never merged (kdbus, later bus1)
+
+
+<a id="varlink-push-fd"></a>
+### sd_varlink_push_fd(3), sd_varlink_connect_address(3)
+
+Url
+: https://www.man7.org/linux/man-pages/man3/sd_varlink_push_fd.3.html
+
+By
+: systemd
+
+Takes
+: read 2026-12-07: varlink passes descriptors on unix sockets only; the same call reaches another machine through ssh: addresses - values cross, descriptors and shared memory do not
+
+
+<a id="capnp-shm-thread"></a>
+### Shared memory transport (Cap'n Proto list)
+
+Url
+: https://groups.google.com/g/capnproto/c/pD6X53pkUOM
+
+Author
+: Kenton Varda
+
+Takes
+: read 2026-12-07: shared memory should be switched on automatically over unix sockets; even with memfd seals, time-of-check-to-time-of-use stays a big problem with untrusted peers
+
+
+<a id="flow-ipc"></a>
+### Flow-IPC introduction
+
+Url
+: https://www.akamai.com/blog/developers/flow-ipc-introduction-low-latency-cpp-toolkit
+
+Year
+: 2024
+
+By
+: Akamai
+
+Takes
+: read 2026-12-07: Cap'n Proto structures in shared memory end to end - a third party built the shared-memory transport Cap'n Proto lacks
+
+
+<a id="mmcaps"></a>
+### MMCaps: MMU-checked capabilities for shared-memory IPC
+
+Url
+: https://www.ibr.cs.tu-bs.de/vss/Publications/2026/gollenstede_26_mmcaps.pdf
+
+Author
+: Gollenstede, Tempel, Wrenger, Lohmann, Dietrich
+
+Year
+: 2026
+
+Takes
+: read 2026-12-07: shared-memory IPC pays either synchronisation or time-of-check-to-time-of-use; remapping the page on send fixes both, 63% to 221% faster than pipes
+
+
+<a id="ipcz-readme"></a>
+### ipcz
+
+Url
+: https://chromium.googlesource.com/chromium/src.git/+/main/third_party/ipcz
+
+By
+: Chromium
+
+Takes
+: read 2026-12-07: Mojo's core gives each pair of nodes a private shared-memory pool; not intended for use outside Chromium
+
+
+<a id="iceoryx2-tunnels"></a>
+### iceoryx2: Gateways and Tunnels
+
+Url
+: https://ekxide.github.io/iceoryx2-book/main/fundamentals/gateways-and-tunnels.html
+
+By
+: ekxide
+
+Takes
+: read 2026-12-07: a tunnel forwards raw payload bytes between hosts (zenoh backend, pub-sub and events only), a gateway translates to other middleware
+
+
+<a id="iceoryx2-docs"></a>
+### iceoryx2 (docs.rs) and ZeroCopySend
+
+Url
+: https://docs.rs/iceoryx2/latest/iceoryx2/
+
+By
+: Eclipse, ekxide
+
+Takes
+: read 2026-12-07: a service is a name plus a pattern (publish-subscribe, request-response, event, blackboard); its payload a repr(C) self-contained Rust type with a type_name across languages; 0.10.1 on 2026-11-20
+
+
+<a id="ros2-zero-copy"></a>
+### Zero Copy via Loaned Messages (ROS 2 design)
+
+Url
+: https://design.ros2.org/articles/zero_copy.html
+
+By
+: Open Robotics
+
+Takes
+: read 2026-12-07: loaned shared-memory samples; users report only fixed-size types can use it (Image, PointCloud2 cannot)
+
+
+<a id="ros2-kilted-zenoh"></a>
+### ROS 2 Kilted Kaiju release
+
+Url
+: https://discourse.ros.org/t/ros-2-kilted-kaiju-release/43902
+
+By
+: Open Robotics
+
+Takes
+: read 2026-12-07: Zenoh became a Tier 1 middleware beside DDS
+
+
+<a id="zenoh-abstractions"></a>
+### Zenoh abstractions
+
+Url
+: https://zenoh.io/docs/manual/abstractions/
+
+By
+: ZettaScale
+
+Takes
+: read 2026-12-07: put, get and subscribe on key expressions; a value is bytes plus an encoding tag - no schema
+
+
+<a id="zenoh-shm"></a>
+### zenoh-cpp: Shared Memory
+
+Url
+: https://zenoh-cpp.readthedocs.io/en/1.9.0/shared_memory.html
+
+By
+: ZettaScale
+
+Takes
+: read 2026-12-07: shared memory between peers on one host under the same API; the classes are marked unstable
+
+
+<a id="arrow-dissociated-ipc"></a>
+### Dissociated IPC Protocol (Apache Arrow)
+
+Url
+: https://arrow.apache.org/docs/format/DissociatedIPC.html
+
+By
+: Apache Arrow
+
+Takes
+: read 2026-12-07: a schema-carrying message whose metadata and body buffers travel by separate transports (shared memory, UCX); a draft; no backpressure specified
+
+
+<a id="arrow-flight-shm-thread"></a>
+### Arrow dev list: Flight and shared memory
+
+Url
+: https://mail-archive.com/dev@arrow.apache.org/msg31274.html
+
+Author
+: Matt Topol
+
+Year
+: 2024
+
+Takes
+: read 2026-12-07: there is no real way to use Flight with shared memory - why the body was split from the metadata
+
+
+<a id="grpc-inprocess-thread"></a>
+### grpc-io: in-process and shared-memory transport
+
+Url
+: https://groups.google.com/g/grpc-io/c/eaxWjgDAOBc/m/FlnAEmFKBAAJ
+
+Year
+: 2017
+
+Takes
+: read 2026-12-07: a shared-memory transport for gRPC waits for someone to sign up; in-process works only inside one process
+
+
+<a id="multics-daley-dennis"></a>
+### Virtual Memory, Processes, and Sharing in Multics
+
+Url
+: https://multicians.org/daley-dennis.html
+
+Author
+: R. C. Daley, J. B. Dennis
+
+Year
+: 1968
+
+Takes
+: read 2026-12-07: segments replace files as the one unit of stored information, named the same in every process - one machine, no network
+
+
+<a id="zlink-repo"></a>
+### zlink
+
+Url
+: https://github.com/z-galaxy/zlink
+
+By
+: z-galaxy
+
+Takes
+: read 2026-12-07: varlink in Rust declared on an impl block (#[interface]); the IDL generated at compile time and served by GetInterfaceDescription; streams as 'more' replies; 0.9.1 on 2026-11-20
+
+
+<a id="facet-repo"></a>
+### facet
+
+Url
+: https://github.com/facet-rs/facet
+
+By
+: facet-rs
+
+Takes
+: from the known record, version read on crates.io 2026-12-07 (0.46.5): a derive produces a const SHAPE - a type's reflection as const data, like argenv's
+
+
+<a id="rkyv-faq"></a>
+### rkyv and its FAQ
+
+Url
+: https://rkyv.org/faq.html
+
+By
+: rkyv
+
+Takes
+: read 2026-12-07: zero-copy reads of archived Rust values, validated by bytecheck; nothing on schema evolution
+
+
+<a id="argenv-architecture"></a>
+### argenv ARCHITECTURE.md and README.md
+
+Url
+: https://github.com/argenv-opencommons/argenv
+
+By
+: argenv-opencommons
+
+Takes
+: read 2026-12-07 in the local checkout: an input has a transport-free key and independent bindings (Arg, Env; Cfg designed as the third); locating and parsing stays in adapters - the thesis in small

@@ -467,3 +467,49 @@ Scope
 
 Tracked by
 : systemd-renders-the-actor-view
+
+
+<a id="2026-12-07-a-surface-is-declared-doors-transport-a-binding"></a>
+### 2026-12-07-a-surface-is-declared-doors-transport-a-binding
+
+Date
+: 2026-12-07
+
+Brief
+: Declared once in Rust as doors of argenv's inputs - value, stream or capability, with semantics; locally a sealed region by a typed call; the network an explicit binding, never transparent
+
+Decision
+: Yes to the author's thesis where it holds, and a narrower form where it breaks:
+
+- **A surface is declared, once, in Rust, as a door.** argenv's input already has a transport-free key and doors (arg, env; cfg designed). It grows a door a program *offers* beside the ones it is *given*. Each door says its **kind** - a value (bounded, sealed, readable in place), a stream (ordered, with backpressure and an end) or a capability (a live reference whose use is a call) - and its **semantics**: what order it keeps, what a reader sees when the provider fails, who releases it, who may read it. The contract document carries it all, so any language and the OS description can check it.
+- **Locally, the region is the plug the kernel already has.** A value is a sealed memfd handed over a unix socket by a typed varlink call (zlink emits the IDL from the Rust declaration); a capability is a descriptor passed; a stream is a varlink call with more replies or a socket. No broker, no new transport, no runtime of ours. Who may read is the actors decision's binding row: an offered door is a provider.
+- **The network is a binding of its own, never transparent.** A remote door must say what failure looks like or it does not pass check. Which plug serves it - zenoh, varlink over ssh, nothing - is decided by a measure, after our own programs' surfaces are counted.
+- **What is not data stays out of the region.** Events, synchronisation, ambient context and loaded code (21 of 62 surfaces) are declared as needs (the needs decision) or bound (the actors decision), not as regions.
+- **crius' channel is a stream door,** its values value doors: the shell reads the same declaration.
+
+Order: argenv's offered door with its failing test (research/a-programs-surface/2026-12-07/surface_doors.rs); the surfaces a running program holds, as a table (lab-tools, osquery first); the count of our programs' surfaces; then, only if the count asks, the remote measure.
+
+Why
+: Measured on the author's machine: 3,635 shared mappings and 672 memfds held, almost none contracted - the region is already the common case, the contract missing (a-desktop-holds-regions-uncontracted). Of 62 surfaces, 12 are a region plus a schema whole, 29 partly, 21 not at all (surfaces-of-a-linux-program). Every OS that made the network transparent pulled back or kept to trusted machines: Fuchsia replaced Overnet with an explicit remote end, Qnet does not authenticate, Erlang trusts its nodes fully; Waldo's partial failure is the decisive break (the-region-thesis-tested, systems-that-tried-the-surface). argenv already has the shape - key and doors, parsing in adapters - so growing it keeps one artifact (argenv-is-the-thesis-in-small). The author's words, 2026-12-07T13:17Z.
+
+Rejected
+: - **A transparent network plug for every surface** (the thesis whole): partial failure, latency, authority and lifetime cannot be hidden - Waldo 1994, CORBA, Overnet, Qnet; mmap over NFS gives SIGBUS.
+- **A memory-centric OS of our own** (Twizzler, Multics, Singularity): no new kernel, store or language (2026-12-02-one-is-the-join-among-owners); each needs ported programs.
+- **Zenoh as the OS transport now**: the nearest working form, but a library and a router, no schema, shared memory unstable; learned, measured later for the remote door.
+- **iceoryx2 for every local door**: zero-copy only for fixed-size self-contained types, a runtime beside systemd's; a sealed memfd covers values with what the kernel has.
+- **An IDL written first** (Cap'n Proto, FlatBuffers, protobuf, FIDL): a second artifact beside the code; argenv's rule is one, so an IDL is emitted from Rust, never written.
+- **A broker in every path** (sidecars, Dapr, a bus): 1.4-2.1 ms a call, up to 185% latency.
+- **Shared mutable regions between programs**: torn reads and TOCTOU (Varda, MMCaps); DSM lost to message passing. Only sealed values are shared.
+- **Waiting for HTTP/OpenAPI-style contracts to spread**: contracts already exist for D-Bus, varlink, gRPC, AsyncAPI; what none states is failure, order, lifetime and authority - the gap this closes.
+
+About
+: a-programs-surface
+
+Research
+: the-region-thesis-tested
+
+Scope
+: one-research; argenv (offered doors, raised to its owner through the Top); lab-tools (surfaces held as a table); crius when it starts (its channel is a stream door); the actors decision's binding row (an offered door is a provider)
+
+Tracked by
+: argenv-declares-offered-doors

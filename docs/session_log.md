@@ -304,3 +304,24 @@ Rejected
 
 About
 : every-program-an-actor-with-declared-inputs
+
+---
+
+
+<a id="2026-12-07-a-programs-surface-researched"></a>
+### A program's surface, researched
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's turn recorded; a surfaces table (62 rows on two axes: what crosses, when) and three candidate fields (passes, contract, transport) added; a desktop measured (7,341 descriptors, 3,635 shared mappings); four researches in parallel (surfaces, thesis, systems, Rust); 32 systems, 12 rulings; decision 2026-12-07-a-surface-is-declared-doors-transport-a-binding; four backlog items; a failing Rust test for argenv; page docs/a-programs-surface.md from tad q a-programs-surface.
+
+Considered
+: Presenting surfaces by mediator, or as eleven-question things; a moves field beside group (the group says it).
+
+Rejected
+: Taking the author's list as whole; recording ~130 surfaces one by one (families merged into 62).
+
+About
+: a-programs-surface
