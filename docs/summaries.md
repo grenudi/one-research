@@ -105,3 +105,18 @@ Says
 
 Condenses
 : 2026-12-07-a-program-composition-researched, 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured, 2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked, a-program-composition-how-it-stands, ideas-as-structure-systems, languages-by-where-they-join, rust-to-bytes-followed, syntax-as-a-view-systems, the-base-as-idea-layers, the-front-end-thesis-tested, the-parts-of-an-idea
+
+
+### Row 8
+
+About
+: there-is-no-one-offs
+
+Date
+: 2026-12-07
+
+Says
+: Stands 2026-12-07 decided (2026-12-07-no-one-offs-on-what-others-can-reach): a one-off is an act whose effect outlives it with no owner, no end and no record (what-a-one-off-is). Of 27 in our records 22 cost something counted, 17 of 22 paid by others than the maker, and they came back wherever only a practice stood (one-offs-in-our-records); the world measured the same in code (one-offs-in-the-world). The claim holds for what others can reach, is too strong as a ban, and the habit is the tools' (the-no-one-offs-claim-weighed): what a run makes that outlives it names its owner and end when made, by the tool that makes it. Next: a-made-thing-names-its-owner-and-end (one_off_has_an_owner.rs), leftovers-of-2026-12-07-to-their-owners.
+
+Condenses
+: 2026-12-07-no-one-offs-on-what-others-can-reach, 2026-12-07-there-is-no-one-offs-researched, one-offs-in-our-records, one-offs-in-the-world, the-no-one-offs-claim-weighed, there-is-no-one-offs-how-it-stands, what-a-one-off-is

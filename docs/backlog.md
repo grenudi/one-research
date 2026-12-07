@@ -991,3 +991,53 @@ Needs
 
 Proof
 : a proposal row with its changes, approved or refused by the author
+
+
+<a id="a-made-thing-names-its-owner-and-end"></a>
+### ideal-agent: what a run makes that outlives it - a worktree, a user unit or timer - names its owner (the session) and its end when it is made, by the tool that makes it (branch, systemd-run), and the patrol counts what names none or whose owner has ended
+
+Status
+: open
+
+Note
+: Today branch (scripts/agent-env) makes a worktree with no owner or end, and ideal-agent prune removes one untouched three days and keeps a dirty one 'for its owner' - an owner recorded nowhere; on 2026-12-07, 13 worktrees older than three days hold uncommitted changes nobody can attribute. The owner and end go where the fact's owner keeps them: git's per-worktree config for a worktree, the unit's own properties for a systemd-run try (docs 2026-11-23-a-try-ends-by-itself already sets RuntimeMaxSec). Proposed to ideal-agent's owner through the Top; one-research builds nothing.
+
+About
+: there-is-no-one-offs
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/there-is-no-one-offs/2026-12-07/one_off_has_an_owner.rs passes in ideal-agent's tests on grig
+
+Rank
+: 1
+
+
+<a id="leftovers-of-2026-12-07-to-their-owners"></a>
+### The leftovers measured 2026-12-07 raised to their owners, nothing removed: 11 kernel worktrees wt-k-* and 2 walleye builder worktrees (14-16 days, uncommitted changes), and rust-ide-pin-move.timer held failed after its file was removed
+
+Status
+: open
+
+Note
+: From research/there-is-no-one-offs/2026-12-07/measure.txt. Chesterton's fence: what a worktree holds may be the only copy, so each owner looks before anything goes (decision 2026-12-02-a-run-leaves-nothing-of-its-own: removing another run's files waits on its owner or the author). The timer needs only systemctl --user reset-failed by rust-ide-one's owner. Raised through the Top.
+
+About
+: there-is-no-one-offs
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: each owner's answer recorded in its base; the patrol's next round finds none of these
+
+Rank
+: 2

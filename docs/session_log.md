@@ -388,3 +388,24 @@ Rejected
 
 About
 : a-program-composition
+
+---
+
+
+<a id="2026-12-07-there-is-no-one-offs-researched"></a>
+### There are no one-offs, researched
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's turn recorded (first part of his 16:01 message; the koyaanisqatsi lead records the rest under its own id). A new table one_offs (record one-off, query one-offs): 27 cases read off ideal-agent, docs and rust-ide-one by a researcher, plus a live read-only measure on grig. 21 sources from a second researcher. Four research rows, a decision, two backlog items, the failing test one_off_has_an_owner.rs, plain words, the page docs/there-is-no-one-offs.md.
+
+Considered
+: Recording the cases as pain rows (15 already are; a pain has no who-paid or replaced-by, and a one-off that cost nothing is no pain, so a table of its own); a new root notion for the one-off (it is the act that plants existing roots - limits-nobody-owns, fact-kept-as-copies - not a root beside them).
+
+Rejected
+: Reading docs' problems table through a query: it has none, so it was read by a read-only select and the gap is noted here, not fixed in another base.
+
+About
+: there-is-no-one-offs

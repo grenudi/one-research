@@ -2079,3 +2079,78 @@ required = true
 [[rules.references]]
 field = "rulings.question"
 to = ["questions"]
+
+# A one-off met in our own work (there-is-no-one-offs): a change or act with no owner, no end and no record, read
+# off our records. kind: script (run once, kept nowhere or kept by chance), manual-fix (a hand change to a running
+# machine or clone), temporary-workaround (said to be temporary, with no end), experiment-left (a try nobody ended),
+# hand-edit (a generated or owned file changed by hand), hand-moved-value (a version, pin or sum typed by hand),
+# copied-snippet (code or text copied instead of shared), uncommitted-work (work left where only one session sees
+# it). act: what was done; cost: what it cost later, counted where the record counts it; paid_by: who paid;
+# replaced_by: what stands in its place now - a decision, practice, tool or pull request, or "nothing yet";
+# guard: what now stops it happening again - hook (refused before it happens), check (caught after, before it
+# lands), practice (written, not enforced), none; pain: the pain row it is, when it is one; where_seen: base and
+# ids; checked_on as everywhere.
+[tables.one_offs]
+key = ["id"]
+
+[[tables.one_offs.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.one_offs.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["script", "manual-fix", "temporary-workaround", "experiment-left", "hand-edit", "hand-moved-value", "copied-snippet", "uncommitted-work"]
+
+[[tables.one_offs.fields]]
+name = "act"
+type = "string"
+required = true
+
+[[tables.one_offs.fields]]
+name = "seen"
+type = "date"
+required = true
+
+[[tables.one_offs.fields]]
+name = "cost"
+type = "string"
+required = true
+
+[[tables.one_offs.fields]]
+name = "paid_by"
+type = "string"
+required = true
+
+[[tables.one_offs.fields]]
+name = "replaced_by"
+type = "string"
+required = true
+
+[[tables.one_offs.fields]]
+name = "guard"
+type = "string"
+required = true
+enum = ["hook", "check", "practice", "none"]
+
+[[tables.one_offs.fields]]
+name = "pain"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.one_offs.fields]]
+name = "where_seen"
+type = "string"
+required = true
+
+[[tables.one_offs.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "one_offs.pain"
+to = ["pains"]

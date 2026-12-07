@@ -427,3 +427,16 @@ Answered by
 
 Asked
 : 2026-12-07
+
+
+<a id="there-is-no-one-offs"></a>
+### there-is-no-one-offs
+
+Question
+: Is a one-off - a change or act with no owner, no end and no record - a destructive habit that costs its maker and others soon after, as our own records show; what separates it from a legitimate try; and what does one already do against it and what is missing?
+
+Status
+: open
+
+Asked
+: 2026-12-07
