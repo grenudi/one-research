@@ -534,3 +534,41 @@ About
 
 After
 : 2026-12-07-161054-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-162520-idea-koyaanisqatsi"></a>
+### 2026-12-07-162520-idea-koyaanisqatsi
+
+At
+: 2026-12-07T17:25:20+01:00
+
+By
+: author
+
+Text
+: yes, but thats rhizoid as lesser idea of rhizome. licences will be eliminated as obsolete, when its one shared system and anyone can have a snapshot that is mergable with others on demand, who is there will be to license and what for. license are bloat in themselves, that burdents project to propagate strings in their files. if anyone would put some license lines in rhizome they wouldnt be functional and another persons rhizome would just not include them as they are doing nothing, and are dead weight. but again, its a notioned vision of rhizome, rhizome is same moment of ONE, and we discover moments of them here and there thx to one-research. but licenses is an obsolete remnant, i chose bsd0 so that all rights reserved wouldnt be assumed by default, but im not in licensing systems, and dont whant to be in them more than necessary, when in some distant future there will be one and rhizome it will have no licenses and no mention of them and not even any explanation whatso ever, people will share nodes of "the soup" of rhizome over dht/torrent protocols built into the one and will have 0 care about who and what has to think about it regarding licenses, as the whole system will be like a live organism, no label will be able to put on to it, no rigid structure, a license a pattent paradime , nothing, and at the same time those who enjoy all that will be able to use rhizome,one behind closed doors, stamping it with licenses all over the place no one will care
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-161726-idea-koyaanisqatsi
+
+
+<a id="2026-12-07-162714-idea-koyaanisqatsi"></a>
+### 2026-12-07-162714-idea-koyaanisqatsi
+
+At
+: 2026-12-07T17:27:14+01:00
+
+By
+: author
+
+Text
+: these are my speculations and some relations can be seen from rhizoid gist on my github and other resourses where we have rhizome explained if any
+
+About
+: idea-koyaanisqatsi
+
+After
+: 2026-12-07-162520-idea-koyaanisqatsi

@@ -14,3 +14,6 @@ research; their findings are the rows, their sources in tad q row.
   at origin/main 053404b), read through its own queries on 2026-12-07 - upstreaming counts per upstream, the
   upstreams and their forks, items by state for our tools and for the world's projects, the carried topics, what
   each unsent item waits on, and its records on giving back by distro and on licences. Read-only; nothing edited.
+- The rhizome's own texts were read on 2026-12-07 for the fourth turn: the gist Rhizome-1.md (`gh api
+  gists/82dfa243bab78516bee4424096516c94`, 80 KB, updated 2026-08-01) and rhizome-oco/rhizome at origin/main bfb1da4;
+  they are cited as sources rhizome-gist and rhizome-manifesto, not copied here.

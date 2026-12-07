@@ -12377,3 +12377,177 @@ Author
 
 Takes
 : Read 2026-12-07 from its base: a cutting is an owned fork; the tracking branch only fast-forwards, our changes are topics on a patch branch; assemble merges a named list of topics onto a fresh base with rerere and tags it; a topic upstream rejected stays carried, naming its upstream item; the patch branch against the tracking branch is a clean patch upstream can take without knowing rhizoid; an integration cutting carries its topics onto each new release by itself.
+
+
+<a id="rhizome-gist"></a>
+### Rhizome: what software could be, if we fixed the thing we got wrong in 1965 (gist, Rhizome-1.md)
+
+Url
+: https://gist.github.com/grenudi/82dfa243bab78516bee4424096516c94
+
+Author
+: grenudi
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07 (80 KB, updated 2026-08-01): the same symptoms counted (a private browser engine per app, 80% of it redundant by arithmetic; node_modules per project; Rust build folders; a gigabyte base image per service) and their cause - things identified by name, versions too coarse, boundaries as walls, isolation the default; duplication consciously adopted as the lesser evil after DLL hell. The cure: identity by a fingerprint of structure and everything beneath (Merkle, alpha-equivalence), the closure instead of the package, grafting, changing as diverging, no version numbers; replace a guess with a calculation - what a program needs computed by following actual use, not a declared list. Every piece already exists (Unison, monorepos, josh, Kconfig, rustdoc JSON). It says nothing of licences, DHT or torrents.
+
+
+<a id="berne-convention-summary"></a>
+### Summary of the Berne Convention
+
+Url
+: https://www.wipo.int/treaties/en/ip/berne/summary_berne.html
+
+Author
+: WIPO
+
+Takes
+: Read 2026-12-07: protection must not be conditional on any formality; at least 50 years after the author's death - code is all-rights-reserved the moment it is written, in 181 states.
+
+
+<a id="choosealicense-no-permission"></a>
+### No License
+
+Url
+: https://choosealicense.com/no-permission/
+
+Author
+: choosealicense.com (GitHub)
+
+Takes
+: Read 2026-12-07: without a licence, others have no permission to use, modify or share; GitHub's terms let them only view and fork.
+
+
+<a id="cc0-legalcode"></a>
+### CC0 1.0 Universal: legal code
+
+Url
+: https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
+
+Author
+: Creative Commons
+
+Takes
+: Read 2026-12-07: waives rights to the maximum extent permitted, falls back to a permissive licence where a waiver fails, and waives no patent or trademark rights (4a).
+
+
+<a id="lwn-fedora-cc0-2022"></a>
+### Fedora's tempest in a teacup (CC0 for code)
+
+Url
+: https://lwn.net/Articles/902410
+
+Author
+: LWN
+
+Year
+: 2022
+
+Takes
+: Read 2026-12-07: Fedora allows CC0 for content, not code, because it does not waive patents; MIT-0 or 0BSD suggested instead.
+
+
+<a id="osi-0bsd-rename-2018"></a>
+### OSI license-review: Free Public License renamed Zero-Clause BSD
+
+Url
+: https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003830.html
+
+Author
+: Open Source Initiative
+
+Year
+: 2018
+
+Takes
+: Read 2026-12-07: 0BSD - a grant with no conditions, not even keeping the notice; it waives nothing, so it does not depend on a waiver being valid; no patent grant; used in toybox since 2013.
+
+
+<a id="sqlite-copyright"></a>
+### SQLite Copyright
+
+Url
+: https://www.sqlite.org/copyright.html
+
+Author
+: SQLite
+
+Takes
+: Read 2026-12-07: SQLite is in the public domain and needs no licence; for jurisdictions that do not recognise the public domain, a Warranty of Title is sold - certainty as a paid extra beside the code.
+
+
+<a id="german-urhg"></a>
+### German Copyright Act (UrhG), English
+
+Url
+: https://www.gesetze-im-internet.de/englisch_urhg/
+
+Author
+: Bundesministerium der Justiz
+
+Takes
+: Read 2026-12-07: copyright cannot be transferred while the author lives (section 29), so a public-domain waiver is doubtful there and moral rights stay.
+
+
+<a id="fsf-pragmatic-idealism"></a>
+### Copyleft: Pragmatic Idealism
+
+Url
+: https://www.gnu.org/philosophy/pragmatic.html
+
+Author
+: Richard Stallman
+
+Year
+: 1998
+
+Takes
+: Read 2026-12-07: since proprietary developers use copyright to stop sharing, cooperators use copyright to give each other an advantage - copyleft as copyright turned around.
+
+
+<a id="lwn-kernel-spdx-2017"></a>
+### SPDX identifiers in the kernel
+
+Url
+: https://lwn.net/Articles/739183/
+
+Author
+: LWN
+
+Year
+: 2017
+
+Takes
+: Read 2026-12-07: SPDX tags added to over 12,000 files; removing licence boilerplate a long-term goal, done from 2019 in reviewed batches (Gleixner) at about 11-15 lines a file. Counted on Linux 7.3 the same day: 80,514 of 96,080 files (84%) carry an SPDX line; 1,059 still hold the old text.
+
+
+<a id="swh-license-dataset-2023"></a>
+### The Software Heritage License Dataset (2022 Edition)
+
+Url
+: https://arxiv.org/abs/2308.11258
+
+Author
+: Jesus M. Gonzalez-Barahona et al.
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07: an archive of all public code keeps every licence file as data with its detected SPDX id and origin - in a content-addressed whole, a licence is metadata beside the content, enforced nowhere.
+
+
+<a id="unison-author-license"></a>
+### Creating an author and license
+
+Url
+: https://www.unison-lang.org/docs/tooling/author-license
+
+Author
+: Unison
+
+Takes
+: Read 2026-12-07: in a language that addresses definitions by the hash of their content, a licence is one term at a project's root, beside the definitions as data, not inside each.

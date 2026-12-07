@@ -451,3 +451,24 @@ Rejected
 
 About
 : idea-koyaanisqatsi
+
+---
+
+
+<a id="2026-12-07-idea-koyaanisqatsi-rhizoid-apart-from-the"></a>
+### idea-koyaanisqatsi: rhizoid apart from the rhizome, and licences
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turns 2026-12-07-162520 (rhizoid a lesser idea of the rhizome; licences obsolete) and 2026-12-07-162714 (his speculations; the rhizome explained in his gist); read the gist and rhizome-oco/rhizome; a read-only survey of licence-free sharing and the law; rows corrected to name rhizoid where it was measured; research the-rhizome-reads-the-same-cause and rhizome-and-licences, 12 sources, question needs-declared-or-computed, an amending decision; the page gains section 3b and a vision column in 3a.
+
+Considered
+: Superseding the first amendment for its wording - it measured rhizoid correctly and only named it the rhizome; amended instead, its research row corrected in place.
+
+Rejected
+: Taking the soup, DHT and no-licence lines as the rhizome's definition - its own texts do not say them; arguing the vision away - it is set beside the present, labelled.
+
+About
+: idea-koyaanisqatsi

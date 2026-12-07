@@ -456,3 +456,19 @@ About
 
 Asked
 : 2026-12-07
+
+
+<a id="needs-declared-or-computed"></a>
+### needs-declared-or-computed
+
+Question
+: Should a program's needs be declared once (one's decision 2026-12-07-needs-declared-once-made-true-by-their-owners) or computed from what it actually uses (the rhizome's calculation, raised in idea-koyaanisqatsi) - or the declaration checked against the computed closure, and who owns each?
+
+Status
+: open
+
+About
+: one
+
+Asked
+: 2026-12-07

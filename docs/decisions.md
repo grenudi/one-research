@@ -727,3 +727,37 @@ Scope
 
 Tracked by
 : the-narrowest-gate-is-seen
+
+
+<a id="2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns"></a>
+### 2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns
+
+Date
+: 2026-12-07
+
+Brief
+: Rhizoid is the present-day tool, the rhizome the vision; licences: 0BSD now, as one line or one row, because the law makes code all-rights-reserved; none in the vision
+
+Decision
+: Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi.
+1. Names: rhizoid is the git tool that carries topics today, a lesser, present-day moment of the rhizome; the rhizome is what its own texts say (the gist, rhizome-oco/rhizome); the author's soup over DHT or torrent and the end of licences are his speculations and are labelled so. The amendment 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default measured rhizoid where it says the rhizome.
+2. The rhizome reads the same symptoms and names the cause as identity by name (the-rhizome-reads-the-same-cause-2026-12-07): a fingerprint computed from content is a contract nobody writes or keeps. One holds both: a declared need is the contract with the distro, a computed closure would be its proof; which owns what is open (question needs-declared-or-computed).
+3. Licences, now and the vision (rhizome-and-licences-2026-12-07): now, the law makes code all-rights-reserved by default, so one keeps 0BSD - the vision's nearest present-day form, a grant with no conditions that waives nothing - and keeps it as little text as the law allows: one SPDX line per file or one row of data per base, never boilerplate propagated through files. In the vision there are no licences; nothing one builds puts a licence inside the content, so nothing has to be taken out when the law allows it.
+
+Why
+: The author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi; the rhizome's own texts say nothing of licences, DHT or torrents (the-rhizome-reads-the-same-cause-2026-12-07); Berne makes code all-rights-reserved without formality, 0BSD waives nothing so it holds everywhere, licence text already shrinks to one SPDX line (84% of Linux 7.3's files) or to data beside content (Software Heritage, Unison) - rhizome-and-licences-2026-12-07.
+
+Rejected
+: Dropping licence lines now, as the vision would: under Berne the code would become all-rights-reserved, the opposite of what the author chose 0BSD for. A public-domain dedication or CC0 instead of 0BSD: they depend on a waiver some countries refuse, and CC0 keeps patents. Arguing the vision away: it is his, labelled as speculation, and nothing one builds stands in its way. Treating the vision's DHT and soup as the rhizome's definition: its own texts do not say them.
+
+About
+: idea-koyaanisqatsi
+
+Research
+: rhizome-and-licences-2026-12-07
+
+Amends
+: 2026-12-07-the-mess-is-the-split-without-a-contract
+
+Scope
+: one-research; the author's vision of the rhizome, kept apart from rhizoid; every base's licence lines

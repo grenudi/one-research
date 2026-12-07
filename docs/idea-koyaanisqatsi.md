@@ -2,15 +2,15 @@
 
 *Koyaanisqatsi* is Hopi for "life out of balance", the title of Godfrey Reggio's 1982 film. Here it names the bloat and mess of software on a Linux machine, and asks where it comes from.
 
-**The question.** Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath. Sharpened: nobody need write it all, but 'no one can hold it all' is only a sign that nothing holds it in one place - with one shared view of all the knowledge and its relations, anyone could see the others' needs, move across layers, and their work would add to the whole by default. Is that the cause, and does the rhizome - changes carried as topics in owned forks - remove what stops work flowing back?
+**The question.** Software on Linux is heavy and tangled: the same library copied into many programs, a second and third package manager beside the system's, installers piped from the web, whole runtimes carried in containers, versions drifting apart, hundreds of distributions. The author's thesis: it comes from one split in how people think - kernel people do the kernel, language people do languages, and an application developer is allowed, even praised, not to understand the system beneath. Sharpened: nobody need write it all, but 'no one can hold it all' is only a sign that nothing holds it in one place - with one shared view of all the knowledge and its relations, anyone could see the others' needs, move across layers, and their work would add to the whole by default. Is that the cause, and does the rhizome remove what stops work flowing back - starting with rhizoid, the present-day tool that carries changes as topics in owned forks?
 
-**The answer.** Mostly yes, with one correction. In 8 of 13 symptoms the people who go around the system know it well; they go around it because the seam between a program and the OS has no contract - nothing declares what a program needs, writes or starts. And the shared view the author asks for is those contracts joined: every seam's owner and promise, askable from one place. That is structural, not a matter of attitude. Inside a commons that shares the view, work does add up by default - in the author's phone project 8 of 11 changes to our own tools landed. Toward other projects the rhizome removes the waiting - 22 changes are carried and the phone is built from them - but acceptance and review still happen at the owner's gate, and licences and a project's terms stay. The default becomes: every change offered, none forgotten.
+**The answer.** Mostly yes, with one correction. In 8 of 13 symptoms the people who go around the system know it well; they go around it because the seam between a program and the OS has no contract - nothing declares what a program needs, writes or starts. And the shared view the author asks for is those contracts joined: every seam's owner and promise, askable from one place. That is structural, not a matter of attitude. Inside a commons that shares the view, work does add up by default - in the author's phone project 8 of 11 changes to our own tools landed. Toward other projects rhizoid, the rhizome's present-day moment, removes the waiting - 22 changes are carried and the phone is built from them - but acceptance and review still happen at the owner's gate, and licences and a project's terms stay. The default becomes: every change offered, none forgotten.
 
 **What comes next.** First, make the narrowest gate seen: 20 of the phone project's 31 unsent changes wait on one person's word or sign-off. Then make the first symptom a question the machine answers - which copies the software here carries of what the distro provides - and let a developer ask the same before acting. Then measure give-back over time against Debian's 9% of patches forwarded, and the symptoms beyond one machine.
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 91 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-07) - 13 symptoms, each with the cause its evidence points to, 104 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
 
 ## 1. The split, drawn
 
@@ -317,9 +317,9 @@ flowchart LR
 
 **Amended after the author's sharpening (section 3a).** The harm is not only a matter of culture. That no one can hold the whole is a sign that nothing holds it in one place, and the contract and the shared view are one thing seen twice: the view is every seam's contract and owner, joined.
 
-## 3a. Sharpened: one shared view, and the rhizome
+## 3a. Sharpened: one shared view; rhizoid today, the rhizome as vision
 
-The author answered the counter-thesis. Nobody should have to write it all. But that no one can hold it all is only a sign that nothing holds it in one place. With one shared view of all the knowledge and its relations, anyone sees the others' needs and responsibilities, moves across layers, and their work adds to the whole by default, not as an opt-in. Asked what stops that (upstream acceptance, licences, the cost of review), he answered: the rhizome's concept. Both were tested. His own phone project, linux-phone-oco, is the measured case.
+The author answered the counter-thesis. Nobody should have to write it all. But that no one can hold it all is only a sign that nothing holds it in one place. With one shared view of all the knowledge and its relations, anyone sees the others' needs and responsibilities, moves across layers, and their work adds to the whole by default, not as an opt-in. Asked what stops that (upstream acceptance, licences, the cost of review), he answered: the rhizome's concept. Then he set the two apart. **Rhizoid** is the git tool that carries changes as topics in owned forks today, a lesser, present-day moment of the rhizome. **The rhizome** is his vision: one shared, mergeable soup of nodes inside ONE, shared over DHT or torrent, a living organism with no labels on it. Rhizoid was measured; the vision is set beside it. His own phone project, linux-phone-oco, is the measured case.
 
 ```mermaid
 flowchart LR
@@ -340,13 +340,28 @@ flowchart LR
 
 *What to see: the shared view is not a dashboard beside the contracts. It is the contracts joined. Inside the commons that shares it, work adds up by default. Toward other projects it is offered by default and accepted at their gate. The narrowest gate measured today is our own.*
 
-| Blocker | What the rhizome does | Measured | Source |
-|---|---|---|---|
-| **Upstream acceptance** | eliminates the waiting; moves the acceptance | 22 topics carried in linux-phone-oco's forks; the phone is built from them, nothing waits. 1 of 34 outside items landed; each carried topic costs at every rebase, lowered by assemble and rerere. | [Generic Kernel Image (GKI) project](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) |
-| **Licences and a project's terms** | leaves them, declared | Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo's list took our 3 patches off; Nura and Gentoo ban AI-made work. | [SourceHut Terms of Service](https://man.sr.ht/terms.md) |
-| **The cost of review** | moves it; today it waits on us | Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author's word or sign-off. | [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) |
+| Blocker | What rhizoid does today | Measured | In the rhizome, the author's vision | Source |
+|---|---|---|---|---|
+| **Upstream acceptance** | eliminates the waiting; moves the acceptance | 22 topics carried in linux-phone-oco's forks; the phone is built from them, nothing waits. 1 of 34 outside items landed; each carried topic costs at every rebase, lowered by assemble and rerere. | *none to accept: any snapshot merges with any other on demand* | [Generic Kernel Image (GKI) project](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) |
+| **Licences and a project's terms** | leaves them, declared | Licences decided once per path; the walls met were terms: SourceHut forbids LLM-written content, so sxmo's list took our 3 patches off; Nura and Gentoo ban AI-made work. | *none: licence lines do nothing in one shared soup and drop out as dead weight* | [SourceHut Terms of Service](https://man.sr.ht/terms.md) |
+| **The cost of review** | moves it; today it waits on us | Topics are small units reviewed once and carried; 8 of 11 landed where the review is ours. Toward the world it is done twice, and 20 of 31 unsent items wait on the author's word or sign-off. | *not said by the author yet* | [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) |
 
-*So:* the rhizome removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project's terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).
+*So, today:* rhizoid removes the **waiting**, and makes give-back a tracked default rather than a forgotten one. It **moves** acceptance and review to their own time, at the cost of every rebase. It **leaves** licences and a project's terms, declared once instead of discovered late. A shared view made work flow back by default only under one owner (Google). Debian, whose whole source is one view, forwarded 9% of its patches. Details: findings 5 to 7 below; the measure is in [linux-phone-oco-upstreaming.txt](../research/idea-koyaanisqatsi/2026-12-07/linux-phone-oco-upstreaming.txt).
+
+## 3b. Rhizoid now, the rhizome as vision, and licences
+
+**Rhizoid** is the git tool that carries changes as topics in owned forks today. Its own base calls it "resembles a rhizome, simpler". **The rhizome** is what its own texts say: [the author's gist](https://gist.github.com/grenudi/82dfa243bab78516bee4424096516c94) and [rhizome-oco/rhizome](https://github.com/rhizome-oco/rhizome). It reads the same symptoms counted here: a private browser engine per app, a dependency folder per project, a base image per service. Its cause is that *things are identified by name*, and its cure is to *replace a guess with a calculation*, with identity as a fingerprint of a thing's structure and everything beneath it. A computed fingerprint is a contract nobody has to write or keep. It also asks whether a program's needs should be declared, as one decided, or computed from what the program uses. That stays open (`tad q row --id needs-declared-or-computed`).
+
+The author's vision goes further. He calls these lines his speculations: one shared, mergeable soup of nodes, shared over DHT or torrent inside ONE, with no licences, because licence lines would do nothing there and drop out as dead weight. It is set here beside what stands today, not argued away:
+
+| | Now | The vision (the author's speculation) |
+|---|---|---|
+| The default | Under the Berne Convention, code is all-rights-reserved the moment it is written. Without a licence, others may only look. | Nothing to reserve: one shared system, any snapshot merged with any other on demand. |
+| What we carry | **0BSD**: a grant with no conditions that waives nothing, so it holds in every country. It is the vision's nearest present-day form, and the reason the author chose it. | No licence, no mention of one. |
+| The licence text | Already shrinking. The kernel replaced 11-15 lines of boilerplate per file with one SPDX line (84% of Linux 7.3's files). Software Heritage and Unison hold a licence as data beside the content. | Gone: a line that does nothing is dropped as dead weight. |
+| What it would take | | The law's default turned round in 181 Berne states; patents, trademarks and moral rights waived or gone. No country was found moving there. |
+
+*The line between them:* keep 0BSD while the law makes code all-rights-reserved. Keep it as little text as the law allows: one line per file, or one row per base, never boilerplate carried through files. Put nothing inside the content that would have to be taken out once the law allows it.
 
 ## 4. One system, preferences as options
 
@@ -399,7 +414,9 @@ flowchart LR
 4. **A distro answers by SQL and APIs to those who know where to ask, and in prose to developers; nobody answers what a program would duplicate - one's needs, bindings and drift join into it**
 5. **A shared view is the need people name first and lets work cross layers; it made work flow back by default only under one owner - elsewhere acceptance stays at the owner's gate**
 6. **linux-phone-oco: one base let work cross six layers and twenty places; 8 of 11 items landed in our tools, 1 of 34 in the world's; 20 unsent wait on the author**
-7. **The rhizome eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences and terms, declared**
+7. **Rhizoid, the rhizome's present-day moment, eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences**
+8. **The rhizome's own texts read the same symptoms and name the cause as identity by name: a computed fingerprint is a contract nobody writes; it challenges declared needs**
+9. **Now, code is all-rights-reserved by default and 0BSD is the vision's nearest form; licence lines already shrink to one SPDX line or one row of data; no licences needs the law changed**
 
 <details><summary>13 symptoms with evidence and measures: 8 point to a missing contract, 3 to incentive, 1 to ignorance, 1 to real need; who pays is almost never who chose</summary>
 
@@ -495,11 +512,11 @@ Ask: `tad q row --id linux-phone-oco-as-a-case-2026-12-07`
 
 </details>
 
-<details><summary>The rhizome eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences and terms, declared</summary>
+<details><summary>Rhizoid, the rhizome's present-day moment, eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences</summary>
 
 *Asked:* Does the rhizome's concept - topics carried in owned forks, tags, following upstream - eliminate, move or leave the blockers of contributing by default: upstream acceptance, licences, the cost of review?
 
-The author's answer to the three blockers of contributing by default (turn 2026-12-07-161726-idea-koyaanisqatsi): the rhizome's concept eliminates them. Read from git-rhizoid's own base and measured on linux-phone-oco, each blocker plainly:
+Named apart after the author's turn 2026-12-07-162520-idea-koyaanisqatsi: rhizoid is the git tool that carries topics today, a lesser, present-day moment of the rhizome; the rhizome is his vision - one shared, mergeable soup of nodes inside ONE, shared over DHT or torrent. What follows measures rhizoid; the rhizome is weighed against licences in rhizome-and-licences-2026-12-07. The author's answer to the three blockers of contributing by default (turn 2026-12-07-161726-idea-koyaanisqatsi): the rhizome's concept eliminates them. Read from git-rhizoid's own base and measured on linux-phone-oco, each blocker plainly:
 
 Upstream acceptance - eliminated as a wait, moved as a cost. A cutting is an owned fork; our changes are topics assembled onto each new base (rhizoid assemble, rerere shared), a topic upstream rejected stays carried and names its item, and the patch branch against the tracking branch is a clean patch any upstream can take (git-rhizoid design log; the author's 2026-12-03 turn in rust-ide-one: "why do we need to wait on anything?"). Measured: 22 topics carried in linux-phone-oco's forks and the phone is built from them; nothing waits on an upstream to work. What does not go away: the work reaches the world's whole only when the upstream takes it (1 of 34 so far), and each carried topic costs at every rebase - Android's device kernels carried up to half their code out of tree with fixes up to 18 months late until a stable interface and upstream-first cured it (GKI); Desaulniers 2023 models the cost as rebases times conflict. Rhizoid lowers that cost (assemble, rerere, carried apart from on-its-way in status), it does not remove it.
 
@@ -507,11 +524,45 @@ Licences - left, made declared. A licence travels with the code; carrying it cha
 
 Review - moved, and today it waits on us. Topics are small reviewable units, reviewed once and carried; within the commons that shares the view and the review (ideal-agent, idealkb) 8 of 11 items landed. Toward the world, review is done twice - ours, then the upstream's (Rigby and Bird 2013: about two reviewers a change; the kernel's about 1.3 responses a patch). Measured: 20 of the 31 unsent items in linux-phone-oco wait on the author's word, authorship or sign-off - the Developer Certificate of Origin and the AI policies put one human in the loop of every give-back, and that human is the narrowest gate.
 
-So the rhizome eliminates waiting, and makes give-back a tracked default rather than a forgotten one (every carried topic an item with a state and an end); it moves acceptance and review to where they can be done in their own time; it leaves licences and terms, declared instead of discovered late. "Contributes by default" holds inside the commons; toward the world it becomes "offered by default, accepted at the owner's gate".
+So rhizoid eliminates waiting, and makes give-back a tracked default rather than a forgotten one (every carried topic an item with a state and an end); it moves acceptance and review to where they can be done in their own time; it leaves licences and terms, declared instead of discovered late. "Contributes by default" holds inside the commons; toward the world it becomes "offered by default, accepted at the owner's gate".
 
 *Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
 
 Ask: `tad q row --id rhizome-and-the-three-blockers-2026-12-07`
+
+</details>
+
+<details><summary>The rhizome's own texts read the same symptoms and name the cause as identity by name: a computed fingerprint is a contract nobody writes; it challenges declared needs</summary>
+
+*Asked:* What do the rhizome's own texts (the gist, rhizome-oco/rhizome) say of software's mess and its cause, and how does that meet this research's verdict and one's decisions?
+
+The rhizome is what its own texts say - the author's gist (Rhizome-1.md, 2026-08-01) and the rhizome-oco/rhizome repository (manifesto, roadmap, 26 concepts); his later lines about a shared soup over DHT or torrent and the end of licences are, in his own words, speculations (turn 2026-12-07-162714-idea-koyaanisqatsi). Rhizoid is the present-day git tool, named in its own base as "resembles a rhizome, simpler" (git-rhizoid session log, name-chosen-rhizoid).
+
+The rhizome reads the same symptoms this research counted - a private browser engine in each of five apps, 80% redundant by arithmetic; node_modules and Rust build folders per project; a gigabyte base image per service; registries re-serving near-identical bytes - and names its own cause: things are identified by a name a human chose, versions describe whole components too coarsely, boundaries are walls, and isolation is the default. Its history matches this research's finding that the duplication is not carelessness: shared libraries failed on name-identified versions (DLL hell), so the industry consciously chose bundling as the lesser evil. Its cure is one move - replace a guess with a calculation: identity by a fingerprint of a thing's structure and everything beneath it, the closure of what is used instead of the package, a change as a divergence that disturbs nobody, no version numbers.
+
+Against this research's verdict: it agrees that the people who duplicate are not ignorant - they chose duplication because sharing had no safe identity. It sharpens "a missing contract" into "a missing identity": a content fingerprint is a contract nobody has to write or keep, because it is computed. It also challenges one of one's own decisions: needs declared once (2026-12-07-needs-declared-once-made-true-by-their-owners) is, in the rhizome's table, a guess from a declared list, where the rhizome computes what a thing needs by following actual use. The two meet where a declaration can be checked against the computed use - the declared need as the contract with the distro, the computed closure as its proof - and that meeting is open, not settled here.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id the-rhizome-reads-the-same-cause-2026-12-07`
+
+</details>
+
+<details><summary>Now, code is all-rights-reserved by default and 0BSD is the vision's nearest form; licence lines already shrink to one SPDX line or one row of data; no licences needs the law changed</summary>
+
+*Asked:* The author's vision: licences obsolete, dead weight in one shared mergeable system. What does the world know about licence-free sharing, licences in content-addressed systems, and what stands today?
+
+The author's vision (turn 2026-12-07-162520-idea-koyaanisqatsi, his speculation by his own word, 2026-12-07-162714): licences are an obsolete remnant and bloat; in one shared system where any snapshot merges with any other on demand, licence lines do nothing and drop out as dead weight; he chose 0BSD only so that all-rights-reserved is not assumed by default. Recorded as his vision, not argued away; the world's knowledge set beside it, so the line between now and the vision is plain.
+
+Now. Under the Berne Convention (181 states) protection needs no formality: code is all-rights-reserved the moment it is written, and without a licence others may only look (GitHub: view and fork). So today a licence line is the only thing that grants permission - which is exactly why 0BSD is needed now: it is the vision's nearest present-day form. 0BSD grants everything with no conditions, not even keeping the notice, and waives nothing, so it does not depend on whether a jurisdiction accepts a waiver. The waiving instruments fall short somewhere: public-domain dedication fails where copyright cannot be given up (German UrhG section 29, moral rights); CC0 falls back to a licence and keeps patents (so Fedora took it for content, not code, 2022); the Unlicense and the WTFPL carry no patent clause, the WTFPL no disclaimer; SQLite, public domain, sells a Warranty of Title for countries that do not recognise it. Copyleft is copyright turned around (Stallman 1998) - an answer to the default, not to sharing.
+
+Licence lines as weight - the author's point, measured: the kernel replaced licence boilerplate (about 11-15 lines a file) by one SPDX line in reviewed batches from 2017; on Linux 7.3, 80,514 of 96,080 files carry the one line and 1,059 still the old text (counted 2026-12-07). In content-addressed wholes the licence already moves out of the content: Software Heritage keeps every licence file as data with its detected SPDX id, enforced nowhere; Unison, which addresses definitions by their content's hash, holds a licence as one term at a project's root, beside the definitions. That is the step between: the licence as one row of data beside the content, never a string propagated through files.
+
+The vision would need: the default turned round in law (no jurisdiction found moving there - Berne binds 181 states); patents and trademarks waived or gone (no copyright instrument touches them); moral rights, which droit d'auteur countries do not let anyone waive. The rhizome's own texts (gist, manifesto) say nothing of licences; nothing in them needs one, and nothing in them removes the law around them.
+
+*Material:* [research/idea-koyaanisqatsi/2026-12-07/](../research/idea-koyaanisqatsi/2026-12-07/)
+
+Ask: `tad q row --id rhizome-and-licences-2026-12-07`
 
 </details>
 
@@ -539,7 +590,7 @@ Every developer learns every layer (the author's thesis read literally): not fea
 
 *Plainly.* Picture a city where every shop brings its own water pipes, because the city never published where its mains run or what pressure they hold. The fault is not that shopkeepers are not plumbers; it is that the city does not say.
 
-### Amended: 2026-12-07, after the author's later turns
+### Amended, 2026-12-07: the shared view, and rhizoid against the three blockers
 
 **The split's harm is structural: the cure is one shared view of every seam's contract and owner; the rhizome eliminates waiting, moves acceptance and review, leaves licences** (`2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
 
@@ -560,6 +611,26 @@ Keeping the verdict 'a culture claim, not a structural cause': the author's shar
 *Binds:* one-research; linux-phone-oco (its upstream items and the author's gate, offered through the Top); git-rhizoid (carried topics); the author's thesis.
 
 
+### Amended, 2026-12-07: rhizoid apart from the rhizome, and licences
+
+**Rhizoid is the present-day tool, the rhizome the vision; licences: 0BSD now, as one line or one row, because the law makes code all-rights-reserved; none in the vision** (`2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
+
+Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi.
+1. Names: rhizoid is the git tool that carries topics today, a lesser, present-day moment of the rhizome; the rhizome is what its own texts say (the gist, rhizome-oco/rhizome); the author's soup over DHT or torrent and the end of licences are his speculations and are labelled so. The amendment 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default measured rhizoid where it says the rhizome.
+2. The rhizome reads the same symptoms and names the cause as identity by name (the-rhizome-reads-the-same-cause-2026-12-07): a fingerprint computed from content is a contract nobody writes or keeps. One holds both: a declared need is the contract with the distro, a computed closure would be its proof; which owns what is open (question needs-declared-or-computed).
+3. Licences, now and the vision (rhizome-and-licences-2026-12-07): now, the law makes code all-rights-reserved by default, so one keeps 0BSD - the vision's nearest present-day form, a grant with no conditions that waives nothing - and keeps it as little text as the law allows: one SPDX line per file or one row of data per base, never boilerplate propagated through files. In the vision there are no licences; nothing one builds puts a licence inside the content, so nothing has to be taken out when the law allows it.
+
+*Why.* The author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi; the rhizome's own texts say nothing of licences, DHT or torrents (the-rhizome-reads-the-same-cause-2026-12-07); Berne makes code all-rights-reserved without formality, 0BSD waives nothing so it holds everywhere, licence text already shrinks to one SPDX line (84% of Linux 7.3's files) or to data beside content (Software Heritage, Unison) - rhizome-and-licences-2026-12-07.
+
+<details><summary>What was weighed and not chosen</summary>
+
+Dropping licence lines now, as the vision would: under Berne the code would become all-rights-reserved, the opposite of what the author chose 0BSD for. A public-domain dedication or CC0 instead of 0BSD: they depend on a waiver some countries refuse, and CC0 keeps patents. Arguing the vision away: it is his, labelled as speculation, and nothing one builds stands in its way. Treating the vision's DHT and soup as the rhizome's definition: its own texts do not say them.
+
+</details>
+
+*Binds:* one-research; the author's vision of the rhizome, kept apart from rhizoid; every base's licence lines.
+
+
 ## 8. Next, and what proves each done
 
 ```mermaid
@@ -569,9 +640,9 @@ flowchart LR
     what_would_i_duplicate["what would i duplicate"]
     give_back_measured_against_debian["give back measured against debian"]
     symptoms_measured_on_a_second_distro["symptoms measured on a second distro"]
+    os_drift_is_a_query["os drift is a query"] --> bundled_copies_are_a_query
     bundled_copies_are_a_query["bundled copies are a query"] --> what_would_i_duplicate
     argenv_declares_needs["argenv declares needs"] --> what_would_i_duplicate
-    os_drift_is_a_query["os drift is a query"] --> bundled_copies_are_a_query
 ```
 
 | Step | For | Proof |
@@ -592,16 +663,23 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 
 *The author, 2026-12-07T17:17:26+01:00:* ""upstream acceptance, licences, the cost of review." and how rhizome's concept eliminates all that bullshit" (`tad q row --id 2026-12-07-161726-idea-koyaanisqatsi`)
 
-<details><summary>The 91 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T17:25:20+01:00:* "yes, but thats rhizoid as lesser idea of rhizome. licences will be eliminated as obsolete, when its one shared system and anyone can have a snapshot that is mergable with others on demand, who is there will be to license and what for. license are bloat in themselves, that burdents project to propagate strings in their files. if anyone would put some license lines in rhizome they wouldnt be functional and another persons rhizome would just not include them as they are doing nothing, and are dead weight. but again, its a notioned vision of rhizome, rhizome is same moment of ONE, and we discover moments of them here and there thx to one-research. but licenses is an obsolete remnant, i chose bsd0 so that all rights reserved wouldnt be assumed by default, but im not in licensing systems, and dont whant to be in them more than necessary, when in some distant future there will be one and rhizome it will have no licenses and no mention of them and not even any explanation whatso ever, people will share nodes of "the soup" of rhizome over dht/torrent protocols built into the one and will have 0 care about who and what has to think about it regarding licenses, as the whole system will be like a live organism, no label will be able to put on to it, no rigid structure, a license a pattent paradime , nothing, and at the same time those who enjoy all that will be able to use rhizome,one behind closed doors, stamping it with licenses all over the place no one will care" (`tad q row --id 2026-12-07-162520-idea-koyaanisqatsi`)
+
+*The author, 2026-12-07T17:27:14+01:00:* "these are my speculations and some relations can be seen from rhizoid gist on my github and other resourses where we have rhizome explained if any" (`tad q row --id 2026-12-07-162714-idea-koyaanisqatsi`)
+
+<details><summary>The 104 sources, each with what was taken and the day it was read</summary>
 
 - [Dependency Solving Is Still Hard, but We Are Getting Better at It](https://arxiv.org/abs/2011.07851) - Read 2026-12-07: dependency solving is NP-complete; SAT solvers spread, solvers shared across ecosystems mostly did not - partly hard in itself, cured by a declared model and a solver, not by knowledge.
 - [Generic Kernel Image (GKI) project](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) - Read 2026-12-07: before GKI up to 50% of device kernel code was out of tree, security backports prohibitively expensive, LTS fixes up to 18 months late; the cure was a stable module interface (KMI) and upstream-first - a contract at the seam, not a view.
 - [AppStream specification](https://www.freedesktop.org/software/appstream/docs/) - Read 2026-12-07: metadata about components, the same across distros, used by GNOME Software, Discover, Flathub.
 - [Arch Linux staff](https://archlinux.org/people/) - Observed 2026-12-07: 22 developers and 70 package maintainers (the lists may overlap).
 - [Codebook: Discovering and Exploiting Relationships in Software Repositories](https://thomas-zimmermann.com/publications/files/begel-icse-2010.pdf) - Read 2026-12-07: one graph of people, code, work items, bugs; 1,000 engineers asked: who the engineers for a feature are 83%, an expert 67%, where another team's code lives 64%, who my change affects 57% - the need for a shared view of needs and responsibilities is real; no measured effect published.
+- [Summary of the Berne Convention](https://www.wipo.int/treaties/en/ip/berne/summary_berne.html) - Read 2026-12-07: protection must not be conditional on any formality; at least 50 years after the author's death - code is all-rights-reserved the moment it is written, in 181 states.
 - [Preventing the Collapse of Civilization](https://www.youtube.com/watch?v=ZSRHeXYDLko) - Read in summary 2026-12-07: knowledge is lost across generations when tools hide it; each generation forgets the layers below until none can keep them - the strongest support for the author's thesis, argued from history, not measured.
 - [No Silver Bullet: Essence and Accident in Software Engineering](https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf) - Read 2026-12-07: essential complexity cannot be removed, accidental can; with The Mythical Man-Month's conceptual integrity from one or a few minds - the design owned whole, the work beneath it divided.
 - [The Cargo Book: Dependency Resolution](https://doc.rust-lang.org/cargo/reference/resolver.html) - Read 2026-12-07: duplicates arise across semver-incompatible versions and cause problems when types cross them; cargo tree -d exists to find them, for build time and binary size.
+- [CC0 1.0 Universal: legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) - Read 2026-12-07: waives rights to the maximum extent permitted, falls back to a permissive licence where a waiver fails, and waives no patent or trademark rights (4a).
+- [No License](https://choosealicense.com/no-permission/) - Read 2026-12-07: without a licence, others have no permission to use, modify or share; GitHub's terms let them only view and fork.
 - [The Mirroring Hypothesis: Theory, Evidence, and Exceptions](https://dash.harvard.edu/entities/publication/73120379-10f0-6bd4-e053-0100007fdf3b) - Read 2026-12-07: 142 studies; mirroring common in firms, but open collaborative projects break it - shared visible artefacts and modular code coordinate people without an organisational tie: the interface does the coordinating.
 - [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html) - Read 2026-12-07: a system copies the communication structure of the organisation that made it; where people do not talk, the system has no interface either.
 - [CVE-2002-0059: zlib double free](https://nvd.nist.gov/vuln/detail/CVE-2002-0059) - Read 2026-12-07: advisories had to chase packages carrying their own zlib or linking it statically (rsync, rrdtool); no final count of the copies was ever published.
@@ -626,8 +704,10 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Flatpak - a security nightmare](https://flatkill.org/) - Read 2026-12-07: Flathub apps shipped git 2.9.3 still open to CVE-2018-11235; runtime fixes months behind distros; filesystem=host empties the sandbox.
 - [Introduction to Flatpak](https://docs.flatpak.org/en/latest/introduction.html) - Read 2026-12-07: the stated reason - each distribution has its own package managers and formats, incompatible with each other.
 - [os-release](https://www.freedesktop.org/software/systemd/man/latest/os-release.html) - Read 2026-12-07: a small declared file every distro fills - thin contracts that ask little spread (with XDG base dirs, Desktop Entry).
+- [Copyleft: Pragmatic Idealism](https://www.gnu.org/philosophy/pragmatic.html) - Read 2026-12-07: since proprietary developers use copyright to stop sharing, cooperators use copyright to give each other an advantage - copyleft as copyright turned around.
 - [CyberInsecurity: The Cost of Monopoly](https://www.schneier.com/essays/archives/2003/09/cyberinsecurity_the.html) - Read in summary 2026-12-07: one dominant system is one failure mode for all - the case for diversity.
 - [USE flag](https://wiki.gentoo.org/wiki/USE_flag) - Read 2026-12-07: options decided at build; the official binary host (Dec 2023) covers default flags only - combinations do not scale.
+- [German Copyright Act (UrhG), English](https://www.gesetze-im-internet.de/englisch_urhg/) - Read 2026-12-07: copyright cannot be transferred while the author lives (section 29), so a public-domain waiver is doubtful there and moral rights stay.
 - [git-rhizoid design log (concepts and decisions)](https://git-rhizoid.github.io/) - Read 2026-12-07 from its base: a cutting is an owned fork; the tracking branch only fast-forwards, our changes are topics on a patch branch; assemble merges a named list of topics onto a fresh base with rerere and tags it; a topic upstream rejected stays carried, naming its upstream item; the patch branch against the tracking branch is a clean patch upstream can take without knowing rhizoid; an integration cutting carries its topics onto each new release by itself.
 - [The Full-Source Bootstrap: Building from source all the way down](https://guix.gnu.org/en/blog/2023/the-full-source-bootstrap-building-from-source-all-the-way-down/) - Read 2026-12-07: the whole distribution built from a seed of a few hundred bytes - trust and reproducibility as properties of the whole graph.
 - [The Rise and Decline of an Open Collaboration System](https://meta.wikimedia.org/wiki/Research:The_Rise_and_Decline) - Read 2026-12-07: good-faith newcomers did not change, but their edits were rejected more often and that predicts the fall in retention - when work accumulates by default, the gate moves to reverting after the fact.
@@ -646,7 +726,9 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Development statistics for 7.2](https://lwn.net/Articles/1088776/) - Read 2026-12-07: 613 first-time contributors of 2,652 developers (335 in 6.12, 530 in 7.1); Corbet names LLMs as letting new people write kernel patches - the jump came without a new shared view.
 - [APT Rust requirement raises questions](https://lwn.net/Articles/1046841/) - Read 2026-12-07: Debian 13 notes its infrastructure cannot rebuild packages that link statically, so Go and Rust get limited security support; sqv pulls more than 40 crates; Static-Built-Using proposed 2022, not adopted.
 - [Debian discusses vendoring - again](https://lwn.net/Articles/842580) - Read 2026-12-07: the same fight on Debian's side; the Rust team turns each crate into a package (debcargo), vendoring a last resort.
+- [Fedora's tempest in a teacup (CC0 for code)](https://lwn.net/Articles/902410) - Read 2026-12-07: Fedora allows CC0 for content, not code, because it does not waive patents; MIT-0 or 0BSD suggested instead.
 - [Vendoring Go packages by default in Fedora](https://lwn.net/Articles/1005655) - Read 2026-12-07: the Go SIG asked relief from one package per module; F43 'Golang packages vendored by default' - a distro giving up its contract to a language's.
+- [SPDX identifiers in the kernel](https://lwn.net/Articles/739183/) - Read 2026-12-07: SPDX tags added to over 12,000 files; removing licence boilerplate a long-term goal, done from 2019 in reviewed batches (Gleixner) at about 11-15 lines a file. Counted on Linux 7.3 the same day: 80,514 of 96,080 files (84%) carry an SPDX line; 1,059 still hold the old text.
 - [Packaging Rust for Fedora](https://lwn.net/Articles/912202) - Read 2026-12-07: Fedora kept one package per crate - the cost of holding the contract against a language's own manager.
 - [In Search of Socio-Technical Congruence: A Large-Scale Longitudinal Study](https://arxiv.org/abs/2105.08198) - Read 2026-12-07: in 25 open projects, coordination matching technical dependencies is not related to bugs or churn in any time window - the benefit of awareness alone is contested (against Cataldo and Herbsleb's findings in firms).
 - [An Empirical Study of Build Maintenance Effort](https://rebels.cs.uwaterloo.ca/papers/icse2011src_mcintosh.pdf) - Read 2026-12-07: build upkeep adds up to 27% overhead on source changes and 44% on test changes; projects with dedicated build experts cut it to 22% and 24% - specialising a layer reduced the harm.
@@ -656,6 +738,7 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [NixOS: A Purely Functional Linux Distribution](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C1ACBA2A51D2E5466820F5B5086EA2CE/S0956796810000195a.pdf) - Read 2026-12-07: the module system as separation of concerns and extensibility - the whole OS as one option tree.
 - [Details about the event-stream incident](https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident) - Read 2026-12-07: a package of about 2 million weekly downloads handed to a stranger, who added flatmap-stream to steal Copay wallet keys.
 - [Breaking Bad? Semantic Versioning and Impact of Breaking Changes in Maven Central](https://arxiv.org/abs/2110.07889) - Read 2026-12-07: 83.4% of upgrades comply with semver; non-major breaking releases fell from 67.7% (2005) to 16% (2018) - a declared contract with tools that check it measurably changed behaviour.
+- [OSI license-review: Free Public License renamed Zero-Clause BSD](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003830.html) - Read 2026-12-07: 0BSD - a grant with no conditions, not even keeping the notice; it waives nothing, so it does not depend on a waiver being valid; no patent grant; used in toybox since 2013.
 - [osquery README and latest release metadata](https://raw.githubusercontent.com/osquery/osquery/master/README.md) - read 2026-12-02: exposes an operating system as a high-performance relational database queried in SQL; tables via plugin API; release 5.24.1 of 2026-10-29 has Linux aarch64 builds.
 - [A Philosophy of Software Design](https://web.stanford.edu/~ouster/cgi-bin/book.php) - Read 2026-12-07 (from summaries): deep modules - a simple interface over much function - against shallow ones whose interface costs nearly what it hides.
 - [On the Criteria To Be Used in Decomposing Systems into Modules](https://dl.acm.org/doi/10.1145/361598.361623) - Read 2026-12-07: each module hides one decision likely to change, behind an exactly specified interface - abstraction as a contract with something hidden behind it, never hiding without the specification.
@@ -668,6 +751,8 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [Software disenchantment](https://tonsky.me/blog/disenchantment/) - Read 2026-12-07: Windows 95 30 MB, Windows 10 4 GB; an Android with no apps nearly 6 GB; a keyboard app 150 MB - growth paid by users, invisible to the maker.
 - [Repology API](https://repology.org/api) - read 2026-12-02: /api/v1/project and /projects return per-package repo, srcname, binname, version, status, licenses, maintainers; one request per second; bulk users should use the database dump; stability not guaranteed.
 - [RFC 9413: Maintaining Robust Protocols](https://www.rfc-editor.org/rfc/rfc9413) - Read 2026-12-07: being liberal in what you accept lets bugs harden into a de facto specification; strict checking and active upkeep instead - tolerance where a contract should be is a cause of mess.
+- [Rhizome: what software could be, if we fixed the thing we got wrong in 1965 (gist, Rhizome-1.md)](https://gist.github.com/grenudi/82dfa243bab78516bee4424096516c94) - Read 2026-12-07 (80 KB, updated 2026-08-01): the same symptoms counted (a private browser engine per app, 80% of it redundant by arithmetic; node_modules per project; Rust build folders; a gigabyte base image per service) and their cause - things identified by name, versions too coarse, boundaries as walls, isolation the default; duplication consciously adopted as the lesser evil after DLL hell. The cure: identity by a fingerprint of structure and everything beneath (Merkle, alpha-equivalence), the closure instead of the package, grafting, changing as diverging, no version numbers; replace a guess with a calculation - what a program needs computed by following actual use, not a declared list. Every piece already exists (Unison, monorepos, josh, Kconfig, rustdoc JSON). It says nothing of licences, DHT or torrents.
+- [Rhizome: manifesto, roadmap and data (rhizome-oco/rhizome, origin/main bfb1da4)](https://github.com/rhizome-oco/rhizome) - read 2026-12-02: software identified by a fingerprint of its structure and everything beneath it; the graph is the source of truth and text a rendering; no files, views instead; values in the graph instead of configuration; one move: replace a guess with a calculation. Status: idea whole and planned (Hypha, 8 phases), nothing built.
 - [Convergent Contemporary Software Peer Review Practices](https://www.microsoft.com/research/publication/convergent-software-peer-review-practices/) - Read 2026-12-07: a median of two reviewers per change across firms and open projects, two about optimal - the bottleneck is reviewers' attention.
 - [NixOS options search (nixos-unstable)](https://search.nixos.org/options) - Observed 2026-12-07 from its search backend (index latest-53-nixos-unstable): 26,194 options; 25.11 added 1,778 and removed 807 - with RFC 42 (one typed settings per program) because one option per setting grows without end.
 - [Programmers' Build Errors: A Case Study (at Google)](https://research.google/pubs/programmers-build-errors-a-case-study-at-google/) - Read 2026-12-07: dependency errors were the leading cause of build failures (about 53% C++, 65% Java), mostly a use the BUILD file did not declare - visible only because Bazel enforces the declaration.
@@ -675,9 +760,12 @@ The failing test: [bundled_copy_is_drift.rs](../research/idea-koyaanisqatsi/2026
 - [The Wealth of Nations, Book V ch. 1 part III](https://www.econlib.org/library/Smith/smWN.html) - Read 2026-12-07: division of labour is the source of productivity (Book I), and its own cost - a man on a few simple operations becomes 'as stupid and ignorant as it is possible'; the remedy he gives is general education beside the division, not its end.
 - [SourceHut Terms of Service](https://man.sr.ht/terms.md) - Read 2026-11-19 by linux-phone-oco (giving-back-by-distro): LLM-written content forbidden since 2026-09-10 - a project's terms, not a licence, closed sxmo's list to our patches.
 - [The Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/) - read 2026-12-03: 'All non-trivial abstractions, to some degree, are leaky'; TCP, virtual memory, SQL and NFS each show the layer below when it fails or slows.
+- [SQLite Copyright](https://www.sqlite.org/copyright.html) - Read 2026-12-07: SQLite is in the public domain and needs no licence; for jurisdictions that do not recognise the public domain, a Warranty of Title is sold - certainty as a paid extra beside the code.
 - [Winding down my Debian involvement](https://michael.stapelberg.ch/posts/2019-03-10-debian-winding-down/) - Read 2026-12-07: slow uploads, many parallel ways to do one thing in the build stack, change too hard - a maintainer worn out by the organising.
 - [Social Barriers Faced by Newcomers Placing Their First Contribution in Open Source Software Projects](https://users.ime.usp.br/~gerosa/papers/CSCW_2015.pdf) - Read 2026-12-07: 58 barriers in 6 categories, 45 technical (orientation, where to start, docs, code, environment) and 13 social (reception) - a shared view answers many of the 45, not the reception.
+- [The Software Heritage License Dataset (2022 Edition)](https://arxiv.org/abs/2308.11258) - Read 2026-12-07: an archive of all public code keeps every licence file as data with its detected SPDX id and origin - in a content-addressed whole, a licence is metadata beside the content, enforced nowhere.
 - [WE DO NOT BREAK USERSPACE (LKML)](https://lkml.org/lkml/2012/12/23/75) - Read 2026-12-07: the kernel's ABI promise - the one stable contract in Linux.
+- [Creating an author and license](https://www.unison-lang.org/docs/tooling/author-license) - Read 2026-12-07: in a language that addresses definitions by the hash of their content, a licence is one term at a project's root, beside the definitions as data, not inside each.
 - [Universal Blue](https://universal-blue.org/) - Read 2026-12-07: Bluefin, Bazzite as OCI images layered on one Fedora Atomic base with bootc - a taste as a thin layer over one backend.
 - [Is curl|bash insecure?](https://sandstorm.io/news/2015-09-24-is-curl-bash-insecure-pgp-verified-install) - Read 2026-12-07: over HTTPS about as trustworthy as npm; the non-security objections granted (no record of what ran, no clean removal); Sandstorm still moved to a PGP-verified install; a server can detect the pipe and serve another script (ShellDetect).
 - [STEPS Toward the Reinvention of Programming, final report](https://www.vpri.org/pdf/tr2012001_steps.pdf) - Read 2026-12-07: a personal computing system from OS to applications in about 20,000 lines through a language per domain; parts reached (Nile, Frank), never an everyday system - the remedy is better languages per layer, not everyone knowing everything.

@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 875 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 887 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -2880,6 +2880,7 @@ What we do not know yet. These questions are where the next round of research st
 - Is the join among owners of facts a Datalog over facts in Rust (ascent, differential-dataflow) - Datomic's model without its JVM - or do tad's typed tables and named queries already hold it; and what does an owner's live state look like as facts? *(about: one owner per fact)*
 - Should every program run as an isolated actor that sees an ordinary FHS and declares what it takes from other actors - each input real, a mock, a pinned version, or changed live - so the OS manages all software one way; and has someone built it already? *(about: one)*
 - Is most software bloat and mess - duplicated libraries, language package managers beside the distro, curl-pipe-sh, containers around the distro, drift, one-off scripts - caused by one split in how people think, the separation of responsibilities that lets a developer ignore the OS, distro and stack beneath; or is that split a necessary division of labour whose fault is missing contracts between layers; and what would make one system with preferences as options, and a distro that speaks for itself to developers? *(about: one)*
+- Should a program's needs be declared once (one's decision 2026-12-07-needs-declared-once-made-true-by-their-owners) or computed from what it actually uses (the rhizome's calculation, raised in idea-koyaanisqatsi) - or the declaration checked against the computed closure, and who owns each? *(about: one)*
 - Is a one-off - a change or act with no owner, no end and no record - a destructive habit that costs its maker and others soon after, as our own records show; what separates it from a legitimate try; and what does one already do against it and what is missing?
 
 Ask: `tad q questions`
