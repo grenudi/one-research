@@ -10209,3 +10209,565 @@ By
 
 Takes
 : from the known record of the CLIM 2 specification, not re-read 2026-12-07; McCLIM's home reached that day: a command declared once with typed arguments, invoked from a generated command line, a menu or by clicking an output of the right type
+
+
+<a id="leanblueprint-repo"></a>
+### leanblueprint
+
+Url
+: https://github.com/PatrickMassot/leanblueprint
+
+Author
+: Patrick Massot
+
+Year
+: 2020
+
+Takes
+: Read 2026-12-07 (by a researcher): a blueprint of definitions and lemmas in LaTeX with \lean (the realising declaration), \leanok, \uses and \proves; rendered as HTML, PDF and a coloured dependency graph; checkdecls checks the named declarations exist; used by FLT, Liquid Tensor, Sphere Eversion
+
+
+<a id="verso-blueprint-repo"></a>
+### Verso Blueprint
+
+Url
+: https://github.com/leanprover/verso-blueprint
+
+By
+: Lean FRO
+
+Takes
+: Read 2026-12-07 (by a researcher): labelled nodes with several realisations (Lean, Rocq, Rust), uses of the statement kept apart from uses of the proof, progress read from Lean, JSON export; last commit date not checked
+
+
+<a id="leanarchitect-2026"></a>
+### LeanArchitect: blueprints worked out from Lean code
+
+Url
+: https://arxiv.org/html/2601.22554v1
+
+Year
+: 2026
+
+Takes
+: Read 2026-12-07 (by a researcher): 30 January 2026; an @[blueprint] attribute works out dependencies and sorry status from the code, because writing the LaTeX and the Lean twice risks divergence
+
+
+<a id="lean-fro-roadmap-y4"></a>
+### Lean FRO roadmap, year 4
+
+Url
+: https://lean-lang.org/fro/roadmap/y4-1
+
+By
+: Lean FRO
+
+Takes
+: Read 2026-12-07 (by a researcher): Verso Blueprints are to move from prototype to maturity and adoption
+
+
+<a id="formal-abstracts"></a>
+### Formal Abstracts
+
+Url
+: https://formalabstracts.github.io
+
+Author
+: Thomas Hales
+
+Year
+: 2017
+
+Takes
+: Read 2026-12-07 (by a researcher): theorem statements in Lean without their proofs - the statement kept apart; still in its design phase
+
+
+<a id="aif-wikipedia"></a>
+### Argument Interchange Format
+
+Url
+: https://en.wikipedia.org/wiki/Argument_Interchange_Format
+
+Year
+: 2006
+
+Takes
+: Read 2026-12-07 (by a researcher): information nodes (statements) and scheme nodes - RA (inference), CA (conflict), PA (preference); no edge goes from one statement to another except through a typed scheme node, so every relation is itself a node
+
+
+<a id="ibis-wikipedia"></a>
+### Issue-based information system
+
+Url
+: https://en.wikipedia.org/wiki/Issue-based_information_system
+
+Takes
+: Read 2026-12-07 (by a researcher): Kunz and Rittel 1970 - issue, position, argument (pro, con); gIBIS then Compendium (Conklin); arose from wicked problems and keeps issues open
+
+
+<a id="argdown"></a>
+### Argdown syntax
+
+Url
+: https://argdown.org/syntax/
+
+Takes
+: Read 2026-12-07 (by a researcher): argument text is the source, maps are rendered from it (SVG, DOT, JSON): statements, arguments, premise-conclusion, support, attack, undercut
+
+
+<a id="kialo-wikipedia"></a>
+### Kialo
+
+Url
+: https://en.wikipedia.org/wiki/Kialo
+
+Takes
+: Read 2026-12-07 (by a researcher): thesis-rooted trees of pro and con claims under 500 characters; research datasets of over a million relations
+
+
+<a id="madr"></a>
+### MADR - Markdown Architectural Decision Records
+
+Url
+: https://github.com/adr/madr
+
+Takes
+: Read 2026-12-07 (by a researcher): MADR 4.0: context, considered options, decision outcome, consequences; grew out of Nygard's ADRs (2011) and Zimmermann's Y-statements
+
+
+<a id="istar2-guide"></a>
+### iStar 2.0 Language Guide
+
+Url
+: https://arxiv.org/abs/1605.07767
+
+Year
+: 2016
+
+Takes
+: Read 2026-12-07 (by a researcher): actors, roles, goals, qualities, tasks, resources; dependency, refinement, contribution; says it does not conclude the standardisation process
+
+
+<a id="gsn-v3"></a>
+### Goal Structuring Notation Community Standard v3
+
+Url
+: https://scsc.uk/scsc-141c
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07 (by a researcher): goal, strategy, solution, context, assumption, justification; supported-by, in-context-of; a solution points to evidence - a test or an analysis
+
+
+<a id="bfo-iso"></a>
+### ISO/IEC 21838-2:2021 Basic Formal Ontology
+
+Url
+: https://www.iso.org/standard/74572.html
+
+Year
+: 2021
+
+Takes
+: Read 2026-12-07 (by a researcher): BFO a top-level ontology, axiomatised in OWL 2 and Common Logic
+
+
+<a id="novak-canas-cmap"></a>
+### The Theory Underlying Concept Maps and How to Construct Them
+
+Url
+: https://cmap.ihmc.us/docs/theory-of-concept-maps
+
+Author
+: Joseph Novak, Alberto Cañas
+
+Takes
+: Read 2026-12-07 (by a researcher): a proposition is concept, linking phrase, concept; any linking phrase is allowed; cross-links join regions of a map
+
+
+<a id="amr-2013"></a>
+### Abstract Meaning Representation for Sembanking
+
+Url
+: https://aclanthology.org/W13-2322.pdf
+
+Author
+: Laura Banarescu et al.
+
+Year
+: 2013
+
+Takes
+: Read 2026-12-07 (by a researcher): a sentence's meaning as a rooted labelled graph; sentences that mean the same get the same graph; one sentence at a time
+
+
+<a id="amr-guidelines"></a>
+### AMR 1.2 guidelines
+
+Url
+: https://github.com/amrisi/amr-guidelines/blob/master/amr.md
+
+Takes
+: Read 2026-12-07 (by a researcher): core roles ARG0-5 per predicate; non-core :purpose, :cause, :manner, :instrument, :condition, :part, :example, :concession
+
+
+<a id="rst-sfu"></a>
+### Rhetorical Structure Theory
+
+Url
+: https://www.sfu.ca/rst/01intro/definitions.html
+
+Author
+: William Mann, Sandra Thompson
+
+Year
+: 1988
+
+Takes
+: Read 2026-12-07 (by a researcher): about 28 relations between a nucleus and a satellite (evidence, purpose, condition, result, contrast, elaboration, solutionhood...); an open set that has grown; analysts disagree on many
+
+
+<a id="oslc-rm-21"></a>
+### OSLC Requirements Management 2.1 vocabulary
+
+Url
+: https://docs.oasis-open.org/oslc-domains/oslc-rm/v2.1/cs01/part2-requirements-management-vocab/oslc-rm-v2.1-cs01-part2-requirements-management-vocab.html
+
+Year
+: 2021
+
+By
+: OASIS
+
+Takes
+: Read 2026-12-07 (by a researcher): a requirement's links - implementedBy, satisfiedBy, validatedBy, trackedBy, elaboratedBy, affectedBy, specifiedBy - as linked data
+
+
+<a id="reqif-omg"></a>
+### ReqIF 1.2
+
+Url
+: https://www.omg.org/spec/ReqIF
+
+Year
+: 2016
+
+By
+: OMG
+
+Takes
+: Read 2026-12-07 (by a researcher): requirements exchange as XML: SpecObjects, typed SpecRelations; no standard for trace links into models or code
+
+
+<a id="sysml-v2-release"></a>
+### SysML v2 release
+
+Url
+: https://github.com/systems-modeling/sysml-v2-release
+
+By
+: OMG
+
+Takes
+: Read 2026-12-07 (by a researcher): adopted June 2025; requirement, satisfy, verify, derive; a textual and a graphical notation over one model; updated March 2026 for ISO submission
+
+
+<a id="sphinx-codelinks"></a>
+### sphinx-codelinks
+
+Url
+: https://pypi.org/project/sphinx-codelinks/
+
+Takes
+: Read 2026-12-07 (by a researcher): markers in code comments traced to sphinx-needs items - the link is stated in the code and checked to exist
+
+
+<a id="strictdoc-guide"></a>
+### StrictDoc user guide
+
+Url
+: https://strictdoc.readthedocs.io/en/latest/strictdoc_01_user_guide.html
+
+Takes
+: Read 2026-12-07 (by a researcher): requirements as text with links to source files; tracing to source still marked experimental
+
+
+<a id="pide-2019"></a>
+### Interaction with Formal Mathematical Documents in Isabelle/PIDE
+
+Url
+: https://arxiv.org/pdf/1905.01735
+
+Author
+: Makarius Wenzel
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07 (by a researcher): a document model replaces the read-eval-print loop; the prover checks the document asynchronously and marks it up
+
+
+<a id="victor-ladder"></a>
+### Up and Down the Ladder of Abstraction
+
+Url
+: https://worrydream.com/LadderOfAbstraction/
+
+Author
+: Bret Victor
+
+Year
+: 2011
+
+Takes
+: Read 2026-12-07 (by a researcher): understanding a system by moving deliberately between levels of abstraction, interactively, on a running model
+
+
+<a id="victor-explorable"></a>
+### Explorable Explanations
+
+Url
+: https://worrydream.com/ExplorableExplanations/
+
+Author
+: Bret Victor
+
+Year
+: 2011
+
+Takes
+: Read 2026-12-07 (by a researcher): reactive documents - the reader changes a parameter and the explanation recomputes; no general tool followed
+
+
+<a id="burge-dr-uncertainty"></a>
+### Design rationale: Researching under uncertainty
+
+Url
+: https://www.cambridge.org/core/journals/ai-edam/article/design-rationale-researching-under-uncertainty/CA05C6AE6DDD832D828B28590ACAE23D
+
+Author
+: Janet Burge
+
+Year
+: 2008
+
+Takes
+: Read 2026-12-07 (by a researcher): capture is the key difficulty of design rationale; little empirical evaluation
+
+
+<a id="shum-hammond-1994"></a>
+### Argumentation-based design rationale: what use at what cost?
+
+Url
+: https://dblp1.uni-trier.de/rec/journals/ijmms/ShumH94.html
+
+Author
+: Simon Buckingham Shum, Nick Hammond
+
+Year
+: 1994
+
+Takes
+: Read 2026-12-07 (by a researcher): weak evidence that argument notations are usable or useful; they sometimes help and sometimes impede reasoning
+
+
+<a id="jansen-bosch-2005"></a>
+### Software Architecture as a Set of Architectural Design Decisions
+
+Url
+: https://www.bibsonomy.org/bibtex/21aa2dfe9e83593c3d5b81b0112da625c/leonardo
+
+Author
+: Anton Jansen, Jan Bosch
+
+Year
+: 2005
+
+Takes
+: Read 2026-12-07 (by a researcher): architecture erodes through knowledge vaporisation; decisions must be first-class
+
+
+<a id="aristotle-causes"></a>
+### Aristotle on Causality (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/aristotle-causality/
+
+Takes
+: Read 2026-12-07 (by a researcher): four answers to why - material, formal, efficient, final cause
+
+
+<a id="peirce-sep"></a>
+### Charles Sanders Peirce (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/peirce/
+
+Takes
+: Read 2026-12-07 (by a researcher): abduction proposes a hypothesis, deduction derives its consequences, induction tests them - the stages of inquiry
+
+
+<a id="hempel-dn"></a>
+### Scientific Explanation (Stanford Encyclopedia of Philosophy)
+
+Url
+: https://plato.stanford.edu/entries/scientific-explanation-20th/
+
+Takes
+: Read 2026-12-07 (by a researcher): an explanandum deduced from laws and initial conditions (1948); the flagpole asymmetry shows the conditions are not enough
+
+
+<a id="toulmin-model"></a>
+### Toulmin model of argument
+
+Url
+: https://en.wikipedia.org/wiki/Toulmin_model_of_argument
+
+Takes
+: Read 2026-12-07 (by a researcher): claim, grounds, warrant, backing, qualifier, rebuttal (Toulmin 1958)
+
+
+<a id="walton-schemes"></a>
+### Argumentation Schemes
+
+Url
+: https://www.cambridge.org/core/books/argumentation-schemes/9AE7E4E6ABDE690565442B2BD516A8B6
+
+Author
+: Douglas Walton, Chris Reed, Fabrizio Macagno
+
+Year
+: 2008
+
+Takes
+: Read 2026-12-07 (by a researcher): schemes of argument, each with critical questions; practical reasoning goes from a goal to an action
+
+
+<a id="sowa-thematic"></a>
+### Thematic roles (Sowa)
+
+Url
+: https://jfsowa.com/ontology/thematic.htm
+
+Author
+: John Sowa
+
+Takes
+: Read 2026-12-07 (by a researcher): conceptual graphs of concept and relation nodes; roles AGNT, PTNT, INST, RSLT ...
+
+
+<a id="owl2-primer"></a>
+### OWL 2 Web Ontology Language Primer
+
+Url
+: https://www.w3.org/TR/owl2-primer/
+
+By
+: W3C
+
+Takes
+: Read 2026-12-07 (by a researcher): classes, individuals, object and data properties, subClassOf, disjointness, equivalence axioms
+
+
+<a id="framenet-wikipedia"></a>
+### FrameNet
+
+Url
+: https://en.wikipedia.org/wiki/FrameNet
+
+Takes
+: Read 2026-12-07 (by a researcher): frames and frame-to-frame relations - Inheritance, Using, Subframe, Precedes, Perspective_on, Causative_of
+
+
+<a id="schank-cd"></a>
+### Conceptual dependency theory
+
+Url
+: https://en.wikipedia.org/wiki/Conceptual_dependency_theory
+
+Takes
+: Read 2026-12-07 (by a researcher): meaning as a few primitive acts (ATRANS, PTRANS, MTRANS ...) - 11 to 14 by different counts
+
+
+<a id="bloom-revised"></a>
+### Revised Bloom's Taxonomy
+
+Url
+: https://www.celt.iastate.edu/teaching/effective-practice/revised-blooms-taxonomy/
+
+Takes
+: Read 2026-12-07 (by a researcher): the knowledge dimension - factual, conceptual, procedural, metacognitive (Krathwohl 2002)
+
+
+<a id="qoc-maclean"></a>
+### Questions, Options, and Criteria: Elements of Design Space Analysis
+
+Url
+: https://www.taylorfrancis.com/chapters/edit/10.1201/9781003064053-4/questions-options-criteria-elements-design-space-analysis-allan-maclean-richard-young-victoria-bellotti-thomas-moran
+
+Author
+: Allan MacLean et al.
+
+Year
+: 1991
+
+Takes
+: Read 2026-12-07 (by a researcher): questions, options, criteria and assessments of options against criteria
+
+
+<a id="kaos-lamsweerde"></a>
+### Goal-oriented requirements engineering (KAOS), slides
+
+Url
+: https://asimod.in.tum.de/2012/slides/slides-lamsweerde.pdf
+
+Author
+: Axel van Lamsweerde
+
+Takes
+: Read 2026-12-07 (by a researcher): AND/OR goal refinement, obstacles that obstruct goals, agents responsible, operations that operationalise goals
+
+
+<a id="alexandrian-form"></a>
+### Alexandrian form
+
+Url
+: https://c2.com/ppr/wiki/WikiPagesAboutWhatArePatterns/AlexandrianForm.html
+
+Takes
+: Read 2026-12-07 (by a researcher): a pattern is context, problem, forces, solution, resulting context
+
+
+<a id="knuth-literate"></a>
+### Literate Programming
+
+Url
+: https://www.cs.tufts.edu/~nr/cs257/archive/don-knuth/literate.pdf
+
+Author
+: Donald Knuth
+
+Year
+: 1984
+
+Takes
+: From the known record (not opened 2026-12-07): WEB weaves prose and code chunks into a document and tangles them into a program - the code inside the idea's text, in one reading order
+
+
+<a id="hoare-1969"></a>
+### An Axiomatic Basis for Computer Programming
+
+Url
+: https://dl.acm.org/doi/10.1145/363235.363259
+
+Author
+: C. A. R. Hoare
+
+Year
+: 1969
+
+Takes
+: From the known record (not opened 2026-12-07): preconditions, postconditions and invariants - a specification kept apart from the program that realises it

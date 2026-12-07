@@ -2,7 +2,7 @@
 -- field read from a source; what was not read is left out, never guessed.
 -- --id          string    a-short-name
 -- --name        string    what it is called
--- --family      string    store-and-build | capability-os | language-os | image-system | single-level-store | typed-shell | namespace-os | fact-database | dataflow | code-database | structure-editor | live-environment | local-first | component-model | system-model | lisp | declared-needs | ipc-and-transport | interaction-surface | syntax-view | language-workbench | polyglot-runtime | decompiler | other
+-- --family      string    store-and-build | capability-os | language-os | image-system | single-level-store | typed-shell | namespace-os | fact-database | dataflow | code-database | structure-editor | live-environment | local-first | component-model | system-model | lisp | declared-needs | ipc-and-transport | interaction-surface | syntax-view | language-workbench | polyglot-runtime | decompiler | idea-model | other
 -- --types       string    what it types and relates
 -- --kernel      string?   its kernel and the hardware it runs on
 -- --phone-fit   string?   how it fits a phone and our Qualcomm bring-up

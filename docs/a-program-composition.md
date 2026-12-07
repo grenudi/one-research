@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-07) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 84 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-07) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 128 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
 
 ## 1. The thesis, and what survives of it
 
@@ -1480,12 +1480,297 @@ Ask: `tad q candidates --family syntax-view`, `tad q rulings --question a-progra
 
 </details>
 
-## 8. What was found
+## 8. Above the text: the idea layers
+
+An idea is not its words. It is a set of parts - the question it answers, its purpose, the concepts it uses, its claims, the reasons and evidence for them, the options it weighed and the objections, the decision, the procedure that carries it out, the test that shows it holds - and the relations between them. Twenty kinds of part and about thirty kinds of relation recur across philosophy, argument theory, design, linguistics and mathematics, though no tradition claims the list is complete. Prose, a diagram or an interactive view are only ways of showing those parts. This knowledge base already keeps most of them as records, and its pages are printed from them. What it lacks is the link from an idea down to the code that carries it out. Mathematicians working in Lean have built that link: each statement names the code that proves it, and the computer checks the link. The decision is to do the same for Rust: an idea names the code that carries it out, and a check reading the code says whether that code exists and is finished.
+
+The parts and their relations, as the traditions name them. Colour says whether this base already holds a part as a row of its own (green), only inside other records' text (amber), or nowhere (red); a solid edge is carried by a field that links two rows, a dashed one only in text or not at all.
+
+```mermaid
+flowchart TB
+    subgraph s_why["Why - what it is for and what it asks"]
+        direction TB
+        p_question["Question, problem"]
+        p_purpose["Purpose, goal"]
+        p_consequence["Consequence, result"]
+    end
+    subgraph s_what["What - what it is about"]
+        direction TB
+        p_concept["Concept"]
+        p_definition["Definition"]
+        p_instance["Instance, example"]
+        p_part["Part, material"]
+        p_analogy["Analogy, perspective"]
+    end
+    subgraph s_whether["Whether - what holds it up, what speaks against, what was chosen"]
+        direction TB
+        p_claim["Claim, statement"]
+        p_reason["Reason, warrant"]
+        p_evidence["Evidence, data"]
+        p_assumption["Condition, assumption"]
+        p_criterion["Constraint, force, criterion"]
+        p_option["Option, position"]
+        p_objection["Objection, obstacle, risk"]
+        p_decision["Decision, solution"]
+    end
+    subgraph s_how["How - how it is made so, and known to be so"]
+        direction TB
+        p_procedure["Procedure, algorithm, plan"]
+        p_agent["Agent, role"]
+        p_specification["Specification, invariant"]
+        p_test["Test, verification"]
+    end
+    p_code[["code: the lossless tree"]]
+    p_bytes[["bytes: 21 layers down"]]
+    p_agent -.->|"answers for"| p_purpose
+    p_analogy -->|"is a perspective on"| p_concept
+    p_assumption -.->|"must hold for"| p_claim
+    p_objection -.->|"causes"| p_consequence
+    p_claim -->|"supports"| p_decision
+    p_claim -.->|"is tested by"| p_test
+    p_claim -.->|"uses"| p_definition
+    p_code -->|"is lowered, layer by layer, to"| p_bytes
+    p_concept -.->|"is a kind of"| p_concept
+    p_criterion -.->|"assesses"| p_option
+    p_decision -->|"answers"| p_question
+    p_decision -->|"replaces or amends"| p_decision
+    p_decision -.->|"resolves"| p_objection
+    p_definition -->|"defines"| p_concept
+    p_evidence -->|"supports"| p_claim
+    p_instance -->|"is an instance of"| p_concept
+    p_objection -.->|"attacks"| p_option
+    p_objection -.->|"obstructs"| p_purpose
+    p_option -.->|"is a possible answer to"| p_question
+    p_option -.->|"is preferred to"| p_option
+    p_part -.->|"is part of"| p_concept
+    p_procedure -.->|"achieves"| p_purpose
+    p_procedure -->|"waits on"| p_procedure
+    p_procedure -.->|"is realised by"| p_code
+    p_purpose -.->|"is refined into (AND/OR)"| p_purpose
+    p_purpose -->|"was said by"| p_agent
+    p_reason -.->|"licenses the step to"| p_claim
+    p_specification -.->|"is realised by"| p_code
+    p_test -.->|"verifies"| p_specification
+    classDef yes fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef partly fill:#fef3c7,stroke:#b45309,color:#111827
+    classDef no fill:#fee2e2,stroke:#b91c1c,color:#111827
+    class p_assumption,p_procedure,p_consequence no
+    class p_question,p_concept,p_definition,p_instance,p_evidence,p_decision,p_analogy yes
+    class p_purpose,p_claim,p_reason,p_criterion,p_option,p_objection,p_agent,p_part,p_specification,p_test partly
+    linkStyle 2,6,8,20,23,24,27 stroke:#b91c1c,stroke-width:2px
+```
+
+*What to see: 7 of 20 parts are rows here already, 10 live inside other records' text, 3 nowhere (condition, assumption; procedure, algorithm, plan; consequence, result). 10 of 29 relations are carried by a field. The red edges into code are the gap that matters most: nothing links an idea down to what realises it.*
+
+Ask: `tad q idea-parts` (`--held yes|partly|no`), `tad q idea-relations`
+
+<details><summary><b>Why</b> (3) - what it is for and what it asks</summary>
+
+| Part | What it is | Named by | In this research | Held here | |
+|---|---|---|---|---|---|
+| **Question, problem** | What is unknown or wanted - where an idea starts. | Polya: the unknown; IBIS: issue; QOC: question; Alexander: problem; RST: solutionhood; Peirce: the surprising fact; Hempel: explanandum | question a-program-composition: is a language only a front end over shared structures, and can syntax be a switchable view? | questions | yes |
+| **Purpose, goal** | The end the idea serves - why anyone wants it. | Aristotle: final cause; KAOS and i*: goal; AMR and RST: purpose; Walton: practical reasoning from a goal | the author's turn: syntax as a switchable view, for comfort and fun, with the program underneath coherent | turns (the words); plain (aspect problem); thing_answers to q-why | partly |
+| **Consequence, result** | What follows from it, wanted or not. | Alexander: resulting context; RST: result; Sowa: RSLT; QOC: assessment; MADR: consequences | if skins hold, rust-ide-one shows them; a skin may grow its own semantics | nowhere as a row: in decisions text; proposals.pains says what a change would have prevented | no |
+
+</details>
+
+<details><summary><b>What</b> (5) - what it is about</summary>
+
+| Part | What it is | Named by | In this research | Held here | |
+|---|---|---|---|---|---|
+| **Concept** | A regularity given a name, so it can be thought with and pointed at. | Novak: concept; OWL: class; Minsky and FrameNet: frame; Bloom: conceptual knowledge; Aristotle: categories | a layer of composition; a skin; a lossless tree | notions | yes |
+| **Definition** | What makes a concept that concept and not another. | Aristotle: formal cause; OWL: equivalence axioms; Lean blueprint: definition | a layer: one form a program takes between its source and the running bytes (the layers table's own comment) | notions (its line), notion_explained, tables.toml comments | yes |
+| **Instance, example** | One concrete case of a concept. | OWL: individual; AMR: :example; Sowa: referent; Alexander: the picture; Bloom: factual knowledge | sum_of_squares compiled on grig; each row of tad q layers | examples (of a notion); every row of a typed table (a candidate, a layer) | yes |
+| **Part, material** | What it is made of. | Aristotle: material cause; AMR: :part; FrameNet: Subframe | a program made of its 21 layers; a layer made of its keeps and loses | the rows of a typed table as parts of what it describes (layers, surfaces, boundaries.made_of) | partly |
+| **Analogy, perspective** | The same structure seen elsewhere, or from another side. | Polya: a related problem; FrameNet: Perspective_on; Novak: cross-links | the Lean blueprint as the pattern for Rust; Reason over OCaml for a skin | teachings (how another field grasps a notion), candidates' stance learn | yes |
+
+</details>
+
+<details><summary><b>Whether</b> (8) - what holds it up, what speaks against, what was chosen</summary>
+
+| Part | What it is | Named by | In this research | Held here | |
+|---|---|---|---|---|---|
+| **Claim, statement** | Something asserted, which can be true or false. | Toulmin: claim; AIF: information node; Novak: proposition; Lean blueprint: lemma, theorem | the same loop in C and in Rust becomes the same LLVM IR | research (its brief is one claim; the rest are inside found) | partly |
+| **Reason, warrant** | The rule that licenses the step from evidence to a claim. | Toulmin: warrant and backing; Walton: scheme; AIF: RA node; Hempel: law; Lean blueprint: proof | the shared layer sits below meaning, so a view can only live at the top | decisions.why, research.found (prose) | partly |
+| **Evidence, data** | The facts offered for a claim. | Toulmin: grounds; RST: evidence; Polya: data; Hempel: initial conditions; GSN: solution | the artifacts of composition-run-2026-12-07: the IR of C and of Rust side by side | sources, measures, research.material | yes |
+| **Condition, assumption** | What must hold first for the claim or the plan to hold. | Polya: condition; AMR and RST: condition; Hoare: precondition; KAOS: expectation; GSN: assumption | a skin keeps Rust's semantics; ra_ap_syntax's tree is lossless (assumed, not run here) | nowhere as a row: said in decisions and research text | no |
+| **Constraint, force, criterion** | The pressure an answer is judged against. | Alexander: forces; QOC: criteria; ISO/IEC/IEEE 29148: constraint | the round-trip law: Rust text through the skin and back, byte for byte | rulings (a criterion over a group of candidates); decisions.why (prose) | partly |
+| **Option, position** | One possible answer to a question. | IBIS: position; QOC: option; RST: disjunction; MADR: considered option | hold MIR; hold LLVM IR; a universal AST; a projectional editor; hold the lossless tree | candidates (systems as options); decisions.rejected (prose) | partly |
+| **Objection, obstacle, risk** | What speaks against a claim or an option, or stands in a goal's way. | Toulmin: rebuttal; IBIS: con; AIF: CA node; KAOS: obstacle; Walton: critical questions | ReScript took Reason's skin and grew its own language; nothing reverses from LLVM IR | pains (met in our work), notions of kind risk, decisions.rejected (prose) | partly |
+| **Decision, solution** | The option chosen, with what was not. | Alexander: solution; QOC: the option chosen against criteria; MADR: decision outcome; Jansen and Bosch: decisions first-class (IBIS keeps issues open) | 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured | decisions | yes |
+
+</details>
+
+<details><summary><b>How</b> (4) - how it is made so, and known to be so</summary>
+
+| Part | What it is | Named by | In this research | Held here | |
+|---|---|---|---|---|---|
+| **Procedure, algorithm, plan** | The steps that make it so. | Bloom: procedural knowledge; Polya: plan; KAOS: operation; Knuth: algorithm; Schank: acts | sum_of_squares itself (square each, add up); the commands that printed each layer | nowhere as a row: in code, in the material's commands, in backlog titles | no |
+| **Agent, role** | Who acts or answers for it. | KAOS: agent and responsibility; PropBank: ARG0; Sowa: AGNT; Aristotle: efficient cause | the author who asked; the research lead; rust-ide-one's builder | decisions.scope (prose), turns.by, ours, upstreams | partly |
+| **Specification, invariant** | What must stay true, apart from how it is done. | Hoare: pre- and postcondition, invariant; refinement calculus; KAOS: goal as a property; Formal Abstracts: the statement without its proof | Rust shown in a skin and read back is the same Rust | backlog.proof (the test, named); the test file in the material | partly |
+| **Test, verification** | How one knows it holds. | ISO/IEC/IEEE 29148: verification; Peirce: induction tests a hypothesis; Polya: looking back; GSN: solution; OSLC: validatedBy | research/a-program-composition/2026-12-07/skin_round_trip.rs | backlog.proof, measures, the failing tests in research material | partly |
+
+</details>
+
+<details><summary><b>The 29 relations</b>, each with who names it and the field that carries it here</summary>
+
+| From | Relation | To | Named by | Carried by | Held |
+|---|---|---|---|---|---|
+| agent | **answers for** | purpose | KAOS: responsibility; i*: dependency | decisions.scope (prose) | partly |
+| analogy | **is a perspective on** | concept | FrameNet: Perspective_on; Polya: related problem; Novak: cross-link | teachings.feeds | yes |
+| assumption | **must hold for** | claim | Polya: condition; RST and AMR: condition; GSN: in-context-of | - | no |
+| claim | **is tested by** | test | Peirce: deduction then induction | measures (a count with how it was counted) | partly |
+| claim | **supports** | decision | Toulmin; DRL: supports; GSN: supported-by | decisions.research | yes |
+| claim | **uses** | definition | Lean blueprint: uses; FrameNet: Using | - | no |
+| code | **is lowered, layer by layer, to** | bytes | every compiler: rustc, LLVM (tad q layers) | layers (pos, keeps, loses) - asked of rustc, never stored | yes |
+| concept | **is a kind of** | concept | OWL: subClassOf; FrameNet: Inheritance | - | no |
+| criterion | **assesses** | option | QOC: criteria and assessments | rulings (by a field over a group), candidates.stance | partly |
+| decision | **answers** | question | IBIS: responds-to; QOC; RST: solutionhood | questions.answered_by | yes |
+| decision | **replaces or amends** | decision | MADR and ADRs: supersedes; Jansen and Bosch | decisions.supersedes, decisions.amends | yes |
+| decision | **resolves** | objection | Alexander: resolves forces; KAOS: countermeasure | proposals.pains (what a change would have prevented) | partly |
+| definition | **defines** | concept | OWL: equivalence; Lean blueprint: definition | notions (the line), notion_explained | yes |
+| evidence | **supports** | claim | Toulmin; IBIS: pro; AIF: RA node; RST: evidence | research.sources | yes |
+| instance | **is an instance of** | concept | OWL: type; Sowa: referent; AMR: :example | examples.notion | yes |
+| objection | **attacks** | option | IBIS: objects-to; AIF: CA node; Toulmin: rebuttal; Walton: critical questions | decisions.rejected (prose) | partly |
+| objection | **causes** | consequence | Aristotle: efficient cause; RST: cause, result; AMR: :cause | pains.root | partly |
+| objection | **obstructs** | purpose | KAOS: obstruction | pains.root (a pain grows from a root) | partly |
+| option | **is a possible answer to** | question | IBIS: position responds-to issue; QOC | rulings.question, candidates (by family) | partly |
+| option | **is preferred to** | option | AIF: PA node; QOC: assessment | decisions (the chosen) against decisions.rejected (prose) | partly |
+| part | **is part of** | concept | Aristotle: material cause; AMR: :part; FrameNet: Subframe | - | no |
+| procedure | **achieves** | purpose | KAOS: operationalises; AMR: :purpose; RST: purpose; Walton: practical reasoning | decisions.tracked_by (the backlog item that carries a decision out) | partly |
+| procedure | **is realised by** | code | Knuth: tangle; OSLC: implementedBy; Sphinx-Needs codelinks | - | no |
+| procedure | **waits on** | procedure | FrameNet: Precedes; KAOS: operation ordering | backlog.blocked_by | yes |
+| purpose | **is refined into (AND/OR)** | purpose | KAOS; i*: refinement; Wirth: stepwise refinement | - | no |
+| purpose | **was said by** | agent | i*: actor; IBIS: the stakeholder raising an issue | turns.about, turns.by, turns.at | yes |
+| reason | **licenses the step to** | claim | Toulmin: warrant; AIF: RA node; Walton: scheme | decisions.why (prose) | partly |
+| specification | **is realised by** | code | Hoare and refinement: an implementation refines a specification; Lean blueprint: lean; OSLC: implementedBy; Verso Blueprint: realisation in Lean, Rocq or Rust | - | no |
+| test | **verifies** | specification | ISO/IEC/IEEE 29148: verification; OSLC: validatedBy; GSN: solution; Lean blueprint: proves | backlog.proof (names the test) | partly |
+
+</details>
+
+### Who held ideas as structure
+
+| System | The structure it holds | Where it stopped, or what was learned | Stance |
+|---|---|---|---|
+| Argument models: IBIS, Toulmin, AIF, Argdown, Kialo | a graph of statements joined only through typed relation nodes - issues, positions, claims, data, warrants, rebuttals; in AIF every relation is a node of its own (inference, conflict, preference) | capture costs now and pays later; weak evidence of use (Buckingham Shum and Hammond) | **learn** the reasoning side of an idea is well modelled and renders as text or map (Argdown both ways); none reaches code; AIF's rule - a relation is a thing that can be backed or attacked - fits the author's 'an idea is connections' |
+| [Design rationale: QOC, DRL, ADRs (Nygard, MADR)](https://github.com/adr/madr) | a decision with its options and criteria; ADRs as prose files beside the code - questions, options, criteria, assessments; context, options, decision, consequences | capture is the key difficulty (Burge); knowledge vaporisation (Jansen and Bosch) | **learn** our decisions table is this, with supersedes, amends and tracked-by; the lesson is the obstacle - rationale vaporises when not recorded and rots when kept apart |
+| [Explorable explanations and the ladder of abstraction (Bret Victor)](https://worrydream.com/ExplorableExplanations/) | a model that runs - a running model with its parameters, shown at several levels of abstraction |  | **learn** an idea rendered as something to move, not to read - the author's interactive rendering; essays, no general tool |
+| Goal models: KAOS, i*, GRL, GSN | a goal graph down to operations (KAOS) or to evidence (GSN) - goals refined AND/OR, obstacles, agents, operations; GSN: goal, strategy, solution (evidence), context, assumption | formality against adoption; iStar's standard unfinished | **learn** the purpose side, with refinement and obstruction as typed edges; GSN ends each goal in evidence - our failing-test convention; iStar 2.0 never finished standardising |
+| [Lean blueprints: leanblueprint, Verso Blueprint, LeanArchitect](https://github.com/PatrickMassot/leanblueprint) | a dependency graph of labelled statements, each linked to the declaration that realises it - definitions, lemmas and theorems with uses edges (statement apart from proof), each realised by a named Lean declaration; done or not read from the code | uses written by hand in LaTeX diverged from the code (LeanArchitect 2026) | **learn** the one family that links an idea down to code and has the machine check the link: checkdecls confirms the declaration exists, sorry marks it not done; LeanArchitect works the edges out of the code because writing them twice drifted - the pattern for Rust |
+| Meaning as a graph: concept maps, conceptual graphs, OWL/BFO, AMR, FrameNet, RST | concepts and typed relations, apart from the words that say them - concepts and propositions; classes and properties; a sentence's meaning as a graph of roles; relations between spans of text | annotation cost (AMR); relations analysts cannot tell apart (RST) | **learn** AMR shows one graph for many sentences that mean the same - the author's 'not tied to words' - but one sentence at a time; OWL is heavy and open-world; RST's analysts disagree on relations |
+| Requirements traceability: OSLC RM, ReqIF, SysML v2, Sphinx-Needs, StrictDoc | requirements and their trace links, as linked data or XML - requirements with typed links - implementedBy, satisfiedBy, validatedBy; markers in code comments | trace links rot; StrictDoc's code tracing still experimental; no standard for links into code (ReqIF) | **learn** reaches code, but the link is only stated and checked to exist, never checked for meaning; OSLC's relation names are worth reusing rather than inventing |
+| Literate programming: WEB, org-babel; Isabelle's document model | the program inside the idea's prose - prose and code chunks woven into a document and tangled into a program; a prover-checked document | one reading order; little adoption outside Knuth's own work | **leave** the code cannot drift from the text that holds it, but the idea is prose in one reading order, not structure; Isabelle/PIDE shows a checked document, for proofs |
+
+*What to see: reasoning, goals and meaning are all modelled apart from words somewhere; only the Lean blueprints carry an idea down to code and let the machine check the link.* Ask: `tad q candidates --family idea-model`
+
+### This research, as an idea graph
+
+The same idea as the prose of this page, drawn from the rows alone - turns, the question, research, decisions, backlog, tests - with no sentence re-read. The prose is one rendering; this is another.
+
+```mermaid
+flowchart LR
+    q(("question:<br/>a-program-composition"))
+    t_2026_12_07_134720[/"the author, 13:47"/] -->|asks| q
+    t_2026_12_07_144353[/"the author, 14:43"/] -->|asks| q
+    t_2026_12_07_134720 -.->|then| t_2026_12_07_144353
+    r_rust_to_bytes_followed["research:<br/>rust to bytes followed"] -->|evidence for| q
+    r_languages_by_where_they_join["research:<br/>languages by where they join"] -->|evidence for| q
+    r_the_front_end_thesis_tested["research:<br/>the front end thesis tested"] -->|evidence for| q
+    r_syntax_as_a_view_systems["research:<br/>syntax as a view systems"] -->|evidence for| q
+    r_ideas_as_structure_systems["research:<br/>ideas as structure systems"] -->|evidence for| q
+    r_the_parts_of_an_idea["research:<br/>the parts of an idea"] -->|evidence for| q
+    r_the_base_as_idea_layers["research:<br/>the base as idea layers"] -->|evidence for| q
+    r_the_front_end_thesis_tested ==>|supports| d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured
+    r_the_base_as_idea_layers ==>|supports| d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked
+    d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured{{"decision:<br/>a program is held at its lossless tree a skin is measured"}}
+    d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked{{"decision:<br/>an idea is held as typed rows realised by code checked"}}
+    d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked -->|amends| d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured
+    d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured ==>|answers| q
+    d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured -->|carried out by| b_skin_round_trip_measured
+    d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked -->|carried out by| b_realised_by_rust_checked
+    b_skin_round_trip_measured["work:<br/>skin round trip measured"]
+    b_layer_views_asked_of_rustc["work:<br/>layer views asked of rustc"]
+    b_rustc_public_read_on_stable["work:<br/>rustc public read on stable"]
+    b_other_backends_run["work:<br/>other backends run"]
+    b_ideas_encoded_measured["work:<br/>ideas encoded measured"]
+    b_realised_by_rust_checked["work:<br/>realised by rust checked"]
+    b_idea_gaps_proposed_to_idealkb["work:<br/>idea gaps proposed to idealkb"]
+    b_skin_round_trip_measured -.->|before| b_layer_views_asked_of_rustc
+    b_ideas_encoded_measured -.->|before| b_idea_gaps_proposed_to_idealkb
+    b_skin_round_trip_measured -->|proved by| f_skin_round_trip[["test:<br/>skin_round_trip.rs"]]
+    b_realised_by_rust_checked -->|proved by| f_idea_realised_by[["test:<br/>idea_realised_by.rs"]]
+    classDef dec fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef tst fill:#fee2e2,stroke:#b91c1c,color:#111827
+    class d_2026_12_07_a_program_is_held_at_its_lossless_tree_a_skin_is_measured,d_2026_12_07_an_idea_is_held_as_typed_rows_realised_by_code_checked dec
+    class f_skin_round_trip,f_idea_realised_by tst
+```
+
+*What to see: every edge here is a field of a row (turns.about and after, decisions.research, amends and tracked_by, questions.answered_by, backlog.blocked_by and proof). The red tests fail today - the leaves still to be realised.*
+
+## 9. From idea to bytes, in one drawing
+
+Every layer this research found, from the idea down to the CPU, with the relations between them. It can be drawn honestly only with its seams marked: the step from idea to code is made by people and is held nowhere today; the steps from code to bytes are computed; and the reasons do not travel below the source text.
+
+```mermaid
+flowchart TB
+    subgraph idea["The idea - its parts and relations (tad rows)"]
+        direction LR
+        i_why["<b>Why</b><br/>question, problem<br/>purpose, goal<br/>consequence, result"]
+        i_what["<b>What</b><br/>concept<br/>definition<br/>instance, example<br/>part, material<br/>analogy, perspective"]
+        i_whether["<b>Whether</b><br/>claim, statement<br/>reason, warrant<br/>evidence, data<br/>condition, assumption<br/>constraint, force, criterion<br/>option, position<br/>objection, obstacle, risk<br/>decision, solution"]
+        i_how["<b>How</b><br/>procedure, algorithm, plan<br/>agent, role<br/>specification, invariant<br/>test, verification"]
+        i_why -->|asks for| i_what
+        i_what -->|weighed in| i_whether
+        i_whether -->|decides| i_how
+    end
+    subgraph code["The program written"]
+        src["source text<br/>held as the lossless tree"]
+    end
+    subgraph g_front["Front end - rustc's own"]
+        n_front["Tokens and token trees<br/>AST<br/>Expanded AST, names resolved<br/>HIR<br/>THIR"]
+    end
+    subgraph g_middle["Middle - Rust's own IR"]
+        n_middle["MIR, as built<br/>MIR, optimised and made monomorphic"]
+    end
+    subgraph g_back["Back end - LLVM, shared with other languages"]
+        n_back["LLVM IR, as rustc hands it over<br/>LLVM optimisation passes<br/>LLVM IR, optimised<br/>GlobalISel (generic machine IR)<br/>SelectionDAG to machine instructions<br/>MachineInstr after register allocation<br/>MC: instructions as bytes"]
+    end
+    subgraph g_object["Object"]
+        n_object["Object file"]
+    end
+    subgraph g_link["Link"]
+        n_link["Linking<br/>ELF executable"]
+    end
+    subgraph g_load["Load - the kernel and ld.so"]
+        n_load["execve: the kernel maps the file<br/>ld.so: libraries, relocations, start"]
+    end
+    subgraph g_run["Run"]
+        n_run["The CPU runs the bytes"]
+    end
+    i_how -. "is realised by<br/>(made by people; checked as the Lean blueprints check it -<br/>held nowhere today)" .-> src
+    src -->|"parsed, expanded,<br/>typed (rustc)"| n_front
+    n_front --> n_middle
+    n_middle -->|"hand-over to LLVM"| n_back
+    n_back --> n_object --> n_link --> n_load --> n_run
+    lost["does not travel down:<br/>the reasons,<br/> the ways tried and rejected,<br/> what the authors took for granted"]
+    src -.- lost
+    classDef seam fill:#fee2e2,stroke:#b91c1c,color:#111827
+    classDef ideaclass fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    class lost seam
+    class i_why,i_what,i_whether,i_how ideaclass
+```
+
+*What to see: blue is held as rows and rendered by queries; below the source text everything is computed (section 2). The dashed red seam is where the honesty of the drawing lies: the link from an idea to its code is not computed but made, and the reasons, the rejected ways and what was taken for granted stay above it - the base's own stages table says so (stage 2, source text, drops them), after Naur: the theory of a program lives in people, and in rows if they are kept.*
+
+## 10. What was found
 
 1. **One Rust function followed through 21 layers on this machine: Rust's meaning ends at MIR, from LLVM IR on nothing says it was Rust, and every layer prints by a flag**
 2. **18 languages by the first layer they share: LLVM IR (C, Swift, Zig, Julia, Kotlin), MLIR, GCC, a VM's bytecode, Wasm, or none (Go, GHC, OCaml); C and Rust made the same vector IR**
 3. **A language is a front end over shared structures only below its meaning: they converge at LLVM IR, where names, types and ownership are gone; source comes back exactly only from a lossless tree**
 4. **30 systems tried syntax as a view: skins over one semantics, names as metadata, projection and lossless trees work; one structure under semantically different languages nobody has shown**
+5. **34 systems held ideas as structure; only the Lean blueprints link an idea down to code with a machine check; the rest stop at reasoning, or link code by marker or prose**
+6. **An idea is 20 kinds of part on four sides - why, what, whether, how - joined by 29 typed relations; the traditions share a core, and none claims the set is complete**
+7. **This base already holds 9 of an idea's 20 parts as rows and 9 of its relations as fields; assumption, procedure and consequence are nowhere, and nothing links an idea down to code**
 
 <details><summary>One Rust function followed through 21 layers on this machine: Rust's meaning ends at MIR, from LLVM IR on nothing says it was Rust, and every layer prints by a flag</summary>
 
@@ -1535,7 +1820,43 @@ Ask: `tad q row --id syntax-as-a-view-systems`
 
 </details>
 
-## 9. The decision
+<details><summary>34 systems held ideas as structure; only the Lean blueprints link an idea down to code with a machine check; the rest stop at reasoning, or link code by marker or prose</summary>
+
+*Asked:* Who has modelled ideas, reasoning or design intent as structure apart from its words - and who follows it down to code?
+
+Read 2026-12-07 (tad q candidates --family idea-model). Reasoning: IBIS (issue, position, argument), Toulmin (claim, data, warrant, backing, qualifier, rebuttal), AIF (statements joined only through typed inference, conflict and preference nodes - every relation a node), Argdown (text to maps), Kialo. Rationale: QOC, DRL, ADRs and MADR. Goals: KAOS (refinement, obstacles, agents, operations), i* (standard unfinished), GSN (goal to strategy to evidence - our failing-test convention). Meaning: concept maps, conceptual graphs, OWL and BFO, AMR (one graph for sentences that mean the same, one sentence at a time), FrameNet, RST. Down to code: literate programming and org-babel hold code inside one-order prose; traceability (OSLC RM's implementedBy, validatedBy; ReqIF; SysML v2; Sphinx-Needs and StrictDoc markers) links code but only checks the link exists; the Lean blueprints (leanblueprint 2020, Verso Blueprint, LeanArchitect 2026) keep a graph of statements with uses edges, each realised by a Lean declaration that the checker confirms, sorry marking not done, rendered as prose, PDF, an interactive graph and a progress page - and LeanArchitect now works the edges out of the code because writing them twice drifted. Renderings: Victor's explorable explanations make an idea something to move. Obstacles named by those who tried: capture costs now and pays later (Burge; Buckingham Shum and Hammond), decisions vaporise unrecorded (Jansen and Bosch), what is written twice diverges (LeanArchitect), formality fights adoption (iStar, Formal Abstracts, AMR's cost, RST's disagreement).
+
+*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+
+Ask: `tad q row --id ideas-as-structure-systems`
+
+</details>
+
+<details><summary>An idea is 20 kinds of part on four sides - why, what, whether, how - joined by 29 typed relations; the traditions share a core, and none claims the set is complete</summary>
+
+*Asked:* What is the complete set of what makes an idea, and how do its parts relate?
+
+Read 2026-12-07 across philosophy (Aristotle's four causes, Peirce's abduction-deduction-induction, Hempel), argument (Toulmin, Walton, AIF), knowledge representation (frames, conceptual graphs, OWL, AMR and PropBank, FrameNet, Schank, RST), learning (Bloom's knowledge types, Novak), design (Polya, IBIS, QOC, KAOS, Alexander's pattern form) and mathematics (definition, statement, proof, Hoare's specification). The 20 parts (tad q idea-parts): why - question, purpose, consequence; what - concept, definition, instance, part, analogy; whether - claim, reason, evidence, assumption, criterion, option, objection, decision; how - procedure, agent, specification, test. The 29 relations (tad q idea-relations): answers, supports, licenses, attacks, is preferred to, assesses, must hold for, is refined into, achieves, answers for, obstructs, resolves, is an instance of, is a kind of, defines, uses, is part of, verifies, is tested by, causes, is a perspective on, replaces, was said by, waits on - and, leaving the idea, is realised by (code) and is lowered to (bytes). Four rules recur: a relation is itself a thing that can be backed or attacked (AIF; Toulmin's warrant is a statement); status (hypothesis, proved, probable) is a property, not a part (Toulmin's qualifier, Peirce's modes, the blueprint's colours); purpose is disputed as an explanation (Aristotle's final cause against Hempel's laws); and no tradition gives the whole - each covers one side, so the set stays open, with Novak's free linking phrase as the fallback. The author's four - reasonings, purposes, concepts, algorithms - are reason, purpose, concept and procedure here; the traditions add sixteen.
+
+*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+
+Ask: `tad q row --id the-parts-of-an-idea`
+
+</details>
+
+<details><summary>This base already holds 9 of an idea's 20 parts as rows and 9 of its relations as fields; assumption, procedure and consequence are nowhere, and nothing links an idea down to code</summary>
+
+*Asked:* Which of tad's existing tables already are idea layers, what is missing, and can one drawing go from idea to bytes honestly?
+
+Counted 2026-12-07 from idea_parts.held and idea_relations.held (tad q idea-parts, tad q idea-relations). Rows of their own: question (questions), concept and definition (notions), instance (examples), evidence (sources, measures, material), decision (decisions), analogy (teachings) and more. Inside other records' text only: purpose (turns, plain), claim (a research's brief holds one, found the rest), reason (decisions.why), criterion (rulings), option (candidates; decisions.rejected), objection (pains, risks), agent (decisions.scope), part, specification and test (backlog.proof names a test). Nowhere: assumption, procedure, consequence. Relations carried by a field: decisions.research (supports), questions.answered_by (answers), examples.notion (instance of), teachings.feeds (perspective on), decisions.supersedes and amends (replaces), turns.about (was said by), backlog.blocked_by (waits on), decisions.tracked_by (achieves, in part), pains.root (causes). Missing: assumes, is a kind of, uses, is part of - and the downward link, is realised by code. The base's own stages table already names the idea layer - stage 1, 'a wish, and an understanding in someone's head' (Naur's theory building) - and says what source text drops: the reasons, the ways rejected, what was taken for granted. So one drawing from idea to bytes can be drawn honestly only with its seams marked: idea to code is many-to-many and made by people (held nowhere today, checkable only as the blueprints check it); code to bytes is computed (the 21 layers); and below source text the idea does not travel - only names (as symbols, until stripped) and the code's own structure, never the reasons.
+
+*Material:* [research/a-program-composition/2026-12-07/](../research/a-program-composition/2026-12-07/)
+
+Ask: `tad q row --id the-base-as-idea-layers`
+
+</details>
+
+## 11. The decisions
 
 **One holds a program at its top layer - rust-analyzer's lossless tree and model; lower layers are views asked of rustc; a syntax skin over Rust's one semantics waits on a round-trip measure** (`2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured`, 2026-12-07)
 
@@ -1551,7 +1872,21 @@ MIR or LLVM IR as the structure held: names, types and comments are gone, MIR is
 
 *Binds:* one-research; rust-ide-one, crius and tad when they hold or show code; the author's thesis of syntax as a view.
 
-## 10. Next, and what proves each done
+**Above the lossless tree, an idea is held as typed rows - 20 parts, typed relations - rendered by queries; it reaches code by a realised-by link checked against the code, never written twice** (`2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked`, 2026-12-07)
+
+Amends the composition decision upward. 1. An idea is held as typed rows, not as prose: its parts and their relations, in the vocabulary of idea_parts and idea_relations (20 parts on four sides, 29 relations), each named from the traditions that name it - OSLC's implementedBy and validatedBy, Toulmin's and AIF's supports and attacks, KAOS's refines and achieves - not invented. Prose, a page, a diagram, an interactive view are renderings: queries over the rows, as every page of this base already is. 2. Most idea layers already exist as tad tables (questions, notions, examples, sources, decisions, teachings, turns, backlog); the base is extended where a measure shows need, not by a new idea store. 3. The first gap filled is the downward link: an idea row names the Rust items that realise it, and a check reading the code through rust-analyzer says whether each exists and is done, and works out the uses between ideas from the calls - as the Lean blueprints do (realised-by-rust-checked, failing test research/a-program-composition/2026-12-07/idea_realised_by.rs). 4. The other gaps - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - wait on ideas-encoded-measured, then go to ideal-knowledge-base as a proposal. 5. The one drawing from idea to bytes is drawn with its seams marked: idea to code made by people and checked, code to bytes computed, the reasons not travelling below source text.
+
+*Why.* Thirty-four systems (ideas-as-structure-systems): reasoning, goals and meaning are well modelled apart from words, but only the Lean blueprints link an idea to code with a machine check, and LeanArchitect learned that what is written twice drifts. The traditions (the-parts-of-an-idea) share a core of 20 parts and none claims completeness, so the set stays open and measured. This base already holds 9 parts as rows and 9 relations as fields (the-base-as-idea-layers) - it is an idea layer already, missing the link down.
+
+<details><summary>What was weighed and not chosen</summary>
+
+Prose-only records (ADRs as files): one rendering, and rationale vaporises or rots apart from what it explains. OWL as the carrier: an outside tool, open-world reasoning fits attack and preference poorly, heavy for agents to write. AIF verbatim, every relation a node: the right rule, but heavier than a relation row; kept as the reason relations are rows. Untyped graph notes (Roam, Obsidian, Logseq): links without kinds cannot be asked. Literate programming: the idea as prose in one reading order. Comment-marker traceability (Sphinx-Needs, StrictDoc): checks only that a link exists. SysML v2 or ReqIF: a model of systems, not of our code, and heavy. A 3D or new interactive idea editor now: no evidence it shows a relation a graph does not; the rows come first, renderings are queries. A closed, 'complete' set of parts: no tradition has one.
+
+</details>
+
+*Binds:* one-research; tad and rust-ide-one when they link an idea to code; ideal-knowledge-base's standing tables, by proposal only; the author's idea layers. *Amends:* `2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured`.
+
+## 12. Next, and what proves each done
 
 ```mermaid
 flowchart LR
@@ -1559,7 +1894,11 @@ flowchart LR
     layer_views_asked_of_rustc["layer views asked of rustc"]
     rustc_public_read_on_stable["rustc public read on stable"]
     other_backends_run["other backends run"]
+    ideas_encoded_measured["ideas encoded measured"]
+    realised_by_rust_checked["realised by rust checked"]
+    idea_gaps_proposed_to_idealkb["idea gaps proposed to idealkb"]
     skin_round_trip_measured --> layer_views_asked_of_rustc
+    ideas_encoded_measured --> idea_gaps_proposed_to_idealkb
 ```
 
 | Step | For | Waits on | Proof |
@@ -1568,18 +1907,32 @@ flowchart LR
 | rust-ide-one: show one function at a chosen layer - HIR, THIR, MIR, LLVM IR, assembly - asked of rustc on demand (-Z unpretty, --emit) and never stored | rust-ide-one | - | asking rust-ide-one for sum_of_squares at MIR and at LLVM IR gives what rustc -Z unpretty=mir and --emit=llvm-ir give for it |
 | When rustc_public is on crates.io: read the MIR of one of our crates from a stable toolchain, and say whether a structure below syntax can be held without nightly | one-research | rustc_public's first crates.io release (a 2026 project goal, not out on 2026-12-07) | a research row with the MIR of one function read through rustc_public on stable, or why not |
 | Run sum_of_squares through Cranelift and rustc_codegen_gcc beside LLVM and add their layers' real output: what each backend makes of the same MIR | one-research | a nightly toolchain with rustc-codegen-cranelift-preview, and a libgccjit, on a machine where installing them is agreed | the cranelift-clif and gcc-libgccjit layers carry excerpts from a run |
+| Encode two real decisions whole as idea parts and relations - this subject's and a-programs-surface's - and count what the 20 parts and the base's tables leave over | one-research | - | a research row with the counts: parts used, relations used, what no part or relation could hold |
+| A blueprint for Rust: an idea row names the Rust items that realise it; a check through rust-analyzer says each exists and is done (no todo!, unimplemented!), and works out which ideas use which from the calls between their items | tad or rust-ide-one | - | research/a-program-composition/2026-12-07/idea_realised_by.rs passes |
+| Propose to ideal-knowledge-base the idea parts its standing tables lack - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - sized by the encoding measure | one-research | the author's word on the proposal, and idealkb's owner | a proposal row with its changes, approved or refused by the author |
 
-The failing test: [skin_round_trip.rs](../research/a-program-composition/2026-12-07/skin_round_trip.rs). Ask: `tad q next --about a-program-composition`
+The failing tests: [skin_round_trip.rs](../research/a-program-composition/2026-12-07/skin_round_trip.rs), [idea_realised_by.rs](../research/a-program-composition/2026-12-07/idea_realised_by.rs). Ask: `tad q next --about a-program-composition`
 
-## 11. Where it came from
+## 13. Where it came from
 
 *The author, 2026-12-07T13:47:20+00:00:* "and another research a-program-composition. that most programming languages are basically the same said in a different way, where we can take recent conversion points on llvm, where more and more languages start to use llvm and same backends for shared optimization, where the research should outline in all detail how rust source gets to machine bites and runs there, descirbing each layer of composition frontend and backend (with explanations of what all of this is along the way, with concrete examples how it looks in the flash, where that composition defined and how it happens i mean exact pieces for code or program calls, where this all actually happening) and lay them down next to other programming languages that share same backend optimizations, and pl's that dont and why , what are they missing. and a conversion of research is understanding of all those layers, how can (or maybe already are) they be used to compose any language basically where a language is just a front end, a dialect that turns into same intelligable structures and how (or already are) those underlying structurs are interchangabe and reversable, giving ability to look at syntax as just a switchable representation for comfort and fun, where devs on the same project can view a program through different representation, one as a lisp like, another rust like, third one haskel like and so on, but the underlying structure stays coherent. and research at each point maybe it already exists in the world, each point separatly scattered or all of them together made by someone and already working in that direction." (`tad q row --id 2026-12-07-134720`)
 
-<details><summary>The 84 sources, each with what was taken and the day it was read</summary>
+*The author, 2026-12-07T14:43:53+00:00:* "continuation of a-program-composition. after discoverying layers we can add even higher layers above them - idea-layers . where we structure them most appropriate way after research where idea layer is connections between prose(where prose is just one rendering of idea, and idea-layer isnt tied to a text format, idea can be depicted as a 2d diagram, infografics, 3d interactive animation and so on, where the point is not to use speciffic words but for a person/an agent to grasp the notion of a moment of idea and idea as a whole. idea--reasonings,purposes,concepts,algorithms(and so on, need to actually research and discover complete set of what makes an idea and relations between them) and maybe one big diagram could be made depicting all layers from idea to bites showing relations between all of them" (`tad q row --id 2026-12-07-144353`)
 
+<details><summary>The 128 sources, each with what was taken and the day it was read</summary>
+
+- [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) - Read 2026-12-07 (by a researcher): information nodes (statements) and scheme nodes - RA (inference), CA (conflict), PA (preference); no edge goes from one statement to another except through a typed scheme node, so every relation is itself a node
+- [Alexandrian form](https://c2.com/ppr/wiki/WikiPagesAboutWhatArePatterns/AlexandrianForm.html) - Read 2026-12-07 (by a researcher): a pattern is context, problem, forces, solution, resulting context
+- [Abstract Meaning Representation for Sembanking](https://aclanthology.org/W13-2322.pdf) - Read 2026-12-07 (by a researcher): a sentence's meaning as a rooted labelled graph; sentences that mean the same get the same graph; one sentence at a time
+- [AMR 1.2 guidelines](https://github.com/amrisi/amr-guidelines/blob/master/amr.md) - Read 2026-12-07 (by a researcher): core roles ARG0-5 per predicate; non-core :purpose, :cause, :manner, :instrument, :condition, :part, :example, :concession
+- [Argdown syntax](https://argdown.org/syntax/) - Read 2026-12-07 (by a researcher): argument text is the source, maps are rendered from it (SVG, DOT, JSON): statements, arguments, premise-conclusion, support, attack, undercut
+- [Aristotle on Causality (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/aristotle-causality/) - Read 2026-12-07 (by a researcher): four answers to why - material, formal, efficient, final cause
 - [awesome-lisp-languages](https://github.com/dundalek/awesome-lisp-languages) - Read 2026-12-07 (last push 2026-06-25): the list of Lisp dialects the census started from
 - [Babelfish documentation (UAST)](https://github.com/bblfsh/documentation/blob/32ee7049ff55b10763b31c8a070a8bc2514fc223/README.md) - Read 2026-12-07 (by a researcher): a universal AST normalised across languages with language-agnostic roles, read-only, for analysis
+- [ISO/IEC 21838-2:2021 Basic Formal Ontology](https://www.iso.org/standard/74572.html) - Read 2026-12-07 (by a researcher): BFO a top-level ontology, axiomatised in OWL 2 and Common Logic
+- [Revised Bloom's Taxonomy](https://www.celt.iastate.edu/teaching/effective-practice/revised-blooms-taxonomy/) - Read 2026-12-07 (by a researcher): the knowledge dimension - factual, conceptual, procedural, metacognitive (Krathwohl 2002)
 - [Boomerang: Resourceful Lenses for String Data](https://bibtex.github.io/POPL-2008-BohannonFPPS.html) - Read 2026-12-07 (by a researcher): bidirectional transformations with put/get laws and keyed alignment, so an edited view goes back into its source without loss - for regular string formats
+- [Design rationale: Researching under uncertainty](https://www.cambridge.org/core/journals/ai-edam/article/design-rationale-researching-under-uncertainty/CA05C6AE6DDD832D828B28590ACAE23D) - Read 2026-12-07 (by a researcher): capture is the key difficulty of design rationale; little empirical evaluation
 - [Camlp5: the revised syntax](https://camlp5.readthedocs.io/en/latest/revsynt.html) - Read 2026-12-07 (by a researcher): a second OCaml syntax; pr_o and pr_r print one program in either
 - [Cedalion: a language for language oriented programming](https://www.openu.ac.il/home/lorenz/publication/bibtex/inproceedings/lorenz-2011-cll/) - Read 2026-12-07 (by a researcher): a logic language with projectional editing for internal DSLs
 - [Production-ready cranelift backend - Rust Project Goals 2025H2](https://rust-lang.github.io/rust-project-goals/2025h2/production-ready-cranelift.html) - Read 2026-12-07 (by a researcher): rustc_codegen_cranelift is a nightly rustup component, not production-ready; debug info missing
@@ -1599,6 +1952,8 @@ The failing test: [skin_round_trip.rs](../research/a-program-composition/2026-12
 - [High-Level Fortran IR (HLFIR) - Flang](https://flang.llvm.org/docs/HighLevelFIR.html) - Read 2026-12-07 (by a researcher): why an array-level IR sits above FIR - Fortran's array semantics are lost if lowered at once
 - [Overview of Compiler Phases - Flang](https://flang.llvm.org/docs/Overview.html) - Read 2026-12-07 (by a researcher): parse tree, semantic analysis, lowering to HLFIR and FIR (MLIR dialects), then LLVM IR
 - [JetBrains abandons Fleet IDE](https://www.devclass.com/ai-ml/2025/12/09/jetbrains-abandons-fleet-ide-pins-hopes-on-forthcoming-air-agentic-development-tool/1728894) - Read 2026-12-07 (by a researcher): Fleet discontinued December 2025, no niche found
+- [Formal Abstracts](https://formalabstracts.github.io) - Read 2026-12-07 (by a researcher): theorem statements in Lean without their proofs - the statement kept apart; still in its design phase
+- [FrameNet](https://en.wikipedia.org/wiki/FrameNet) - Read 2026-12-07 (by a researcher): frames and frame-to-frame relations - Inheritance, Using, Subframe, Precedes, Perspective_on, Causative_of
 - [GNU Compiler Collection Internals](https://gcc.gnu.org/onlinedocs/gccint/) - From the known record (not opened 2026-12-07): every GCC front end lowers to GENERIC, then GIMPLE (SSA tree passes), then RTL and assembly - one middle end for C, C++, Fortran, Ada, Go, D, Modula-2, Rust, COBOL
 - [GCC 15 Release Series: Changes](https://gcc.gnu.org/gcc-15/changes.html) - Read 2026-12-07 (by a researcher): the COBOL front end (gcobol) joined GCC in 15
 - [GCC 16 Release Series](https://gcc.gnu.org/gcc-16/) - Read 2026-12-07 (by a researcher): GCC 16.1 released 2026-04-30
@@ -1609,13 +1964,25 @@ The failing test: [skin_round_trip.rs](../research/a-program-composition/2026-12
 - [Introduction to the Go compiler (cmd/compile README)](https://go.dev/src/cmd/compile/README) - From the known record (not opened 2026-12-07): syntax, types2, IR (Unified IR), generic SSA, architecture SSA by rewrite rules, then obj and Go's own linker - no LLVM
 - [GraalVM compiler](https://www.graalvm.org/latest/reference-manual/java/compiler/) - From the known record (not opened 2026-12-07): a JIT over JVM bytecode - the bytecode is the shared IR of every JVM language
 - [GraalVM polyglot programming](https://docs.oracle.com/en/graalvm/jdk/25/docs/reference-manual/polyglot-programming) - Read 2026-12-07 (by a researcher): Truffle languages share one memory space and pass values through an interop protocol
+- [Goal Structuring Notation Community Standard v3](https://scsc.uk/scsc-141c) - Read 2026-12-07 (by a researcher): goal, strategy, solution, context, assumption, justification; supported-by, in-context-of; a solution points to evidence - a test or an analysis
 - [Glamorous Toolkit](https://gtoolkit.com/) - read 2026-12-02: moldable development environment with contextual tools and views attached to objects; built mainly in Pharo with a significant part in Rust; MIT.
 - [Live Functional Programming with Typed Holes](https://arxiv.org/abs/1805.00155) - Read 2026-12-07 (by a researcher): every edit state of a Hazel program has a type and a result, through holes
 - [Hazel](https://hazel.org/) - read 2026-12-02: live functional environment with typed holes where no editor state is meaningless; research project led by Cyrus Omar; papers listed for October and November 2026.
+- [Scientific Explanation (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/scientific-explanation-20th/) - Read 2026-12-07 (by a researcher): an explanandum deduced from laws and initial conditions (1948); the flagpole asymmetry shows the conditions are not enough
+- [An Axiomatic Basis for Computer Programming](https://dl.acm.org/doi/10.1145/363235.363259) - From the known record (not opened 2026-12-07): preconditions, postconditions and invariants - a specification kept apart from the program that realises it
+- [Issue-based information system](https://en.wikipedia.org/wiki/Issue-based_information_system) - Read 2026-12-07 (by a researcher): Kunz and Rittel 1970 - issue, position, argument (pro, con); gIBIS then Compendium (Conklin); arose from wicked problems and keeps issues open
 - [Microsoft to acquire Intentional Software](https://blogs.microsoft.com/blog/2017/04/18/microsoft-acquire-intentional-software-expand-future-productivity-capabilities/) - Read 2026-12-07 (by a researcher): acquired 2017; the team turned to Office productivity, not programming
+- [iStar 2.0 Language Guide](https://arxiv.org/abs/1605.07767) - Read 2026-12-07 (by a researcher): actors, roles, goals, qualities, tasks, resources; dependency, refinement, contribution; says it does not conclude the standardisation process
+- [Software Architecture as a Set of Architectural Design Decisions](https://www.bibsonomy.org/bibtex/21aa2dfe9e83593c3d5b81b0112da625c/leonardo) - Read 2026-12-07 (by a researcher): architecture erodes through knowledge vaporisation; decisions must be first-class
+- [Goal-oriented requirements engineering (KAOS), slides](https://asimod.in.tum.de/2012/slides/slides-lamsweerde.pdf) - Read 2026-12-07 (by a researcher): AND/OR goal refinement, obstacles that obstruct goals, agents responsible, operations that operationalise goals
+- [Kialo](https://en.wikipedia.org/wiki/Kialo) - Read 2026-12-07 (by a researcher): thesis-rooted trees of pro and con claims under 500 characters; research datasets of over a million relations
+- [Literate Programming](https://www.cs.tufts.edu/~nr/cs257/archive/don-knuth/literate.pdf) - From the known record (not opened 2026-12-07): WEB weaves prose and code chunks into a document and tangles them into a program - the code inside the idea's text, in one reading order
 - [Kotlin compiler structure](https://pigweed.googlesource.com/third_party/github/JetBrains/kotlin/+/a94a6dc085d3d1f1010ea8bbc9d8754c3aa02b35/docs/compiler/structure.md) - Read 2026-12-07 (by a researcher): K2 FIR, FIR2IR, backend IR lowerings, then the JVM, JS, Wasm or Native (LLVM bitcode) backend
 - [lamdu/lamdu on ecosyste.ms](https://awesome.ecosyste.ms/projects/github.com%2Flamdu%2Flamdu) - Read 2026-12-07 (by a researcher): last push 2025-10-26
 - [Beyond Notations: Hygienic Macro Expansion for Theorem Proving Languages](https://arxiv.org/abs/2001.10490) - Read 2026-12-07 (by a researcher): Lean 4 notation is itself a hygienic macro; the delaborator prints terms back through notations, best-effort
+- [Lean FRO roadmap, year 4](https://lean-lang.org/fro/roadmap/y4-1) - Read 2026-12-07 (by a researcher): Verso Blueprints are to move from prototype to maturity and adoption
+- [LeanArchitect: blueprints worked out from Lean code](https://arxiv.org/html/2601.22554v1) - Read 2026-12-07 (by a researcher): 30 January 2026; an @[blueprint] attribute works out dependencies and sorry status from the code, because writing the LaTeX and the Lean twice risks divergence
+- [leanblueprint](https://github.com/PatrickMassot/leanblueprint) - Read 2026-12-07 (by a researcher): a blueprint of definitions and lemmas in LaTeX with \lean (the realising declaration), \leanok, \uses and \proves; rendered as HTML, PDF and a coloured dependency graph; checkdecls checks the named declarations exist; used by FLT, Liquid Tensor, Sphere Eversion
 - [fs/binfmt_elf.c - the Linux ELF loader](https://github.com/torvalds/linux/blob/master/fs/binfmt_elf.c) - From the known record (not opened 2026-12-07): execve maps PT_LOAD segments, maps the PT_INTERP interpreter, builds the stack with argv, envp and the auxiliary vector (AT_PHDR, AT_ENTRY, AT_BASE) and jumps to the interpreter
 - [Persistence, façades and Roslyn's red-green trees](https://ericlippert.com/2012/06/08/red-green-trees/) - Read 2026-12-07 (by a researcher): an immutable green tree shared between versions, a red facade with parents and positions - the shape rust-analyzer's rowan took
 - [Census of every Lisp and Lisp-like system (110 rows, JSON Lines)](https://github.com/grenudi/one-research/blob/main/research/lisp/2026-12-07/census.jsonl) - Read 2026-12-07: 110 Lisps with lineage, memory, host, typing, purpose, maturity, last release or commit, named users; dates from the GitHub, GitLab, Codeberg, crates.io APIs and GNU ftp listings; 'not read' where none was read
@@ -1624,21 +1991,31 @@ The failing test: [skin_round_trip.rs](../research/a-program-composition/2026-12
 - [Machine IR (MIR) Format Reference Manual](https://llvm.org/docs/MIRLangRef.html) - From the known record (not opened 2026-12-07): llc -stop-after / -run-pass print and read MachineFunctions as YAML-wrapped text, so each machine pass can be seen and re-run
 - [Using the New Pass Manager - LLVM](https://llvm.org/docs/NewPassManager.html) - From the known record (not opened 2026-12-07): default<O3> is a pipeline built in PassBuilderPipelines.cpp; -debug-pass-manager lists each pass run, -print-changed what each changed
 - [Rust and GCC, 2026 (LWN)](https://lwn.net/Articles/1083202/) - Read 2026-12-07 (by a researcher): rustc_codegen_gcc (MIR to libgccjit) is experimental and in progress, July 2026
+- [MADR - Markdown Architectural Decision Records](https://github.com/adr/madr) - Read 2026-12-07 (by a researcher): MADR 4.0: context, considered options, decision outcome, consequences; grew out of Nygard's ADRs (2011) and Zimmermann's Y-statements
 - [MLIR: A Compiler Infrastructure for the End of Moore's Law](https://arxiv.org/abs/2002.11054) - From the known record (not opened 2026-12-07): one IR level is not enough - each domain needs its own operations, so MLIR holds many dialects lowered step by step, keeping meaning until it can be dropped safely
 - [What's new in MPS 2026.1](https://www.jetbrains.com/mps/whatsnew/2026-1/) - Read 2026-12-07 (by a researcher): an MCP toolkit lets agents edit MPS nodes directly
 - [MPS FAQ](https://www.jetbrains.com/help/mps/2025.2/mps-faq.html) - Read 2026-12-07 (by a researcher): no parsing - the editor projects a typed node model; many notations per language (text, tables, diagrams)
 - [JetBrains MPS](https://www.jetbrains.com/mps/) - read 2026-12-02: a system for domain-specific languages with projectional editing and non-textual notations; storage format and licence not stated on the page.
+- [Programming as Theory Building](https://pablo.rauzy.name/dev/naur1985programming.pdf) - read 2026-12-03: the theory of a program 'could not conceivably be expressed' and is bound to people; a program dies when its team is dissolved though it still executes; full text plus documentation did not carry the design to a second group.
+- [The Theory Underlying Concept Maps and How to Construct Them](https://cmap.ihmc.us/docs/theory-of-concept-maps) - Read 2026-12-07 (by a researcher): a proposition is concept, linking phrase, concept; any linking phrase is allowed; cross-links join regions of a map
 - [OCaml manual: optimisation with Flambda](https://ocaml.org/manual/latest/flambda.html) - From the known record (not opened 2026-12-07): Parsetree, Typedtree, Lambda, Flambda, Clambda, Cmm, then OCaml's own native backend
+- [OSLC Requirements Management 2.1 vocabulary](https://docs.oasis-open.org/oslc-domains/oslc-rm/v2.1/cs01/part2-requirements-management-vocab/oslc-rm-v2.1-cs01-part2-requirements-management-vocab.html) - Read 2026-12-07 (by a researcher): a requirement's links - implementedBy, satisfiedBy, validatedBy, trackedBy, elaboratedBy, affectedBy, specifiedBy - as linked data
+- [OWL 2 Web Ontology Language Primer](https://www.w3.org/TR/owl2-primer/) - Read 2026-12-07 (by a researcher): classes, individuals, object and data properties, subClassOf, disjointness, equivalence axioms
 - [Pantograph: A Fluid and Typed Structure Editor](https://arxiv.org/abs/2411.16571) - Read 2026-12-07 (by a researcher): typed one-hole contexts make structure editing fluid; a user study; a prototype
+- [Charles Sanders Peirce (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/peirce/) - Read 2026-12-07 (by a researcher): abduction proposes a hypothesis, deduction derives its consequences, induction tests them - the stages of inquiry
+- [Interaction with Formal Mathematical Documents in Isabelle/PIDE](https://arxiv.org/pdf/1905.01735) - Read 2026-12-07 (by a researcher): a document model replaces the read-eval-print loop; the prover checks the document asynchronously and marks it up
 - [ProjecturEd: one data structure, many editable views](https://discourse.julialang.org/t/projectured-one-data-structure-many-editable-views-with-an-ai-assistant/139707) - Read 2026-12-07 (by a researcher): September 2026; edits in any view become typed operations on the one data; early
+- [Questions, Options, and Criteria: Elements of Design Space Analysis](https://www.taylorfrancis.com/chapters/edit/10.1201/9781003064053-4/questions-options-criteria-elements-design-space-analysis-allan-maclean-richard-young-victoria-bellotti-thomas-moran) - Read 2026-12-07 (by a researcher): questions, options, criteria and assessments of options against criteria
 - [r7rs-benchmarks (ecraven)](https://github.com/ecraven/r7rs-benchmarks) - Read 2026-12-07 (last push 2026-02-03): the Scheme implementations benchmarked
 - [rust-analyzer: syntax (rowan lossless trees)](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/syntax.md) - From the known record (not opened 2026-12-07): rust-analyzer parses Rust into a lossless rowan tree - every token, whitespace and comment kept - and builds its semantic model (HIR, types, names) over it; published as ra_ap_syntax and ra_ap_hir
 - [Racket and Coalton repositories](https://github.com/coalton-lang/coalton) - Read 2026-12-07: Racket v9.3 2026-08-13 on Chez Scheme; Coalton, Hindley-Milner types with type classes on Common Lisp, commits through 2026-12-03, no main release
+- [ReqIF 1.2](https://www.omg.org/spec/ReqIF) - Read 2026-12-07 (by a researcher): requirements exchange as XML: SpecObjects, typed SpecRelations; no standard for trace links into models or code
 - [rescript-lang/rescript PR 5683: remove refmt and Reason syntax](https://github.com/rescript-lang/rescript/pull/5683) - Read 2026-12-07 (by a researcher): ReScript removed refmt and the Reason syntax; dropped in v11 - the skin became its own language
 - [BuckleScript and Reason rebrand to ReScript](https://rescript-lang.org/bucklescript-rebranding) - Read 2026-12-07 (by a researcher): August 2020, ReScript reimplements Reason's syntax for JS; Reason stays for native OCaml
 - [rev.ng decompiler (DEF CON 33)](https://infocondb.org/con/def-con/def-con-33/revng-decompiler) - Read 2026-12-07 (by a researcher): lifts machine code to LLVM IR and produces valid C - one IR under many instruction sets, the C not the one written
 - [Rhombus: A New Spin on Macros without All the Parentheses](https://users.cs.utah.edu/~blg/publications/rhombus/faadffggkkmppst-oopsla-2023.html) - Read 2026-12-07 (by a researcher): Racket's macro power with infix shrubbery notation over the same core; modules of either syntax interoperate
 - [.NET Compiler Platform (Roslyn) overview](https://github.com/dotnet/roslyn/blob/main/docs/wiki/Roslyn-Overview.md) - Read 2026-12-07 (by a researcher): full-fidelity syntax trees - every token, whitespace and comment - give back the original text exactly
+- [Rhetorical Structure Theory](https://www.sfu.ca/rst/01intro/definitions.html) - Read 2026-12-07 (by a researcher): about 28 relations between a nucleus and a satellite (evidence, purpose, condition, result, contrast, elaboration, solutionhood...); an open set that has grown; analysts disagree on many
 - [RFC 2603: Rust symbol name mangling v0](https://rust-lang.github.io/rfcs/2603-rust-symbol-name-mangling-v0.html) - From the known record (not opened 2026-12-07): _R symbols encode the path, crate disambiguator and generic arguments, so a name survives into the object file and demangles back (sum::sum_of_squares)
 - [Overview of the compiler - Rust Compiler Development Guide](https://rustc-dev-guide.rust-lang.org/overview.html) - Read 2026-12-07: the query-driven pipeline and its crates - rustc_lexer and rustc_parse (tokens, AST), rustc_expand (macros), rustc_ast_lowering into rustc_hir, typeck, THIR built in rustc_mir_build, MIR in rustc_middle, rustc_borrowck, rustc_mir_transform, rustc_codegen_ssa then a backend; rustc_driver and rustc_interface run it
 - [Publish first version of rustc_public on crates.io - Rust Project Goals 2026](https://goals.rust-lang.org/2026/rustc-public.html) - Read 2026-12-07: rustc_public (formerly Stable MIR) is a SemVer-minded API over MIR for tools, still imported with extern crate, no version, not on crates.io; publishing it is a 2026 goal; rustc_private breaks without notice and needs nightly
@@ -1647,15 +2024,26 @@ The failing test: [skin_round_trip.rs](../research/a-program-composition/2026-12
 - [RyuJIT overview](https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/jit/ryujit-overview.md) - From the known record (not opened 2026-12-07): CIL imported into HIR, then LIR, then linear-scan register allocation - the CLR's shared IR is CIL
 - [Could we remove syntax rewriting options from Dotty?](https://contributors.scala-lang.org/t/could-we-remove-syntax-rewriting-options-from-dotty/6178) - Read 2026-12-07 (by a researcher): rewrite bugs and a proposal to remove the options; two styles split the community
 - [Scala 3 syntax rewriting](https://docs.scala-lang.org/scala3/guides/migration/tooling-syntax-rewriting.html) - Read 2026-12-07 (by a researcher): -rewrite with -indent / -no-indent converts a codebase between braces and indentation, two passes each way
+- [Conceptual dependency theory](https://en.wikipedia.org/wiki/Conceptual_dependency_theory) - Read 2026-12-07 (by a researcher): meaning as a few primitive acts (ATRANS, PTRANS, MTRANS ...) - 11 to 14 by different counts
 - [schemedoc implementation-metadata](https://github.com/schemedoc/implementation-metadata) - Read 2026-12-07 (last push 2024-11-29): about 150 Scheme implementation names
+- [Argumentation-based design rationale: what use at what cost?](https://dblp1.uni-trier.de/rec/journals/ijmms/ShumH94.html) - Read 2026-12-07 (by a researcher): weak evidence that argument notations are usable or useful; they sometimes help and sometimes impede reasoning
+- [Thematic roles (Sowa)](https://jfsowa.com/ontology/thematic.htm) - Read 2026-12-07 (by a researcher): conceptual graphs of concept and relation nodes; roles AGNT, PTNT, INST, RSLT ...
+- [sphinx-codelinks](https://pypi.org/project/sphinx-codelinks/) - Read 2026-12-07 (by a researcher): markers in code comments traced to sphinx-needs items - the link is stated in the code and checked to exist
+- [StrictDoc user guide](https://strictdoc.readthedocs.io/en/latest/strictdoc_01_user_guide.html) - Read 2026-12-07 (by a researcher): requirements as text with links to source files; tracing to source still marked experimental
 - [List of structural editors](https://github.com/yairchu/list-of-structural-editors) - Read 2026-12-07 (by a researcher): Isomorf (about 2017) showed a language in a syntax of the user's choice; Dion Systems showed projectional C-like views
 - [Swift Intermediate Language (SIL)](https://github.com/swiftlang/swift/blob/main/docs/SIL/SIL.md) - From the known record (not opened 2026-12-07): SIL is a high-level SSA IR between the AST and LLVM IR where ARC, ownership, definite initialisation and generic specialisation are done
+- [SysML v2 release](https://github.com/systems-modeling/sysml-v2-release) - Read 2026-12-07 (by a researcher): adopted June 2025; requirement, satisfy, verify, derive; a textual and a graphical notation over one model; updated March 2026 for ISO submission
+- [Toulmin model of argument](https://en.wikipedia.org/wiki/Toulmin_model_of_argument) - Read 2026-12-07 (by a researcher): claim, grounds, warrant, backing, qualifier, rebuttal (Toulmin 1958)
 - [Unison 1.0](https://www.unison-lang.org/unison-1-0/) - read 2026-12-02: 1.0 listed under November 2025; code lives in a database, definitions identified by contents; C FFI was still underway; lists UCM, Share, Cloud, BYOC.
 - [The big idea - Unison docs](https://www.unison-lang.org/docs/the-big-idea/) - read 2026-12-02: each definition is identified by a 512-bit SHA3 hash of its syntax tree with dependencies replaced by hashes; names are separately stored metadata; parse/typecheck cache is never invalidated; concedes the existing text-tool ecosystem is given up.
 - [Unison Cloud](https://www.unison.cloud/) - read 2026-12-02: deploy services with a function call, typed transactional storage checked by the typechecker, BYOC clusters; no licence or price stated on the page.
 - [Project workflows - Unison docs](https://www.unison-lang.org/docs/tooling/project-workflows/) - read 2026-12-02: projects, parent-child branches, lib.install into lib, upgrade between library versions, releases as immutable snapshots without history; patches not mentioned.
 - [Unison codebase format v2 (docs/repoformats/v2.markdown)](https://github.com/unisonweb/unison/blob/trunk/docs/repoformats/v2.markdown) - read 2026-12-02: the v2 codebase format is a sqlite3 database with hash, text and object tables; some objects relational, term and decl components as blobs.
 - [Update code - Unison docs](https://www.unison-lang.org/docs/usage-topics/workflow-how-tos/update-code/) - read 2026-12-02: update propagates to dependents; on failure all impacted terms open in a scratch file on a temporary branch; upgrade and merge follow the same pattern with upgrade.commit and merge.commit.
+- [Verso Blueprint](https://github.com/leanprover/verso-blueprint) - Read 2026-12-07 (by a researcher): labelled nodes with several realisations (Lean, Rocq, Rust), uses of the statement kept apart from uses of the proof, progress read from Lean, JSON export; last commit date not checked
+- [Explorable Explanations](https://worrydream.com/ExplorableExplanations/) - Read 2026-12-07 (by a researcher): reactive documents - the reader changes a parameter and the explanation recomputes; no general tool followed
+- [Up and Down the Ladder of Abstraction](https://worrydream.com/LadderOfAbstraction/) - Read 2026-12-07 (by a researcher): understanding a system by moving deliberately between levels of abstraction, interactively, on a running model
+- [Argumentation Schemes](https://www.cambridge.org/core/books/argumentation-schemes/9AE7E4E6ABDE690565442B2BD516A8B6) - Read 2026-12-07 (by a researcher): schemes of argument, each with critical questions; practical reasoning goes from a goal to an action
 - [WASI 0.3](https://bytecodealliance.org/articles/WASI-0.3) - Read 2026-12-07 (by a researcher): async in the Component Model, ratified June 2026 - languages meet at typed interfaces, not one program structure
 - [WASI roadmap](https://wasi.dev/roadmap) - read 2026-12-02: WASI 0.2.0 shipped January 2024; 0.3.0 on 2026-06-11 with async func, stream and future; 0.3.2 on 2026-10-13; Wasmtime 46 and later enable 0.3 by default; no date for 1.0.
 - [List of Lisp-family programming languages](https://en.wikipedia.org/wiki/List_of_Lisp-family_programming_languages) - Read 2026-12-07 via the API: Lisp dialects, historical ones included

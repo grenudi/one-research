@@ -589,3 +589,37 @@ Scope
 
 Tracked by
 : argenv-renders-its-doors
+
+
+<a id="2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked"></a>
+### 2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked
+
+Date
+: 2026-12-07
+
+Brief
+: Above the lossless tree, an idea is held as typed rows - 20 parts, typed relations - rendered by queries; it reaches code by a realised-by link checked against the code, never written twice
+
+Decision
+: Amends the composition decision upward. 1. An idea is held as typed rows, not as prose: its parts and their relations, in the vocabulary of idea_parts and idea_relations (20 parts on four sides, 29 relations), each named from the traditions that name it - OSLC's implementedBy and validatedBy, Toulmin's and AIF's supports and attacks, KAOS's refines and achieves - not invented. Prose, a page, a diagram, an interactive view are renderings: queries over the rows, as every page of this base already is. 2. Most idea layers already exist as tad tables (questions, notions, examples, sources, decisions, teachings, turns, backlog); the base is extended where a measure shows need, not by a new idea store. 3. The first gap filled is the downward link: an idea row names the Rust items that realise it, and a check reading the code through rust-analyzer says whether each exists and is done, and works out the uses between ideas from the calls - as the Lean blueprints do (realised-by-rust-checked, failing test research/a-program-composition/2026-12-07/idea_realised_by.rs). 4. The other gaps - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - wait on ideas-encoded-measured, then go to ideal-knowledge-base as a proposal. 5. The one drawing from idea to bytes is drawn with its seams marked: idea to code made by people and checked, code to bytes computed, the reasons not travelling below source text.
+
+Why
+: Thirty-four systems (ideas-as-structure-systems): reasoning, goals and meaning are well modelled apart from words, but only the Lean blueprints link an idea to code with a machine check, and LeanArchitect learned that what is written twice drifts. The traditions (the-parts-of-an-idea) share a core of 20 parts and none claims completeness, so the set stays open and measured. This base already holds 9 parts as rows and 9 relations as fields (the-base-as-idea-layers) - it is an idea layer already, missing the link down.
+
+Rejected
+: Prose-only records (ADRs as files): one rendering, and rationale vaporises or rots apart from what it explains. OWL as the carrier: an outside tool, open-world reasoning fits attack and preference poorly, heavy for agents to write. AIF verbatim, every relation a node: the right rule, but heavier than a relation row; kept as the reason relations are rows. Untyped graph notes (Roam, Obsidian, Logseq): links without kinds cannot be asked. Literate programming: the idea as prose in one reading order. Comment-marker traceability (Sphinx-Needs, StrictDoc): checks only that a link exists. SysML v2 or ReqIF: a model of systems, not of our code, and heavy. A 3D or new interactive idea editor now: no evidence it shows a relation a graph does not; the rows come first, renderings are queries. A closed, 'complete' set of parts: no tradition has one.
+
+About
+: a-program-composition
+
+Research
+: the-base-as-idea-layers
+
+Amends
+: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
+
+Scope
+: one-research; tad and rust-ide-one when they link an idea to code; ideal-knowledge-base's standing tables, by proposal only; the author's idea layers
+
+Tracked by
+: realised-by-rust-checked

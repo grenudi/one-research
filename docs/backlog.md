@@ -922,3 +922,72 @@ Needs
 
 Proof
 : research/a-programs-surface/2026-12-07/render_doors.rs passes in argenv's tests
+
+
+<a id="ideas-encoded-measured"></a>
+### Encode two real decisions whole as idea parts and relations - this subject's and a-programs-surface's - and count what the 20 parts and the base's tables leave over
+
+Status
+: open
+
+Note
+: The measure that decides which missing parts become rows: if assumption, consequence and objection are needed in most decisions, they earn a table; if the open linking phrase fills most gaps, the set is wrong. One-research's own work.
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a research row with the counts: parts used, relations used, what no part or relation could hold
+
+
+<a id="realised-by-rust-checked"></a>
+### A blueprint for Rust: an idea row names the Rust items that realise it; a check through rust-analyzer says each exists and is done (no todo!, unimplemented!), and works out which ideas use which from the calls between their items
+
+Status
+: open
+
+Note
+: The missing downward link (idea_relations specification-realised-by-code, held no), done as the Lean blueprints do it and never written twice. Home - tad or rust-ide-one - is its builder's call; proposed through the Top, nothing built here. Shares rust-analyzer with skin-round-trip-measured.
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/a-program-composition/2026-12-07/idea_realised_by.rs passes
+
+
+<a id="idea-gaps-proposed-to-idealkb"></a>
+### Propose to ideal-knowledge-base the idea parts its standing tables lack - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - sized by the encoding measure
+
+Status
+: open
+
+Waits
+: the author's word on the proposal, and idealkb's owner
+
+Blocked by
+: ideas-encoded-measured
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a proposal row with its changes, approved or refused by the author
