@@ -60,3 +60,18 @@ Says
 
 Condenses
 : 2026-12-07-osquery-is-the-first-reader, 2026-12-07-the-os-described-as-data, 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges, os-description-field-2026-12-07, osquery-as-the-read-side-2026-12-07, tad-scale-and-a-desktops-facts-2026-12-07, the-os-described-as-data-how-it-stands, what-tad-lacks-for-one-view-2026-12-07
+
+
+### Row 5
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Date
+: 2026-12-07
+
+Says
+: Decided 2026-12-07 (2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd): every program becomes an actor by its declared needs bound to providers - real, mock, pinned, another actor - one binding row per need, and its view rendered by systemd from the bindings and changed live with systemctl bind or socket activation; no runtime, store or VM of ours. The field (actors-field-2026-12-07, 25 systems ruled by boundary and swap): nobody wraps unmodified programs this way; Fuchsia, Genode, Plan 9, Sandstorm need ported programs; Linux sandboxes lack the declaration; Snap and Flatpak bring stores; Android's VINTF is the model on a phone. Cost (actors-cost-arch-walleye-2026-12-07): +3.4 ms bubblewrap, +10 ms systemd a start on Arch, no copies; on walleye VMs are out, namespaces and Landlock not known yet. Fit (actors-fit-with-one-2026-12-07): the same declaration seen running, plus the binding. Next: actor-view-is-a-table, needs-bound-to-providers, systemd-renders-the-actor-view (proof: actor_view.rs, failing today), walleye-kernel-has-actor-views. Page: docs/actors.md from tad q actors.
+
+Condenses
+: 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd, actors-cost-arch-walleye-2026-12-07, actors-field-2026-12-07, actors-fit-with-one-2026-12-07

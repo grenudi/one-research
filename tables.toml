@@ -248,6 +248,33 @@ name = "satisfied_by"
 type = "string"
 enum = ["own-store", "distro-manager", "distro-package", "container-or-image", "checks-only", "reads-only"]
 
+# the groups a candidate falls in for a survey of isolated programs with declared inputs (every program an actor):
+# set for the systems weighed for it, left empty elsewhere. boundary: what keeps one program from the others - vm
+# (a hypervisor per program or group), own-kernel (an OS of its own: a microkernel or Plan 9), linux-namespaces
+# (mount, user, pid namespaces with seccomp: the program sees a tree built for it), policy-only (a filter on the
+# one tree: Landlock, AppArmor, SELinux, a UID), language-runtime (inside one runtime: wasm, BEAM), none; declares:
+# where and how a program says what it takes from others; swap: how far a dependency can be replaced by a mock, a
+# pinned version or another provider - live (while it runs, no restart), restart (on its restart, by changing
+# routing or binding), rebuild (only by building or installing again), test-only (in a test harness, not on a
+# running system), none; broke: where it broke for its users, read from them
+[[tables.candidates.fields]]
+name = "boundary"
+type = "string"
+enum = ["vm", "own-kernel", "linux-namespaces", "policy-only", "language-runtime", "none"]
+
+[[tables.candidates.fields]]
+name = "declares"
+type = "string"
+
+[[tables.candidates.fields]]
+name = "swap"
+type = "string"
+enum = ["live", "restart", "rebuild", "test-only", "none"]
+
+[[tables.candidates.fields]]
+name = "broke"
+type = "string"
+
 # A question the probing holds open, and its answer once a finding gives one (answered_by: the research or
 # decision id). Open questions are the research queue.
 [tables.questions]
@@ -1589,7 +1616,7 @@ to = ["notions"]
 
 # A ruling on a group of candidates for one question: the whole group is ruled in or out with its reason, so a
 # decision rests on the field, not on the names someone happened to mention. dimension is the candidates field the
-# group is by (memory, purpose, lineage, maturity, typing, satisfied_by, with_rust); value is that field's value.
+# group is by (memory, purpose, lineage, maturity, typing, satisfied_by, with_rust, boundary, swap); value is that field's value.
 [tables.rulings]
 key = ["question", "dimension", "value"]
 
@@ -1602,7 +1629,7 @@ required = true
 name = "dimension"
 type = "string"
 required = true
-enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust"]
+enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap"]
 
 [[tables.rulings.fields]]
 name = "value"

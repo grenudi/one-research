@@ -373,3 +373,19 @@ About
 
 Asked
 : 2026-12-07
+
+
+<a id="every-program-an-actor-with-declared-inputs"></a>
+### every-program-an-actor-with-declared-inputs
+
+Question
+: Should every program run as an isolated actor that sees an ordinary FHS and declares what it takes from other actors - each input real, a mock, a pinned version, or changed live - so the OS manages all software one way; and has someone built it already?
+
+Status
+: open
+
+About
+: one
+
+Asked
+: 2026-12-07

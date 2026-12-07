@@ -375,3 +375,19 @@ About
 
 After
 : 2026-12-07-os-description-what-to-settle-on
+
+
+<a id="2026-12-07-083139"></a>
+### 2026-12-07-083139
+
+At
+: 2026-12-07T08:31:39+01:00
+
+By
+: author
+
+Text
+: what about linux containers ? what if every actor on the system is an isolated container who sees surroundings as if they were normal fhs , and actor-package can define what is passed to it from other actors-packages , with ability to feed it mocks or change access realtime, or feed pinned versions. that way any package, any software can be wrapped and the os have one consolidated way of managing them. is there already such systems, someone did that already ? for a research
+
+About
+: every-program-an-actor-with-declared-inputs

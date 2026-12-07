@@ -23,6 +23,10 @@
 -- --users       string?   named real users or uses
 -- --home        string?   its primary page, https://...
 -- --satisfied-by string?  own-store | distro-manager | distro-package | container-or-image | checks-only | reads-only: who makes a declared need true
+-- --boundary   string?   vm | own-kernel | linux-namespaces | policy-only | language-runtime | none: what keeps one program from the others
+-- --declares   string?   where and how a program says what it takes from others
+-- --swap       string?   live | restart | rebuild | test-only | none: how far a dependency can be replaced by a mock, a pinned version or another provider
+-- --broke      string?   where it broke for its users, read from them
 DELETE FROM candidates WHERE id = $id;
-INSERT INTO candidates (id, name, family, types, kernel, phone_fit, licence, governance, activity, cost, stance, why, sources, runtime, with_rust, lineage, memory, typing, purpose, maturity, users, home, satisfied_by, checked_on)
-VALUES ($id, $name, $family, $types, $kernel, $phone_fit, $licence, $governance, $activity, $cost, $stance, $why, $sources, $runtime, $with_rust, $lineage, $memory, $typing, $purpose, $maturity, $users, $home, $satisfied_by, current_date);
+INSERT INTO candidates (id, name, family, types, kernel, phone_fit, licence, governance, activity, cost, stance, why, sources, runtime, with_rust, lineage, memory, typing, purpose, maturity, users, home, satisfied_by, boundary, declares, swap, broke, checked_on)
+VALUES ($id, $name, $family, $types, $kernel, $phone_fit, $licence, $governance, $activity, $cost, $stance, $why, $sources, $runtime, $with_rust, $lineage, $memory, $typing, $purpose, $maturity, $users, $home, $satisfied_by, $boundary, $declares, $swap, $broke, current_date);

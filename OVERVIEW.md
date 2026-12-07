@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 356 systems of the world, 548 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 372 systems of the world, 559 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-07).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -1784,10 +1784,10 @@ Nine ideas come up again and again, invented separately by people who never work
 For every system we looked at: what kind of knowledge it keeps in checked form, whether it could run on phones like ours, and whether we would use it, help it, learn from it or pass. Most are there to learn from. A handful are already on our machines and only need to be asked.
 
 ```mermaid
-pie showData title Our stance on 356 systems
-    "learn" : 188
-    "leave" : 122
-    "adopt" : 40
+pie showData title Our stance on 372 systems
+    "learn" : 200
+    "leave" : 125
+    "adopt" : 41
     "unknown" : 4
     "contribute" : 2
 ```
@@ -1845,6 +1845,7 @@ mindmap
     system-model
       Nura formerly postmarketOS pmaports deviceinfo pmbootstrap - help
       systemd drop-ins sysusersd tmpfilesd units with conditions
+      systemd unit sandboxing and live bind
 ```
 
 *What to see: the things we would take up now - nearly all of them are already on our machines or in our toolchain and only need to be asked.*
@@ -1890,6 +1891,7 @@ mindmap
 | **systemd analyze, udev database, sysext and confext, repart, mkosi** | adopt | systemd-analyze verify, security and dot; udevadm info --export-db --json; extension-release matching; repart.d partition declarations; mkosi summary --json | verify and the udev JSON export can replace grep-based tests on systemd images |
 | **systemd drop-ins: sysusers.d, tmpfiles.d, units with conditions** | adopt | users, groups, files, directories, services and one-shot steps as declared files; a step's condition asks whether it is done | Already how our packages declare state (osctrl-arch); setup steps as units that ask the fact's owner before acting replace setup scripts with no new language |
 | **systemd sysusers.d / tmpfiles.d / units** | adopt | Drop-ins declare users, groups, files, modes and services; Condition* checks; installs no packages | by its group (satisfied_by: distro-package), moved from checks-only by the lead: sysusers and tmpfiles make users and files true, shipped inside the program's own package; they install no packages |
+| **systemd unit sandboxing and live bind** | adopt | each unit's own view of the one tree: RootImage, BindReadOnlyPaths, TemporaryFileSystem, ProtectSystem; ExtensionImages pins a version per unit; DynamicUser a user; RestrictFileSystems and syscall filters; socket activation holds the socket while the provider behind it changes | it is the owner we already chose for units (decision 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges): the actor's view is fields of the unit it already renders, and systemctl bind changes a running unit's view without a restart - the author's 'change access realtime' for files |
 | **tree-sitter, ast-grep, Semgrep** | adopt | syntax trees and structural patterns; no types or name resolution | replaces grep for shell, TOML and other non-Rust files |
 | **vcpkg (crate)** | adopt | build.rs finds libraries in a vcpkg tree; cargo-vcpkg (0.1.7, 2022) could build the tree from Cargo.toml metadata | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
 | **which (crate)** | adopt | Finds an executable on PATH from a Rust program; no notion of which package provides it | by its group (satisfied_by: checks-only): A check asked of the fact's owner before acting is the half every reconciler needs (system-deps, pkg-config, pacman -Qo answering 8 of 9 of osctrl's needs); adopt the check, never alone |
@@ -1923,12 +1925,13 @@ Two limits of this picture. 8 of our 47 pains are another nature - limits and li
 
 </details>
 
-<details><summary>The map: capability-os (4 systems)</summary>
+<details><summary>The map: capability-os (5 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
 | **EROS / CapROS / KeyKOS** | object capabilities (repository description only) | none |  | learn |
 | **Genode and Sculpt OS** | component tree with parent-routed sessions; system configuration as one tree (XML until 26.11, now HID format) | PinePhone (Allwinner A64): calls, mobile data, browser, camera, Wi-Fi in 2023 image; Sculpt 25.10 PinePhone issue closed 2025-11-21; no Qualcomm seen | AGPLv3 or commercial | learn |
+| **Sandstorm** | a grain: one instance of an app per document, in its own sandbox, reaching others only through capabilities |  |  | learn |
 | **Spritely Goblins** | distributed objects with local transactions, persistence and upgrade |  |  | learn |
 | **seL4 with Microkit / CAmkES** | static system description (XML): protection domains, memory regions, channels, scheduling domains | no Qualcomm and no phone in the lists read | kernel GPLv2; user code any licence | learn |
 
@@ -1950,7 +1953,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: component-model (10 systems)</summary>
+<details><summary>The map: component-model (12 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -1959,8 +1962,10 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Cap'n Proto** | schema-defined structs and interfaces; interface references are capabilities; promise pipelining | capnp Rust crate | MIT | learn |
 | **Fuchsia component framework and FIDL** | component manifests with typed capabilities routed by use/offer/expose along an instance tree; FIDL typed IPC with generated bindings incl. Rust | no Qualcomm and no phone in the hardware page read |  | learn |
 | **Protobuf/Buf, TypeSpec, Smithy, JSON Schema, FlatBuffers** | message and API shapes; Buf adds lint and breaking-change checks against git | n/a | Buf Apache-2.0; TypeSpec MIT; Smithy Apache-2.0; FlatBuffers | learn |
+| **WASI and the WebAssembly component model** | a component's typed imports and exports in WIT; the host or another component supplies each import |  |  | learn |
 | **WebAssembly Component Model, WIT, WASI** | interfaces, worlds, versioned packages, records, variants, resources with own and borrow handles; async streams and futures in 0.3 | wasmtime is a Rust crate; arm64 Linux not verified today | Apache-2.0 WITH LLVM-exception | learn |
 | **s6-rc** | longrun, oneshot and bundle definitions compiled into a service database; s6-rc-db queries; s6-rc-update swaps live |  | ISC | learn |
+| **Dapr** | a sidecar beside each service offering state, pub-sub and bindings through one API; the backing store is a component chosen by config |  |  | leave |
 | **OpenHarmony** | DSoftBus and distributed data management across devices |  |  | leave |
 | **dinit and Chimera Linux services** | service files with depends-on, waits-for, before; targets; per-user instances via turnstile |  | dinit Apache-2.0; dinit-chimera BSD-2-Clause | leave |
 | **Roc platforms** | not verified on 2026-12-02 |  | UPL-1.0 | unknown |
@@ -2150,12 +2155,15 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: image-system (2 systems)</summary>
+<details><summary>The map: image-system (5 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
+| **Fedora Silverblue (and Atomic desktops)** | the OS as one image (ostree), apps outside it in Flatpak and Toolbox containers |  |  | learn |
 | **Lisp machines (Genera) and Mezzano** | OS written in Common Lisp (Mezzano); Genera not read | none | MIT (Mezzano) | learn |
 | **Pharo / Squeak images** | everything is an object, reflective |  | MIT (Pharo) | learn |
+| **systemd portable services** | an image carrying a service and its own /usr, attached to the host's systemd with a profile (default, strict, trusted) |  |  | learn |
+| **Vanilla OS** | an A/B image (ABRoot) and packages of any distro in containers (apx over distrobox) |  |  | leave |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family image-system`
 
@@ -2297,11 +2305,12 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: live-environment (5 systems)</summary>
+<details><summary>The map: live-environment (6 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
 | **Dynamicland / Realtalk** | objects make statements and wishes; rules of the form when-you-see-this-say-that | n/a |  | learn |
+| **Erlang/OTP** | the actor model itself: processes with mailboxes, supervisors that restart them, two versions of a module loaded at once |  |  | learn |
 | **Eve, Subtext and Baseline** | relational live programming (Eve); unified language, database and UI (Subtext); operation-based data and schema versioning (Baseline) | n/a | Eve Apache-2.0 | learn |
 | **Glamorous Toolkit** | objects with contextual views and tools per object | Pharo image with Rust parts; not embeddable | MIT | learn |
 | **Darklang** | language, editor and backend as one hosted system | n/a | Apache-2.0 | leave |
@@ -2324,19 +2333,22 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: namespace-os (3 systems)</summary>
+<details><summary>The map: namespace-os (6 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
+| **GNU Hurd translators** | a user-space server (translator) attached to any node of the tree, by its owner, while others use it |  |  | learn |
 | **Inferno (Styx, Limbo)** | Styx file protocol for all resources; Limbo typed channels (chan of T) |  |  | learn |
 | **Plan 9 / 9front** | per-process namespaces of file trees over 9P; content is bytes with per-file conventions, no type system |  |  | learn |
 | **Redox OS** | scheme-rooted paths as one naming and interface for resources; namespace and cwd moving to capabilities | none seen; PC-class hardware list | MIT | learn |
+| **bubblewrap** | an unprivileged launcher that builds one process's mount, pid, user and network namespaces from its arguments |  |  | learn |
+| **systemd-nspawn and machinectl** | a whole OS tree per container, booted with its own init |  |  | learn |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family namespace-os`
 
 </details>
 
-<details><summary>The map: other (16 systems)</summary>
+<details><summary>The map: other (17 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -2344,6 +2356,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Asking the distro by capability: dnf5 provides, apt-get satisfy, PackageKit, AppStream, pacman -Qo/-F, pkgfile** | a need named as a command, a file or a pkg-config name, resolved by the distro to its package |  |  | learn |
 | **CUE** | types and values in one lattice; order-independent unification; converts JSON Schema, OpenAPI, Protobuf | n/a | Apache-2.0 | learn |
 | **Haiku BFS attributes and queries** | indexed typed file attributes with live queries | n/a | MIT (mostly) | learn |
+| **Landlock** | a process restricts its own access to files and ports, unprivileged, and its children inherit it |  |  | learn |
 | **Nickel** | gradual static types, contracts as schemas, record merge | n/a | MIT | learn |
 | **ROSI relational OS interface** | operating system environment as relations, commands as relational statements | n/a |  | learn |
 | **Urbit Arvo** | state as a pure function of the event log; typed Hoon kernel; typed transactional pokes |  | MIT | learn |
@@ -2373,7 +2386,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: store-and-build (13 systems)</summary>
+<details><summary>The map: store-and-build (14 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -2386,6 +2399,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Irmin** | user-defined content types with custom merge functions over a git-like store | OCaml, not Rust-embeddable | ISC | learn |
 | **Jujutsu (jj)** | operations as first-class records with repo snapshots; undo and --at-op | n/a | Apache-2.0 | learn |
 | **Nix (store and derivations)** | store paths and derivations as a reference DAG; nix derivation show gives JSON; nix why-depends gives reference paths | aarch64 capable; phone use only through Mobile NixOS | LGPL-2.1 | learn |
+| **Nix buildFHSEnv** | a program sees an ordinary FHS built by bubblewrap from a Nix closure: every library at the version the lock pins |  |  | learn |
 | **cargo-deb and cargo-generate-rpm** | a crate made into a distro package: dependencies derived from the binary (dpkg-shlibdeps, ldd), systemd units, sysusers and tmpfiles carried |  |  | learn |
 | **osbuild** | machine-generated JSON manifest of pipelines and stages; a schema file per stage (179 .meta.json) |  | Apache-2.0 | learn |
 | **ostree and composefs** | content-addressed OS trees; composefs as EROFS metadata plus fs-verity data over overlayfs |  |  | learn |
@@ -2405,15 +2419,18 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: system-model (15 systems)</summary>
+<details><summary>The map: system-model (19 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
 | **systemd drop-ins: sysusers.d, tmpfiles.d, units with conditions** | users, groups, files, directories, services and one-shot steps as declared files; a step's condition asks whether it is done |  |  | adopt |
+| **systemd unit sandboxing and live bind** | each unit's own view of the one tree: RootImage, BindReadOnlyPaths, TemporaryFileSystem, ProtectSystem; ExtensionImages pins a version per unit; DynamicUser a user; RestrictFileSystems and syscall filters; socket activation holds  ... |  |  | adopt |
 | **Nura (formerly postmarketOS): pmaports, deviceinfo, pmbootstrap** | deviceinfo as shell-sourced key=value with a TOML schema (datatype, enum, interval, mandatory); kconfigcheck.toml; APKBUILD subpackages per init | generic device-qcom-sm7150 in community with kernel, firmware, UCM; no msm8998 device package found at probed paths |  | contribute |
+| **Android: per-app sandbox, binder, VINTF, APEX** | a UID and SELinux domain per app, binder services by name, HALs matched by version, system modules (APEX) at pinned versions | walleye shipped it; the only system here that runs every program isolated on a Qualcomm phone |  | learn |
 | **GNU Guix and Guix System** | operating-system declaration; service types connected by extensions into a DAG; G-expressions stage build code; extension-graph and shepherd-graph in Dot, queries in recutils | aarch64-linux supported; image types for Pine64, Pinebook Pro, Rock64, Novena; no phone or Qualcomm work found |  | learn |
 | **Hubris (Oxide)** | app.toml declares every task, priority, memory region and interrupt binding; no runtime task creation; static IPC mask | microcontroller class only | MPL-2.0 | learn |
 | **MirageOS** | config.ml: unikernel as a functor over typed devices, checked at configure time, main.ml generated; Irmin as a Git-like store | arm64 not mentioned in pages read | ISC | learn |
+| **NixOS declarative containers** | nspawn containers declared as NixOS options, sharing the host's store read-only |  |  | learn |
 | **NixOS module system and modular services** | declared options with types, merged definitions, nixos-option; system.services.<name> with portable process.argv plus a systemd-specific module | via Mobile NixOS only | MIT | learn |
 | **Talos Linux** | node state as typed resources (namespace, type, id, version); controllers with one output type; talosctl get as JSON or YAML with watch; dependency graph | arm64 SBC overlays (Rockchip, Raspberry Pi, Allwinner, Jetson, Freescale); no phones | MPL-2.0 | learn |
 | **comtrya (comtrya-lib)** | manifests of packages, users, groups, files and commands, applied through 14 package providers |  |  | learn |
@@ -2422,6 +2439,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **numtide system-manager** | NixOS modules - packages, /etc files - applied to Ubuntu or Debian |  |  | learn |
 | **Ignition and Butane** | versioned JSON config for disks, files, units and users applied once in the initramfs; Butane YAML transpiles to it |  | Apache-2.0 | leave |
 | **Mobile NixOS** | NixOS options per device | 12 device directories; Qualcomm sdm845, sc7180, msm8953 (broken); no msm8998 or sm7150 | MIT | leave |
+| **Qubes OS** | a VM per domain of trust, templates shared, qrexec calls between them under a policy | none: a Xen VM per qube; walleye has 4 GB and Qualcomm's hypervisor at EL2 |  | leave |
 | **bootc** | OS as an OCI image; bootc status as versioned YAML or JSON |  | MIT and Apache licence files present | leave |
 | **Spectrum** | not verified on 2026-12-02 |  |  | unknown |
 
@@ -2515,13 +2533,17 @@ The steps, in order:
 13. Let the knowledge base summarise a topic whose knowledge sits in a project's own tables, not only in the standard ones.
 14. Draw the same grid for our own tools: which kinds of thing each one holds, and which of the eleven questions it can answer - so that every gap has a name before it bites.
 15. For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)
-16. lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
-17. lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
-18. osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)
-19. lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored
-20. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
-21. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
-22. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
+16. lab-tools: what a running actor sees is answered as rows - (actor, path, provider) from the unit's main PID and its own mount table, never parsed from text output; osquery has no such table
+17. argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start
+18. lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)
+19. lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers
+20. osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)
+21. lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored
+22. lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind
+23. tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table
+24. tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone
+25. tad-engine: a reference rule over a list field checks each element and names the one that names nothing
+26. walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
 
 ```mermaid
 flowchart TD
@@ -2535,12 +2557,17 @@ flowchart TD
     s_idealkb_summary_over_a_bases_own_rows["step 13: idealkb-summary-over-a-bases-own-rows"] -->|answers| n_one(["one"])
     s_owners_say_which_questions_they_answer["step 14: owners-say-which-questions-they-answer"] -->|answers| n_q_ask(["How do I ask you?"])
     s_facts_name_their_stage["step 15: facts-name-their-stage"] -->|answers| n_it_answers_or_is_described(["A thing answers for itself, or someone describes it"])
+    s_systemd_answers_as_a_table -.->|must come before| s_actor_view_is_a_table
     s_tad_joins_another_owners_answer -.->|must come before| s_device_facts_as_rows
+    s_argenv_declares_needs -.->|must come before| s_needs_bound_to_providers
     s_tad_joins_another_owners_answer -.->|must come before| s_os_drift_is_a_query
     s_os_declared_rows_rendered_by_their_owner -.->|must come before| s_os_drift_is_a_query
     s_systemd_answers_as_a_table -.->|must come before| s_os_drift_is_a_query
     s_tools_table_is_the_catalogue_of_owners -.->|must come before| s_owners_say_which_questions_they_answer
     s_tad_joins_another_owners_answer -.->|must come before| s_systemd_answers_as_a_table
+    s_actor_view_is_a_table -.->|must come before| s_systemd_renders_the_actor_view
+    s_needs_bound_to_providers -.->|must come before| s_systemd_renders_the_actor_view
+    s_os_declared_rows_rendered_by_their_owner -.->|must come before| s_systemd_renders_the_actor_view
     s_tad_reference_in_a_list -.->|must come before| s_tad_pull_and_inbound
 ```
 
@@ -2565,13 +2592,17 @@ flowchart TD
 | 13 | **ideal-knowledge-base: a summary of a subject whose knowledge is the base's own rows, and a summary in ordered parts** (`idealkb-summary-over-a-bases-own-rows`) | in idealkb's suite: ikb summary on a subject known only through a base's own table (here a root notion, known through its pains) is kept, and names those rows in condenses | the Top Coordinator passes it to the ikb lane |
 | 14 | **The catalogue of owners says, for each of our tools, which natures of thing it holds and which of the eleven questions it answers - our own grid** (`owners-say-which-questions-they-answer`) | a query over the tools table prints our grid - nature by question, which tool answers, in what form - and every empty cell is a named gap, not a surprise | the Top Coordinator passes it to orchestration (docs base), with step tools-table-is-the-catalogue-of-owners Blocked by: tools-table-is-the-catalogue-of-owners |
 | 15 | **For osfact's and the device layer's facts: a column saying at which stage each is known and how it reaches us (asked of the thing, carried from its origin, typed)** (`facts-name-their-stage`) | a query lists every fact with its stage and route, and counts the typed ones; the count is the measure to bring down |  |
-| 16 | **lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)** (`os-declared-rows-rendered-by-their-owner`) | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |  |
-| 17 | **lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers** (`os-drift-is-a-query`) | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |  Blocked by: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table |
-| 18 | **osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)** (`osquery-5-24-on-arch`) | on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe / wc -l (262 on 2026-12-07) |  |
-| 19 | **lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
-| 20 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
-| 21 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
-| 22 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
+| 16 | **lab-tools: what a running actor sees is answered as rows - (actor, path, provider) from the unit's main PID and its own mount table, never parsed from text output; osquery has no such table** (`actor-view-is-a-table`) | the read half of research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs: actor.view().provider_of(path) gives the provider bound at start |  Blocked by: systemd-answers-as-a-table |
+| 17 | **argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start** (`needs-bound-to-providers`) | a tad probe base with needs and bindings where tad check refuses a binding to a need no actor declared, and a named query lists unbound needs |  Blocked by: argenv-declares-needs |
+| 18 | **lab-tools: one lab machine's declared units and users as tad rows, rendered to native files by a Rust generator of their owner (systemd: units, drop-ins, presets, sysusers.d, tmpfiles.d)** (`os-declared-rows-rendered-by-their-owner`) | a test to write in lab-tools: the generator's output for the rows of the lab machine is byte-equal to the files it replaces, and systemd-analyze verify passes on it |  |
+| 19 | **lab-tools: drift is a named query - what is declared and not observed, and what is observed and not declared - over declared rows joined to the owners' live answers** (`os-drift-is-a-query`) | on the lab machine the query lists nothing once the generator's files are in place, and lists exactly a unit disabled by hand |  Blocked by: tad-joins-another-owners-answer,os-declared-rows-rendered-by-their-owner,systemd-answers-as-a-table |
+| 20 | **osctrl-arch: osquery 5.24 or later on Arch, so pacman_packages answers what is installed and why (explicit or dependency)** (`osquery-5-24-on-arch`) | on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe / wc -l (262 on 2026-12-07) |  |
+| 21 | **lab-tools: systemd's units, users, groups, the kernel and mounts read live as rows in a declared shape - first through osquery's tables (osqueryi --json), never parsed from text and never stored** (`systemd-answers-as-a-table`) | the table running of research/the-os-described-as-data/2026-12-07/probe/joins answered on the lab machine by osqueryi --json select id as unit, active_state as active from systemd_units, and tad check there passes |  Blocked by: tad-joins-another-owners-answer |
+| 22 | **lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind** (`systemd-renders-the-actor-view`) | research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs passes on the lab machine, run by its keeper as root: a need rebound while the actor runs changes what it sees, same PID |  Blocked by: actor-view-is-a-table,needs-bound-to-providers,os-declared-rows-rendered-by-their-owner |
+| 23 | **tad-engine: a declared view - a named, possibly recursive SQL view that queries and reference rules use like a table** (`tad-declared-views`) | a test to write in tad-engine: a view wanted_by (recursive) declared beside the tables; a named query selects from it, and a reference rule may point into it; tad check fails when the view's SQL fails |  |
+| 24 | **tad-engine: read a row nested with what it refers to (pull), and list what refers to it (inbound), from the declared reference rules alone** (`tad-pull-and-inbound`) | a test to write in tad-engine over research/the-os-described-as-data/2026-12-07/probe/joins: tad pull --id sshd --depth 2 gives sshd with its host walleye and its wanted units nested; tad pull --id walleye --inbound lists sshd and network-online - with no query written for either |  Blocked by: tad-reference-in-a-list |
+| 25 | **tad-engine: a reference rule over a list field checks each element and names the one that names nothing** (`tad-reference-in-a-list`) | research/the-os-described-as-data/2026-12-07/probe/dangling-list: tad check exits 1 with exactly one problem, naming u-missing (2026-12-07, tad 0.8.0: 2 problems, comparing the lists' whole text, neither naming u-missing); and in research/the-os-described-as-data/2026-12-07/probe/joins the wants lists pass |  |
+| 26 | **walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change** (`walleye-kernel-has-actor-views`) | the three CONFIG values read from the built config and recorded with the day and the build they came from |  |
 
 Ask: `tad q next`
 
@@ -2671,6 +2702,7 @@ What we do not know yet. These questions are where the next round of research st
 - The reasons are in no artifact. Is recording the author's turns and decisions with the work (as now) enough to answer 'why' for a part later, or does each part need its reasons attached where it is made? *(about: the reasons stay in people)*
 - For the facts our tools ask today (which kernel, which init, which panel, which run proved a part): at which stage is each known, and which of them do we now type by hand at a later stage? *(about: baked is a matter of when, not of what)*
 - Is the join among owners of facts a Datalog over facts in Rust (ascent, differential-dataflow) - Datomic's model without its JVM - or do tad's typed tables and named queries already hold it; and what does an owner's live state look like as facts? *(about: one owner per fact)*
+- Should every program run as an isolated actor that sees an ordinary FHS and declares what it takes from other actors - each input real, a mock, a pinned version, or changed live - so the OS manages all software one way; and has someone built it already? *(about: one)*
 
 Ask: `tad q questions`
 

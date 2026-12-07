@@ -752,3 +752,63 @@ Aspect
 
 Says
 : Keep what a person decides about a machine as typed rows in tad, the database our knowledge bases already use: each row has an id and points at others by id, which is the graph. Each owner of a part of the system - systemd, pacman, the kernel - gets one small Rust program that writes its native files from those rows. What the machine is doing is read back as rows when asked, never copied: first through osquery, already installed here, which has a table for systemd's units, users, the kernel and mounts; our own Rust reader only where osquery has none. Comparing the two is a query. We read 23 formats and engines; each would have added a second language or runtime. tad needs to grow five small abilities - mainly pointing into another database and reading a live answer as a table - not to be replaced.
+
+
+### Row 63
+
+About
+: 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd
+
+Aspect
+: problem
+
+Says
+: Every program on a computer sees the whole machine and takes whatever it finds there: the libraries installed, the files in /etc, the services running. Nothing says what it actually needs from whom, so you cannot hand it a fake to test it, hold one library at an old version for it alone, or change what it uses while it runs. The author asked: could every program run in its own box that looks like an ordinary Linux system, declare what it takes from other programs, and be fed the real thing, a fake, a fixed version, or a change while it runs - one way for all software? And has someone built it?
+
+
+### Row 64
+
+About
+: 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd
+
+Aspect
+: idea
+
+Says
+: Nobody has built it for any program as it is. Systems that have the whole idea - Google's Fuchsia, Genode, Plan 9, Sandstorm - make every program be rewritten for them. Linux has the boxes (each program's own view of the files, made in milliseconds) but no list of what goes in. Our answer: a program already declares what it needs (decided earlier). Add one row per need saying who answers it - the real one, a fake, a pinned version, another program - and let systemd, which already starts the programs, build each one's view from those rows. Changing the row changes what the program gets; systemd can even slip a file into a program that is running.
+
+
+### Row 65
+
+About
+: 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd
+
+Aspect
+: next
+
+Says
+: First, a way to ask what a running program actually sees (no tool answers that today). Then the row that binds each need to its provider. Then systemd building each program's view from those rows and changing it live - proven by a test that swaps a file under a running program and checks it saw the change without restarting. On the phone, first read whether its kernel has the pieces.
+
+
+### Row 66
+
+About
+: 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd
+
+Aspect
+: plainly
+
+Says
+: A container per program, but made by the system's own service manager from a list of what each program needs and who gives it - not a new container system.
+
+
+### Row 67
+
+About
+: 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd
+
+Aspect
+: not-now
+
+Says
+: No virtual machine per program (too much memory, and the phone cannot run them); no Snap, Flatpak or Nix as the way to wrap everything (each brings a second package store); no rewriting programs for a new OS.
