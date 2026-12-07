@@ -1307,53 +1307,6 @@ Needs
 : research
 
 
-<a id="cpu-told-measured"></a>
-### Measure the CPU's own events: a write to a shared cell wakes its waiter in hardware (MONITORX/MWAITX here, UMWAIT on Intel) within 2 us at the median, the change saying who wrote it and why
-
-Status
-: open
-
-Note
-: Fails today: no one_events. Its home is chosen with event-based-model's backlog (a change told by whoever writes it). This desktop: Ryzen 5 3600, mwaitx present, waitpkg and uintr absent (cpu-events.txt). Its number is what any FPGA board is weighed against.
-
-About
-: event-lisps-and-layers
-
-Opened
-: 2026-12-07
-
-Needs
-: build
-
-Proof
-: research/event-lisps-and-layers/2026-12-07/told_by_the_cpu.rs
-
-
-<a id="fpga-batch-task-named"></a>
-### Before any FPGA board is bought: name one task that crosses PCIe once per batch (a whole heap trace, a queue of events), with its CPU baseline measured and the gain it would need
-
-Status
-: open
-
-Note
-: If named and the CPU baseline leaves room: a LiteFury (M.2, XC7A100T, 109 USD in April 2026) with LiteX. A custom JLCPCB board only after the FPGA proof measured a gain (lisp-hardware-paths-2026-12-07).
-
-Waits
-: the author's word: a board is his decision and his purchase
-
-Blocked by
-: cpu-told-measured
-
-About
-: event-lisps-and-layers
-
-Opened
-: 2026-12-07
-
-Needs
-: research
-
-
 <a id="who-acts-on"></a>
 ### lab-tools: the os-data reader answers who acts on a state now - each open with its mode, each lock and waiter, each watch and mapping of one path, with pid and program, read from /proc/locks and /proc/PID/fd, fdinfo and maps; since and why said not known, never parsed from lsof
 
@@ -1506,3 +1459,75 @@ Needs
 
 Proof
 : a measure on the author's desktop: how many files and shared mappings have more than one process acting on them at once, how many with more than one writer, read from /proc, with the command
+
+
+<a id="cpu-told-measured"></a>
+### Measure the CPU's own events: a write to a shared cell wakes its waiter in hardware (MONITORX/MWAITX here, UMWAIT on Intel, LDXR then WFE on an ARM core) within 2 us at the median, the change saying who wrote it and why
+
+Status
+: open
+
+Note
+: Fails today: no one_events. Its home is chosen with event-based-model's backlog (a change told by whoever writes it). Run on the x86 desktop (Ryzen 5 3600: mwaitx present, waitpkg and uintr absent) and on an ARM board or phone we already hold (WFE; WFET only on ARMv8.7). Its numbers are what any fabric is weighed against.
+
+About
+: event-lisps-and-layers
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/event-lisps-and-layers/2026-12-07/told_by_the_cpu.rs
+
+
+<a id="soc-fabric-tells-core"></a>
+### On a SoC with fabric beside its cores (PYNQ-Z2 at 129 USD with openXC7 first; Kria if published latencies matter more than open tools): the fabric writes a change into a cache line over ACP and wakes a core sleeping on it with WFE - measured against cpu-told-measured
+
+Status
+: open
+
+Note
+: From lisp-hardware-beyond-pcs-2026-12-07: on Zynq UltraScale+ an ACP write lands in L2 in under 100 ns, a core's read of the fabric costs 590 ns. Unknown: whether a coherent fabric write clears the core's exclusive monitor and wakes WFE - the first thing to see.
+
+Waits
+: the author's word: a board is his decision and his purchase
+
+Blocked by
+: cpu-told-measured
+
+About
+: event-lisps-and-layers
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+
+<a id="fpga-batch-task-named"></a>
+### Before any PCIe FPGA board is bought: name one task that crosses the link once per batch (a whole heap trace, a queue of events), with its CPU baseline measured and the gain it would need
+
+Status
+: open
+
+Note
+: If named and the CPU baseline leaves room: a LiteFury (M.2, XC7A100T, 109 USD in April 2026) with LiteX, in a PC or an ARM board with PCIe (Rock 5B, Pi 5). A custom JLCPCB board only after the FPGA proof measured a gain (lisp-hardware-paths-2026-12-07).
+
+Waits
+: the author's word: a board is his decision and his purchase
+
+Blocked by
+: cpu-told-measured
+
+About
+: event-lisps-and-layers
+
+Opened
+: 2026-12-07
+
+Needs
+: research

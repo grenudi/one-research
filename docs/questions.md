@@ -493,25 +493,6 @@ Asked
 : 2026-12-07
 
 
-<a id="event-lisps-and-layers"></a>
-### event-lisps-and-layers
-
-Question
-: Which Lisps are event-based, and how deep - language, runtime, OS, hardware; which have a transparent part in the shared composition layers (HIR, MIR, LLVM IR, machine code), measured; is there one with both or a path to one; and could the missing hardware be made - a PCB from JLCPCB in a PCIe slot - or does a plug-in exist? (The author proposed the name lisps-event-based-hir-thir-ir-llvm; a purpose's name is capped at 24 characters, so the Top named it event-lisps-and-layers.)
-
-Status
-: answered
-
-Answer
-: No Lisp alive is event-based below its runtime, and none has both such events and a readable shared layer (jank and Clasp reach LLVM IR, filled by their runtime); no plug-in coprocessor does useful work and a PCIe crossing costs a thousand tag checks - so no Lisp is taken, nothing is built: the CPU's own events measured first, an FPGA board before any JLCPCB board
-
-Answered by
-: 2026-12-07-no-event-lisp-the-cpu-first
-
-Asked
-: 2026-12-07
-
-
 <a id="event-based-model"></a>
 ### event-based-model
 
@@ -545,6 +526,25 @@ Status
 
 About
 : one
+
+Asked
+: 2026-12-07
+
+
+<a id="event-lisps-and-layers"></a>
+### event-lisps-and-layers
+
+Question
+: Which Lisps are event-based, and how deep - language, runtime, OS, hardware; which have a transparent part in the shared composition layers (HIR, MIR, LLVM IR, machine code), measured; is there one with both or a path to one; and could the missing hardware be made - a PCB from JLCPCB in a PCIe slot - or does a plug-in exist? (The author proposed the name lisps-event-based-hir-thir-ir-llvm; a purpose's name is capped at 24 characters, so the Top named it event-lisps-and-layers.)
+
+Status
+: answered
+
+Answer
+: No Lisp alive has events below its runtime, and none has such events together with a readable shared layer; no plug-in card helps across PCIe. Beyond PCs, fabric on a SoC can tell a core of a change in under 100 ns - so: the cores' own events measured first (x86 and ARM), then a SoC with fabric (PYNQ-Z2), a PCIe FPGA only for a named batch task, a custom JLCPCB board last
+
+Answered by
+: 2026-12-07-hardware-order-beyond-pcs
 
 Asked
 : 2026-12-07

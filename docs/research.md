@@ -2070,25 +2070,6 @@ Material
 : research/event-lisps-and-layers/2026-12-07/
 
 
-<a id="event-lisps-and-layers-how-it-stands"></a>
-### event-lisps-and-layers-how-it-stands
-
-Date
-: 2026-12-07
-
-Brief
-: Event Lisps and layers stands answered: no Lisp is event-based below its runtime or shares a readable layer with events; no hardware now, the CPU's own events measured first
-
-Question
-: How does event-lisps-and-layers stand, for whoever takes it next?
-
-Found
-: Answered 2026-12-07 by decision 2026-12-07-no-event-lisp-the-cpu-first, from the author's turns 2026-12-07-193648 and 2026-12-07-194345 (he proposed lisps-event-based-hir-thir-ir-llvm; held to 24 characters as event-lisps-and-layers). Rows: 14 Lisps in lisp_stacks (event model, depth, how their code notices, layers, first shared layer), 8 hardware paths in coprocessor_paths (cost, effort, latency, what each proves, the decided order). Findings: event-lisps-field-2026-12-07, lisp-layers-measured-2026-12-07 (eight Lisps compiled from the Nix store, outputs in the material), lisp-hardware-paths-2026-12-07. Next: cpu-told-measured, its failing test research/event-lisps-and-layers/2026-12-07/told_by_the_cpu.rs (no one_events; its home chosen with event-based-model's backlog); fpga-batch-task-named, waiting on it and on the author's word. The Lisp decision 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius stands. Not known yet: a measured MWAITX wake here, a JLCPCB quote, whether UINTR is in Linux, jank's plan for core.async. Page: docs/event-lisps-and-layers.md (tad q event-lisps-and-layers).
-
-About
-: event-lisps-and-layers
-
-
 <a id="hardware-tells-on-clocks-2026-12-07"></a>
 ### hardware-tells-on-clocks-2026-12-07
 
@@ -2303,3 +2284,47 @@ About
 
 Material
 : research/event-based-model/2026-12-07/
+
+
+<a id="lisp-hardware-beyond-pcs-2026-12-07"></a>
+### lisp-hardware-beyond-pcs-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Beyond PCs: fabric on the SoC beside the cores tells them in under 100 ns (an ACP write into L2), though asking it still costs 590 ns; ARM's WFE is the core's own event; phones reach no fabric
+
+Question
+: Beyond PCs, as the author asked (turn 2026-12-07-195019): can ARM and RISC-V boards, compute modules and carriers, SoCs with an FPGA beside their cores, or small FPGA add-ons carry an event or Lisp fabric - at what cost, with which tools, over which link - and could it one day reach a phone-sized board?
+
+Found
+: The SoC with fabric on the chip changes the earlier conclusion in one direction only. Measured on Zynq UltraScale+ (CERN, 29 May 2026): the core reading a fabric register costs 590 ns for 93.7% of accesses, up to 1.07 us, little better than PCIe; the fabric writing into L2 over the coherent ACP port costs under 100 ns per 64 bytes; an interrupt reaches the core in at most about 800 ns. So the fabric telling the core - a result written into the line the core sleeps on - is 5-10x faster than PCIe, while still about 30x a tag check: event delivery and batches, not per-object work. ARM cores carry their own events: LDXR on a line, then WFE, wakes when the global monitor is cleared by another core or a coherent master; Linux lets user space run WFE and announces WFET (HWCAP2_WFXT); whether a fabric write clears the monitor is not known yet. Cheapest on-chip test: PYNQ-Z2 (Zynq-7020) at 129 USD, its fabric built by openXC7 (PCIe and transceivers still open); Kria KV260/KR260 249/349 USD with published latencies but Vivado only; DE10-Nano 225 USD (Mistral experimental); PolarFire SoC (BeagleV-Fire 149 USD) and Gowin GW5AST (Tang Mega 138K, about 195 USD) put RISC-V beside the fabric, vendor tools only. ARM boards with an FPGA over PCIe (Pi 5 PCIe 2.0 x1, about 400 MB/s measured; Rock 5B PCIe 3.0 x4 at 119.40 USD; CM4/CM5 on open KiCad carriers) only repeat the PC path. iCE40 and ECP5 on SPI or USB (35-235 USD) have fully open tools and are slower: for learning. Phone-sized: devices with an FPGA make it the system (Precursor) or a fixed camera bridge (CrossLink); neither of our phones has a reachable link - on a phone the core's WFE is the event hardware at hand.
+
+Sources
+: nappi-zynqmp-latency-2026, linux-arm64-sysreg, arm-wfe-monitor-lkml, pi5-fpga-accelerator, rpi-price-rises-2026, rock-5b-plus, pynq-z2, openxc7-zynq-fosdem25, kria-kv260, de10-nano, beaglev-fire, tang-mega-138k, icebreaker, ulx3s, precursor, msm8998-pcie
+
+About
+: event-lisps-and-layers
+
+Material
+: research/event-lisps-and-layers/2026-12-07/
+
+
+<a id="event-lisps-and-layers-how-it-stands"></a>
+### event-lisps-and-layers-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: Event Lisps and layers stands answered: no Lisp has events below its runtime or a readable shared layer with them; hardware in order - the core's own events, fabric on the SoC, PCIe FPGA, custom board
+
+Question
+: How does event-lisps-and-layers stand, for whoever takes it next?
+
+Found
+: Answered 2026-12-07 by decision 2026-12-07-no-event-lisp-the-cpu-first, amended by 2026-12-07-hardware-order-beyond-pcs, from the author's turns 2026-12-07-193648, -194345 and -195019 (he proposed lisps-event-based-hir-thir-ir-llvm; held to 24 characters as event-lisps-and-layers). Rows: 14 Lisps in lisp_stacks; 16 hardware paths in coprocessor_paths with cost, link (on-core, on-chip AXI, PCIe, SPI), toolchain and the decided order, on PCs and beyond. Findings: event-lisps-field-2026-12-07, lisp-layers-measured-2026-12-07, lisp-hardware-paths-2026-12-07, lisp-hardware-beyond-pcs-2026-12-07. Next: cpu-told-measured (failing test told_by_the_cpu.rs, on x86 and ARM), then soc-fabric-tells-core (a PYNQ-Z2, the author's word), fpga-batch-task-named. The Lisp decision 2026-12-07-not-yet-on-the-whole-field-steel-first-in-crius stands. Not known yet: the wake latencies here, whether a coherent fabric write wakes an ARM WFE, a JLCPCB quote, the phones' PCIe routing. Page: docs/event-lisps-and-layers.md (tad q event-lisps-and-layers).
+
+About
+: event-lisps-and-layers

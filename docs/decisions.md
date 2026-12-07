@@ -980,3 +980,45 @@ Scope
 
 Tracked by
 : sharing-chosen-from-the-view
+
+
+<a id="2026-12-07-hardware-order-beyond-pcs"></a>
+### 2026-12-07-hardware-order-beyond-pcs
+
+Date
+: 2026-12-07
+
+Brief
+: Hardware beyond PCs: the core's own events first (x86 and ARM), then fabric on the SoC telling the core (a 129 USD PYNQ-Z2), a PCIe FPGA only for a named batch task, a custom board last
+
+Decision
+: Part 3 of 2026-12-07-no-event-lisp-the-cpu-first is widened beyond PCs, so the answer stays general. Parts 1 and 2 (no Lisp taken for its events or its layers) stand.
+
+The order is now:
+(1) The core's own events, measured on x86 (MONITORX/MWAITX here, UMWAIT on Intel) and on an ARM board or phone we already hold (LDXR then WFE). This is cpu-told-measured, and the failing test told_by_the_cpu.rs now names both. On a phone this is the only event hardware within reach.
+(2) Fabric on the same chip as the cores, telling them of a change: it writes into the line a core sleeps on, over the coherent port. This is soc-fabric-tells-core. A PYNQ-Z2 (Zynq-7020, 129 USD) comes first because openXC7 builds its fabric. A Kria (Zynq UltraScale+, 249 USD, Vivado only) comes instead only if published latencies matter more than open tools. RISC-V SoCs with fabric (PolarFire, Gowin GW5AST) are kept for when their tools open.
+(3) A PCIe FPGA board, in a PC or an ARM board with PCIe (Rock 5B, Pi 5), only for a named batch task (fpga-batch-task-named).
+(4) A custom JLCPCB board, only after an FPGA proof has measured a gain.
+
+Each board is the author's decision and his purchase.
+
+Why
+: The author asked that the answer not be locked to PCs (turn 2026-12-07-195019). On a SoC the link to the fabric is not a single number. A core asking the fabric costs 590 ns, little better than PCIe. The fabric telling the core is an ACP write into L2 in under 100 ns (Zynq UltraScale+, CERN, 29 May 2026). That is the one place where hardware beside the cores tells them of a change faster than PCIe allows, and it is still about 30 times a tag check. So it serves event delivery, not Lisp's per-object work. ARM's LDXR-then-WFE is the core's own event instruction, as MWAITX is on x86 (lisp-hardware-beyond-pcs-2026-12-07).
+
+Rejected
+: An ARM board with an FPGA over PCIe as a path of its own: it repeats the PC path on a cheaper host, and it stays only under step 3. iCE40 and ECP5 on SPI or USB as the event path: fully open tools, but slower than PCIe; kept for learning. A phone-sized event or Lisp fabric: the devices that carry an FPGA make it the whole system (Precursor) or a fixed camera bridge, and neither of our phones has a reachable link. Kria before the PYNQ-Z2: it has published latencies but vendor tools only. PolarFire or Gowin now: RISC-V beside the fabric, but vendor tools only today.
+
+About
+: event-lisps-and-layers
+
+Research
+: lisp-hardware-beyond-pcs-2026-12-07
+
+Amends
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Scope
+: one-research; the author (any board is his decision and purchase); the phone work (google-walleye, xiaomi-surya) for the ARM measure
+
+Tracked by
+: cpu-told-measured

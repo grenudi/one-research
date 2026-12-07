@@ -598,3 +598,24 @@ Rejected
 
 About
 : event-based-model
+
+---
+
+
+<a id="2026-12-07-event-lisps-beyond-pcs"></a>
+### Event Lisps: the hardware question widened beyond PCs
+
+Entry date
+: 2026-12-07
+
+Done
+: Recorded the author's turn 2026-12-07-195019; a read-only survey of ARM and RISC-V boards, compute modules, SoCs with fabric beside the cores, small open-tool FPGAs and phone-sized devices; coprocessor_paths gained kinds and the link and toolchain fields, 8 new paths and 16 sources; finding lisp-hardware-beyond-pcs-2026-12-07; decision 2026-12-07-hardware-order-beyond-pcs amends the hardware part; backlog soc-fabric-tells-core, cpu-told-measured widened to ARM; the page recomposed.
+
+Considered
+: Pi 5, Rock 5B and CM5 with an M.2 FPGA; Kria; Cyclone V and Agilex 5 SoCs; PolarFire and Gowin RISC-V SoCs; iCE40 and ECP5 on SPI or USB; Precursor and our phones.
+
+Rejected
+: ARM boards over PCIe as a path of their own (they repeat the PC path); small FPGAs over SPI as the event path (slower than PCIe); a phone-sized fabric (no reachable link); vendor-only SoCs before the PYNQ-Z2 with openXC7.
+
+About
+: event-lisps-and-layers

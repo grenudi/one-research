@@ -716,3 +716,22 @@ About
 
 After
 : 2026-12-07-190112
+
+
+<a id="2026-12-07-195019"></a>
+### 2026-12-07-195019
+
+At
+: 2026-12-07T19:50:19Z
+
+By
+: author
+
+Text
+: and what about more mobile arm boards, like raspbery and alike, or even better socs with their surrounding circitry that allows assemblying a small computer fit from parts. what can be used for them to acheive that ? also to add for the research, so that the solutions stays general and not locks to pcs.
+
+About
+: event-lisps-and-layers
+
+After
+: 2026-12-07-194345

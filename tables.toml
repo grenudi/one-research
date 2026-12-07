@@ -2387,7 +2387,8 @@ to = ["candidates"]
 
 # A path to the missing hardware (question event-lisps-and-layers): a way a Lisp or event machine could be had beside
 # or inside the machine we have - the CPU's own event hardware, a bought FPGA board, a datacenter card, a custom board
-# from a fab, software alone. cost is as quoted, with its currency, on price_on; latency is what it lives with per
+# from a fab, an ARM or RISC-V board, a SoC with an FPGA beside its cores, a small FPGA add-on, software alone. link: how it
+# reaches the CPU (on-core, on-chip-axi, pcie, spi, gpio, usb); toolchain: whether its fabric builds with open tools. cost is as quoted, with its currency, on price_on; latency is what it lives with per
 # crossing; proves is what trying it would show; order is where it stands in the decided sequence (none: not taken).
 [tables.coprocessor_paths]
 key = ["id"]
@@ -2407,7 +2408,7 @@ required = true
 name = "kind"
 type = "string"
 required = true
-enum = ["cpu-own", "fpga-board", "datacenter-card", "custom-board", "software", "existing-core"]
+enum = ["cpu-own", "fpga-board", "datacenter-card", "custom-board", "software", "existing-core", "arm-board", "soc-fpga", "small-fpga", "phone-sized"]
 
 [[tables.coprocessor_paths.fields]]
 name = "cost"
@@ -2426,6 +2427,16 @@ required = true
 [[tables.coprocessor_paths.fields]]
 name = "latency"
 type = "string"
+
+[[tables.coprocessor_paths.fields]]
+name = "link"
+type = "string"
+enum = ["on-core", "on-chip-axi", "pcie", "spi", "gpio", "usb", "none"]
+
+[[tables.coprocessor_paths.fields]]
+name = "toolchain"
+type = "string"
+enum = ["open", "partly-open", "vendor-only", "none"]
 
 [[tables.coprocessor_paths.fields]]
 name = "proves"

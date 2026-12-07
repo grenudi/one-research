@@ -1117,42 +1117,6 @@ Says
 ### Row 93
 
 About
-: 2026-12-07-no-event-lisp-the-cpu-first
-
-Aspect
-: problem
-
-Says
-: The author asked two things. First: is there a Lisp whose way of handling events goes down to the hardware - where a change is told to whoever it affects, not found by checking - and that also shares the compiler's middle layers (the forms a program takes between source and machine code, such as LLVM IR) in a way one can read? Second: if the hardware for that is missing, could it be made - a circuit board ordered from JLCPCB, plugged into a PCIe slot - or does such a card already exist?
-
-
-### Row 94
-
-About
-: 2026-12-07-no-event-lisp-the-cpu-first
-
-Aspect
-: idea
-
-Says
-: No Lisp alive today is event-based below its own runtime. Every one we compiled checks for events in its own code - a counter at each function entry, an instruction in each function - and at the bottom waits on the operating system's loop. The old Lisp Machines went further, but only with one interrupt bit and a memory check for the garbage collector. Two Lisps reach LLVM IR, jank and Clasp, but their runtime fills it: one addition became 3904 lines. The clearest compilers, SBCL and Racket, show every layer but share none. No card for it exists that does useful work. And a trip across PCIe costs about a microsecond, while the checks a Lisp Machine did in hardware take two or three instructions on today's CPU. Sending them over the slot loses about a thousand to one. So no Lisp is taken, and nothing is built: the events stay in one's own design in Rust, and the CPU's own event hardware is measured first.
-
-
-### Row 95
-
-About
-: 2026-12-07-no-event-lisp-the-cpu-first
-
-Aspect
-: next
-
-Says
-: First, measure what the CPU already does: one thread writes to a piece of memory, and the CPU's own instruction wakes the one waiting on it (MONITORX/MWAITX on this machine). The test is written and fails today. Only if a task then remains that crosses the slot once and works for a long while - tracing a whole heap, or a batch of events - is an FPGA board worth buying (about 109 USD), to measure it against the CPU. Only after that board shows a gain would a custom board from JLCPCB make sense. Every board is the author's decision and his purchase.
-
-
-### Row 96
-
-About
 : 2026-12-07-a-change-is-told-by-its-owner
 
 Aspect
@@ -1162,7 +1126,7 @@ Says
 : When a program changes something that others depend on - a file, a database record, a piece of shared memory - should everyone affected be told, with who made the change, when and why? Or is it right that today they find out afterwards, behind locks that say nothing? The author also asked whether Rust's borrow checker is that same idea applied inside one program. He said his knowledge here is shallow, so each of his claims was tested and corrected where it was wrong.
 
 
-### Row 97
+### Row 94
 
 About
 : 2026-12-07-a-change-is-told-by-its-owner
@@ -1174,7 +1138,7 @@ Says
 : Changes are mostly told today: 29 of the 40 mechanisms looked at, from hardware to databases, tell those who subscribe. What gets thrown away is who made the change and why. Who arrives with 13 of the 40, and why with only 6. Why can never be recovered by someone watching from outside; only the one who makes the change can state it. So the answer is an owner: every shared state has one, every change goes through it, and the owner tells the others, including who, when and why. Locks stay, but inside the owner, where they have a name. Rust's borrow checker is not an event model. It is a compile-time proof that makes telling unnecessary inside one program, and it stops at the program's edge.
 
 
-### Row 98
+### Row 95
 
 About
 : 2026-12-07-a-change-is-told-by-its-owner
@@ -1186,7 +1150,7 @@ Says
 : First, a question anyone can ask today: who is acting on this file right now? Who has it open for reading or writing, who has locked it, who is watching it, who has it mapped. The answer comes from records the kernel already keeps, and its test is written and fails today. Then our own knowledge base keeps every change with who, when and why. Then a program's declared doors tell their subscribers of each change. And fanotify is measured as the check that catches writes that went around an owner.
 
 
-### Row 99
+### Row 96
 
 About
 : 2026-12-07-sharing-is-chosen-from-a-view-of-all
@@ -1198,7 +1162,7 @@ Says
 : When a program changes something others depend on - a file, a database record, a piece of shared memory - should everyone affected be told, with who changed it, when and why, instead of finding out afterwards behind locks that say nothing? And who decides how several programs share one thing: one of them, by claiming it, or all of them together, seen at once? The author also asked whether Rust's borrow checker is that same idea inside one program. He said his knowledge is shallow, so every claim of his was tested and corrected where it was wrong.
 
 
-### Row 100
+### Row 97
 
 About
 : 2026-12-07-sharing-is-chosen-from-a-view-of-all
@@ -1210,7 +1174,7 @@ Says
 : Changes are mostly told today - 29 of 40 mechanisms tell - but who made a change is lost by most and why by nearly all; only the one who writes can say why. And how programs share a state should not be one program's claim ('it is mine, wait'). See every program acting on it, with what each needs, and choose each one's way: one that needs speed does not wait at all and reads a snapshot, one subscribes and is told each change, one gets a hold window for a set time. Where two must write the same thing, one writes at a time - but chosen, for a term, and the others know when. Everyone follows one protocol, and the system enforces it. That works fully on one machine we control; across a network, known limits apply. The borrow checker is a compile-time proof, not an event model.
 
 
-### Row 101
+### Row 98
 
 About
 : 2026-12-07-sharing-is-chosen-from-a-view-of-all
@@ -1220,3 +1184,39 @@ Aspect
 
 Says
 : First, see who acts on a state now: who has a file open, locked, watched or mapped - asked of what the kernel already keeps; its test is written and fails today. Then each program declares how it acts on what it needs (reads or writes, how often, how fresh, how long it can wait), so every actor on a state is seen before anything runs. Then each actor's way is chosen from that view and checked against what runs; changes are told by whoever writes them, with who, when and why; and the kernel's watchers catch anything that goes around. Open: whether our own single owners - one owner per fact, one keeper per device - are the workaround the author means.
+
+
+### Row 99
+
+About
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Aspect
+: problem
+
+Says
+: The author asked three things. First: is there a Lisp whose way of handling events goes down to the hardware - where a change is told to whoever it affects, not found by checking - and that also shares the compiler's middle layers (the forms a program takes between source and machine code, such as LLVM IR) in a way one can read? Second: if the hardware for that is missing, could it be made - a circuit board ordered from JLCPCB, plugged into a PCIe slot - or does such a card already exist? Third: the same beyond PCs - small ARM and RISC-V boards, chips with an FPGA beside their cores, computers assembled from parts, and perhaps one day a phone.
+
+
+### Row 100
+
+About
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Aspect
+: idea
+
+Says
+: No Lisp alive today handles events below its own runtime. Every one we compiled checks for events in its own code - a counter at each function entry, or an instruction in each function - and at the bottom waits on the operating system's loop. Two Lisps reach LLVM IR, jank and Clasp, but their runtime fills it: one addition became 3904 lines. The clearest compilers, SBCL and Racket, show every layer but share none. No plug-in card does useful work. A trip across PCIe costs about a microsecond, while the checks a Lisp Machine did in hardware take two or three instructions on today's CPU. Beyond PCs, one thing is new: on a chip with an FPGA beside its cores, the FPGA can write a change into the memory a core is waiting on in under a tenth of a microsecond, and an ARM core can sleep until that memory is written. Asking the FPGA still costs about half a microsecond. So no Lisp is taken and nothing is built yet: the cores' own event instructions are measured first, then such a chip.
+
+
+### Row 101
+
+About
+: 2026-12-07-no-event-lisp-the-cpu-first
+
+Aspect
+: next
+
+Says
+: First, measure what the processor already does: one thread writes to a piece of memory, and the processor's own instruction wakes the thread waiting on it. That is MONITORX/MWAITX on this PC, and on an ARM board or phone we hold, WFE. The test is written and fails today. Next, if the author wants a board, a small chip with ARM cores and an FPGA side by side - a PYNQ-Z2, about 129 USD, buildable with open tools - to see whether the FPGA can tell a core of a change by writing into the memory it waits on. A PCIe FPGA board, in a PC or an ARM board, comes only for a named task that crosses once and runs long. A custom JLCPCB board comes only after that board has shown a gain. A phone has no reachable link for an FPGA; there, the core's own WFE is the event hardware. Every board is the author's decision and his purchase.
