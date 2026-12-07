@@ -4,6 +4,7 @@
 SELECT r.question, r.dimension, r.value, r.stance,
        (SELECT count(*) FROM candidates c WHERE CASE r.dimension WHEN 'memory' THEN c.memory WHEN 'purpose' THEN c.purpose
             WHEN 'lineage' THEN c.lineage WHEN 'maturity' THEN c.maturity WHEN 'typing' THEN c.typing
-            WHEN 'satisfied_by' THEN c.satisfied_by WHEN 'with_rust' THEN c.with_rust END = r.value) AS candidates,
+            WHEN 'satisfied_by' THEN c.satisfied_by WHEN 'with_rust' THEN c.with_rust
+            WHEN 'boundary' THEN c.boundary WHEN 'swap' THEN c.swap END = r.value) AS candidates,
        r.why
   FROM rulings r WHERE ($question IS NULL OR r.question = $question) ORDER BY r.question, r.dimension, r.value;

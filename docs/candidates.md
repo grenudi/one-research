@@ -41,6 +41,18 @@ Sources
 Checked on
 : 2026-12-02
 
+Boundary
+: own-kernel
+
+Declares
+: each component asks for sessions by service name; its parent routes every session to a provider in the deploy configuration
+
+Swap
+: restart
+
+Broke
+: every program is ported to Genode; few machines run it (PinePhone, no Qualcomm); editing a route restarts the child that holds it
+
 
 <a id="sel4-microkit"></a>
 ### seL4 with Microkit / CAmkES
@@ -117,6 +129,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Boundary
+: own-kernel
+
+Declares
+: a component manifest (CML): use, offer, expose of typed capabilities - protocols, directories, services - routed by the parent along the instance tree
+
+Swap
+: test-only
+
+Broke
+: every program is rewritten as a component; Linux programs come in through Starnix; on a running product the routes are fixed in manifests, so a mock or another version means a rebuild - Realm Builder swaps them only inside a test
 
 
 <a id="theseus"></a>
@@ -515,6 +539,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Boundary
+: own-kernel
+
+Declares
+: nothing: the parent or the profile builds the namespace with bind and mount
+
+Swap
+: live
+
+Broke
+: never left research; Linux took per-process mount namespaces, but setting one up stays a privileged act, so ordinary programs never got their own view
 
 
 <a id="inferno"></a>
@@ -1193,6 +1229,18 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Boundary
+: none
+
+Declares
+: an interface definition per service, typed methods and errors
+
+Swap
+: restart
+
+Broke
+: nothing here: another service answering the same interface at the same socket is a mock or another version, picked up when the caller next connects
 
 
 <a id="systemd-typed-tools"></a>
@@ -2352,7 +2400,7 @@ Governance
 : small project funded by donations and NGI Zero
 
 Activity
-: described as under active development; no date read (seen 2026-12-02)
+: commits through 2026-07, tree indexed 2026-12-05 (read 2026-12-07)
 
 Cost
 : hardware support not stated
@@ -2368,6 +2416,21 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Maturity
+: experimental
+
+Boundary
+: vm
+
+Declares
+: Nix-built compartments, each a VM on crosvm with virtio devices it is given
+
+Swap
+: restart
+
+Broke
+: needs hardware virtualisation and memory per VM; still experimental after five years
 
 
 <a id="unison"></a>
@@ -9949,6 +10012,18 @@ Home
 Satisfied by
 : own-store
 
+Boundary
+: linux-namespaces
+
+Declares
+: a manifest of packages; --container gives the process only their closure, --emulate-fhs an ordinary FHS
+
+Swap
+: restart
+
+Broke
+: a second owner of programs beside the distro (decision 2026-12-07-needs-declared-once-made-true-by-their-owners); pinned by channels or time-machine, swapped on the next start
+
 
 <a id="pkgx"></a>
 ### pkgx
@@ -12876,6 +12951,18 @@ Home
 Satisfied by
 : distro-package
 
+Boundary
+: none
+
+Declares
+: a Dependencies file per program version
+
+Swap
+: restart
+
+Broke
+: no isolation: versions sit side by side in /Programs and a symlink chooses the current one for everyone
+
 
 <a id="packagekit"></a>
 ### PackageKit
@@ -14445,6 +14532,18 @@ Home
 Satisfied by
 : container-or-image
 
+Boundary
+: linux-namespaces
+
+Declares
+: finish-args in the manifest (filesystems, sockets, D-Bus names) and portals asked at run time
+
+Swap
+: restart
+
+Broke
+: many apps ask for the whole home or host, so the sandbox is nominal; portals cover only what was designed for; a flatpak override or a pinned runtime commit takes effect on the next start
+
 
 <a id="snapcraft"></a>
 ### Snapcraft (snapcraft.yaml)
@@ -14490,6 +14589,18 @@ Home
 
 Satisfied by
 : container-or-image
+
+Boundary
+: linux-namespaces
+
+Declares
+: plugs and slots in snap.yaml, by interface name; connected automatically when one candidate slot exists, else by snap connect
+
+Swap
+: live
+
+Broke
+: forced auto-refresh until holds came; slow first start from squashfs; one store run by Canonical; a connect or disconnect hook runs live, but the app must cope with losing access while it runs
 
 
 <a id="appimage"></a>
@@ -15476,3 +15587,649 @@ Maturity
 
 Home
 : https://github.com/indradb/indradb
+
+
+<a id="systemd-unit-sandboxing"></a>
+### systemd unit sandboxing and live bind
+
+Family
+: system-model
+
+Types
+: each unit's own view of the one tree: RootImage, BindReadOnlyPaths, TemporaryFileSystem, ProtectSystem; ExtensionImages pins a version per unit; DynamicUser a user; RestrictFileSystems and syscall filters; socket activation holds the socket while the provider behind it changes
+
+Cost
+: measured on the lab machine 2026-12-07: a sandboxed transient unit starts in 27.5 ms against 17.5 ms unsandboxed (+10 ms); nothing is copied - the actor sees host files bound read-only; a pinned version costs the disk of its image
+
+Stance
+: adopt
+
+Why
+: it is the owner we already chose for units (decision 2026-12-07-the-os-is-described-in-tad-which-grows-five-edges): the actor's view is fields of the unit it already renders, and systemctl bind changes a running unit's view without a restart - the author's 'change access realtime' for files
+
+Sources
+: systemd-exec-sandboxing,systemctl-bind
+
+Checked on
+: 2026-12-07
+
+With rust
+: inside
+
+Maturity
+: production
+
+Home
+: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+
+Boundary
+: linux-namespaces
+
+Declares
+: the unit file, which our decision already renders from rows: what the unit binds, which image or extension, which user
+
+Swap
+: live
+
+Broke
+: on this desktop 29 of 57 system units score UNSAFE in systemd-analyze security: the directives exist and the units shipped do not use them; what a running unit sees is not answered as data by anyone (no osquery table)
+
+
+<a id="bubblewrap"></a>
+### bubblewrap
+
+Family
+: namespace-os
+
+Types
+: an unprivileged launcher that builds one process's mount, pid, user and network namespaces from its arguments
+
+Cost
+: measured 2026-12-07: 3.95 ms a start against 0.55 ms (+3.4 ms); a shell inside held 3 MB resident, nothing copied
+
+Stance
+: learn
+
+Why
+: the primitive under Flatpak and Nix's FHS environments; for programs systemd runs, systemd's own directives do the same as the owner, so a second launcher is not needed
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Users
+: Flatpak, Nix buildFHSEnv, GNOME thumbnailers
+
+Home
+: https://github.com/containers/bubblewrap
+
+Boundary
+: linux-namespaces
+
+Declares
+: nothing: the caller passes each bind on the command line
+
+Swap
+: restart
+
+Broke
+: policy is all on the caller: it is a tool to build sandboxes, not one
+
+
+<a id="systemd-nspawn"></a>
+### systemd-nspawn and machinectl
+
+Family
+: namespace-os
+
+Types
+: a whole OS tree per container, booted with its own init
+
+Stance
+: learn
+
+Why
+: the same owner's heavier form: a full tree for each actor duplicates what a unit's view shares; machinectl bind changes a running container's view (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Boundary
+: linux-namespaces
+
+Declares
+: .nspawn files: binds, network, the image
+
+Swap
+: restart
+
+Broke
+: a tree per container to keep up to date; more an OS than a program's view
+
+
+<a id="systemd-portable-services"></a>
+### systemd portable services
+
+Family
+: image-system
+
+Types
+: an image carrying a service and its own /usr, attached to the host's systemd with a profile (default, strict, trusted)
+
+Stance
+: learn
+
+Why
+: pinned versions per service as images, run by the one owner; heavier than ExtensionImages on a unit (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: stable
+
+Boundary
+: linux-namespaces
+
+Declares
+: the image and the profile; extensions layered on it
+
+Swap
+: restart
+
+Broke
+: little uptake outside systemd's own circles; images built by hand
+
+
+<a id="landlock"></a>
+### Landlock
+
+Family
+: other
+
+Types
+: a process restricts its own access to files and ports, unprivileged, and its children inherit it
+
+Stance
+: learn
+
+Why
+: a second fence inside an actor that already has its view; it can only narrow, so it never swaps anything (in the lab machine's LSM list, 2026-12-07)
+
+Checked on
+: 2026-12-07
+
+With rust
+: inside
+
+Maturity
+: production
+
+Home
+: https://landlock.io
+
+Boundary
+: policy-only
+
+Declares
+: in the program itself, at run time, as a ruleset (a Rust crate exists)
+
+Swap
+: none
+
+Broke
+: the program must opt in; what it can say grows with each kernel's ABI version
+
+
+<a id="sandstorm"></a>
+### Sandstorm
+
+Family
+: capability-os
+
+Types
+: a grain: one instance of an app per document, in its own sandbox, reaching others only through capabilities
+
+Stance
+: learn
+
+Why
+: the cleanest 'declared input, provider chosen live' for apps: a request names a type, a person or policy picks the provider; but it is a server for web apps, not an OS
+
+Sources
+: sandstorm-powerbox
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Home
+: https://sandstorm.org
+
+Boundary
+: linux-namespaces
+
+Declares
+: the app's manifest, and powerbox requests by descriptor at run time; the user picks which grain answers
+
+Swap
+: live
+
+Broke
+: every app had to be packaged for it; the company stopped in 2017 and the catalogue thinned; a community keeps it alive
+
+
+<a id="wasi-component-model"></a>
+### WASI and the WebAssembly component model
+
+Family
+: component-model
+
+Types
+: a component's typed imports and exports in WIT; the host or another component supplies each import
+
+Stance
+: learn
+
+Why
+: typed inputs that a mock or another version can fill by composition, linked at instantiation; the model for crius' typed channels, but only for code compiled to wasm
+
+Sources
+: wasi-p3,component-model-intro
+
+Checked on
+: 2026-12-07
+
+With rust
+: inside
+
+Maturity
+: young
+
+Home
+: https://component-model.bytecodealliance.org
+
+Boundary
+: language-runtime
+
+Declares
+: a WIT world per component
+
+Swap
+: restart
+
+Broke
+: only wasm code; toolchain and runtime must target the same WIT version or instantiation fails with wrong-type errors (WASI 0.3 notes)
+
+
+<a id="qubes-os"></a>
+### Qubes OS
+
+Family
+: system-model
+
+Types
+: a VM per domain of trust, templates shared, qrexec calls between them under a policy
+
+Phone fit
+: none: a Xen VM per qube; walleye has 4 GB and Qualcomm's hypervisor at EL2
+
+Cost
+: officially 6 GB of memory; users say 8 GB is still a bad experience and 4 GB unusable
+
+Stance
+: leave
+
+Why
+: isolation by VMs costs memory per actor; the swap (another template) takes a qube restart
+
+Sources
+: qubes-4-3
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Home
+: https://www.qubes-os.org
+
+Boundary
+: vm
+
+Declares
+: qrexec policy files and the template each qube is based on
+
+Swap
+: restart
+
+Broke
+: memory, hardware support, copy and paste between qubes as a chore
+
+
+<a id="fedora-silverblue"></a>
+### Fedora Silverblue (and Atomic desktops)
+
+Family
+: image-system
+
+Types
+: the OS as one image (ostree), apps outside it in Flatpak and Toolbox containers
+
+Stance
+: learn
+
+Why
+: splits the OS from apps and rolls the whole image back, but each app gets no declared inputs of its own (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Boundary
+: none
+
+Declares
+: the image's package list; apps their Flatpak manifests
+
+Swap
+: rebuild
+
+Broke
+: layering a package means a new image and a reboot; two worlds - host and toolbox - to keep apart
+
+
+<a id="vanilla-os"></a>
+### Vanilla OS
+
+Family
+: image-system
+
+Types
+: an A/B image (ABRoot) and packages of any distro in containers (apx over distrobox)
+
+Stance
+: leave
+
+Why
+: containers per package manager, not per program; changed its base between releases (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Boundary
+: linux-namespaces
+
+Declares
+: apx stacks: which distro's manager a container uses
+
+Swap
+: restart
+
+Broke
+: each container is a distro to update; desktop integration through exported launchers
+
+
+<a id="nix-buildfhsenv"></a>
+### Nix buildFHSEnv
+
+Family
+: store-and-build
+
+Types
+: a program sees an ordinary FHS built by bubblewrap from a Nix closure: every library at the version the lock pins
+
+Stance
+: learn
+
+Why
+: the nearest to the author's picture - ordinary FHS, pinned versions per program - but Nix is the second owner of programs our needs decision rejected (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Boundary
+: linux-namespaces
+
+Declares
+: a Nix expression listing the packages; a flake lock pins them
+
+Swap
+: rebuild
+
+Broke
+: a store beside the distro; a change of version is a rebuild; used mostly to run binaries that expect FHS on NixOS
+
+
+<a id="nixos-containers"></a>
+### NixOS declarative containers
+
+Family
+: system-model
+
+Types
+: nspawn containers declared as NixOS options, sharing the host's store read-only
+
+Stance
+: learn
+
+Why
+: the whole-OS declaration reaching each container; a swap is a rebuild-switch that restarts it (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: stable
+
+Boundary
+: linux-namespaces
+
+Declares
+: containers.NAME in the system configuration: binds, network, the config inside
+
+Swap
+: restart
+
+Broke
+: weak isolation by default (shared store, privileged); only on NixOS
+
+
+<a id="android-app-sandbox"></a>
+### Android: per-app sandbox, binder, VINTF, APEX
+
+Family
+: system-model
+
+Types
+: a UID and SELinux domain per app, binder services by name, HALs matched by version, system modules (APEX) at pinned versions
+
+Phone fit
+: walleye shipped it; the only system here that runs every program isolated on a Qualcomm phone
+
+Stance
+: learn
+
+Why
+: the one mass success of 'every program isolated, needs declared': VINTF is declared needs against declared provisions with versions, checked before an update - our needs-and-owners shape on a phone; but it is Android's own userland
+
+Sources
+: android-vintf,android-vintf-matrices
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Home
+: https://source.android.com/docs/core/architecture/vintf
+
+Boundary
+: policy-only
+
+Declares
+: the app's manifest (permissions, intents, services); for the platform, the framework's compatibility matrix against the device manifest, both ways, with version ranges
+
+Swap
+: restart
+
+Broke
+: permission prompts people click through; an app's inputs cannot be swapped by the user; VINTF covers HALs only; APEX swaps at reboot
+
+
+<a id="erlang-otp"></a>
+### Erlang/OTP
+
+Family
+: live-environment
+
+Types
+: the actor model itself: processes with mailboxes, supervisors that restart them, two versions of a module loaded at once
+
+Stance
+: learn
+
+Why
+: where 'actor' and 'swap live' come from: hot code loading replaces a provider while callers run; it holds only inside one BEAM (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Home
+: https://www.erlang.org
+
+Boundary
+: language-runtime
+
+Declares
+: nothing typed: processes find each other by registered names
+
+Swap
+: live
+
+Broke
+: untyped messages; live upgrades are hard enough that most teams restart instead
+
+
+<a id="gnu-hurd"></a>
+### GNU Hurd translators
+
+Family
+: namespace-os
+
+Types
+: a user-space server (translator) attached to any node of the tree, by its owner, while others use it
+
+Stance
+: learn
+
+Why
+: per-node providers swapped live by an ordinary user: a mock filesystem is one settrans away (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: experimental
+
+Boundary
+: own-kernel
+
+Declares
+: settrans on a node names the program that answers it
+
+Swap
+: live
+
+Broke
+: after decades, still not a daily system; drivers and hardware lag
+
+
+<a id="dapr"></a>
+### Dapr
+
+Family
+: component-model
+
+Types
+: a sidecar beside each service offering state, pub-sub and bindings through one API; the backing store is a component chosen by config
+
+Stance
+: leave
+
+Why
+: declared inputs swapped by config - a real store, an in-memory one for tests - but for cloud services in containers, through a sidecar of its own (from the known record, not re-read)
+
+Checked on
+: 2026-12-07
+
+With rust
+: beside
+
+Maturity
+: production
+
+Home
+: https://dapr.io
+
+Boundary
+: linux-namespaces
+
+Declares
+: component YAML: which store or broker answers each building block
+
+Swap
+: restart
+
+Broke
+: another runtime beside every service; the API is the lowest common denominator of its backends

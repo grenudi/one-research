@@ -462,3 +462,213 @@ Why
 
 Decided
 : 2026-12-07
+
+
+### Row 23
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: boundary
+
+Value
+: vm
+
+Stance
+: leave
+
+Why
+: A VM per actor costs memory per actor (Qubes: 6 GB official, 8 GB still poor) and needs hardware virtualisation; walleye has 4 GB and Qualcomm's hypervisor at EL2 (reported, not measured). The lab machine has /dev/kvm, but a VM per program buys nothing the view of a unit does not, for programs we run ourselves.
+
+Decided
+: 2026-12-07
+
+
+### Row 24
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: boundary
+
+Value
+: own-kernel
+
+Stance
+: learn
+
+Why
+: Fuchsia, Genode, Plan 9 and the Hurd hold the idea whole - a parent routes each declared need to a provider - and each asks every program to be ported or rewritten; none runs on Qualcomm. We take the routing model, not the kernel (decision 2026-12-02-one-is-the-join-among-owners: over mainline Linux).
+
+Decided
+: 2026-12-07
+
+
+### Row 25
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: boundary
+
+Value
+: linux-namespaces
+
+Stance
+: adopt
+
+Why
+: Each program's own view of the one tree, built from binds, costs milliseconds and no copies (measured: +3.4 ms bubblewrap, +10 ms systemd). Adopted through the owner already chosen for units - systemd - not through a second launcher or store (Flatpak, Snap, Nix, Guix each bring one).
+
+Decided
+: 2026-12-07
+
+
+### Row 26
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: boundary
+
+Value
+: policy-only
+
+Stance
+: learn
+
+Why
+: A filter on the one tree (Landlock, a UID, SELinux) narrows and never swaps; Landlock is the fence a program of ours adds inside its view. Android's VINTF is the model to learn: needs declared with versions against provisions declared, matched both ways before an update.
+
+Decided
+: 2026-12-07
+
+
+### Row 27
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: boundary
+
+Value
+: language-runtime
+
+Stance
+: learn
+
+Why
+: Inside one runtime (wasm components, BEAM) inputs are typed and swappable - by composition, by hot loading - but only for programs written for that runtime. It is the model for crius' typed channels between programs, not a way to wrap any program.
+
+Decided
+: 2026-12-07
+
+
+### Row 28
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: boundary
+
+Value
+: none
+
+Stance
+: leave
+
+Why
+: Without a boundary a declared input is a promise nobody holds: GoboLinux's versions side by side serve everyone the same symlink. Varlink keeps its own adoption for what it is - the typed interface an input is asked through - and needs a boundary to be the only way in.
+
+Decided
+: 2026-12-07
+
+
+### Row 29
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: swap
+
+Value
+: live
+
+Stance
+: adopt
+
+Why
+: Where the owner already does it: systemctl bind puts a file into a running unit's view; Snap's connect hooks and Plan 9's bind show it works when the program is told. Not a new mechanism of ours.
+
+Decided
+: 2026-12-07
+
+
+### Row 30
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: swap
+
+Value
+: restart
+
+Stance
+: adopt
+
+Why
+: The default: a need rebound takes effect on the actor's next start; socket activation keeps callers waiting on the socket while the provider behind it is replaced (Genode, Flatpak, Guix, varlink all sit here).
+
+Decided
+: 2026-12-07
+
+
+### Row 31
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: swap
+
+Value
+: rebuild
+
+Stance
+: leave
+
+Why
+: A swap that needs a new image or closure (Silverblue, Nix) belongs to packaging, already the distro package's (decision 2026-12-07-needs-declared-once-made-true-by-their-owners).
+
+Decided
+: 2026-12-07
+
+
+### Row 32
+
+Question
+: every-program-an-actor-with-declared-inputs
+
+Dimension
+: swap
+
+Value
+: test-only
+
+Stance
+: learn
+
+Why
+: Fuchsia's Realm Builder: the test harness builds the realm with mocks. Our mock is the same binding row pointed at a mock provider, on a running system as in a test.
+
+Decided
+: 2026-12-07

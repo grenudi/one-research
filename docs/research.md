@@ -849,3 +849,95 @@ About
 
 Material
 : research/the-os-described-as-data/2026-12-07/
+
+
+<a id="actors-field-2026-12-07"></a>
+### actors-field-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: 25 systems by boundary and swap: nobody wraps any unmodified program with declared, swappable inputs; whole ideas need ported programs, Linux pieces lack the declaration
+
+Question
+: Has someone built every program as an isolated actor that sees an ordinary FHS and declares its inputs - real, mock, pinned or changed live?
+
+Found
+: Not as one system. The field splits two ways.
+
+**The idea whole, for ported programs only.** Fuchsia (a component manifest uses, offers and exposes typed capabilities; the parent routes them; Realm Builder swaps in mocks, but only in tests - a running product's routes are fixed in manifests), Genode Sculpt (each component asks for sessions by name, the deploy configuration routes each to a provider; changing a route restarts the child), Plan 9 and the Hurd (a per-process namespace or a per-node translator, swapped live), Sandstorm (a grain asks the powerbox by type, a person picks the provider live), WASI components (typed imports in WIT, filled by composition at instantiation). Each asks every program to be rewritten, ported or compiled for it; none runs on Qualcomm.
+
+**Any program, but no declaration of inputs.** bubblewrap, systemd-nspawn, portable services and systemd's unit sandboxing give each program its own view of an ordinary FHS from binds, at a few milliseconds; Landlock narrows from inside. Nix buildFHSEnv and guix shell --emulate-fhs come nearest to the author's picture - an ordinary FHS, every library pinned - by being a second owner of programs. Snap is the only Linux system with declared inputs (plugs and slots) connected and disconnected live, and Flatpak declares finish-args and asks portals - each through its own store. Qubes and Spectrum isolate by VM per domain, at gigabytes.
+
+**On a phone, one success.** Android runs every app in its own UID and SELinux domain, its needs declared in a manifest, and VINTF matches the framework's declared needs (with version ranges) against the device's declared provisions both ways before an update - the needs-and-owners shape, inside Android's own userland.
+
+**Swap.** live: 6 (systemctl bind, Snap hooks, Plan 9, Hurd, Sandstorm, Erlang); restart: 15; rebuild: 2; test-only: 1 (Fuchsia). A mock is the same mechanism as a pinned version or another provider everywhere it exists: a binding pointed elsewhere.
+
+**Where it broke.** Rewriting the world (Fuchsia, Genode, Sandstorm); a second store with its own update policy (Snap's forced refresh, Flatpak's runtimes, Nix); declarations widened until nominal (Flatpak apps asking for the whole home); memory (Qubes: 6 GB official, 8 GB poor); and directives nobody uses (29 of 57 units UNSAFE on the lab machine).
+
+Sources
+: fuchsia-realm-builder,fuchsia-components,fuchsia-capabilities,genode-26-05,genode-23-08,sandstorm-powerbox,snap-interface-hooks,wasi-p3,component-model-intro,android-vintf,android-vintf-matrices,qubes-4-3,spectrum-git,systemctl-bind,systemd-exec-sandboxing
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Material
+: research/every-program-an-actor-with-declared-inputs/2026-12-07/
+
+
+<a id="actors-cost-arch-walleye-2026-12-07"></a>
+### actors-cost-arch-walleye-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: On Arch an actor's view costs +3.4 ms (bubblewrap) or +10 ms (systemd) a start and no copies; on walleye VMs are out, namespaces and Landlock not known yet
+
+Question
+: What would every program as an actor cost on Arch, and on a phone like walleye?
+
+Found
+: Counted on the lab machine 2026-12-07 (measure.txt): systemd 262, bubblewrap 0.13.1, Landlock in the LSM list, user namespaces on, /dev/kvm present. A bubblewrap start costs 3.95 ms against 0.55 ms for the bare program (+3.4 ms); a transient systemd unit with PrivateTmp, ProtectSystem=strict and NoNewPrivileges 27.5 ms against 17.5 ms unsandboxed (+10 ms). Memory: a shell inside held 3 MB resident - the actor sees the host's files bound read-only, nothing is copied. A pinned version costs the disk of its image or extension (not measured). What a running unit sees is answered by nobody: osquery has process_namespaces (ids only) and the host's mounts, not one process's mount table.
+
+walleye (Snapdragon 835, 4 GB): a VM per actor is out - memory, and Qualcomm's hypervisor holds EL2 on Snapdragon platforms (Qualcomm's guide and an HN report; not measured on walleye). Namespaces and Landlock cost the same few milliseconds where the kernel has them; whether our walleye kernel config enables user namespaces and Landlock is not known yet - a read for the walleye lane, no device change. Android on the same phone ran every app isolated, so the hardware is not the limit.
+
+Sources
+: systemd-exec-sandboxing,snapdragon-el2,qubes-4-3
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Material
+: research/every-program-an-actor-with-declared-inputs/2026-12-07/
+
+
+<a id="actors-fit-with-one-2026-12-07"></a>
+### actors-fit-with-one-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: An actor with declared inputs is the needs declaration seen from the running side plus one row - the binding of each need to a provider; isolation enforces it
+
+Question
+: Does an actor with declared inputs fit what the base decided - the join among owners, needs declared once in Rust, the OS in tad with a crate per owner, crius - or is it another axis?
+
+Found
+: It is the same declaration, seen running, plus one relation nobody has yet:
+
+- **Needs** (decision 2026-12-07-needs-declared-once-made-true-by-their-owners): a program says once, in Rust, what it takes - commands, libraries, files, users, services. That is the actor's input list.
+- **Binding** (new): for each need, which provider answers it - the real one, a mock, a pinned version, another actor. One row per need: (actor, need, provider). Swapping is changing that row; a mock and a pinned version are not two features but two values of one field.
+- **View** (the isolation): what the actor sees is rendered from its bindings by the owner of running programs - systemd: BindReadOnlyPaths and TemporaryFileSystem for files, ExtensionImages for pinned versions, DynamicUser for its user, sockets for services. That is one more face of the systemd crate the OS decision already has (render, read, check): render the view, read it back from the running process, check drift. An unbound need is a check failing before start.
+- **Live change**: systemd already does it for files (systemctl bind into a running namespace) and for services through socket activation (the caller waits on the socket while the provider changes). Changing a binding row live is drift corrected by the owner.
+- **crius**: where an input is typed live data rather than a file - a varlink interface, later crius' channel - the binding names an interface, and a mock is any provider answering it. crius is the content of an input; the actor's view is its wiring. Two axes that meet in the binding row.
+
+What does not fit: a container runtime or store of our own (a second owner of programs and of their views); a VM per actor; a new manifest format beside the Rust declaration and the tad rows. Android's VINTF confirms the shape on a phone: needs with versions against provisions declared, matched both ways - a query, before an update.
+
+Sources
+: systemctl-bind,systemd-exec-sandboxing,android-vintf,android-vintf-matrices
+
+About
+: every-program-an-actor-with-declared-inputs

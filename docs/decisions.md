@@ -429,3 +429,41 @@ Scope
 
 Tracked by
 : systemd-answers-as-a-table
+
+
+<a id="2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd"></a>
+### 2026-12-07-an-actor-is-its-needs-bound-and-viewed-by-systemd
+
+Date
+: 2026-12-07
+
+Brief
+: Every program becomes an actor by its needs bound to providers - real, mock, pinned, another actor - and its view rendered by systemd from the bindings; no runtime, store or VM of ours
+
+Decision
+: Yes to the author's idea, as one more face of what is already decided - not as a container system of its own:
+
+- **An actor is a program with its needs bound.** Its needs are the ones it declares once in Rust (argenv grown). Each need gets a **binding row**: (actor, need, provider), the provider being the real one, a mock, a pinned version, or another actor. Swapping is changing the row. An unbound need fails a check before the program starts.
+- **Its view is rendered by the owner of running programs, systemd,** from the bindings: an ordinary FHS made of read-only binds of the host's own files, TemporaryFileSystem over what it may not see, ExtensionImages for a pinned version, DynamicUser for its user, sockets for the services it takes. It is the systemd crate's render face, read back by its read face (a new table: what a running actor sees at a path), and drift is the same query.
+- **Live change goes through the owner:** systemctl bind for a file into a running unit; socket activation for a service provider (the caller waits on the socket while the provider changes); anything else on the next start.
+- **Where an input is typed data**, the binding names an interface (varlink now, crius' channel later), and a mock is any provider answering it.
+
+Order: the table that answers what a running actor sees (actor-view-is-a-table) and the binding row (needs-bound-to-providers) first; then the systemd crate renders and rebinds (systemd-renders-the-actor-view), proven by research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs, which fails today; walleye's kernel config is read before actors are planned there (walleye-kernel-has-actor-views).
+
+Why
+: The author's turn (2026-12-07) asked whether every actor could be an isolated container seeing an ordinary FHS, declaring what it takes from other actors, fed mocks, pinned versions or changed live - and whether someone did it. On 25 systems (actors-field-2026-12-07): nobody wraps any unmodified program this way. The systems that hold the idea whole - Fuchsia, Genode, Plan 9, the Hurd, Sandstorm, WASI components - require every program to be rewritten or ported, and none runs on Qualcomm; the Linux pieces that wrap any program - bubblewrap, nspawn, systemd's sandboxing - have no declaration of inputs; Snap and Flatpak declare inputs, each through a store of its own. Android shows on walleye's own hardware that every program can run isolated with declared needs, matched to declared provisions (VINTF). Measured on the lab machine (actors-cost-arch-walleye-2026-12-07): a view costs +3.4 ms (bubblewrap) to +10 ms (systemd) a start and copies nothing. Fit (actors-fit-with-one-2026-12-07): the needs declaration already lists an actor's inputs and systemd is already the owner we render units for; the only new thing is the binding row - and a mock and a pinned version are two values of it. systemd already changes a running unit's view (systemctl bind).
+
+Rejected
+: A container runtime or manager of our own (Podman, a new one): a second owner of programs and of their views, beside systemd. Snap or Flatpak as the way to wrap everything: each brings its own store and update policy - rejected for the same reason as own stores in 2026-12-07-needs-declared-once-made-true-by-their-owners; Snap's live connect is learned. Nix buildFHSEnv or guix shell --emulate-fhs: closest to "ordinary FHS, pinned versions", but Nix or Guix becomes the owner of programs. A VM per actor (Qubes, Spectrum): gigabytes of memory, and walleye has 4 GB and no EL2 for KVM (reported). Fuchsia, Genode or Sandstorm as the base: every program ported or rewritten, no Qualcomm - their routing model is learned. WASI components: typed and swappable, only for code compiled to wasm - learned for crius. A new manifest format for actors: the needs are declared in Rust and the OS in tad rows already. Landlock alone: it narrows and never swaps; it stays a fence a program adds inside its view.
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Research
+: actors-fit-with-one-2026-12-07
+
+Scope
+: one-research; argenv (the binding beside each need); lab-tools (the systemd crate's view face and actor_view table); the walleye lane (a kernel config read); crius (the typed input a binding names)
+
+Tracked by
+: systemd-renders-the-actor-view

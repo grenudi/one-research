@@ -1,0 +1,25 @@
+Lab machine (Arch, CachyOS kernel 7.3.7), 2026-12-07, by the research lead.
+
+systemctl --version            systemd 262 (262.2-1-arch)
+bwrap --version                bubblewrap 0.13.1
+/sys/kernel/security/lsm       capability,landlock,lockdown,yama,bpf
+/proc/sys/user/max_user_namespaces  127197
+/dev/kvm                       present
+osqueryi registry, tables about processes and mounts:
+  mounts (the host's only), process_namespaces (namespace ids per process), process_open_files,
+  process_memory_map, process_envs ... - no table answers what one process sees at a path (its own mountinfo)
+
+Start cost, zsh `time (repeat N cmd)`, wall clock:
+  /usr/bin/true                         200 runs  0.11 s   0.55 ms each
+  bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --unshare-all true
+                                        200 runs  0.79 s   3.95 ms each  (+3.4 ms)
+  systemd-run --user --wait -q true      20 runs  0.35 s  17.5 ms each
+  systemd-run --user --wait -q -p PrivateTmp=yes -p ProtectSystem=strict -p NoNewPrivileges=yes true
+                                         20 runs  0.55 s  27.5 ms each  (+10 ms over an unsandboxed unit)
+  resident memory of a shell inside bwrap: VmRSS 3048 kB (the same binary and libraries as outside: nothing copied)
+
+systemd-analyze security (every system unit's exposure, as systemd scores it):
+  29 UNSAFE, 2 EXPOSED, 11 MEDIUM, 15 OK - the per-unit view is there and mostly unused by the units shipped.
+
+Not measured: a live `systemctl bind` into a running unit (needs root on the system manager; sudo asks a password);
+walleye's kernel config for user namespaces and Landlock; KVM on walleye (Snapdragon 835).

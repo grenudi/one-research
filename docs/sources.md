@@ -1520,22 +1520,6 @@ Takes
 : read 2026-12-02: dts, overlays and binding YAML go through dtlib/edtlib and gen_defines.py to devicetree_generated.h macros; dtc output is used only for warnings.
 
 
-<a id="android-vintf"></a>
-### Android: Vendor interface object (VINTF)
-
-Url
-: https://source.android.com/docs/core/architecture/vintf
-
-Author
-: Android Open Source Project
-
-Year
-: 2026
-
-Takes
-: read 2026-12-02: a manifest describes what is provided and a compatibility matrix what is required, for device and framework, in XML, reconciled at build and OTA time and queryable at runtime.
-
-
 <a id="android-aidl-hals"></a>
 ### Android: AIDL for HALs
 
@@ -7715,3 +7699,162 @@ Url
 
 Takes
 : read 2026-12-07: osctrl and osquery from a signed pacman repository, one machine watching itself on 127.0.0.1; osqueryd enrolled as osctrl-osqueryd.service
+
+
+<a id="fuchsia-realm-builder"></a>
+### Fuchsia: Realm Builder
+
+Url
+: https://fuchsia.dev/fuchsia-src/development/testing/components/realm_builder
+
+By
+: Google
+
+Takes
+: Realm Builder constructs realms at run time with mocked components, for integration tests; suites should call a test realm factory over FIDL instead (read 2026-12-07, search excerpts of the doc and of the test-realm-factory page)
+
+
+<a id="wasi-p3"></a>
+### WASI 0.3
+
+Url
+: https://wasi.dev/releases/wasi-p3
+
+By
+: Bytecode Alliance
+
+Takes
+: WASI 0.3.0 released 2026-06-11, 0.3.1 2026-08-11; Wasmtime 46+ runs it by default; native async in the component model; toolchain and runtime must target the same WIT version or instantiation fails with wrong-type errors (read 2026-12-07)
+
+
+<a id="systemctl-bind"></a>
+### systemctl(1): bind
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/systemctl.html
+
+By
+: systemd
+
+Takes
+: systemctl bind UNIT PATH [PATH] bind-mounts a host file or directory into a running unit's mount namespace, --read-only and --mkdir; read from the installed man page of systemd 262 on the lab machine, 2026-12-07
+
+
+<a id="systemd-exec-sandboxing"></a>
+### systemd.exec(5): sandboxing
+
+Url
+: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+
+By
+: systemd
+
+Takes
+: per-unit RootImage, MountImages, ExtensionImages, ExtensionDirectories, BindReadOnlyPaths, TemporaryFileSystem, ProtectSystem, PrivateUsers, DynamicUser, RestrictFileSystems, and a Landlock row in its table; read from the installed man page of systemd 262, 2026-12-07
+
+
+<a id="sandstorm-powerbox"></a>
+### Sandstorm: connecting grains via the powerbox
+
+Url
+: https://docs.sandstorm.io/en/latest/developing/powerbox/
+
+By
+: Sandstorm community
+
+Takes
+: a grain asks the powerbox with a descriptor query; the user picks which grain or service answers it; news page shows the community still deprecating and maintaining apps (read 2026-12-07, search excerpts)
+
+
+<a id="snap-interface-hooks"></a>
+### Snap: interface hooks and auto-connection
+
+Url
+: https://snapcraft.io/docs/explanation/interfaces/interface-hooks/
+
+By
+: Canonical
+
+Takes
+: plugs and slots connect automatically when exactly one candidate slot exists, else by snap connect; connect and disconnect hooks run on manual connection or removal, on a running system (read 2026-12-07, search excerpts of the hooks, auto-connection and connect-interfaces pages)
+
+
+<a id="spectrum-git"></a>
+### Spectrum OS repository log
+
+Url
+: https://spectrum-os.org/git/spectrum/log/vm/sys
+
+By
+: Alyssa Ross and contributors
+
+Takes
+: commits through 2026-07 (crosvm networking, NixOS hardware API) and a tree indexed 2026-12-05: alive, built with Nix, one VM per compartment on crosvm (read 2026-12-07, search excerpts)
+
+
+<a id="genode-26-05"></a>
+### Release notes for the Genode OS Framework 26.05
+
+Url
+: https://genode.org/documentation/release-notes/26.05
+
+By
+: Genode Labs
+
+Takes
+: Sculpt reshaped into reusable building blocks; mixed deployment from boot image and installable packages; configured as a dynamic init runtime; Sculpt 24.04's routing rules live in the deploy configuration, parameterisable per launcher (read 2026-12-07, search excerpts of both)
+
+
+<a id="qubes-4-3"></a>
+### Qubes OS 4.3 release notes, and users on 4 GB RAM
+
+Url
+: https://doc.qubes-os.org/en/latest/developer/releases/4_3/release-notes.html
+
+By
+: Qubes OS project
+
+Takes
+: 4.3: dom0 Fedora 41, Xen 4.19; users on the forum: officially 6 GB of memory, 8 GB still a bad experience, 4 GB unusable (read 2026-12-07, search excerpts)
+
+
+<a id="snapdragon-el2"></a>
+### Qualcomm Linux Kernel Guide: Enable virtualization; HN on Snapdragon EL2
+
+Url
+: https://docs.qualcomm.com/bundle/publicresource/topics/80-70020-3/virtualization.html
+
+By
+: Qualcomm
+
+Takes
+: the Gunyah hypervisor holds the kernel's stage-2 tables in the default boot; KVM needs a firmware switch on Qualcomm's own Linux boards; an HN commenter says EL2 runs Qualcomm's hypervisor on all Snapdragon platforms, so no native KVM - a claim, not measured on walleye (read 2026-12-07, search excerpts)
+
+
+<a id="android-vintf"></a>
+### Android: Vendor interface object (VINTF)
+
+Url
+: https://source.android.com/docs/core/architecture/vintf
+
+Author
+: Android Open Source Project
+
+Year
+: 2026
+
+Takes
+: read 2026-12-02: a manifest describes what is provided and a compatibility matrix what is required, for device and framework, in XML, reconciled at build and OTA time and queryable at runtime.
+
+
+<a id="android-vintf-matrices"></a>
+### Android VINTF: compatibility matrices and match rules
+
+Url
+: https://source.android.com/docs/core/architecture/vintf/comp-matrices
+
+By
+: Google
+
+Takes
+: the framework declares the HALs it needs with version ranges, the device manifest the HALs it provides; an update installs only when both match both ways; kernel config and sepolicy versions are matched too (read 2026-12-07, with the match-rules page)

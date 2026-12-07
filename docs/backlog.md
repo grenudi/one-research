@@ -618,3 +618,100 @@ Needs
 
 Proof
 : on the lab machine osqueryi --json "select count(*) from pacman_packages where install_reason = 'explicit'" equals pacman -Qqe | wc -l (262 on 2026-12-07)
+
+
+<a id="actor-view-is-a-table"></a>
+### lab-tools: what a running actor sees is answered as rows - (actor, path, provider) from the unit's main PID and its own mount table, never parsed from text output; osquery has no such table
+
+Status
+: open
+
+Note
+: First: without this table no test of an actor's view can ask the owner. Read /proc/PID/mountinfo through a Rust crate (procfs) for the unit's main PID from systemd over D-Bus or varlink; offer it upstream to osquery as a table after.
+
+Blocked by
+: systemd-answers-as-a-table
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: the read half of research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs: actor.view().provider_of(path) gives the provider bound at start
+
+
+<a id="needs-bound-to-providers"></a>
+### argenv and the OS description: each declared need gets a binding row (actor, need, provider: real, mock, pinned version, another actor); an unbound need is a check failing before start
+
+Status
+: open
+
+Note
+: The one new relation: a mock and a pinned version are two values of one field. Lives with the needs declaration (argenv) and the OS rows, not in a new manifest.
+
+Blocked by
+: argenv-declares-needs
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a tad probe base with needs and bindings where tad check refuses a binding to a need no actor declared, and a named query lists unbound needs
+
+
+<a id="systemd-renders-the-actor-view"></a>
+### lab-tools: the systemd crate renders each actor's bindings into its unit's view (BindReadOnlyPaths, TemporaryFileSystem, ExtensionImages, DynamicUser, sockets) and rebinds live with systemctl bind
+
+Status
+: open
+
+Note
+: Render, read, check - the three faces the OS decision gave each owner's crate, applied to a unit's view. Socket activation for service providers: the caller waits on the socket while the provider changes.
+
+Blocked by
+: actor-view-is-a-table,needs-bound-to-providers,os-declared-rows-rendered-by-their-owner
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/every-program-an-actor-with-declared-inputs/2026-12-07/actor_view.rs passes on the lab machine, run by its keeper as root: a need rebound while the actor runs changes what it sees, same PID
+
+
+<a id="walleye-kernel-has-actor-views"></a>
+### walleye: does our mainline kernel config enable user namespaces, Landlock and KVM - read from the kernel pack's config, no device change
+
+Status
+: open
+
+Note
+: For the walleye lane, read only. A VM per actor is already ruled out (4 GB; Qualcomm's hypervisor at EL2, reported); namespaces and Landlock decide whether actors cost the same few milliseconds on the phone as on Arch.
+
+About
+: every-program-an-actor-with-declared-inputs
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: the three CONFIG values read from the built config and recorded with the day and the build they came from

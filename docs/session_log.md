@@ -283,3 +283,24 @@ Rejected
 
 About
 : the-os-described-as-data
+
+---
+
+
+<a id="2026-12-07-every-program-an-actor-with-declared-inputs"></a>
+### Every program an actor with declared inputs: surveyed, measured, decided
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's turn recorded; 25 systems surveyed and ruled by two new candidate fields (boundary, swap) with declares and broke; sandbox start cost measured on the lab machine; three research rows, a decision, four backlog items, a failing Rust test for lab-tools in the material; docs/actors.md from the new query tad q actors.
+
+Considered
+: A new candidates family for sandboxes (the boundary field groups them across families instead); a tad probe base as the failing test (it would only repeat tad-engine's open edges).
+
+Rejected
+: Measuring systemctl bind live (needs root; queued as the proof of systemd-renders-the-actor-view for the lab keeper).
+
+About
+: every-program-an-actor-with-declared-inputs
