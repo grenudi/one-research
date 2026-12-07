@@ -806,3 +806,94 @@ Needs
 
 Proof
 : a measures row for both, and a decision choosing the remote binding or none
+
+
+<a id="skin-round-trip-measured"></a>
+### A skin measured: an s-expression printer and parser over rust-analyzer's lossless tree, round-tripped on our own Rust crates - share of files back byte for byte, comments included, and every construct it cannot spell
+
+Status
+: open
+
+Note
+: The measure that decides whether syntax as a view is worth carrying: write the skin (print and parse over ra_ap_syntax, Rust's semantics untouched), run it over the ecosystem's Rust crates, count exact round trips and list what cannot be spelled (macro inputs first). Its home - rust-ide-one or a crate of its own - is its builder's call; proposed through the Top, nothing built here.
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: research/a-program-composition/2026-12-07/skin_round_trip.rs passes, then the count over our crates is recorded as a measure
+
+
+<a id="layer-views-asked-of-rustc"></a>
+### rust-ide-one: show one function at a chosen layer - HIR, THIR, MIR, LLVM IR, assembly - asked of rustc on demand (-Z unpretty, --emit) and never stored
+
+Status
+: open
+
+Note
+: The lower layers are derived views, like the page's pipeline: asked when wanted, keyed by the source's hash, thrown away after. Waits on the skin measure only so rust-ide-one takes one change at a time; independent in kind.
+
+Blocked by
+: skin-round-trip-measured
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: build
+
+Proof
+: asking rust-ide-one for sum_of_squares at MIR and at LLVM IR gives what rustc -Z unpretty=mir and --emit=llvm-ir give for it
+
+
+<a id="rustc-public-read-on-stable"></a>
+### When rustc_public is on crates.io: read the MIR of one of our crates from a stable toolchain, and say whether a structure below syntax can be held without nightly
+
+Status
+: open
+
+Waits
+: rustc_public's first crates.io release (a 2026 project goal, not out on 2026-12-07)
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: a research row with the MIR of one function read through rustc_public on stable, or why not
+
+
+<a id="other-backends-run"></a>
+### Run sum_of_squares through Cranelift and rustc_codegen_gcc beside LLVM and add their layers' real output: what each backend makes of the same MIR
+
+Status
+: open
+
+Waits
+: a nightly toolchain with rustc-codegen-cranelift-preview, and a libgccjit, on a machine where installing them is agreed
+
+About
+: a-program-composition
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: the cranelift-clif and gcc-libgccjit layers carry excerpts from a run

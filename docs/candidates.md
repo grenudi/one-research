@@ -2553,6 +2553,12 @@ Sources
 Checked on
 : 2026-12-02
 
+Holds
+: content-addressed syntax trees; names and layout are metadata
+
+Views
+: one
+
 
 <a id="git-object-model"></a>
 ### git objects
@@ -3258,6 +3264,12 @@ Sources
 Checked on
 : 2026-12-02
 
+Holds
+: a lossless rowan syntax tree (every token, space and comment) and the semantic model over it (ra_ap_hir: names, types, references)
+
+Views
+: one
+
 
 <a id="trustfall"></a>
 ### Trustfall and cargo-semver-checks
@@ -3369,6 +3381,12 @@ Sources
 Checked on
 : 2026-12-02
 
+Holds
+: a concrete syntax tree (tree-sitter), every token kept
+
+Views
+: one
+
 
 <a id="projectional-editors"></a>
 ### MPS, Hazel, Lamdu, tylr, Pantograph
@@ -3405,6 +3423,12 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Holds
+: a typed node model (MPS), a typed AST with holes (Hazel, tylr, Pantograph), a typed AST in a database (Lamdu)
+
+Views
+: round-trip
 
 
 <a id="glamorous-toolkit"></a>
@@ -3443,6 +3467,12 @@ Sources
 Checked on
 : 2026-12-02
 
+Holds
+: live Smalltalk objects in an image
+
+Views
+: round-trip
+
 
 <a id="darklang"></a>
 ### Darklang
@@ -3479,6 +3509,12 @@ Sources
 
 Checked on
 : 2026-12-02
+
+Holds
+: a typed AST behind a structured editor, dropped in 2025 for text with an LSP
+
+Views
+: one
 
 
 <a id="eve-subtext-baseline"></a>
@@ -3904,6 +3940,12 @@ Contract
 
 Transport
 : none
+
+Holds
+: interfaces and worlds in WIT: typed edges between components of any language
+
+Views
+: read-only
 
 
 <a id="capnproto"></a>
@@ -4674,6 +4716,12 @@ Users
 
 Home
 : https://racket-lang.org/
+
+Holds
+: the fully expanded program in Racket's core forms
+
+Views
+: one-way
 
 
 <a id="sbcl-coalton"></a>
@@ -5885,6 +5933,12 @@ Maturity
 
 Home
 : https://github.com/racket/rhombus
+
+Holds
+: Racket's core forms and syntax objects
+
+Views
+: one-way
 
 
 <a id="zuo"></a>
@@ -17153,3 +17207,621 @@ Contract
 
 Transport
 : os-plug
+
+
+<a id="reason-ocaml"></a>
+### Reason over OCaml (and ReScript, which left)
+
+Family
+: syntax-view
+
+Types
+: a second surface syntax over OCaml's Parsetree; refmt prints one program in either
+
+Stance
+: learn
+
+Why
+: the proof that a second syntax over one AST works in production - and the warning: ReScript took the skin, grew its own semantics and dropped Reason in v11
+
+Sources
+: rescript-rebrand-2020,rescript-pr-5683
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Home
+: https://reasonml.github.io
+
+Broke
+: the skin became its own language and community (ReScript, 2020; v11 removed Reason)
+
+Holds
+: OCaml's parse tree (Parsetree)
+
+Views
+: round-trip
+
+
+<a id="camlp5"></a>
+### camlp5 (OCaml's revised syntax)
+
+Family
+: syntax-view
+
+Types
+: OCaml AST with normal and revised syntaxes; pr_o and pr_r print one program in either
+
+Stance
+: learn
+
+Why
+: conversion between two syntaxes by printers is old and works; nobody used the second syntax, and comments and layout do not survive
+
+Sources
+: camlp5-revsynt
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Home
+: https://camlp5.github.io
+
+Broke
+: the revised syntax was barely used; comments and layout are lost in conversion (from the known record)
+
+Holds
+: OCaml's AST
+
+Views
+: round-trip
+
+
+<a id="scala3-two-layouts"></a>
+### Scala 3: braces and indentation
+
+Family
+: syntax-view
+
+Types
+: one compiler's trees printed in two layouts; -rewrite -indent / -no-indent converts a codebase
+
+Stance
+: learn
+
+Why
+: an industrial compiler converts between two layouts of one language - and its community split over which, with bugs in the rewrite
+
+Sources
+: scala3-rewriting,scala-remove-rewrite
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://docs.scala-lang.org/scala3/
+
+Broke
+: rewrite bugs; a proposal to remove the options; two styles argued over
+
+Holds
+: the compiler's trees
+
+Views
+: round-trip
+
+
+<a id="lean4-notation"></a>
+### Lean 4 notation, macros and delaborator (also Rocq Notation, Agda mixfix)
+
+Family
+: syntax-view
+
+Types
+: user-made syntax that both parses and prints back, hygienically; terms elaborated into one kernel language
+
+Stance
+: learn
+
+Why
+: the strongest proof that notation is a view over one core: you add syntax and the printer uses it - inside one language family, best-effort per notation
+
+Sources
+: lean-beyond-notations
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://lean-lang.org
+
+Broke
+: printing back is best-effort per notation; ambiguity, the printer picks one
+
+Holds
+: Syntax trees, elaborated into Expr (kernel terms)
+
+Views
+: round-trip
+
+
+<a id="racket-hash-lang"></a>
+### Racket #lang
+
+Family
+: syntax-view
+
+Types
+: any reader turns text into syntax objects; every language expands into Racket's core; modules of different languages interoperate
+
+Stance
+: learn
+
+Why
+: a language as a front end, literally: many surfaces, one core, one module system - but expansion cannot be undone into another #lang
+
+Sources
+: rhombus-oopsla-2023
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://racket-lang.org
+
+Holds
+: the fully expanded program in core forms
+
+Views
+: one-way
+
+
+<a id="infix-over-sexprs"></a>
+### Infix over s-expressions: Dylan, Julia, sweet-expressions (SRFI 110), Wisp (SRFI 119)
+
+Family
+: syntax-view
+
+Types
+: an infix or indented surface over Lisp data
+
+Stance
+: leave
+
+Why
+: old and repeated; Dylan dropped its prefix syntax, the readable-Lisp efforts were not adopted; Julia keeps one infix surface over Expr
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Broke
+: Dylan's two syntaxes collapsed to one; SRFI 110 and 119 not adopted (from the known record)
+
+Holds
+: s-expressions (Julia's Expr)
+
+Views
+: one-way
+
+
+<a id="intentional-programming"></a>
+### Intentional Programming (Simonyi; Intentional Software)
+
+Family
+: structure-editor
+
+Types
+: a tree of intentions shown as C#, Lisp-like text, tables
+
+Stance
+: leave
+
+Why
+: showed the whole idea publicly; Microsoft did not ship it in 2001, the company turned to office productivity and was acquired in 2017
+
+Sources
+: intentional-msft-2017
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Broke
+: never shipped as programming; absorbed into Office
+
+Holds
+: the intentions tree
+
+Views
+: round-trip
+
+
+<a id="enso"></a>
+### Enso (formerly Luna)
+
+Family
+: structure-editor
+
+Types
+: one program shown as connected nodes and as text, kept in sync
+
+Stance
+: learn
+
+Why
+: two editable views of one program, shipped - with a long list of sync bugs, and a move toward data analytics
+
+Sources
+: enso-devblog-2020
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Home
+: https://enso.org
+
+Broke
+: keeping the two views in sync was buggy
+
+Holds
+: one AST behind both views
+
+Views
+: round-trip
+
+
+<a id="isomorf"></a>
+### Isomorf
+
+Family
+: syntax-view
+
+Types
+: a language shown in a syntax of the user's choice
+
+Stance
+: leave
+
+Why
+: the author's exact idea, as a startup around 2017; gone, and why is not known yet
+
+Sources
+: structural-editors-list
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Broke
+: not known yet
+
+Holds
+: the language's AST
+
+Views
+: round-trip
+
+
+<a id="dion-systems"></a>
+### Dion Systems
+
+Family
+: structure-editor
+
+Types
+: structured C-like code with projectional views (Handmade talk)
+
+Stance
+: unknown
+
+Why
+: a demo of many views over one structure; never shipped, why not known yet
+
+Sources
+: structural-editors-list
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Broke
+: not known yet
+
+Holds
+: a structured program
+
+Views
+: round-trip
+
+
+<a id="projectured"></a>
+### ProjecturEd
+
+Family
+: structure-editor
+
+Types
+: typed data shown as JSON, Markdown, Julia or graphics; edits in any view are typed operations on the data
+
+Stance
+: learn
+
+Why
+: new (September 2026) and the idea stated plainly: the data is the source, every view is computed from it
+
+Sources
+: projectured-2026
+
+Checked on
+: 2026-12-07
+
+Maturity
+: young
+
+Holds
+: one typed data structure
+
+Views
+: round-trip
+
+
+<a id="roslyn"></a>
+### Roslyn (.NET compiler platform)
+
+Family
+: code-database
+
+Types
+: full-fidelity red-green syntax trees for C# and VB, with the semantic model over them
+
+Stance
+: learn
+
+Why
+: solved text to tree to text exactly, inside an industrial compiler; rust-analyzer's rowan took its shape
+
+Sources
+: roslyn-overview,lippert-red-green
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://github.com/dotnet/roslyn
+
+Holds
+: an immutable green tree with a red facade; every token, space and comment
+
+Views
+: one
+
+
+<a id="language-workbenches"></a>
+### Language workbenches: Spoofax, Xtext, Rascal
+
+Family
+: language-workbench
+
+Types
+: a grammar gives a parser, an AST and a pretty-printer; several notations per language
+
+Stance
+: leave
+
+Why
+: make a language's parser and printer from one definition - used for small DSLs, not for a systems language one already has
+
+Sources
+: mps-faq
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Broke
+: niche: DSLs (from the known record)
+
+Holds
+: the AST its grammar defines
+
+Views
+: round-trip
+
+
+<a id="universal-asts"></a>
+### Universal ASTs: Babelfish UAST, GitHub Semantic, srcML
+
+Family
+: code-database
+
+Types
+: one normalised tree across many languages, roles instead of each language's nodes
+
+Stance
+: leave
+
+Why
+: the semantics of languages do not line up, so a shared tree stays read-only; source{d} folded, Semantic archived 2025-04-01
+
+Sources
+: bblfsh-docs,github-semantic
+
+Checked on
+: 2026-12-07
+
+Maturity
+: dormant
+
+Broke
+: Semantic archived; source{d} folded
+
+Holds
+: a universal AST
+
+Views
+: read-only
+
+
+<a id="graalvm-truffle"></a>
+### GraalVM Truffle (polyglot)
+
+Family
+: polyglot-runtime
+
+Types
+: languages written as self-specialising AST interpreters on one framework, sharing memory and values through interop
+
+Stance
+: leave
+
+Why
+: many languages in one process, but each keeps its own tree; shared only at the interop boundary, not one program
+
+Sources
+: graalvm-polyglot
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://www.graalvm.org
+
+Holds
+: each language's own AST, on one interpreter and JIT
+
+Views
+: read-only
+
+
+<a id="decompilers"></a>
+### Decompilers and lifters: Ghidra (P-code), RetDec, rev.ng, remill/McSema
+
+Family
+: decompiler
+
+Types
+: machine code lifted into one IR (P-code, LLVM IR) and printed as C
+
+Stance
+: learn
+
+Why
+: reversibility from the bottom: one IR under many instruction sets, and readable C - not the program written: names, types and structure are guessed
+
+Sources
+: revng-defcon33
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Broke
+: the produced C keeps neither names nor the program's own structure
+
+Holds
+: P-code or LLVM IR lifted from machine code
+
+Views
+: one-way
+
+
+<a id="boomerang-lenses"></a>
+### Boomerang and bidirectional lenses
+
+Family
+: syntax-view
+
+Types
+: a view of a source with get and put laws, so an edited view goes back without loss; keyed alignment
+
+Stance
+: learn
+
+Why
+: the laws a switchable view must obey to be honest; proven for regular string formats only
+
+Sources
+: boomerang-popl08
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Home
+: https://www.seas.upenn.edu/~harmony/
+
+Holds
+: the source text, with a lens to each view
+
+Views
+: round-trip
+
+
+<a id="rustc-public"></a>
+### rustc_public (formerly Stable MIR)
+
+Family
+: code-database
+
+Types
+: a SemVer-minded API over rustc's MIR, types and layouts for tools
+
+Stance
+: learn
+
+Why
+: the only door to a Rust structure below syntax that may become stable; not on crates.io yet, publishing it is a 2026 goal
+
+Sources
+: rustc-public-goal-2026,rustc-public-repo
+
+Checked on
+: 2026-12-07
+
+Maturity
+: young
+
+Home
+: https://github.com/rust-lang/rustc_public
+
+Holds
+: rustc's MIR, behind a public API

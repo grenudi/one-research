@@ -1,0 +1,306 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn sum_of_squares(_1: &[u32]) -> u32 {
+    debug xs => _1;
+    let mut _0: u32;
+    let mut _2: std::slice::Iter<'_, u32>;
+    scope 1 (inlined core::slice::<impl [u32]>::iter) {
+        scope 2 (inlined std::slice::Iter::<'_, u32>::new) {
+            let _3: usize;
+            let mut _5: std::ptr::NonNull<[u32]>;
+            let mut _7: *mut u32;
+            let mut _8: *mut u32;
+            scope 3 {
+                let _4: std::ptr::NonNull<u32>;
+                scope 4 {
+                    let _6: *const u32;
+                    scope 5 {
+                    }
+                    scope 9 (inlined std::ptr::without_provenance::<u32>) {
+                        scope 10 (inlined std::ptr::without_provenance_mut::<u32>) {
+                        }
+                    }
+                    scope 11 (inlined NonNull::<u32>::as_ptr) {
+                    }
+                    scope 12 (inlined #[track_caller] std::ptr::mut_ptr::<impl *mut u32>::add) {
+                    }
+                }
+                scope 6 (inlined NonNull::<[u32]>::from_ref) {
+                    let mut _9: *const [u32];
+                }
+                scope 7 (inlined NonNull::<[u32]>::cast::<u32>) {
+                    let mut _10: *mut u32;
+                    let mut _11: *mut [u32];
+                    scope 8 (inlined NonNull::<[u32]>::as_ptr) {
+                    }
+                }
+            }
+        }
+    }
+    scope 13 (inlined <std::slice::Iter<'_, u32> as Iterator>::map::<u32, {closure@sum.rs:4:19: 4:22}>) {
+        scope 14 (inlined Map::<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}>::new) {
+        }
+    }
+    scope 15 (inlined <Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}> as Iterator>::sum::<u32>) {
+        scope 16 (inlined <u32 as Sum>::sum::<Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}>>) {
+            scope 17 (inlined <Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}> as Iterator>::fold::<u32, {closure@<u32 as Sum>::sum<Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}>>::{closure#0}}>) {
+                scope 18 (inlined iter::adapters::map::map_fold::<&u32, u32, u32, {closure@sum.rs:4:19: 4:22}, {closure@<u32 as Sum>::sum<Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}>>::{closure#0}}>) {
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_6);
+        StorageLive(_3);
+        _3 = PtrMetadata(copy _1);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_9);
+        _9 = &raw const (*_1);
+        _5 = copy _9 as std::ptr::NonNull<[u32]> (Transmute);
+        StorageDead(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = copy _5 as *mut [u32] (Transmute);
+        _10 = copy _11 as *mut u32 (PtrToPtr);
+        StorageDead(_11);
+        _4 = copy _10 as std::ptr::NonNull<u32> (Transmute);
+        StorageDead(_10);
+        StorageDead(_5);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _4 as *mut u32 (Transmute);
+        _7 = Offset(copy _8, copy _3);
+        StorageDead(_8);
+        _6 = copy _7 as *const u32 (PtrToPtr);
+        StorageDead(_7);
+        _2 = std::slice::Iter::<'_, u32> { ptr: copy _4, end_or_len: copy _6, _marker: const PhantomData::<&u32> };
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_6);
+        _0 = <std::slice::Iter<'_, u32> as Iterator>::fold::<u32, {closure@iter::adapters::map::map_fold<&u32, u32, u32, {closure@sum.rs:4:19: 4:22}, {closure@<u32 as Sum>::sum<Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}>>::{closure#0}}>::{closure#0}}>(move _2, const 0_u32, const ZeroSized: {closure@iter::adapters::map::map_fold<&u32, u32, u32, {closure@sum.rs:4:19: 4:22}, {closure@<u32 as Sum>::sum<Map<std::slice::Iter<'_, u32>, {closure@sum.rs:4:19: 4:22}>>::{closure#0}}>::{closure#0}}) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn sum_of_squares::{closure#0}(_1: &mut {closure@sum.rs:4:19: 4:22}, _2: &u32) -> u32 {
+    debug x => _2;
+    let mut _0: u32;
+    scope 1 (inlined #[track_caller] <&u32 as Mul>::mul) {
+        let mut _3: u32;
+        scope 2 (inlined #[track_caller] <u32 as Mul>::mul) {
+            let mut _4: (u32, bool);
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy (*_2);
+        StorageLive(_4);
+        _4 = MulWithOverflow(copy _3, copy _3);
+        assert(!move (_4.1: bool), "attempt to compute `{} * {}`, which would overflow", copy _3, copy _3) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = move (_4.0: u32);
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}
+
+fn main() -> () {
+    let mut _0: ();
+    let _1: std::vec::Vec<u32>;
+    let mut _2: std::boxed::Box<std::mem::MaybeUninit<[u32; 4]>>;
+    let _4: !;
+    let mut _5: i32;
+    let mut _6: u32;
+    let _7: &[u32];
+    let mut _8: *const std::mem::MaybeUninit<[u32; 4]>;
+    scope 1 {
+        debug v => _1;
+        let _3: std::vec::Vec<u32>;
+        scope 2 {
+            debug v => _3;
+            scope 29 (inlined <Vec<u32> as Deref>::deref) {
+                scope 30 (inlined Vec::<u32>::as_slice) {
+                    let _21: *const [u32];
+                    let mut _22: *const u32;
+                    let mut _23: usize;
+                    scope 31 (inlined Vec::<u32>::as_ptr) {
+                        scope 32 (inlined alloc::raw_vec::RawVec::<u32>::ptr) {
+                            scope 33 (inlined alloc::raw_vec::RawVecInner::ptr::<u32>) {
+                                scope 34 (inlined alloc::raw_vec::RawVecInner::non_null::<u32>) {
+                                    let mut _24: std::ptr::NonNull<u8>;
+                                    scope 35 (inlined NonNull::<u8>::cast::<u32>) {
+                                        scope 36 (inlined NonNull::<u8>::as_ptr) {
+                                        }
+                                    }
+                                }
+                                scope 37 (inlined NonNull::<u32>::as_ptr) {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        scope 28 (inlined std::hint::black_box::<Vec<u32>>) {
+        }
+    }
+    scope 3 (inlined Box::<[u32; 4]>::new_uninit) {
+        let mut _9: *mut u8;
+    }
+    scope 4 (inlined std::boxed::box_assume_init_into_vec_unsafe::<u32, 4>) {
+        let mut _10: std::boxed::Box<[u32]>;
+        let mut _11: std::boxed::Box<[u32; 4]>;
+        let mut _20: std::ptr::Unique<[u32]>;
+        scope 5 (inlined Box::<MaybeUninit<[u32; 4]>>::assume_init) {
+        }
+        scope 6 (inlined slice::<impl [u32]>::into_vec::<std::alloc::Global>) {
+            let _12: usize;
+            let mut _13: *mut u32;
+            let mut _14: *const [u32];
+            scope 7 {
+                scope 8 {
+                    scope 17 (inlined Vec::<u32>::from_raw_parts_in) {
+                        let mut _16: alloc::raw_vec::RawVec<u32>;
+                        scope 18 (inlined alloc::raw_vec::RawVec::<u32>::from_raw_parts_in) {
+                            let mut _18: alloc::raw_vec::RawVecInner;
+                            scope 19 {
+                                let _17: core::num::niche_types::UsizeNoHighBit;
+                                scope 20 {
+                                    scope 24 (inlined alloc::raw_vec::RawVecInner::from_raw_parts_in) {
+                                        let mut _19: std::ptr::NonNull<u8>;
+                                        scope 25 (inlined #[track_caller] NonNull::<u8>::new_unchecked) {
+                                            scope 26 (inlined core::ub_checks::check_language_ub) {
+                                                scope 27 (inlined core::ub_checks::check_language_ub::runtime) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                scope 22 (inlined alloc::raw_vec::new_cap::<u32>) {
+                                    scope 23 (inlined core::num::niche_types::UsizeNoHighBit::new_unchecked) {
+                                    }
+                                }
+                            }
+                            scope 21 (inlined std::ptr::mut_ptr::<impl *mut u32>::cast::<u8>) {
+                            }
+                        }
+                    }
+                }
+                scope 9 (inlined Box::<[u32]>::into_raw_with_allocator) {
+                    scope 10 {
+                        let _15: *mut [u32];
+                        scope 11 {
+                            scope 12 {
+                            }
+                            scope 15 (inlined <ManuallyDrop<Box<[u32]>> as Deref>::deref) {
+                            }
+                            scope 16 (inlined #[track_caller] std::ptr::read::<std::alloc::Global>) {
+                            }
+                        }
+                        scope 14 (inlined <ManuallyDrop<Box<[u32]>> as DerefMut>::deref_mut) {
+                        }
+                    }
+                    scope 13 (inlined ManuallyDrop::<Box<[u32]>>::new) {
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _9 = boxed::box_new_uninit(const Layout {{ size: 16_usize, align: std::mem::Alignment {{ _inner_repr_trick: mem::alignment::AlignmentEnum::_Align1Shl2 }} }}) -> [return: bb4, unwind continue];
+    }
+
+    bb1: {
+        _5 = move _6 as i32 (IntToInt);
+        StorageDead(_6);
+        _4 = exit(move _5) -> bb2;
+    }
+
+    bb2 (cleanup): {
+        drop(_3) -> [return: bb3, unwind terminate(cleanup)];
+    }
+
+    bb3 (cleanup): {
+        resume;
+    }
+
+    bb4: {
+        _2 = copy _9 as std::boxed::Box<std::mem::MaybeUninit<[u32; 4]>> (Transmute);
+        _8 = copy (_2.0: std::ptr::Unique<std::mem::MaybeUninit<[u32; 4]>>) as *const std::mem::MaybeUninit<[u32; 4]> (BoxDerefTransmute);
+        (((*_8).1: std::mem::ManuallyDrop<[u32; 4]>).0: [u32; 4]) = [const 1_u32, const 2_u32, const 3_u32, const 4_u32];
+        StorageDead(_2);
+        StorageLive(_20);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = copy _9 as std::boxed::Box<[u32; 4]> (Transmute);
+        _10 = move _11 as std::boxed::Box<[u32]> (PointerCoercion(Unsize, AsCast));
+        StorageDead(_11);
+        _20 = move (_10.0: std::ptr::Unique<[u32]>);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_12);
+        _14 = copy _20 as *const [u32] (BoxDerefTransmute);
+        _12 = PtrMetadata(copy _14);
+        _15 = &raw mut (*_14);
+        StorageLive(_13);
+        _13 = copy _15 as *mut u32 (PtrToPtr);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = copy _12 as core::num::niche_types::UsizeNoHighBit (Transmute);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = copy _13 as std::ptr::NonNull<u8> (Transmute);
+        _18 = alloc::raw_vec::RawVecInner { ptr: move _19, cap: copy _17, alloc: const std::alloc::Global };
+        StorageDead(_19);
+        _16 = alloc::raw_vec::RawVec::<u32> { inner: move _18, _marker: const PhantomData::<u32> };
+        StorageDead(_18);
+        StorageDead(_17);
+        _1 = Vec::<u32> { buf: move _16, len: copy _12 };
+        StorageDead(_16);
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageDead(_10);
+        StorageDead(_20);
+        StorageLive(_3);
+        _3 = std::intrinsics::black_box::<Vec<u32>>(move _1) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_24);
+        _24 = copy (((_3.0: alloc::raw_vec::RawVec<u32>).0: alloc::raw_vec::RawVecInner).0: std::ptr::NonNull<u8>);
+        _22 = copy _24 as *const u32 (Transmute);
+        StorageDead(_24);
+        StorageLive(_23);
+        _23 = copy (_3.1: usize);
+        _21 = *const [u32] from (copy _22, move _23);
+        StorageDead(_23);
+        StorageDead(_22);
+        _7 = &(*_21);
+        StorageDead(_21);
+        _6 = sum_of_squares(move _7) -> [return: bb1, unwind: bb2];
+    }
+}
+
+alloc76 (size: 16, align: 8) {
+    04 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 │ ................
+}

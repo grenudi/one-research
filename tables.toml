@@ -137,7 +137,7 @@ required = true
 name = "family"
 type = "string"
 required = true
-enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "other"]
+enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "syntax-view", "language-workbench", "polyglot-runtime", "decompiler", "other"]
 
 [[tables.candidates.fields]]
 name = "types"
@@ -296,6 +296,176 @@ enum = ["idl", "language-types", "self-describing", "none"]
 name = "transport"
 type = "string"
 enum = ["os-plug", "library", "broker", "none"]
+
+# the groups a candidate falls in for a survey of syntax as a view over one program (a program's composition): set
+# for the systems weighed for it, left empty elsewhere. holds: the one structure it keeps under its syntaxes (a parse
+# tree, a typed model, a content-addressed syntax tree, a lower IR); views: how many surfaces one program shows and
+# whether each can be edited - round-trip (two or more syntaxes or notations, each parsed and printed back into the one
+# structure), one-way (many surfaces lower into one structure, nothing prints it back as another), read-only (one
+# structure read across languages, for analysis; nobody edits back through it), one (a single surface, kept exact)
+[[tables.candidates.fields]]
+name = "holds"
+type = "string"
+
+[[tables.candidates.fields]]
+name = "views"
+type = "string"
+enum = ["round-trip", "one-way", "read-only", "one"]
+
+# A layer of composition: one form a program takes between its source and the running bytes, as one toolchain has it
+# (a program's composition). pos orders the layers of one toolchain; stage groups them: front (text to a checked,
+# typed program), middle (the language's own lowered IR and its optimisations), back (the shared backend: IR,
+# passes, instruction selection, machine code), object (bytes with holes: sections, symbols, relocations), link (the
+# objects joined into one file), load (the file made a process), run (the CPU). defined: what it is, in plain words;
+# form: what it looks like, in a line; excerpt: the real artifact, a path in the research's material; defined_in:
+# where the toolchain defines it (crate, directory or file); performed_by: the program, flag or call that makes it and
+# shows it; keeps and loses: what of the program survives the step into it and what is gone; reverse: whether the
+# layer above can be had back from it - yes (exactly), partly (a readable program, not the one written), no;
+# toolchain: whose layer it is; observed: on what it was seen (the tool versions and the machine), and checked_on
+# the day.
+[tables.layers]
+key = ["id"]
+
+[[tables.layers.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.layers.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.layers.fields]]
+name = "stage"
+type = "string"
+required = true
+enum = ["front", "middle", "back", "object", "link", "load", "run"]
+
+[[tables.layers.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.layers.fields]]
+name = "defined"
+type = "string"
+required = true
+
+[[tables.layers.fields]]
+name = "form"
+type = "string"
+required = true
+
+[[tables.layers.fields]]
+name = "excerpt"
+type = "string"
+
+[[tables.layers.fields]]
+name = "defined_in"
+type = "string"
+required = true
+
+[[tables.layers.fields]]
+name = "performed_by"
+type = "string"
+required = true
+
+[[tables.layers.fields]]
+name = "keeps"
+type = "string"
+
+[[tables.layers.fields]]
+name = "loses"
+type = "string"
+
+[[tables.layers.fields]]
+name = "reverse"
+type = "string"
+required = true
+enum = ["yes", "partly", "no"]
+
+[[tables.layers.fields]]
+name = "toolchain"
+type = "string"
+required = true
+enum = ["rustc-llvm", "rustc-cranelift", "rustc-gcc", "linux"]
+
+[[tables.layers.fields]]
+name = "observed"
+type = "string"
+
+[[tables.layers.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.layers.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+# A language laid beside Rust by where its own layers end and a shared one begins (a program's composition).
+# front_irs: its own forms, in order; joins_at: the first layer it shares with other languages - llvm-ir, mlir (a
+# dialect of MLIR, then LLVM IR), gcc (GENERIC and GIMPLE), bytecode (a VM's: JVM, CLR), wasm, none (its own backend
+# to the machine); backends: what can take it from there; why, gains, loses: why it joins there and what that gives
+# and costs; state: how it stands, with the date of what was seen; sources and checked_on as everywhere.
+[tables.languages]
+key = ["id"]
+
+[[tables.languages.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.languages.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.languages.fields]]
+name = "front_irs"
+type = "string"
+required = true
+
+[[tables.languages.fields]]
+name = "joins_at"
+type = "string"
+required = true
+enum = ["llvm-ir", "mlir", "gcc", "bytecode", "wasm", "none"]
+
+[[tables.languages.fields]]
+name = "backends"
+type = "string"
+required = true
+
+[[tables.languages.fields]]
+name = "why"
+type = "string"
+
+[[tables.languages.fields]]
+name = "gains"
+type = "string"
+
+[[tables.languages.fields]]
+name = "loses"
+type = "string"
+
+[[tables.languages.fields]]
+name = "state"
+type = "string"
+
+[[tables.languages.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.languages.fields]]
+name = "checked_on"
+type = "date"
+required = true
 
 # A surface of a program: one way something crosses between a running program and the rest - bytes, pages, a right,
 # a signal of time, the context it runs in, code - as Linux has it (a program's surface). Two axes place it. group,
@@ -1751,7 +1921,7 @@ required = true
 name = "dimension"
 type = "string"
 required = true
-enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap", "passes", "contract", "transport"]
+enum = ["memory", "purpose", "lineage", "maturity", "typing", "satisfied_by", "with_rust", "boundary", "swap", "passes", "contract", "transport", "views"]
 
 [[tables.rulings.fields]]
 name = "value"

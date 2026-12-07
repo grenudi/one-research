@@ -1,0 +1,71 @@
+AT_SYSINFO_EHDR:      0x7f0cae999000
+AT_MINSIGSTKSZ:       1776
+AT_HWCAP:             0x178bfbff
+AT_PAGESZ:            4096
+AT_CLKTCK:            100
+AT_PHDR:              0x55e43c7fa040
+AT_PHENT:             56
+AT_PHNUM:             12
+AT_BASE:              0x7f0cae99b000
+AT_FLAGS:             0x0
+AT_ENTRY:             0x55e43c80e650
+AT_UID:               1000
+AT_EUID:              1000
+AT_GID:               1000
+AT_EGID:              1000
+AT_SECURE:            0
+AT_RANDOM:            0x7ffc3039bc59
+AT_HWCAP2:            0x2
+AT_EXECFN:            ./sum
+AT_PLATFORM:          x86_64
+AT_RSEQ_FEATURE_SIZE: 33
+AT_RSEQ_ALIGN:        64
+
+   1045672:	find library=libgcc_s.so.1 [0]; searching
+   1045672:	 search cache=/etc/ld.so.cache
+   1045672:	  trying file=/usr/lib/libgcc_s.so.1
+   1045672:	
+   1045672:	find library=libc.so.6 [0]; searching
+   1045672:	 search cache=/etc/ld.so.cache
+   1045672:	  trying file=/usr/lib/libc.so.6
+   1045672:	
+   1045672:	
+   1045672:	calling init: /lib64/ld-linux-x86-64.so.2
+   1045672:	
+   1045672:	
+   1045672:	calling init: /usr/lib/libc.so.6
+   1045672:	
+   1045672:	
+   1045672:	calling init: /usr/lib/libgcc_s.so.1
+   1045672:	
+   1045672:	
+   1045672:	initialize program: ./sum
+   1045672:	
+   1045672:	
+   1045672:	transferring control: ./sum
+   1045672:	
+   1045672:	
+   1045672:	calling fini:  [0]
+   1045672:	
+   1045672:	
+   1045672:	calling fini: /usr/lib/libgcc_s.so.1 [0]
+   1045672:	
+   1045672:	
+   1045672:	calling fini: /usr/lib/libc.so.6 [0]
+   1045672:	
+   1045672:	
+   1045672:	calling fini: /lib64/ld-linux-x86-64.so.2 [0]
+   1045672:	
+
+   1045670:	
+   1045670:	runtime linker statistics:
+   1045670:	  total startup time in dynamic loader: 68763 cycles
+   1045670:	            time needed for relocation: 7898 cycles (11.4%)
+   1045670:	                 number of relocations: 221
+   1045670:	      number of relocations from cache: 7
+   1045670:	        number of relative relocations: 578
+   1045670:	           time needed to load objects: 21790 cycles (31.6%)
+   1045670:	
+   1045670:	runtime linker statistics:
+   1045670:	           final number of relocations: 221
+   1045670:	final number of relocations from cache: 7

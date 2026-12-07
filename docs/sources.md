@@ -9017,3 +9017,833 @@ By
 
 Takes
 : read 2026-12-07 in the local checkout: an input has a transport-free key and independent bindings (Arg, Env; Cfg designed as the third); locating and parsing stays in adapters - the thesis in small
+
+
+<a id="composition-run-2026-12-07"></a>
+### A program's composition: one Rust program compiled through every layer on the author's machine
+
+Url
+: https://github.com/grenudi/one-research/tree/main/research/a-program-composition/2026-12-07
+
+Year
+: 2026
+
+By
+: one-research
+
+Takes
+: Run 2026-12-07 on grig (x86_64, znver2, Linux 7.3.7-cachyos): rustc 1.100.1 with LLVM 23.1.5, clang (LLVM 23), go 1.27.4, gdb, binutils; every layer's real output kept in the material - tokens to the CPU
+
+
+<a id="rustc-dev-guide-overview"></a>
+### Overview of the compiler - Rust Compiler Development Guide
+
+Url
+: https://rustc-dev-guide.rust-lang.org/overview.html
+
+By
+: Rust compiler team
+
+Takes
+: Read 2026-12-07: the query-driven pipeline and its crates - rustc_lexer and rustc_parse (tokens, AST), rustc_expand (macros), rustc_ast_lowering into rustc_hir, typeck, THIR built in rustc_mir_build, MIR in rustc_middle, rustc_borrowck, rustc_mir_transform, rustc_codegen_ssa then a backend; rustc_driver and rustc_interface run it
+
+
+<a id="rustc-public-goal-2026"></a>
+### Publish first version of rustc_public on crates.io - Rust Project Goals 2026
+
+Url
+: https://goals.rust-lang.org/2026/rustc-public.html
+
+Year
+: 2026
+
+By
+: Rust project
+
+Takes
+: Read 2026-12-07: rustc_public (formerly Stable MIR) is a SemVer-minded API over MIR for tools, still imported with extern crate, no version, not on crates.io; publishing it is a 2026 goal; rustc_private breaks without notice and needs nightly
+
+
+<a id="rustc-public-repo"></a>
+### rust-lang/rustc_public: compiler intermediate representation usable by external tools
+
+Url
+: https://github.com/rust-lang/rustc_public
+
+By
+: Rustc Public Project Group
+
+Takes
+: Read 2026-12-07: project group active; aims at a SemVer-compliant API over MIR as the foundation for analysis tools
+
+
+<a id="llvm-codegen-doc"></a>
+### The LLVM Target-Independent Code Generator
+
+Url
+: https://llvm.org/docs/CodeGenerator.html
+
+By
+: LLVM
+
+Takes
+: From the known record (not opened 2026-12-07): SelectionDAG building, legalisation, combining, instruction selection by TableGen patterns, scheduling; MachineInstr; register allocation; prolog/epilog; the MC layer emits assembly or object code
+
+
+<a id="llvm-globalisel-doc"></a>
+### Global Instruction Selection - LLVM
+
+Url
+: https://llvm.org/docs/GlobalISel/index.html
+
+By
+: LLVM
+
+Takes
+: From the known record (not opened 2026-12-07): GlobalISel works on whole functions in generic MachineInstr (G_ADD, G_LOAD): IRTranslator, Legalizer, RegBankSelect, InstructionSelect - replacing SelectionDAG's per-block DAGs; default on AArch64 at -O0
+
+
+<a id="llvm-mir-langref"></a>
+### Machine IR (MIR) Format Reference Manual
+
+Url
+: https://llvm.org/docs/MIRLangRef.html
+
+By
+: LLVM
+
+Takes
+: From the known record (not opened 2026-12-07): llc -stop-after / -run-pass print and read MachineFunctions as YAML-wrapped text, so each machine pass can be seen and re-run
+
+
+<a id="llvm-new-pm"></a>
+### Using the New Pass Manager - LLVM
+
+Url
+: https://llvm.org/docs/NewPassManager.html
+
+By
+: LLVM
+
+Takes
+: From the known record (not opened 2026-12-07): default<O3> is a pipeline built in PassBuilderPipelines.cpp; -debug-pass-manager lists each pass run, -print-changed what each changed
+
+
+<a id="linux-binfmt-elf"></a>
+### fs/binfmt_elf.c - the Linux ELF loader
+
+Url
+: https://github.com/torvalds/linux/blob/master/fs/binfmt_elf.c
+
+By
+: Linux
+
+Takes
+: From the known record (not opened 2026-12-07): execve maps PT_LOAD segments, maps the PT_INTERP interpreter, builds the stack with argv, envp and the auxiliary vector (AT_PHDR, AT_ENTRY, AT_BASE) and jumps to the interpreter
+
+
+<a id="glibc-rtld"></a>
+### elf/rtld.c - glibc's dynamic loader (ld.so)
+
+Url
+: https://sourceware.org/git/?p=glibc.git;a=blob;f=elf/rtld.c
+
+By
+: GNU C Library
+
+Takes
+: From the known record (not opened 2026-12-07): ld-linux finds DT_NEEDED libraries through ld.so.cache, relocates, runs initialisers, then the program's entry (_start, then __libc_start_main, then Rust's lang_start and main)
+
+
+<a id="rust-v0-mangling"></a>
+### RFC 2603: Rust symbol name mangling v0
+
+Url
+: https://rust-lang.github.io/rfcs/2603-rust-symbol-name-mangling-v0.html
+
+By
+: Rust project
+
+Takes
+: From the known record (not opened 2026-12-07): _R symbols encode the path, crate disambiguator and generic arguments, so a name survives into the object file and demangles back (sum::sum_of_squares)
+
+
+<a id="zig-devlog-2025"></a>
+### Zig devlog 2025
+
+Url
+: https://ziglang.org/devlog/2025/
+
+By
+: Zig Software Foundation
+
+Takes
+: Read 2026-12-07 (by a researcher): the self-hosted x86_64 backend is the debug default since 2025-06-08 (not Windows); hello world 918 ms to 275 ms; the compiler builds in 20 s instead of 75 s; 1987 behaviour tests pass vs 1980 with LLVM; aarch64 backend 79%
+
+
+<a id="clangir-transition"></a>
+### ClangIR: transition plans for the ClangIR incubator
+
+Url
+: https://discourse.llvm.org/t/clangir-transition-plans-for-the-clangir-incubator/89583
+
+Year
+: 2026
+
+By
+: LLVM
+
+Takes
+: Read 2026-12-07 (by a researcher): the CIR incubator is frozen from February 2026 and work goes upstream; analysis passes and GPU support are not upstream yet
+
+
+<a id="clang-cir-docs"></a>
+### ClangIR (CIR) - Clang documentation
+
+Url
+: https://clang.llvm.org/docs/CIR/index.html
+
+By
+: LLVM
+
+Takes
+: Read 2026-12-07 (by a researcher): CIR is an MLIR dialect for C/C++ above LLVM IR, developed upstream; an RFC on building it by default is listed, its outcome not checked
+
+
+<a id="flang-overview"></a>
+### Overview of Compiler Phases - Flang
+
+Url
+: https://flang.llvm.org/docs/Overview.html
+
+By
+: LLVM
+
+Takes
+: Read 2026-12-07 (by a researcher): parse tree, semantic analysis, lowering to HLFIR and FIR (MLIR dialects), then LLVM IR
+
+
+<a id="flang-hlfir"></a>
+### High-Level Fortran IR (HLFIR) - Flang
+
+Url
+: https://flang.llvm.org/docs/HighLevelFIR.html
+
+By
+: LLVM
+
+Takes
+: Read 2026-12-07 (by a researcher): why an array-level IR sits above FIR - Fortran's array semantics are lost if lowered at once
+
+
+<a id="cg-clif-goal-2025h2"></a>
+### Production-ready cranelift backend - Rust Project Goals 2025H2
+
+Url
+: https://rust-lang.github.io/rust-project-goals/2025h2/production-ready-cranelift.html
+
+By
+: Rust project
+
+Takes
+: Read 2026-12-07 (by a researcher): rustc_codegen_cranelift is a nightly rustup component, not production-ready; debug info missing
+
+
+<a id="cg-clif-goal-2026"></a>
+### Improve cg_clif performance - Rust Project Goals 2026
+
+Url
+: https://rust-lang.github.io/rust-project-goals/2026/improve-cg_clif-performance.html
+
+By
+: Rust project
+
+Takes
+: Read 2026-12-07 (by a researcher): faster code generation than LLVM but not yet the hoped-for developer experience; aims at 2x faster incremental codegen
+
+
+<a id="lwn-rust-gcc-2026"></a>
+### Rust and GCC, 2026 (LWN)
+
+Url
+: https://lwn.net/Articles/1083202/
+
+Year
+: 2026
+
+By
+: LWN
+
+Takes
+: Read 2026-12-07 (by a researcher): rustc_codegen_gcc (MIR to libgccjit) is experimental and in progress, July 2026
+
+
+<a id="gccrs-aug-2026"></a>
+### gccrs monthly report, August 2026
+
+Url
+: https://gcc.gnu.org/pipermail/gcc/2026-September/248892.html
+
+Year
+: 2026
+
+By
+: gccrs
+
+Takes
+: Read 2026-12-07 (by a researcher): gccrs (a second Rust front end inside GCC) still works toward compiling core at Rust 1.49 parity
+
+
+<a id="gcc15-changes"></a>
+### GCC 15 Release Series: Changes
+
+Url
+: https://gcc.gnu.org/gcc-15/changes.html
+
+By
+: GCC
+
+Takes
+: Read 2026-12-07 (by a researcher): the COBOL front end (gcobol) joined GCC in 15
+
+
+<a id="gcc16"></a>
+### GCC 16 Release Series
+
+Url
+: https://gcc.gnu.org/gcc-16/
+
+By
+: GCC
+
+Takes
+: Read 2026-12-07 (by a researcher): GCC 16.1 released 2026-04-30
+
+
+<a id="gcc-internals"></a>
+### GNU Compiler Collection Internals
+
+Url
+: https://gcc.gnu.org/onlinedocs/gccint/
+
+By
+: GCC
+
+Takes
+: From the known record (not opened 2026-12-07): every GCC front end lowers to GENERIC, then GIMPLE (SSA tree passes), then RTL and assembly - one middle end for C, C++, Fortran, Ada, Go, D, Modula-2, Rust, COBOL
+
+
+<a id="kotlin-compiler-structure"></a>
+### Kotlin compiler structure
+
+Url
+: https://pigweed.googlesource.com/third_party/github/JetBrains/kotlin/+/a94a6dc085d3d1f1010ea8bbc9d8754c3aa02b35/docs/compiler/structure.md
+
+By
+: JetBrains
+
+Takes
+: Read 2026-12-07 (by a researcher): K2 FIR, FIR2IR, backend IR lowerings, then the JVM, JS, Wasm or Native (LLVM bitcode) backend
+
+
+<a id="swift-sil"></a>
+### Swift Intermediate Language (SIL)
+
+Url
+: https://github.com/swiftlang/swift/blob/main/docs/SIL/SIL.md
+
+By
+: Swift project
+
+Takes
+: From the known record (not opened 2026-12-07): SIL is a high-level SSA IR between the AST and LLVM IR where ARC, ownership, definite initialisation and generic specialisation are done
+
+
+<a id="mlir-paper"></a>
+### MLIR: A Compiler Infrastructure for the End of Moore's Law
+
+Url
+: https://arxiv.org/abs/2002.11054
+
+Author
+: Chris Lattner et al.
+
+Year
+: 2020
+
+Takes
+: From the known record (not opened 2026-12-07): one IR level is not enough - each domain needs its own operations, so MLIR holds many dialects lowered step by step, keeping meaning until it can be dropped safely
+
+
+<a id="go-compiler-readme"></a>
+### Introduction to the Go compiler (cmd/compile README)
+
+Url
+: https://go.dev/src/cmd/compile/README
+
+By
+: Go project
+
+Takes
+: From the known record (not opened 2026-12-07): syntax, types2, IR (Unified IR), generic SSA, architecture SSA by rewrite rules, then obj and Go's own linker - no LLVM
+
+
+<a id="ghc-pipeline"></a>
+### GHC commentary: the compiler pipeline
+
+Url
+: https://gitlab.haskell.org/ghc/ghc/-/wikis/commentary/compiler/hsc-main
+
+By
+: GHC
+
+Takes
+: From the known record (not opened 2026-12-07): Haskell desugars to Core (System FC), then STG, then Cmm, then the native code generator or LLVM IR with -fllvm
+
+
+<a id="ocaml-flambda"></a>
+### OCaml manual: optimisation with Flambda
+
+Url
+: https://ocaml.org/manual/latest/flambda.html
+
+By
+: OCaml
+
+Takes
+: From the known record (not opened 2026-12-07): Parsetree, Typedtree, Lambda, Flambda, Clambda, Cmm, then OCaml's own native backend
+
+
+<a id="graal-compiler"></a>
+### GraalVM compiler
+
+Url
+: https://www.graalvm.org/latest/reference-manual/java/compiler/
+
+By
+: Oracle
+
+Takes
+: From the known record (not opened 2026-12-07): a JIT over JVM bytecode - the bytecode is the shared IR of every JVM language
+
+
+<a id="ryujit-overview"></a>
+### RyuJIT overview
+
+Url
+: https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/jit/ryujit-overview.md
+
+By
+: .NET
+
+Takes
+: From the known record (not opened 2026-12-07): CIL imported into HIR, then LIR, then linear-scan register allocation - the CLR's shared IR is CIL
+
+
+<a id="rhombus-oopsla-2023"></a>
+### Rhombus: A New Spin on Macros without All the Parentheses
+
+Url
+: https://users.cs.utah.edu/~blg/publications/rhombus/faadffggkkmppst-oopsla-2023.html
+
+Author
+: Matthew Flatt et al.
+
+Year
+: 2023
+
+Takes
+: Read 2026-12-07 (by a researcher): Racket's macro power with infix shrubbery notation over the same core; modules of either syntax interoperate
+
+
+<a id="rescript-rebrand-2020"></a>
+### BuckleScript and Reason rebrand to ReScript
+
+Url
+: https://rescript-lang.org/bucklescript-rebranding
+
+Year
+: 2020
+
+By
+: ReScript
+
+Takes
+: Read 2026-12-07 (by a researcher): August 2020, ReScript reimplements Reason's syntax for JS; Reason stays for native OCaml
+
+
+<a id="rescript-pr-5683"></a>
+### rescript-lang/rescript PR 5683: remove refmt and Reason syntax
+
+Url
+: https://github.com/rescript-lang/rescript/pull/5683
+
+By
+: ReScript
+
+Takes
+: Read 2026-12-07 (by a researcher): ReScript removed refmt and the Reason syntax; dropped in v11 - the skin became its own language
+
+
+<a id="camlp5-revsynt"></a>
+### Camlp5: the revised syntax
+
+Url
+: https://camlp5.readthedocs.io/en/latest/revsynt.html
+
+By
+: Camlp5
+
+Takes
+: Read 2026-12-07 (by a researcher): a second OCaml syntax; pr_o and pr_r print one program in either
+
+
+<a id="scala3-rewriting"></a>
+### Scala 3 syntax rewriting
+
+Url
+: https://docs.scala-lang.org/scala3/guides/migration/tooling-syntax-rewriting.html
+
+By
+: Scala Center
+
+Takes
+: Read 2026-12-07 (by a researcher): -rewrite with -indent / -no-indent converts a codebase between braces and indentation, two passes each way
+
+
+<a id="scala-remove-rewrite"></a>
+### Could we remove syntax rewriting options from Dotty?
+
+Url
+: https://contributors.scala-lang.org/t/could-we-remove-syntax-rewriting-options-from-dotty/6178
+
+By
+: Scala contributors
+
+Takes
+: Read 2026-12-07 (by a researcher): rewrite bugs and a proposal to remove the options; two styles split the community
+
+
+<a id="lean-beyond-notations"></a>
+### Beyond Notations: Hygienic Macro Expansion for Theorem Proving Languages
+
+Url
+: https://arxiv.org/abs/2001.10490
+
+Author
+: Sebastian Ullrich, Leonardo de Moura
+
+Year
+: 2020
+
+Takes
+: Read 2026-12-07 (by a researcher): Lean 4 notation is itself a hygienic macro; the delaborator prints terms back through notations, best-effort
+
+
+<a id="mps-faq"></a>
+### MPS FAQ
+
+Url
+: https://www.jetbrains.com/help/mps/2025.2/mps-faq.html
+
+By
+: JetBrains
+
+Takes
+: Read 2026-12-07 (by a researcher): no parsing - the editor projects a typed node model; many notations per language (text, tables, diagrams)
+
+
+<a id="mps-2026-1"></a>
+### What's new in MPS 2026.1
+
+Url
+: https://www.jetbrains.com/mps/whatsnew/2026-1/
+
+Year
+: 2026
+
+By
+: JetBrains
+
+Takes
+: Read 2026-12-07 (by a researcher): an MCP toolkit lets agents edit MPS nodes directly
+
+
+<a id="intentional-msft-2017"></a>
+### Microsoft to acquire Intentional Software
+
+Url
+: https://blogs.microsoft.com/blog/2017/04/18/microsoft-acquire-intentional-software-expand-future-productivity-capabilities/
+
+Year
+: 2017
+
+By
+: Microsoft
+
+Takes
+: Read 2026-12-07 (by a researcher): acquired 2017; the team turned to Office productivity, not programming
+
+
+<a id="lamdu-activity"></a>
+### lamdu/lamdu on ecosyste.ms
+
+Url
+: https://awesome.ecosyste.ms/projects/github.com%2Flamdu%2Flamdu
+
+By
+: ecosyste.ms
+
+Takes
+: Read 2026-12-07 (by a researcher): last push 2025-10-26
+
+
+<a id="hazel-live-holes"></a>
+### Live Functional Programming with Typed Holes
+
+Url
+: https://arxiv.org/abs/1805.00155
+
+Author
+: Cyrus Omar et al.
+
+Year
+: 2019
+
+Takes
+: Read 2026-12-07 (by a researcher): every edit state of a Hazel program has a type and a result, through holes
+
+
+<a id="pantograph-popl25"></a>
+### Pantograph: A Fluid and Typed Structure Editor
+
+Url
+: https://arxiv.org/abs/2411.16571
+
+Author
+: Jacob Prinz et al.
+
+Year
+: 2025
+
+Takes
+: Read 2026-12-07 (by a researcher): typed one-hole contexts make structure editing fluid; a user study; a prototype
+
+
+<a id="darklang-status"></a>
+### Darklang: an overdue status update
+
+Url
+: https://blog.darklang.com/an-overdue-status-update/
+
+By
+: Darklang
+
+Takes
+: Read 2026-12-07 (by a researcher): dropped its own structured editor - bad, disjointed from normal workflows, about half the code
+
+
+<a id="enso-devblog-2020"></a>
+### Enso dev blog, 19 June 2020
+
+Url
+: https://dev.to/enso_org/enso-dev-blog-19th-june-2020-52da
+
+Year
+: 2020
+
+By
+: Enso
+
+Takes
+: Read 2026-12-07 (by a researcher): bugs in keeping the text and visual views of one program in sync, fixed one by one
+
+
+<a id="cedalion-2011"></a>
+### Cedalion: a language for language oriented programming
+
+Url
+: https://www.openu.ac.il/home/lorenz/publication/bibtex/inproceedings/lorenz-2011-cll/
+
+Author
+: David H. Lorenz, Boaz Rosenan
+
+Year
+: 2011
+
+Takes
+: Read 2026-12-07 (by a researcher): a logic language with projectional editing for internal DSLs
+
+
+<a id="structural-editors-list"></a>
+### List of structural editors
+
+Url
+: https://github.com/yairchu/list-of-structural-editors
+
+By
+: Yair Chuchem
+
+Takes
+: Read 2026-12-07 (by a researcher): Isomorf (about 2017) showed a language in a syntax of the user's choice; Dion Systems showed projectional C-like views
+
+
+<a id="projectured-2026"></a>
+### ProjecturEd: one data structure, many editable views
+
+Url
+: https://discourse.julialang.org/t/projectured-one-data-structure-many-editable-views-with-an-ai-assistant/139707
+
+Year
+: 2026
+
+By
+: ProjecturEd
+
+Takes
+: Read 2026-12-07 (by a researcher): September 2026; edits in any view become typed operations on the one data; early
+
+
+<a id="fleet-end"></a>
+### JetBrains abandons Fleet IDE
+
+Url
+: https://www.devclass.com/ai-ml/2025/12/09/jetbrains-abandons-fleet-ide-pins-hopes-on-forthcoming-air-agentic-development-tool/1728894
+
+Year
+: 2025
+
+By
+: DevClass
+
+Takes
+: Read 2026-12-07 (by a researcher): Fleet discontinued December 2025, no niche found
+
+
+<a id="roslyn-overview"></a>
+### .NET Compiler Platform (Roslyn) overview
+
+Url
+: https://github.com/dotnet/roslyn/blob/main/docs/wiki/Roslyn-Overview.md
+
+By
+: .NET
+
+Takes
+: Read 2026-12-07 (by a researcher): full-fidelity syntax trees - every token, whitespace and comment - give back the original text exactly
+
+
+<a id="lippert-red-green"></a>
+### Persistence, façades and Roslyn's red-green trees
+
+Url
+: https://ericlippert.com/2012/06/08/red-green-trees/
+
+Author
+: Eric Lippert
+
+Year
+: 2012
+
+Takes
+: Read 2026-12-07 (by a researcher): an immutable green tree shared between versions, a red facade with parents and positions - the shape rust-analyzer's rowan took
+
+
+<a id="bblfsh-docs"></a>
+### Babelfish documentation (UAST)
+
+Url
+: https://github.com/bblfsh/documentation/blob/32ee7049ff55b10763b31c8a070a8bc2514fc223/README.md
+
+By
+: source{d}
+
+Takes
+: Read 2026-12-07 (by a researcher): a universal AST normalised across languages with language-agnostic roles, read-only, for analysis
+
+
+<a id="github-semantic"></a>
+### github/semantic
+
+Url
+: https://github.com/github/semantic
+
+By
+: GitHub
+
+Takes
+: Read 2026-12-07 (by a researcher): parsing and analysing many languages into one representation; archived 2025-04-01
+
+
+<a id="graalvm-polyglot"></a>
+### GraalVM polyglot programming
+
+Url
+: https://docs.oracle.com/en/graalvm/jdk/25/docs/reference-manual/polyglot-programming
+
+By
+: Oracle
+
+Takes
+: Read 2026-12-07 (by a researcher): Truffle languages share one memory space and pass values through an interop protocol
+
+
+<a id="wasi-0-3"></a>
+### WASI 0.3
+
+Url
+: https://bytecodealliance.org/articles/WASI-0.3
+
+Year
+: 2026
+
+By
+: Bytecode Alliance
+
+Takes
+: Read 2026-12-07 (by a researcher): async in the Component Model, ratified June 2026 - languages meet at typed interfaces, not one program structure
+
+
+<a id="revng-defcon33"></a>
+### rev.ng decompiler (DEF CON 33)
+
+Url
+: https://infocondb.org/con/def-con/def-con-33/revng-decompiler
+
+Year
+: 2025
+
+By
+: rev.ng
+
+Takes
+: Read 2026-12-07 (by a researcher): lifts machine code to LLVM IR and produces valid C - one IR under many instruction sets, the C not the one written
+
+
+<a id="boomerang-popl08"></a>
+### Boomerang: Resourceful Lenses for String Data
+
+Url
+: https://bibtex.github.io/POPL-2008-BohannonFPPS.html
+
+Author
+: Aaron Bohannon et al.
+
+Year
+: 2008
+
+Takes
+: Read 2026-12-07 (by a researcher): bidirectional transformations with put/get laws and keyed alignment, so an edited view goes back into its source without loss - for regular string formats
+
+
+<a id="ra-syntax-tree"></a>
+### rust-analyzer: syntax (rowan lossless trees)
+
+Url
+: https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/syntax.md
+
+By
+: rust-analyzer
+
+Takes
+: From the known record (not opened 2026-12-07): rust-analyzer parses Rust into a lossless rowan tree - every token, whitespace and comment kept - and builds its semantic model (HIR, types, names) over it; published as ra_ap_syntax and ra_ap_hir

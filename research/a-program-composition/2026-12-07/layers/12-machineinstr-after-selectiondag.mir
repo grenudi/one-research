@@ -1,0 +1,299 @@
+--- |
+  ; ModuleID = 'f.ll'
+  source_filename = "sum.25ce886d3ed63804-cgu.0"
+  target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+  target triple = "x86_64-pc-linux-gnu"
+  
+  ; Function Attrs: nofree noinline norecurse nosync nounwind nonlazybind memory(argmem: read) uwtable
+  define hidden fastcc noundef i32 @_RNvCs3ffa20hPz6a_3sum14sum_of_squares(ptr noalias nofree noundef nonnull readonly align 4 captures(none) %xs.0, i64 noundef range(i64 0, 2305843009213693952) %xs.1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !5 {
+  start:
+    %0 = icmp eq i64 %xs.1, 0
+    br i1 %0, label %_RINvXs2J_NtNtCseom6HVdvq1d_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4foldmNCINvNtNtBY_8adapters3map8map_foldRmmmNCNvCs3ffa20hPz6a_3sum14sum_of_squares0NCINvXsy_NtBW_5accummNtB31_3Sum3sumINtB1I_3MapBF_B2f_EE0E0EB2j_.exit, label %bb8.i.preheader
+  
+  bb8.i.preheader:                                  ; preds = %start
+    %min.iters.check = icmp samesign ult i64 %xs.1, 8
+    br i1 %min.iters.check, label %bb8.i.preheader3, label %vector.ph
+  
+  vector.ph:                                        ; preds = %bb8.i.preheader
+    %n.vec = and i64 %xs.1, 2305843009213693944
+    %1 = lshr i64 %xs.1, 3
+    %2 = shl nuw nsw i64 %1, 5
+    br label %vector.body
+  
+  vector.body:                                      ; preds = %vector.body, %vector.ph
+    %lsr.iv = phi i64 [ %lsr.iv.next, %vector.body ], [ 0, %vector.ph ]
+    %vec.phi = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %5, %vector.body ]
+    %vec.phi1 = phi <4 x i32> [ zeroinitializer, %vector.ph ], [ %6, %vector.body ]
+    %sunkaddr = getelementptr i8, ptr %xs.0, i64 %lsr.iv
+    %wide.load = load <4 x i32>, ptr %sunkaddr, align 4
+    %sunkaddr7 = getelementptr i8, ptr %xs.0, i64 %lsr.iv
+    %sunkaddr8 = getelementptr i8, ptr %sunkaddr7, i64 16
+    %wide.load2 = load <4 x i32>, ptr %sunkaddr8, align 4
+    %3 = mul <4 x i32> %wide.load, %wide.load
+    %4 = mul <4 x i32> %wide.load2, %wide.load2
+    %5 = add <4 x i32> %3, %vec.phi
+    %6 = add <4 x i32> %4, %vec.phi1
+    %lsr.iv.next = add nuw nsw i64 %lsr.iv, 32
+    %7 = icmp eq i64 %2, %lsr.iv.next
+    br i1 %7, label %middle.block, label %vector.body, !llvm.loop !6
+  
+  middle.block:                                     ; preds = %vector.body
+    %bin.rdx = add <4 x i32> %6, %5
+    %rdx.shuf = shufflevector <4 x i32> %bin.rdx, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 poison, i32 poison>
+    %bin.rdx4 = add <4 x i32> %bin.rdx, %rdx.shuf
+    %rdx.shuf5 = shufflevector <4 x i32> %bin.rdx4, <4 x i32> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
+    %bin.rdx6 = add <4 x i32> %bin.rdx4, %rdx.shuf5
+    %8 = extractelement <4 x i32> %bin.rdx6, i32 0
+    %cmp.n = icmp eq i64 %xs.1, %n.vec
+    br i1 %cmp.n, label %_RINvXs2J_NtNtCseom6HVdvq1d_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4foldmNCINvNtNtBY_8adapters3map8map_foldRmmmNCNvCs3ffa20hPz6a_3sum14sum_of_squares0NCINvXsy_NtBW_5accummNtB31_3Sum3sumINtB1I_3MapBF_B2f_EE0E0EB2j_.exit, label %bb8.i.preheader3
+  
+  bb8.i.preheader3:                                 ; preds = %middle.block, %bb8.i.preheader
+    %i.sroa.0.0.i.ph = phi i64 [ 0, %bb8.i.preheader ], [ %n.vec, %middle.block ]
+    %acc.sroa.0.0.i.ph = phi i32 [ 0, %bb8.i.preheader ], [ %8, %middle.block ]
+    br label %bb8.i
+  
+  bb8.i:                                            ; preds = %bb8.i, %bb8.i.preheader3
+    %i.sroa.0.0.i = phi i64 [ %_27.i, %bb8.i ], [ %i.sroa.0.0.i.ph, %bb8.i.preheader3 ]
+    %acc.sroa.0.0.i = phi i32 [ %_4.0.i1.i.i, %bb8.i ], [ %acc.sroa.0.0.i.ph, %bb8.i.preheader3 ]
+    %9 = shl i64 %i.sroa.0.0.i, 2
+    %scevgep = getelementptr i8, ptr %xs.0, i64 %9
+    %_45.val.i = load i32, ptr %scevgep, align 4, !noundef !9
+    %_4.0.i.i.i = mul i32 %_45.val.i, %_45.val.i
+    %_4.0.i1.i.i = add i32 %_4.0.i.i.i, %acc.sroa.0.0.i
+    %_27.i = add nuw nsw i64 %i.sroa.0.0.i, 1
+    %_28.i = icmp eq i64 %xs.1, %_27.i
+    br i1 %_28.i, label %_RINvXs2J_NtNtCseom6HVdvq1d_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4foldmNCINvNtNtBY_8adapters3map8map_foldRmmmNCNvCs3ffa20hPz6a_3sum14sum_of_squares0NCINvXsy_NtBW_5accummNtB31_3Sum3sumINtB1I_3MapBF_B2f_EE0E0EB2j_.exit, label %bb8.i, !llvm.loop !10
+  
+  _RINvXs2J_NtNtCseom6HVdvq1d_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4foldmNCINvNtNtBY_8adapters3map8map_foldRmmmNCNvCs3ffa20hPz6a_3sum14sum_of_squares0NCINvXsy_NtBW_5accummNtB31_3Sum3sumINtB1I_3MapBF_B2f_EE0E0EB2j_.exit: ; preds = %bb8.i, %middle.block, %start
+    %_0.sroa.0.0.i = phi i32 [ 0, %start ], [ %8, %middle.block ], [ %_4.0.i1.i.i, %bb8.i ]
+    ret i32 %_0.sroa.0.0.i
+  }
+  
+  ; Function Attrs: nounwind nonlazybind uwtable
+  declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #1
+  
+  ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+  declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #2
+  
+  attributes #0 = { nofree noinline norecurse nosync nounwind nonlazybind memory(argmem: read) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+  attributes #1 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+  attributes #2 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+  
+  !llvm.module.flags = !{!0, !1, !2, !3}
+  !llvm.ident = !{!4}
+  
+  !0 = !{i32 8, !"PIC Level", i32 2}
+  !1 = !{i32 7, !"PIE Level", i32 2}
+  !2 = !{i32 2, !"RtLibUseGOT", i32 1}
+  !3 = !{i32 7, !"uwtable", i32 2}
+  !4 = !{!"rustc version 1.100.1 (20ddd0171 2026-11-25) (Arch Linux rust 1:1.100.1-1)"}
+  !5 = !{i64 -1651581226590095498}
+  !6 = distinct !{!6, !7, !8}
+  !7 = !{!"llvm.loop.isvectorized", i32 1}
+  !8 = !{!"llvm.loop.unroll.runtime.disable"}
+  !9 = !{}
+  !10 = distinct !{!10, !8, !7}
+...
+---
+name:            _RNvCs3ffa20hPz6a_3sum14sum_of_squares
+alignment:       1
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+noPhis:          false
+isSSA:           true
+noVRegs:         false
+hasFakeUses:     false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHContTarget: false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   true
+failsVerification: false
+tracksDebugUserValues: false
+registers:
+  - { id: 0, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 1, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 2, class: gr64_nosp, preferred-register: '', flags: [  ] }
+  - { id: 3, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 4, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 5, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 6, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 7, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 8, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 9, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 10, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 11, class: gr64_nosp, preferred-register: '', flags: [  ] }
+  - { id: 12, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 13, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 14, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 15, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 16, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 17, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 18, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 19, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 20, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 21, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 22, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 23, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 24, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 25, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 26, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 27, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 28, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 29, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 30, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 31, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 32, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 33, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 34, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 35, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 36, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 37, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 38, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 39, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 40, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 41, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 42, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 43, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 44, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 45, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 46, class: vr128, preferred-register: '', flags: [  ] }
+  - { id: 47, class: gr64, preferred-register: '', flags: [  ] }
+  - { id: 48, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 49, class: gr32, preferred-register: '', flags: [  ] }
+  - { id: 50, class: gr64, preferred-register: '', flags: [  ] }
+liveins:
+  - { reg: '$rdi', virtual-reg: '%16' }
+  - { reg: '$rsi', virtual-reg: '%17' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    1
+  adjustsStack:    false
+  hasCalls:        false
+  framePointerPolicy: none
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 4294967295
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: false
+  localFrameSize:  0
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo:
+  amxProgModel:    None
+body:             |
+  bb.0.start:
+    successors: %bb.7(0x30000000), %bb.1(0x50000000)
+    liveins: $rdi, $rsi
+  
+    %17:gr64 = COPY $rsi
+    %16:gr64 = COPY $rdi
+    %18:gr32 = MOV32r0 implicit-def dead $eflags
+    TEST64rr %17, %17, implicit-def $eflags
+    JCC_1 %bb.7, 4, implicit $eflags
+    JMP_1 %bb.1
+  
+  bb.1.bb8.i.preheader:
+    successors: %bb.5(0x40000000), %bb.2(0x40000000)
+  
+    %20:gr32 = MOV32r0 implicit-def dead $eflags
+    %19:gr64 = SUBREG_TO_REG %20, %subreg.sub_32bit
+    %21:gr64 = SUB64ri32 %17, 8, implicit-def $eflags
+    JCC_1 %bb.5, 2, implicit $eflags
+    JMP_1 %bb.2
+  
+  bb.2.vector.ph:
+    successors: %bb.3(0x80000000)
+  
+    %24:gr64 = MOV64ri 2305843009213693944
+    %0:gr64 = AND64rr %17, killed %24, implicit-def dead $eflags
+    %25:gr64 = SHL64ri %17, 2, implicit-def dead $eflags
+    %1:gr64 = AND64ri32 %25, -32, implicit-def dead $eflags
+    %23:vr128 = V_SET0
+    %26:gr32 = MOV32r0 implicit-def dead $eflags
+    %22:gr64 = SUBREG_TO_REG killed %26, %subreg.sub_32bit
+  
+  bb.3.vector.body:
+    successors: %bb.4(0x04000000), %bb.3(0x7c000000)
+  
+    %2:gr64_nosp = PHI %22, %bb.2, %7, %bb.3
+    %3:vr128 = PHI %23, %bb.2, %5, %bb.3
+    %4:vr128 = PHI %23, %bb.2, %6, %bb.3
+    %27:vr128 = MOVUPSrm %16, 1, %2, 0, $noreg :: (load (s128) from %ir.sunkaddr, align 4)
+    %28:vr128 = MOVUPSrm %16, 1, %2, 16, $noreg :: (load (s128) from %ir.sunkaddr8, align 4)
+    %29:vr128 = PMULUDQrr %27, %27
+    %30:vr128 = PSHUFDri killed %29, -24
+    %31:vr128 = PSHUFDri %27, -11
+    %32:vr128 = PMULUDQrr %31, %31
+    %33:vr128 = PSHUFDri killed %32, -24
+    %34:vr128 = PUNPCKLDQrr %30, killed %33
+    %35:vr128 = PMULUDQrr %28, %28
+    %36:vr128 = PSHUFDri killed %35, -24
+    %37:vr128 = PSHUFDri %28, -11
+    %38:vr128 = PMULUDQrr %37, %37
+    %39:vr128 = PSHUFDri killed %38, -24
+    %40:vr128 = PUNPCKLDQrr %36, killed %39
+    %5:vr128 = PADDDrr %34, %3
+    %6:vr128 = PADDDrr %40, %4
+    %7:gr64 = nuw nsw ADD64ri32 %2, 32, implicit-def dead $eflags
+    %41:gr64 = SUB64rr %1, %7, implicit-def $eflags
+    JCC_1 %bb.3, 5, implicit $eflags
+    JMP_1 %bb.4
+  
+  bb.4.middle.block:
+    successors: %bb.7(0x40000000), %bb.5(0x40000000)
+  
+    %42:vr128 = PADDDrr %6, %5
+    %43:vr128 = PSHUFDri %42, -18
+    %44:vr128 = PADDDrr %42, killed %43
+    %45:vr128 = PSHUFDri %44, 85
+    %46:vr128 = PADDDrr %44, killed %45
+    %8:gr32 = MOVPDI2DIrr killed %46
+    %47:gr64 = SUB64rr %17, %0, implicit-def $eflags
+    JCC_1 %bb.7, 4, implicit $eflags
+    JMP_1 %bb.5
+  
+  bb.5.bb8.i.preheader3:
+    successors: %bb.6(0x80000000)
+  
+    %9:gr64 = PHI %19, %bb.1, %0, %bb.4
+    %10:gr32 = PHI %20, %bb.1, %8, %bb.4
+  
+  bb.6.bb8.i:
+    successors: %bb.7(0x04000000), %bb.6(0x7c000000)
+  
+    %11:gr64_nosp = PHI %9, %bb.5, %14, %bb.6
+    %12:gr32 = PHI %10, %bb.5, %13, %bb.6
+    %48:gr32 = MOV32rm %16, 4, %11, 0, $noreg :: (load (s32) from %ir.scevgep)
+    %49:gr32 = IMUL32rr %48, %48, implicit-def dead $eflags
+    %13:gr32 = ADD32rr %49, %12, implicit-def dead $eflags
+    %14:gr64 = nuw nsw INC64r %11, implicit-def dead $eflags
+    %50:gr64 = SUB64rr %17, %14, implicit-def $eflags
+    JCC_1 %bb.6, 5, implicit $eflags
+    JMP_1 %bb.7
+  
+  bb.7._RINvXs2J_NtNtCseom6HVdvq1d_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4foldmNCINvNtNtBY_8adapters3map8map_foldRmmmNCNvCs3ffa20hPz6a_3sum14sum_of_squares0NCINvXsy_NtBW_5accummNtB31_3Sum3sumINtB1I_3MapBF_B2f_EE0E0EB2j_.exit:
+    %15:gr32 = PHI %18, %bb.0, %8, %bb.4, %13, %bb.6
+    $eax = COPY %15
+    RET 0, $eax
+...

@@ -924,3 +924,87 @@ Why
 
 Decided
 : 2026-12-07
+
+
+### Row 45
+
+Question
+: a-program-composition
+
+Dimension
+: views
+
+Value
+: round-trip
+
+Stance
+: learn
+
+Why
+: Two or more syntaxes printed and parsed back into one structure work - but only over one semantics (OCaml under Reason and camlp5, Scala under its two layouts, Lean under notations, a typed model under MPS). The pattern a skin of ours would follow; none of them is a tool for Rust.
+
+Decided
+: 2026-12-07
+
+
+### Row 46
+
+Question
+: a-program-composition
+
+Dimension
+: views
+
+Value
+: one-way
+
+Stance
+: learn
+
+Why
+: Many surfaces lowered into one core (Racket's #lang, Rhombus, Elixir on BEAM, decompilers to C): proves a language can be a front end, but nothing prints the core back as another surface, so it is not a view one could switch.
+
+Decided
+: 2026-12-07
+
+
+### Row 47
+
+Question
+: a-program-composition
+
+Dimension
+: views
+
+Value
+: read-only
+
+Stance
+: leave
+
+Why
+: One structure read across languages - universal ASTs (Babelfish, Semantic), one interpreter framework (Truffle), interface types (WIT): the semantics do not line up, so they stayed analysis or boundaries, and two of them are archived.
+
+Decided
+: 2026-12-07
+
+
+### Row 48
+
+Question
+: a-program-composition
+
+Dimension
+: views
+
+Value
+: one
+
+Stance
+: learn
+
+Why
+: A single surface kept exact - lossless trees (Roslyn, rowan, tree-sitter) and Unison's names as metadata: the base every skin would print from, and the proof that names and layout can sit beside the structure rather than in it.
+
+Decided
+: 2026-12-07

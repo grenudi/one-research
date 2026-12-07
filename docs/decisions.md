@@ -513,3 +513,34 @@ Scope
 
 Tracked by
 : argenv-declares-offered-doors
+
+
+<a id="2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured"></a>
+### 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured
+
+Date
+: 2026-12-07
+
+Brief
+: One holds a program at its top layer - rust-analyzer's lossless tree and model; lower layers are views asked of rustc; a syntax skin over Rust's one semantics waits on a round-trip measure
+
+Decision
+: 1. The structure one's tools (rust-ide-one, crius, tad) hold and query for a Rust program is its top layer: rust-analyzer's lossless syntax tree and the semantic model over it (ra_ap_syntax, ra_ap_hir; candidate ra-ap-and-rustdoc-json, already adopt) - the only layer from which the program as written comes back exactly. 2. Every lower layer - HIR, THIR, MIR, LLVM IR, machine code, object, ELF - is a derived view, asked of rustc on demand (-Z unpretty, --emit, as this research did) and never stored as the program (layer-views-asked-of-rustc). 3. Syntax as a switchable view is taken only as a skin: a printer and a parser over that tree, Rust's semantics untouched, obeying the round-trip law; Lisp-like and Haskell-like mean notation, never their semantics. Whether to carry skins at all is not yet decided: the measure is skin-round-trip-measured, its failing test research/a-program-composition/2026-12-07/skin_round_trip.rs. 4. Below syntax, the one door watched is rustc_public, once it is on crates.io (rustc-public-read-on-stable).
+
+Why
+: Measured on one function through 21 layers (rust-to-bytes-followed): Rust's meaning ends at MIR, and from LLVM IR down C and Rust are the same IR - the shared structure is real but holds neither names, types, ownership, macros nor comments, and nothing reverses from it (the-front-end-thesis-tested). Thirty systems (syntax-as-a-view-systems): every working switchable view is over one semantics and a lossless or typed tree (Reason, camlp5, Scala 3, Lean, MPS, Roslyn); every attempt at one structure under different semantics stayed read-only or died (Babelfish, Semantic, Intentional, Isomorf). The author asked for syntax as a view for comfort and fun with the structure coherent: one semantics, many notations, is the part the world has proven.
+
+Rejected
+: MIR or LLVM IR as the structure held: names, types and comments are gone, MIR is internal (rustc_private, nightly), and nothing reverses from them. A universal AST under several languages: their semantics do not line up; Babelfish folded, Semantic archived. Views carrying other semantics (a truly Haskell-like or Lisp-like program over the same structure): not notation but a different language; nobody has shown it. A projectional editor of our own: Intentional, Darklang, Fleet and Isomorf paid for off-text tooling and stopped; text, git and grep stay. A Unison-like own language and code store: one keeps Rust and cargo. A Rust dialect of MLIR: research-sized, with no owner and no stable MIR to lower from.
+
+About
+: a-program-composition
+
+Research
+: the-front-end-thesis-tested
+
+Scope
+: one-research; rust-ide-one, crius and tad when they hold or show code; the author's thesis of syntax as a view
+
+Tracked by
+: skin-round-trip-measured

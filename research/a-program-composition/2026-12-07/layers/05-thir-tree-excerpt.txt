@@ -1,0 +1,160 @@
+DefId(0:3 ~ sum[25ce]::sum_of_squares):
+params: [
+    Param {
+        ty: &'{erased} [u32]
+        ty_span: Some(sum.rs:3:23: 3:29 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).1))
+        param: Some( 
+            Pat {
+                ty: &'{erased} [u32]
+                span: sum.rs:3:19: 3:21 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "xs"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).2))
+                        ty: &'{erased} [u32]
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: u32
+        temp_scope_id: 21
+        span: sum.rs:3:38: 5:2 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(21)
+                hir_id: HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).21)
+                value:
+                    Expr {
+                        ty: u32
+                        temp_scope_id: 21
+                        span: sum.rs:3:38: 5:2 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: sum.rs:3:38: 5:2 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: u32
+                                        temp_scope_id: 4
+                                        span: sum.rs:4:5: 4:35 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(4)
+                                                hir_id: HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).4)
+                                                value:
+                                                    Expr {
+                                                        ty: u32
+                                                        temp_scope_id: 4
+                                                        span: sum.rs:4:5: 4:35 (#0)
+                                                        kind: 
+                                                            Call {
+                                                                ty: FnDef(DefId(2:11356 ~ core[a7a4]::iter::traits::iterator::Iterator::sum), Binder { value: [std::iter::Map<std::slice::Iter<'{erased}, u32>, Closure(DefId(0:4 ~ sum[25ce]::sum_of_squares::{closure#0}), [i16, Binder { value: extern "RustCall" fn((&'{erased} u32,)) -> u32, bound_vars: [] }, ()])>, u32], bound_vars: [] })
+                                                                from_hir_call: true
+                                                                fn_span: sum.rs:4:30: 4:35 (#0)
+                                                                fun:
+                                                                    Expr {
+                                                                        ty: FnDef(DefId(2:11356 ~ core[a7a4]::iter::traits::iterator::Iterator::sum), Binder { value: [std::iter::Map<std::slice::Iter<'{erased}, u32>, Closure(DefId(0:4 ~ sum[25ce]::sum_of_squares::{closure#0}), [i16, Binder { value: extern "RustCall" fn((&'{erased} u32,)) -> u32, bound_vars: [] }, ()])>, u32], bound_vars: [] })
+                                                                        temp_scope_id: 4
+                                                                        span: sum.rs:4:30: 4:33 (#0)
+                                                                        kind: 
+                                                                            ZstLiteral(user_ty: None)
+                                                                    }
+                                                                args: [
+                                                                    Expr {
+                                                                        ty: std::iter::Map<std::slice::Iter<'{erased}, u32>, Closure(DefId(0:4 ~ sum[25ce]::sum_of_squares::{closure#0}), [i16, Binder { value: extern "RustCall" fn((&'{erased} u32,)) -> u32, bound_vars: [] }, ()])>
+                                                                        temp_scope_id: 6
+                                                                        span: sum.rs:4:5: 4:29 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(6)
+                                                                                hir_id: HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).6)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: std::iter::Map<std::slice::Iter<'{erased}, u32>, Closure(DefId(0:4 ~ sum[25ce]::sum_of_squares::{closure#0}), [i16, Binder { value: extern "RustCall" fn((&'{erased} u32,)) -> u32, bound_vars: [] }, ()])>
+                                                                                        temp_scope_id: 6
+                                                                                        span: sum.rs:4:5: 4:29 (#0)
+                                                                                        kind: 
+                                                                                            Call {
+                                                                                                ty: FnDef(DefId(2:11154 ~ core[a7a4]::iter::traits::iterator::Iterator::map), Binder { value: [std::slice::Iter<'{erased}, u32>, u32, Closure(DefId(0:4 ~ sum[25ce]::sum_of_squares::{closure#0}), [i16, Binder { value: extern "RustCall" fn((&'{erased} u32,)) -> u32, bound_vars: [] }, ()])], bound_vars: [] })
+                                                                                                from_hir_call: true
+                                                                                                fn_span: sum.rs:4:15: 4:29 (#0)
+                                                                                                fun:
+                                                                                                    Expr {
+                                                                                                        ty: FnDef(DefId(2:11154 ~ core[a7a4]::iter::traits::iterator::Iterator::map), Binder { value: [std::slice::Iter<'{erased}, u32>, u32, Closure(DefId(0:4 ~ sum[25ce]::sum_of_squares::{closure#0}), [i16, Binder { value: extern "RustCall" fn((&'{erased} u32,)) -> u32, bound_vars: [] }, ()])], bound_vars: [] })
+                                                                                                        temp_scope_id: 6
+                                                                                                        span: sum.rs:4:15: 4:18 (#0)
+                                                                                                        kind: 
+                                                                                                            ZstLiteral(user_ty: None)
+                                                                                                    }
+                                                                                                args: [
+                                                                                                    Expr {
+                                                                                                        ty: std::slice::Iter<'{erased}, u32>
+                                                                                                        temp_scope_id: 8
+                                                                                                        span: sum.rs:4:5: 4:14 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(8)
+                                                                                                                hir_id: HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).8)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: std::slice::Iter<'{erased}, u32>
+                                                                                                                        temp_scope_id: 8
+                                                                                                                        span: sum.rs:4:5: 4:14 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Call {
+                                                                                                                                ty: FnDef(DefId(2:16078 ~ core[a7a4]::slice::{impl#0}::iter), Binder { value: [u32], bound_vars: [Region(BrNamed(DefId(2:80088 ~ core[a7a4]::slice::{impl#0}::iter::'_)))] })
+                                                                                                                                from_hir_call: true
+                                                                                                                                fn_span: sum.rs:4:8: 4:14 (#0)
+                                                                                                                                fun:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: FnDef(DefId(2:16078 ~ core[a7a4]::slice::{impl#0}::iter), Binder { value: [u32], bound_vars: [Region(BrNamed(DefId(2:80088 ~ core[a7a4]::slice::{impl#0}::iter::'_)))] })
+                                                                                                                                        temp_scope_id: 8
+                                                                                                                                        span: sum.rs:4:8: 4:12 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            ZstLiteral(user_ty: None)
+                                                                                                                                    }
+                                                                                                                                args: [
+                                                                                                                                    Expr {
+                                                                                                                                        ty: &'{erased} [u32]
+                                                                                                                                        temp_scope_id: 10
+                                                                                                                                        span: sum.rs:4:5: 4:7 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(10)
+                                                                                                                                                hir_id: HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).10)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: &'{erased} [u32]
+                                                                                                                                                        temp_scope_id: 10
+                                                                                                                                                        span: sum.rs:4:5: 4:7 (#0)
+                                                                                                                                                        kind: 
+                                                                                                                                                            Borrow (
+                                                                                                                                                                borrow_kind: Shared
+                                                                                                                                                                arg:
+                                                                                                                                                                    Expr {
+                                                                                                                                                                        ty: [u32]
+                                                                                                                                                                        temp_scope_id: 10
+                                                                                                                                                                        span: sum.rs:4:5: 4:7 (#0)
+                                                                                                                                                                        kind: 
+                                                                                                                                                                            Deref {
+                                                                                                                                                                                Expr {
+                                                                                                                                                                                    ty: &'{erased} [u32]
+                                                                                                                                                                                    temp_scope_id: 10
+                                                                                                                                                                                    span: sum.rs:4:5: 4:7 (#0)
+                                                                                                                                                                                    kind: 
+                                                                                                                                                                                        VarRef {
+                                                                                                                                                                                            id: LocalVarId(HirId(DefId(0:3 ~ sum[25ce]::sum_of_squares).2))
+                                                                                                                                                                                        }

@@ -325,3 +325,24 @@ Rejected
 
 About
 : a-programs-surface
+
+---
+
+
+<a id="2026-12-07-a-program-composition-researched"></a>
+### A program's composition, researched
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's turn recorded. One Rust function compiled on grig through every layer with rustc 1.100.1, LLVM 23.1.5, llc, opt, objdump, readelf, ld.so's debug output and gdb; the same loop in C (clang) and Go beside it. Two read-only researchers surveyed the languages by backend and the systems that made syntax a view; their facts checked against sources where the table says read, marked known-record otherwise. New tables layers and languages, candidates gain holds and views, rulings by views. Decided: hold the lossless tree, lower layers asked of rustc, a skin measured first; backlog of four and a failing Rust test. Page docs/a-program-composition.md from tad q a-program-composition, with the real excerpts read from the material.
+
+Considered
+: Holding MIR or LLVM IR as the structure; a universal AST; a projectional editor; a Unison-like store; MLIR for Rust; Stable MIR (rustc_public) as the layer below syntax.
+
+Rejected
+: Each for the reasons in the decision's rejected field; rustc_public kept as a watched door, not rejected. Not done: Cranelift and rustc_codegen_gcc not run (no backend on this rustc, nothing installed); ra_ap_syntax not fetched, so the failing test's first case is unrun; the SelectionDAG itself not printed (needs an assertions build of LLVM).
+
+About
+: a-program-composition

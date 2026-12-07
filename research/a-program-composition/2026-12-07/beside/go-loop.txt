@@ -1,0 +1,17 @@
+main.sumOfSquares STEXT nosplit size=30 align=0x0 args=0x18 locals=0x0 funcid=0x0
+	0x0000 00000 (./beside/sum.go:6)	TEXT	main.sumOfSquares(SB), NO
+	0x0000 00000 (./beside/sum.go:6)	MOVQ	AX, main.xs+8(FP)
+	0x0005 00005 (./beside/sum.go:8)	XORL	CX, CX
+	0x0007 00007 (./beside/sum.go:8)	XORL	DX, DX
+	0x0009 00009 (./beside/sum.go:8)	JMP	22
+	0x000b 00011 (./beside/sum.go:8)	MOVL	(AX)(DX*4), SI
+	0x000e 00014 (./beside/sum.go:9)	IMULL	SI, SI
+	0x0011 00017 (./beside/sum.go:9)	ADDL	SI, CX
+	0x0013 00019 (./beside/sum.go:8)	INCQ	DX
+	0x0016 00022 (./beside/sum.go:8)	CMPQ	BX, DX
+	0x0019 00025 (./beside/sum.go:8)	JGT	11
+	0x001b 00027 (./beside/sum.go:11)	MOVL	CX, AX
+	0x001d 00029 (./beside/sum.go:11)	RET
+	0x0000 48 89 44 24 08 31 c9 31 d2 eb 0b 8b 34 90 0f af  H.D$.1.1....4...
+	0x0010 f6 01 f1 48 ff c2 48 39 d3 7f f0 89 c8 c3        ...H..H9......
+main.main STEXT size=82 align=0x0 args=0x0 locals=0x30 funcid=0x0
