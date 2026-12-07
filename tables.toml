@@ -137,7 +137,7 @@ required = true
 name = "family"
 type = "string"
 required = true
-enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "other"]
+enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "other"]
 
 [[tables.candidates.fields]]
 name = "types"
@@ -186,6 +186,19 @@ type = "string"
 name = "checked_on"
 type = "date"
 required = true
+
+# for a language (family lisp, and any other candidate where it applies): how it runs - garbage collector or
+# not, virtual machine, native code, JVM - and how a program of ours in Rust would hold it: inside (embedded in
+# the Rust process, its values Rust values), through-c (compiled to C or a C library linked in), beside (its own
+# process or runtime, reached over IPC or a protocol), none (no practical way)
+[[tables.candidates.fields]]
+name = "runtime"
+type = "string"
+
+[[tables.candidates.fields]]
+name = "with_rust"
+type = "string"
+enum = ["inside", "through-c", "beside", "none"]
 
 # A question the probing holds open, and its answer once a finding gives one (answered_by: the research or
 # decision id). Open questions are the research queue.

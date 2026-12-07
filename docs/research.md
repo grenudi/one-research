@@ -399,3 +399,103 @@ Found
 
 About
 : one
+
+
+<a id="lisp-landscape-2026-12-07"></a>
+### lisp-landscape-2026-12-07
+
+Date
+: 2026-12-07
+
+Brief
+: Of ten Lisps, only Steel lives inside a Rust program; Carp and Metacarp reach Rust through C, the rest bring their own GC runtime
+
+Question
+: Which Lisps exist that could serve one, how does each run, how would a Rust program of ours hold it, and how alive is it (2026-12-07)?
+
+Found
+: Ten Lisps read on 2026-12-07 (landscape.md). By how a Rust program would hold them: inside the Rust process - Steel (alive: steel-core 0.8.3, last push 2026-11-21; its Helix plugin PR open, not merged) and small interpreters (tulisp, scheme-rs alive but little used; Ketos, rust_lisp, glisp dormant). Through C - Carp (no GC, inferred static types, ownership tracking; v0.6.0 2026-03-28 after four years without a release; its README: a research project, not for anything important yet), Metacarp (Carp's self-hosting compiler in Carp, ~42,000 lines, v0.0.3, one author, Veit Heller; it answers its model as data: --annotate types, --ownership plan as JSON), Pre-Scheme (state not known), Janet and Guile (each a GC runtime in C). Beside, as a runtime of its own - Clojure (JVM), Babashka, jank (alpha), Racket, SBCL with Coalton (static types, pre-1.0). The author's lead, Carp, is the closest to Rust's ground but the farthest from Rust's process: every typed value crossing into it goes through a C ABI and is rebuilt, which is the copy crius exists to remove. Only an embedded Lisp keeps one runtime and one owner of each value.
+
+Sources
+: carp-readme, carp-release-0-6-0, metacarp-readme, metacarp-announcement, steel-repo, helix-steel-pr, rust-lisp-crates, janet-repo, guile-releases, repology-guix-nix-gentoo, clojure-special-forms, babashka-jank, racket-coalton, prescheme-site
+
+About
+: a-lisp-for-one
+
+Material
+: research/lisp/2026-12-07/
+
+
+<a id="lisp-themes-answered"></a>
+### lisp-themes-answered
+
+Date
+: 2026-12-07
+
+Brief
+: Of the author's six themes, five are answered by a model or store that can be asked; only a REPL over live values asks for a Lisp, and it is crius' question
+
+Question
+: For each theme the author raised - code as data, a REPL, a fact store, references, structural versioning, ids and hashing - does a Lisp answer it, or something else, measured against one's notions and practices?
+
+Found
+: themes.md. Code as data and asking code without grep: a Lisp makes the shape of code data, but what a name means, its type, who refers to it and what owns what only the compiler knows - even Metacarp answers those through its compiler as JSON. For Rust that model is rust-analyzer, asked through rust-ide-one; argenv already makes one Rust declaration its own contract. A store of facts instead of an ORM, and references between records: the Datomic model (datoms, Datalog, pull) is about the store, not the language; tad keeps our knowledge as typed tables with keys and named queries, and in Rust ascent and differential-dataflow are alive (Cozo dormant since 2024-12, Mentat archived). Versioning by structure: no maintained s-expression VCS exists; Unison stores code by the hash of its tree, difftastic diffs trees, our rows diff per fact. Ids: a content hash for immutable values (Nix: SHA-256 compressed to 160 bits; Unison: SHA3-512), a sequence or chosen key for an entity that stays itself while it changes. A REPL over live values is the one theme where a Lisp is strongest and Rust weakest; in one it belongs to crius' shell, and there an embedded Lisp (Steel) or a typed shell language in Rust (Nushell's model) are the two ways.
+
+Sources
+: metacarp-readme, steel-repo, datomic-free, xtdb-what-is, rust-datalog-crates, cozo-mentat-state, datascript-datahike, unison-big-idea, unison-release-2-0-2, difftastic-repo, nix-store-path-spec, argenv-readme, nushell-plugin-protocol
+
+About
+: a-lisp-for-one
+
+Material
+: research/lisp/2026-12-07/
+
+
+<a id="lisp-pasted-claims-checked"></a>
+### lisp-pasted-claims-checked
+
+Date
+: 2026-12-07
+
+Brief
+: The pasted talk was right on Carp and Metacarp's existence and size, wrong on package counts (Guix 33.7k, Nixpkgs 151k), and named a co-author Metacarp does not show
+
+Question
+: Do the claims of the talk the author pasted, which this research leans on, hold against their sources?
+
+Found
+: checks.md, twelve claims. True: Carp compiles to C with no GC, inferred types, ownership tracking; Metacarp exists, self-hosts, ~42,000 lines, split into phase libraries; Gentoo ~19k packages with official binaries since 2023-12; Clojure has no guaranteed tail calls, recur loops; no mainstream Lisp-native version control. Partly: Metacarp is Veit Heller's (407 of ~430 commits), Erik Svedäng is not among its contributors; Nix compresses (not truncates, per its manual) SHA-256 to 160 bits in 32 Nix32 characters; ecosyste.ms now shows 19.06M packages and 204.2M versions, not 16.08M/191.8M. False, too low: Guix ~20k (Repology 33,659), Nixpkgs ~80k (151,193). The talk is a fair map of the ground; its numbers age, and it adds people.
+
+Sources
+: carp-readme, metacarp-readme, metacarp-announcement, repology-guix-nix-gentoo, nix-store-path-spec, ecosystems-packages, gentoo-binary-packages, clojure-special-forms
+
+About
+: a-lisp-for-one
+
+Material
+: research/lisp/2026-12-07/
+
+
+<a id="a-lisp-for-one-how-it-stands"></a>
+### a-lisp-for-one-how-it-stands
+
+Date
+: 2026-12-07
+
+Brief
+: A Lisp for one stands at 'not yet': no Lisp now, logic in Rust; Steel embedded is the first to try once crius has a shell; the measure is backlog rank 1
+
+Question
+: How does the question of a Lisp for one stand, for whoever takes it next?
+
+Found
+: Hand-over, 2026-12-07. Decided: 2026-12-07-no-lisp-for-logic-steel-first-if-crius-wants-one - one takes no Lisp now; logic stays in Rust; no tool brings a Lisp in on its own. Resting on: lisp-landscape-2026-12-07 (ten Lisps by how Rust would hold them: only Steel inside; Carp and Metacarp through C; Guile, Janet, Clojure, Racket, SBCL each a runtime of their own), lisp-themes-answered (five of six themes are models and stores, not syntax; the REPL is crius' question), lisp-pasted-claims-checked. Next, in order: lisp-measure-repl-in-crius-shell (waits for crius' first shell; its proof is the Rust test still to write there, Steel embedded against a typed Rust command language), crius-turns-recorded (waits for the Top), lisp-look-again (by 2027-06). Open: question a-store-of-facts-for-one. The page for people: docs/lisp.md, from `tad q lisp`. No failing test is written: one-research holds no code, and the test belongs in crius' repository, which does not exist.
+
+Sources
+: carp-readme, metacarp-readme, steel-repo, helix-steel-pr
+
+About
+: a-lisp-for-one
+
+Material
+: research/lisp/2026-12-07/

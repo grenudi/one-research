@@ -216,3 +216,19 @@ About
 
 After
 : 2026-12-03-014000
+
+
+<a id="2026-12-07-041856"></a>
+### 2026-12-07-041856
+
+At
+: 2026-12-07T04:18:56+01:00
+
+By
+: author
+
+Text
+: about lisps. lets research lisps. im thinking of carp that is both lisp and rust goodies. but again all for consideration. and here is a bunch of points to consider for the ecosystem in that research. it has a bunch of good points on code as data, lisps as data, datomic and so on. i think it makes sense to make it another research in one-research or how was the repo named, rendered from ikb as always, with infographics where it will be fitting. [Then he pasted a talk with another AI assistant. His questions in it, in order, verbatim where quoted: "so how is most important os chores and organizings are done in nixos and GNU Guix ?" / "is there guixos or what ?" / "wait so GNU Guix is lisp dialect ? or what pl is it using ?" / "whats the differences between clojure and guile ?" / "Again how closure compares to scheme ? Is scheme code is data too ?" / "Can scheme have imoutable datastructures. What are its strongs and weakneses, what are main fields of that language ?" / "Is there any lisp dialect/syntax on rusts stack ?" / "I like rusts strength but its missing on code as data and basically lisp, can you check for sure is there something that has both ?" / "Basically any lisp dialect source code can be treated like enchanced json, navigatable, esily quariable or schemeable without grep,sed,regex shenanigans ?" / "What are the best tools for that, so that this metaprogramming navigation can itself be lisp ? Is it done in something like a repl shell mr how ?" / "Is there any lisp pl that overlaps rust's domain , maybe even with advance memmmry safety features like borrow checker and so on ?" / "Is carps compiler written in carp itself already ?" / "Is there lisp alternative to json ?" / "So basically edn and lisp languages by themselves can work as databases instead of sql ?" / "And what about joins or virtual structures that consist of other structures ?" / "And how to add a record that refferences another record structure ?" / "What about version system? Since code is data it can be versionned intelligently as data not as plain text trees that git does. Is there alternative versioning system for lisps ?" / then hashes and ids (unique lengths, nested namespaces, sequential ids, IPv6, Nix's hash, the world's package count) / "Is there a lisp with no gc and runtime overhead ?" / "whats orgmode ?". Also cargo vs pacman, Guix vs NixOS layout, Valkey, Gentoo. The whole paste, the assistant's answers kept only as claims to check: research/lisp/2026-12-07/author-pasted-2026-12-07-lisps-guix-data-and-ids.md. The moment is when the Top wrote his message down.]
+
+About
+: a-lisp-for-one
