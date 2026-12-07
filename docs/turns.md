@@ -805,3 +805,22 @@ About
 
 After
 : 2026-12-07-220615
+
+
+<a id="2026-12-07-222042"></a>
+### 2026-12-07-222042
+
+At
+: 2026-12-07T22:20:42+01:00
+
+By
+: author
+
+Text
+: basically if all that could be consolidated in one toolset, one rust that shapes itself, it is itself will be a ground for that composition that we were researching before, through it any other language could be constructed as a dialect, doesnt mean interop with existing code, just that syntax could be a matter of taste and not pl's hardwired requirement.
+
+About
+: hardware-aware-rust
+
+After
+: 2026-12-07-221112

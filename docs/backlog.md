@@ -1650,3 +1650,28 @@ Proof
 
 Rank
 : 4
+
+
+<a id="oxur-weighed"></a>
+### Run Oxur's oxur-ast two-way converter through skin-round-trip-measured's test on our own crates, before any skin of ours is written: share of files back byte for byte, comments included, and what it cannot spell
+
+Status
+: open
+
+Note
+: Practice 13: build on what exists. If it round-trips, contribute to it; if not, its gaps size our own skin.
+
+About
+: hardware-aware-rust
+
+Opened
+: 2026-12-07
+
+Needs
+: research
+
+Proof
+: research/a-program-composition/2026-12-07/skin_round_trip.rs run against oxur-ast, counted
+
+Rank
+: 5

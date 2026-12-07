@@ -1065,3 +1065,44 @@ Scope
 
 Tracked by
 : capability-providers-asked
+
+
+<a id="2026-12-07-a-dialect-is-a-notation-over-rusts-meaning"></a>
+### 2026-12-07-a-dialect-is-a-notation-over-rusts-meaning
+
+Date
+: 2026-12-07
+
+Brief
+: A dialect is a notation over Rust's one meaning, entering at the lossless tree or tokens, never HIR or MIR; ownership, strictness, types stay; the skin round-trip decides
+
+Decision
+: Amends point 4 and adds a seventh, from the author's turn 2026-12-07-222042: one Rust that shapes itself as the ground on which any language is a dialect, syntax a matter of taste.
+7. Yes, within one meaning: Rust's semantics are the ground, and a dialect is a notation over them - not a second language. A dialect lowers at the top of the lowering chain, where nothing has been lost yet: a reader of its own over rust-analyzer's lossless tree, printing and parsing Rust (the skin of 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured), or, inside a file, a proc macro over Rust's tokens. It never lowers into HIR, THIR or MIR: they are closed to a program, and a dialect entering below them would skip the type and borrow checks that make Rust's meaning. Rust's layers below the tree are the self-shaping part - per machine, as points 1 to 3 say - not the place dialects enter.
+What a dialect may not change, because it is meaning, not syntax: ownership and borrows, strict evaluation, static types, Result and panic, monomorphisation. A Haskell-like dialect has Haskell's look, not its laziness; a Lisp-like one has s-expressions and macros over Rust, not a GC or dynamic types. A dialect that needs those is another language, and the JVM's and Truffle's languages show such languages meet only by interop - which the author ruled out as the aim.
+The honest test stays a-program-composition's skin-round-trip-measured (its failing test skin_round_trip.rs), run first against Oxur, which already turns s-expressions into Rust (oxur-weighed): whether a program comes back byte for byte, comments included, and what cannot be spelled. Until it counts, carrying skins is not decided.
+
+Why
+: dialects-over-rust-2026-12-07: every system that kept one meaning under many notations joined at the reader or the source text (Hy, Fennel, Wisp, Reason, LFE, Oxur over Rust); the one that let dialects change meaning, Racket's #lang, pays at every module edge (forcing promises, contracts at typed-untyped boundaries) and opens its expander - which rustc does not. layer_reach (lowering-chain-2026-12-07): HIR to MIR are nightly-only to read and take nothing in. the-front-end-thesis-tested and syntax-as-a-view-systems had already found that one structure under semantically different languages nobody has shown. The author's turn 2026-12-07-222042.
+
+Rejected
+: Dialects lowered into HIR or MIR (a Rust with another front end): closed to programs, nightly-only even to read, and below type and borrow checking - a dialect there would have to redo both or bypass Rust's meaning.
+A Racket-style #lang for Rust that changes evaluation or typing: rustc has no open expander, and Racket shows the price at every module edge; that is a new language, not taste.
+Proc macros as the general ground: inside Rust's lexer (balanced delimiters, Rust literals, split operators), blind to types - good for a dialect inside one file (html!, query!), too narrow for a whole notation.
+A shared VM or IR as the ground (the JVM, Truffle, MLIR, LLVM): each language keeps its own meaning and they meet by interop, which the author said is not the aim.
+Writing our own skin before trying Oxur: practice 13, build on what exists first.
+
+About
+: hardware-aware-rust
+
+Research
+: dialects-over-rust-2026-12-07
+
+Amends
+: 2026-12-07-capabilities-are-needs-adapters-asked
+
+Scope
+: one-research; a-program-composition's skin (skin-round-trip-measured); rust-ide-one, where a skin would live
+
+Tracked by
+: oxur-weighed
