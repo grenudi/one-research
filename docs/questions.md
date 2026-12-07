@@ -472,3 +472,22 @@ About
 
 Asked
 : 2026-12-07
+
+
+<a id="the-tree-of-needs"></a>
+### the-tree-of-needs
+
+Question
+: What does a computer program need, every need bottom up as one tree, with what provides each on this machine and how many duplicate it; is a representation data; and what should one do? (The author gave no name; the Top named it the-tree-of-needs - renamed if he names it.)
+
+Status
+: answered
+
+Answer
+: A program's needs are one tree of 76 rows under act-on-state; what provides each here is asked of its owners, never typed or parsed, and duplicates are counted beside it; a representation is composed on demand, never read back for data where its composing layer can be asked
+
+Answered by
+: 2026-12-07-needs-are-rows-providers-are-asked
+
+Asked
+: 2026-12-07

@@ -835,3 +835,38 @@ Scope
 
 Tracked by
 : a-review-is-keyed-by-content
+
+
+<a id="2026-12-07-needs-are-rows-providers-are-asked"></a>
+### 2026-12-07-needs-are-rows-providers-are-asked
+
+Date
+: 2026-12-07
+
+Brief
+: A program's needs are one tree of rows; what provides each is asked of its owners, never typed or parsed; duplicates are counted; a representation is composed, not data
+
+Decision
+: 1. The tree of a program's needs is held as rows in one's base (program_needs: each need under the need it is a case of, from the floor act-on-state - every program is state and the action that changes it - to the most specific), small enough to read - 76 needs today - and grown by counting against the world's lists, never by copying one of them.
+2. What provides a need here is never typed and never parsed: it is asked of the owners that already declare provision - the kernel, the compositor's Wayland globals, the portals, the packages' databases and pkg-config files, systemd's units - by the os-data reader, as one query: providers(need). Until it answers, provided_here is an observation with its day and command, as every observed value is.
+3. Duplicates are shown, not forbidden: each need's providers are counted beside it, so the hundredth way to lay out 2D is chosen knowingly, as an option of one system (idea-koyaanisqatsi), or not made.
+4. A representation is composed on demand from data and is not a source of truth: one reads the composing layer wherever it can be reached; a representation that is kept says which it is - a cache that can be rebuilt, or a record of what was shown. Parsing a representation is right only where its composing layer is gone or not ours, and then it is a marked workaround with an upstream item asking for the data. The page of this question is composed by a query from the rows, as every page of this base is.
+5. A program's declared needs (argenv, 2026-12-07-needs-declared-once-made-true-by-their-owners) name the tree's needs, so the declaration, the question "what provides it" and the answer "what would I duplicate" share one vocabulary.
+
+Why
+: The author's turn 2026-12-07-190334-the-tree-of-needs. Found (needs-tree-2026-12-07): the twelve lists each see a program from one seat and none covers it; the tree drawn from them has 76 needs; on the author's desktop the floor has one provider and the needs near the person have many - 2D layout 14, sound reached 15 ways, widgets 9, 412 copies of 22 libraries on disk - while needs with an owner at the seam (kernel, PipeWire's server, kwin's globals, portals, systemd) count one. Found (needs-not-findable-2026-12-07): no index here is keyed by a need; apropos returns nothing for "screen resolution"; debtags, the one vocabulary of needs, died of hand curation - so the vocabulary is kept small and the providers are read, not tagged. Found (representation-not-data-2026-12-07): the line was drawn by Engelbart, Reenskaug and Codd; crossing it costs F1 0.47 on PDF tables, 37 breaks in 27 scrapers a year, 20-31% of gene lists corrupted; it breaks where the composing layer is gone, where "what was shown" is the question, and where the text is its own source, so the rule is a direction with named exceptions. It extends 2026-12-02-one-is-the-join-among-owners (ask each owner in a declared shape) and the needs, actors and koyaanisqatsi decisions rather than replacing them.
+
+Rejected
+: Taking one of the world's lists as the tree (the portals, WASI, Android's groups, MDN's index): each covers one seat - the gatekeeper, the sandbox, the device, the web - and MDN's 149 are ungrouped. Reviving debtags as hand tags: it ended in 2023 because nobody would keep them; providers read from owners need no keeping. Growing AppStream's provides first: worth an upstream item later, but AppStream describes apps, not what a program can call. A Hoogle-style search by type over Rust crates: right where a need is a type, not yet - "lay out 2D" is not one. Forbidding duplicates or choosing one layout engine for all: diversity has its reasons (resilience, experiment); seeing the count is the cure, the choice stays the person's. Filling providers by parsing tools' output (jc's way): it is the mistake the author names, and six of the twelve hardware tools here already give their own JSON - still twelve schemas where the owner has one. A tree by what rests on what: needs form a graph (layout, documents and widgets all rest on text; everything on the screen rests on the hardware), so the tree is drawn by "is a case of", and what a need rests on is a second relation - drawn for the screen branch on the page, kept as rows when a query needs it. The claim "a representation is never data" as absolute: the evidence names where it breaks, so it is held as a direction.
+
+About
+: the-tree-of-needs
+
+Research
+: needs-tree-2026-12-07
+
+Scope
+: one-research; lab-tools (the os-data reader); argenv; every page of a tad base
+
+Tracked by
+: providers-of-a-need
