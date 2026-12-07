@@ -137,7 +137,7 @@ required = true
 name = "family"
 type = "string"
 required = true
-enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "interaction-surface", "syntax-view", "language-workbench", "polyglot-runtime", "decompiler", "other"]
+enum = ["store-and-build", "capability-os", "language-os", "image-system", "single-level-store", "typed-shell", "namespace-os", "fact-database", "dataflow", "code-database", "structure-editor", "live-environment", "local-first", "component-model", "system-model", "lisp", "declared-needs", "ipc-and-transport", "interaction-surface", "syntax-view", "language-workbench", "polyglot-runtime", "decompiler", "idea-model", "other"]
 
 [[tables.candidates.fields]]
 name = "types"
@@ -475,6 +475,125 @@ name = "checked_on"
 type = "date"
 required = true
 
+
+# A part of an idea: one kind of element an idea is made of, above any rendering of it - prose, a diagram, an
+# interactive view are each only one way to show the same parts and their relations (a program's composition, the
+# idea layers). pos orders them; side groups them: why (what it is for and what is asked), what (what it is about),
+# whether (what holds it up and what speaks against), how (how it is made so and known to be so). defined: what it is,
+# in a line; named_by: the traditions that name it, in their own words; example: the part as this research itself
+# shows it; held_in: where this base already holds it (a table or a field), or none; held: yes (a row of its own),
+# partly (inside another record's text), no; sources as everywhere.
+[tables.idea_parts]
+key = ["id"]
+
+[[tables.idea_parts.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.idea_parts.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.idea_parts.fields]]
+name = "side"
+type = "string"
+required = true
+enum = ["why", "what", "whether", "how"]
+
+[[tables.idea_parts.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.idea_parts.fields]]
+name = "defined"
+type = "string"
+required = true
+
+[[tables.idea_parts.fields]]
+name = "named_by"
+type = "string"
+required = true
+
+[[tables.idea_parts.fields]]
+name = "example"
+type = "string"
+
+[[tables.idea_parts.fields]]
+name = "held_in"
+type = "string"
+
+[[tables.idea_parts.fields]]
+name = "held"
+type = "string"
+required = true
+enum = ["yes", "partly", "no"]
+
+[[tables.idea_parts.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.idea_parts.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+# A relation between parts of an idea: from one part to another (ids of idea_parts, or code for a thing below the
+# idea - a Rust item, a test), named once (relation, a verb phrase), with the traditions that name it (named_by), where
+# this base already carries it (held_in: a field that links two records, e.g. decisions.research), and held: yes (a
+# field links the two rows), partly (said in text), no. A relation is a row, so it can itself be cited or questioned.
+[tables.idea_relations]
+key = ["id"]
+
+[[tables.idea_relations.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.idea_relations.fields]]
+name = "from_part"
+type = "string"
+required = true
+
+[[tables.idea_relations.fields]]
+name = "relation"
+type = "string"
+required = true
+
+[[tables.idea_relations.fields]]
+name = "to_part"
+type = "string"
+required = true
+
+[[tables.idea_relations.fields]]
+name = "named_by"
+type = "string"
+required = true
+
+[[tables.idea_relations.fields]]
+name = "held_in"
+type = "string"
+
+[[tables.idea_relations.fields]]
+name = "held"
+type = "string"
+required = true
+enum = ["yes", "partly", "no"]
+
+[[tables.idea_relations.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.idea_relations.fields]]
+name = "checked_on"
+type = "date"
+required = true
 # A surface of a program: one way something crosses between a running program and the rest - bytes, pages, a right,
 # a signal of time, the context it runs in, code - as Linux has it (a program's surface). Two axes place it. group,
 # what crosses: copied (bytes copied in or out), shared (the same pages mapped in both), authority (a right passed: a

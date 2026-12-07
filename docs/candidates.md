@@ -18205,3 +18205,284 @@ Broke
 
 Cli
 : rendered
+
+
+<a id="lean-blueprints"></a>
+### Lean blueprints: leanblueprint, Verso Blueprint, LeanArchitect
+
+Family
+: idea-model
+
+Types
+: definitions, lemmas and theorems with uses edges (statement apart from proof), each realised by a named Lean declaration; done or not read from the code
+
+Stance
+: learn
+
+Why
+: the one family that links an idea down to code and has the machine check the link: checkdecls confirms the declaration exists, sorry marks it not done; LeanArchitect works the edges out of the code because writing them twice drifted - the pattern for Rust
+
+Sources
+: leanblueprint-repo,verso-blueprint-repo,leanarchitect-2026,lean-fro-roadmap-y4
+
+Checked on
+: 2026-12-07
+
+Maturity
+: young
+
+Users
+: Fermat's Last Theorem, Liquid Tensor, Sphere Eversion projects
+
+Home
+: https://github.com/PatrickMassot/leanblueprint
+
+Broke
+: uses written by hand in LaTeX diverged from the code (LeanArchitect 2026)
+
+Holds
+: a dependency graph of labelled statements, each linked to the declaration that realises it
+
+Views
+: one-way
+
+
+<a id="argument-models"></a>
+### Argument models: IBIS, Toulmin, AIF, Argdown, Kialo
+
+Family
+: idea-model
+
+Types
+: issues, positions, claims, data, warrants, rebuttals; in AIF every relation is a node of its own (inference, conflict, preference)
+
+Stance
+: learn
+
+Why
+: the reasoning side of an idea is well modelled and renders as text or map (Argdown both ways); none reaches code; AIF's rule - a relation is a thing that can be backed or attacked - fits the author's 'an idea is connections'
+
+Sources
+: ibis-wikipedia,toulmin-model,aif-wikipedia,argdown,kialo-wikipedia,shum-hammond-1994
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Broke
+: capture costs now and pays later; weak evidence of use (Buckingham Shum and Hammond)
+
+Holds
+: a graph of statements joined only through typed relation nodes
+
+Views
+: round-trip
+
+
+<a id="design-rationale"></a>
+### Design rationale: QOC, DRL, ADRs (Nygard, MADR)
+
+Family
+: idea-model
+
+Types
+: questions, options, criteria, assessments; context, options, decision, consequences
+
+Stance
+: learn
+
+Why
+: our decisions table is this, with supersedes, amends and tracked-by; the lesson is the obstacle - rationale vaporises when not recorded and rots when kept apart
+
+Sources
+: qoc-maclean,madr,burge-dr-uncertainty,jansen-bosch-2005
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Home
+: https://github.com/adr/madr
+
+Broke
+: capture is the key difficulty (Burge); knowledge vaporisation (Jansen and Bosch)
+
+Holds
+: a decision with its options and criteria; ADRs as prose files beside the code
+
+Views
+: one
+
+
+<a id="goal-models"></a>
+### Goal models: KAOS, i*, GRL, GSN
+
+Family
+: idea-model
+
+Types
+: goals refined AND/OR, obstacles, agents, operations; GSN: goal, strategy, solution (evidence), context, assumption
+
+Stance
+: learn
+
+Why
+: the purpose side, with refinement and obstruction as typed edges; GSN ends each goal in evidence - our failing-test convention; iStar 2.0 never finished standardising
+
+Sources
+: kaos-lamsweerde,istar2-guide,gsn-v3
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Broke
+: formality against adoption; iStar's standard unfinished
+
+Holds
+: a goal graph down to operations (KAOS) or to evidence (GSN)
+
+Views
+: one
+
+
+<a id="traceability-standards"></a>
+### Requirements traceability: OSLC RM, ReqIF, SysML v2, Sphinx-Needs, StrictDoc
+
+Family
+: idea-model
+
+Types
+: requirements with typed links - implementedBy, satisfiedBy, validatedBy; markers in code comments
+
+Stance
+: learn
+
+Why
+: reaches code, but the link is only stated and checked to exist, never checked for meaning; OSLC's relation names are worth reusing rather than inventing
+
+Sources
+: oslc-rm-21,reqif-omg,sysml-v2-release,sphinx-codelinks,strictdoc-guide
+
+Checked on
+: 2026-12-07
+
+Maturity
+: production
+
+Broke
+: trace links rot; StrictDoc's code tracing still experimental; no standard for links into code (ReqIF)
+
+Holds
+: requirements and their trace links, as linked data or XML
+
+Views
+: one-way
+
+
+<a id="meaning-graphs"></a>
+### Meaning as a graph: concept maps, conceptual graphs, OWL/BFO, AMR, FrameNet, RST
+
+Family
+: idea-model
+
+Types
+: concepts and propositions; classes and properties; a sentence's meaning as a graph of roles; relations between spans of text
+
+Stance
+: learn
+
+Why
+: AMR shows one graph for many sentences that mean the same - the author's 'not tied to words' - but one sentence at a time; OWL is heavy and open-world; RST's analysts disagree on relations
+
+Sources
+: novak-canas-cmap,sowa-thematic,owl2-primer,bfo-iso,amr-2013,framenet-wikipedia,rst-sfu
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Broke
+: annotation cost (AMR); relations analysts cannot tell apart (RST)
+
+Holds
+: concepts and typed relations, apart from the words that say them
+
+Views
+: one-way
+
+
+<a id="literate-programming"></a>
+### Literate programming: WEB, org-babel; Isabelle's document model
+
+Family
+: idea-model
+
+Types
+: prose and code chunks woven into a document and tangled into a program; a prover-checked document
+
+Stance
+: leave
+
+Why
+: the code cannot drift from the text that holds it, but the idea is prose in one reading order, not structure; Isabelle/PIDE shows a checked document, for proofs
+
+Sources
+: knuth-literate,pide-2019
+
+Checked on
+: 2026-12-07
+
+Maturity
+: stable
+
+Broke
+: one reading order; little adoption outside Knuth's own work
+
+Holds
+: the program inside the idea's prose
+
+Views
+: one-way
+
+
+<a id="explorable-explanations"></a>
+### Explorable explanations and the ladder of abstraction (Bret Victor)
+
+Family
+: idea-model
+
+Types
+: a running model with its parameters, shown at several levels of abstraction
+
+Stance
+: learn
+
+Why
+: an idea rendered as something to move, not to read - the author's interactive rendering; essays, no general tool
+
+Sources
+: victor-explorable,victor-ladder
+
+Checked on
+: 2026-12-07
+
+Maturity
+: historical
+
+Home
+: https://worrydream.com/ExplorableExplanations/
+
+Holds
+: a model that runs
+
+Views
+: round-trip

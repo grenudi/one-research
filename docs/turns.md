@@ -442,3 +442,22 @@ About
 
 After
 : 2026-12-07-131716
+
+
+<a id="2026-12-07-144353"></a>
+### 2026-12-07-144353
+
+At
+: 2026-12-07T14:43:53+00:00
+
+By
+: author
+
+Text
+: continuation of a-program-composition. after discoverying layers we can add even higher layers above them - idea-layers . where we structure them most appropriate way after research where idea layer is connections between prose(where prose is just one rendering of idea, and idea-layer isnt tied to a text format, idea can be depicted as a 2d diagram, infografics, 3d interactive animation and so on, where the point is not to use speciffic words but for a person/an agent to grasp the notion of a moment of idea and idea as a whole. idea--reasonings,purposes,concepts,algorithms(and so on, need to actually research and discover complete set of what makes an idea and relations between them) and maybe one big diagram could be made depicting all layers from idea to bites showing relations between all of them
+
+About
+: a-program-composition
+
+After
+: 2026-12-07-134720

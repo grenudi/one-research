@@ -908,3 +908,15 @@ Aspect
 
 Says
 : Half right, and the half that holds is enough. Underneath, the kernel does move pieces of memory around, and most of that is unlabelled. So a program should say, once in its own code, what it offers and takes - a value, a stream of values, or a reference it lets others call - and also what happens when the other side fails, who may read it and who frees it. On one machine the kernel already hands a sealed piece of memory to another program; nothing new is needed. Reaching another machine is a separate, explicit choice, because a network can fail halfway and memory cannot. And the command line, the surface every program has today, stops being the definition: it becomes one rendering of that declaration, kept because people, scripts and agents use it, never again the only contract.
+
+
+### Row 76
+
+About
+: 2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked
+
+Aspect
+: plainly
+
+Says
+: An idea is not its words. It is a set of parts - the question it answers, its purpose, the concepts it uses, its claims, the reasons and evidence for them, the options it weighed and the objections, the decision, the procedure that carries it out, the test that shows it holds - and the relations between them. Twenty kinds of part and about thirty kinds of relation recur across philosophy, argument theory, design, linguistics and mathematics, though no tradition claims the list is complete. Prose, a diagram or an interactive view are only ways of showing those parts. This knowledge base already keeps most of them as records, and its pages are printed from them. What it lacks is the link from an idea down to the code that carries it out. Mathematicians working in Lean have built that link: each statement names the code that proves it, and the computer checks the link. The decision is to do the same for Rust: an idea names the code that carries it out, and a check reading the code says whether that code exists and is finished.

@@ -80,21 +80,6 @@ Condenses
 ### Row 6
 
 About
-: a-program-composition
-
-Date
-: 2026-12-07
-
-Says
-: Stands 2026-12-07 decided (2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured): one holds a Rust program at its top layer - rust-analyzer's lossless tree and model; every lower layer is a view asked of rustc; syntax as a view is taken only as a skin over Rust's one semantics, and waits on skin-round-trip-measured (failing test research/a-program-composition/2026-12-07/skin_round_trip.rs). Rests on one function followed through 21 layers with their real output (rust-to-bytes-followed; tad q layers), 18 languages by where they join a shared layer (languages-by-where-they-join; tad q languages), the thesis tested - shared structures sit below meaning and do not reverse (the-front-end-thesis-tested) - and the systems that made syntax a view (syntax-as-a-view-systems; rulings by views). Page: docs/a-program-composition.md.
-
-Condenses
-: 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured, a-program-composition-how-it-stands, languages-by-where-they-join, rust-to-bytes-followed, syntax-as-a-view-systems, the-front-end-thesis-tested
-
-
-### Row 7
-
-About
 : a-programs-surface
 
 Date
@@ -105,3 +90,18 @@ Says
 
 Condenses
 : 2026-12-07-a-programs-surface-researched, 2026-12-07-a-surface-is-declared-doors-transport-a-binding, 2026-12-07-the-cli-as-a-rendering, 2026-12-07-the-command-line-is-a-rendering, a-desktop-holds-regions-uncontracted, a-machines-cli-is-undeclared, a-programs-surface-how-it-stands, argenv-is-the-thesis-in-small, surfaces-of-a-linux-program, systems-that-tried-the-surface, the-cli-claim-tested, the-region-thesis-tested, typed-surface-first-cli-rendered
+
+
+### Row 7
+
+About
+: a-program-composition
+
+Date
+: 2026-12-07
+
+Says
+: Stands 2026-12-07 decided, in two layers. Below (2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured): one holds a Rust program as rust-analyzer's lossless tree and model; lower layers are views asked of rustc; a syntax skin waits on skin-round-trip-measured. Above (2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked, amending it): an idea is held as typed rows - 20 parts on four sides and their relations (tad q idea-parts, tad q idea-relations) - rendered by queries; it reaches code by a realised-by link checked against the code as the Lean blueprints do (realised-by-rust-checked, failing test idea_realised_by.rs); the missing parts wait on ideas-encoded-measured. Rests on rust-to-bytes-followed, languages-by-where-they-join, the-front-end-thesis-tested, syntax-as-a-view-systems, ideas-as-structure-systems, the-parts-of-an-idea and the-base-as-idea-layers. Page: docs/a-program-composition.md, with one drawing from idea to bytes.
+
+Condenses
+: 2026-12-07-a-program-composition-researched, 2026-12-07-a-program-is-held-at-its-lossless-tree-a-skin-is-measured, 2026-12-07-an-idea-is-held-as-typed-rows-realised-by-code-checked, a-program-composition-how-it-stands, ideas-as-structure-systems, languages-by-where-they-join, rust-to-bytes-followed, syntax-as-a-view-systems, the-base-as-idea-layers, the-front-end-thesis-tested, the-parts-of-an-idea

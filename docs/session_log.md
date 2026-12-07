@@ -367,3 +367,24 @@ Rejected
 
 About
 : a-programs-surface
+
+---
+
+
+<a id="2026-12-07-idea-layers-researched"></a>
+### Idea layers above a program's composition, researched
+
+Entry date
+: 2026-12-07
+
+Done
+: The author's second turn recorded after the first. Two read-only researchers surveyed 34 systems that hold ideas as structure and the parts of an idea across philosophy, argument, knowledge representation, learning, design and mathematics. New tables idea_parts (20) and idea_relations (29), each part and relation with who names it and where this base already holds it; candidates family idea-model (8 entries). Decision amending the composition one; three backlog items; failing test idea_realised_by.rs. The page grew sections 8 (the idea layers, with this research drawn as an idea graph from its rows) and 9 (one drawing from idea to bytes, seams marked); later sections renumbered.
+
+Considered
+: A page of its own for the idea layers; OWL as the carrier; AIF verbatim; a closed set of parts.
+
+Rejected
+: A separate page: the drawing from idea to bytes belongs beside the layers it joins. The rest for the reasons in the decision's rejected field.
+
+About
+: a-program-composition

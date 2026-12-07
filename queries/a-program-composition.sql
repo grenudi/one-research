@@ -7,12 +7,19 @@
 --   tad q a-program-composition --format json | jq -r '.[].md' > docs/a-program-composition.md
 WITH
 qid AS (SELECT 'a-program-composition' AS id),
-d AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
+da AS (SELECT * FROM decisions WHERE about = (SELECT id FROM qid) AND id NOT IN (SELECT supersedes FROM decisions WHERE supersedes IS NOT NULL)),
+d AS (SELECT * FROM da WHERE amends IS NULL),
+di AS (SELECT * FROM da WHERE amends IS NOT NULL),
+ipl AS (SELECT p.aspect, p.says FROM plain p JOIN di ON p.about = di.id),
+parts AS (SELECT *, 'p_' || replace(id, '-', '_') AS nid FROM idea_parts),
+rels AS (SELECT * FROM idea_relations),
+sides AS (SELECT * FROM (VALUES ('why', 1, 'Why', 'what it is for and what it asks'), ('what', 2, 'What', 'what it is about'), ('whether', 3, 'Whether', 'what holds it up, what speaks against, what was chosen'), ('how', 4, 'How', 'how it is made so, and known to be so')) AS s(side, pos, label, says)),
+itools AS (SELECT * FROM candidates WHERE family = 'idea-model'),
 pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id),
 l AS (SELECT *, replace(id, '-', '_') AS nid FROM layers),
 main AS (SELECT * FROM l WHERE toolchain IN ('rustc-llvm', 'linux')),
 ex AS (SELECT filename, string_split(rtrim(content, chr(10)), chr(10)) AS lines, rtrim(content, chr(10)) AS content FROM read_text('research/a-program-composition/2026-12-07/*/*')),
-stages AS (SELECT * FROM (VALUES
+cstages AS (SELECT * FROM (VALUES
         ('front', 1, 'Front end - rustc''s own', 'text to a checked, typed program'),
         ('middle', 2, 'Middle - Rust''s own IR', 'control flow, borrows, rustc''s optimisations'),
         ('back', 3, 'Back end - LLVM, shared with other languages', 'IR, passes, instruction selection, machine code'),
@@ -29,24 +36,27 @@ joins AS (SELECT * FROM (VALUES
         ('bytecode', 4, 'A VM''s bytecode', 'JVM or CLR, then a JIT'),
         ('wasm', 5, 'WebAssembly', 'a portable format, then an engine'),
         ('none', 6, 'Its own backend', 'no shared layer below the language')) AS j(joins_at, pos, label, says)),
-tools AS (SELECT * FROM candidates WHERE views IS NOT NULL OR id = 'rustc-public'),
+tools AS (SELECT * FROM candidates WHERE (views IS NOT NULL OR id = 'rustc-public') AND family <> 'idea-model'),
 viewsv AS (SELECT * FROM (VALUES
         ('round-trip', 1, 'Round-trip', 'two or more syntaxes, each printed and parsed back into one structure'),
         ('one-way', 2, 'One-way', 'many surfaces lowered into one core; nothing prints it back as another'),
         ('one', 3, 'One surface, kept exact', 'a lossless tree, or names kept beside the structure'),
         ('read-only', 4, 'Read-only, across languages', 'one structure read for analysis; nobody edits back through it')) AS v(views, pos, label, says)),
 rul AS (SELECT * FROM rulings WHERE question = (SELECT id FROM qid)),
-res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'rust-to-bytes-followed' THEN 1 WHEN 'languages-by-where-they-join' THEN 2 WHEN 'the-front-end-thesis-tested' THEN 3 ELSE 4 END, id) AS pos
+res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'rust-to-bytes-followed' THEN 1 WHEN 'languages-by-where-they-join' THEN 2 WHEN 'the-front-end-thesis-tested' THEN 3 WHEN 'syntax-as-a-view-systems' THEN 4 WHEN 'ideas-as-structure-systems' THEN 5 WHEN 'the-parts-of-an-idea' THEN 6 ELSE 7 END, id) AS pos
           FROM research WHERE about = (SELECT id FROM qid) AND id NOT LIKE '%-how-it-stands'),
 cited AS (
     SELECT DISTINCT trim(x) AS sid FROM (
         SELECT unnest(string_split(sources, ',')) AS x FROM research WHERE about = (SELECT id FROM qid) AND sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM layers WHERE sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM languages WHERE sources IS NOT NULL
-        UNION ALL SELECT unnest(string_split(sources, ',')) FROM tools WHERE sources IS NOT NULL)),
-ord_of AS (SELECT * FROM (VALUES (1, 'skin-round-trip-measured'), (2, 'layer-views-asked-of-rustc'), (3, 'rustc-public-read-on-stable'), (4, 'other-backends-run')) AS o(n, item)),
+        UNION ALL SELECT unnest(string_split(sources, ',')) FROM tools WHERE sources IS NOT NULL
+        UNION ALL SELECT unnest(string_split(sources, ',')) FROM itools WHERE sources IS NOT NULL
+        UNION ALL SELECT unnest(string_split(sources, ',')) FROM idea_parts WHERE sources IS NOT NULL
+        UNION ALL SELECT unnest(string_split(sources, ',')) FROM idea_relations WHERE sources IS NOT NULL)),
+ord_of AS (SELECT * FROM (VALUES (1, 'skin-round-trip-measured'), (2, 'layer-views-asked-of-rustc'), (3, 'rustc-public-read-on-stable'), (4, 'other-backends-run'), (5, 'ideas-encoded-measured'), (6, 'realised-by-rust-checked'), (7, 'idea-gaps-proposed-to-idealkb')) AS o(n, item)),
 steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), coalesce((SELECT n FROM ord_of WHERE item = backlog.id), 99), opened, id) AS pos FROM backlog
-           WHERE status IN ('open', 'in-progress') AND (about = (SELECT id FROM qid) OR id IN (SELECT tracked_by FROM d)))
+           WHERE status IN ('open', 'in-progress') AND (about = (SELECT id FROM qid) OR id IN (SELECT tracked_by FROM da)))
 
 SELECT 0 AS ord, '# A program''s composition' || chr(10) || chr(10)
     || '**The question.** ' || (SELECT says FROM pl WHERE aspect = 'problem') || chr(10) || chr(10)
@@ -89,7 +99,7 @@ UNION ALL SELECT 200, '## 2. From text to the CPU: one function, every layer' ||
     || 'One small program - `sum_of_squares(xs: &[u32]) -> u32 { xs.iter().map(|x| x * x).sum() }` called on `vec![1, 2, 3, 4]`, exit status 30 - compiled on the author''s machine and printed at every layer. Each box is a layer; its colour says whether the layer above can be had back from it.' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
     || (SELECT string_agg('    subgraph st_' || st.stage || '["' || st.label || '"]' || chr(10) || '        direction LR' || chr(10)
-            || (SELECT string_agg('        ' || m.nid || '["' || m.pos || '. ' || m.name || '"]', chr(10) ORDER BY m.pos) FROM main m WHERE m.stage = st.stage) || chr(10) || '    end', chr(10) ORDER BY st.pos) FROM stages st) || chr(10)
+            || (SELECT string_agg('        ' || m.nid || '["' || m.pos || '. ' || m.name || '"]', chr(10) ORDER BY m.pos) FROM main m WHERE m.stage = st.stage) || chr(10) || '    end', chr(10) ORDER BY st.pos) FROM cstages st) || chr(10)
     || (SELECT string_agg('    ' || a.nid || ' --> ' || b.nid, chr(10) ORDER BY a.pos) FROM (SELECT *, row_number() OVER (ORDER BY pos) AS k FROM main WHERE id <> 'llvm-globalisel') a JOIN (SELECT *, row_number() OVER (ORDER BY pos) AS k FROM main WHERE id <> 'llvm-globalisel') b ON b.k = a.k + 1) || chr(10)
     || '    llvm_ir_optimised -. "or, the default on AArch64 at -O0" .-> llvm_globalisel -.-> llvm_machineinstr' || chr(10)
     || (SELECT string_agg('    ' || x.nid || '["' || x.name || '<br/><i>not run here</i>"]' || chr(10) || '    rust_mir_optimised -.-> ' || x.nid || ' -.-> elf_object', chr(10) ORDER BY x.toolchain) FROM l x WHERE x.toolchain NOT IN ('rustc-llvm', 'linux')) || chr(10)
@@ -197,37 +207,115 @@ UNION ALL SELECT 700 + v.pos, '<details><summary><b>' || v.label || '</b> (' || 
     || '</details>' || chr(10)
     FROM viewsv v JOIN tools c ON c.views = v.views GROUP BY v.pos, v.label
 
--- 8: the findings
-UNION ALL SELECT 800, '## 8. What was found' || chr(10) || chr(10)
+-- 8: the idea layers
+UNION ALL SELECT 800, '## 8. Above the text: the idea layers' || chr(10) || chr(10)
+    || (SELECT says FROM ipl WHERE aspect = 'plainly') || chr(10) || chr(10)
+    || 'The parts and their relations, as the traditions name them. Colour says whether this base already holds a part as a row of its own (green), only inside other records'' text (amber), or nowhere (red); a solid edge is carried by a field that links two rows, a dashed one only in text or not at all.' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
+    || (SELECT string_agg('    subgraph s_' || sd.side || '["' || sd.label || ' - ' || sd.says || '"]' || chr(10) || '        direction TB' || chr(10)
+            || (SELECT string_agg('        ' || p.nid || '["' || p.name || '"]', chr(10) ORDER BY p.pos) FROM parts p WHERE p.side = sd.side) || chr(10) || '    end', chr(10) ORDER BY sd.pos) FROM sides sd) || chr(10)
+    || '    p_code[["code: the lossless tree"]]' || chr(10) || '    p_bytes[["bytes: 21 layers down"]]' || chr(10)
+    || (SELECT string_agg('    p_' || replace(r.from_part, '-', '_') || CASE WHEN r.held = 'yes' THEN ' -->|"' ELSE ' -.->|"' END || r.relation || '"| p_' || replace(r.to_part, '-', '_'), chr(10) ORDER BY r.id) FROM rels r) || chr(10)
+    || '    classDef yes fill:#dcfce7,stroke:#15803d,color:#111827' || chr(10)
+    || '    classDef partly fill:#fef3c7,stroke:#b45309,color:#111827' || chr(10)
+    || '    classDef no fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
+    || (SELECT string_agg('    class ' || ids || ' ' || held, chr(10)) FROM (SELECT held, string_agg(nid, ',' ORDER BY pos) AS ids FROM parts GROUP BY held)) || chr(10)
+    || '    linkStyle ' || (SELECT string_agg(CAST(k - 1 AS VARCHAR), ',') FROM (SELECT id, held, row_number() OVER (ORDER BY id) AS k FROM rels) WHERE held = 'no') || ' stroke:#b91c1c,stroke-width:2px' || chr(10)
+    || '```' || chr(10) || chr(10)
+    || '*What to see: ' || (SELECT count(*) FROM parts WHERE held = 'yes') || ' of ' || (SELECT count(*) FROM parts) || ' parts are rows here already, ' || (SELECT count(*) FROM parts WHERE held = 'partly') || ' live inside other records'' text, ' || (SELECT count(*) FROM parts WHERE held = 'no') || ' nowhere (' || (SELECT string_agg(lower(name), '; ' ORDER BY pos) FROM parts WHERE held = 'no') || '). '
+    || (SELECT count(*) FROM rels WHERE held = 'yes') || ' of ' || (SELECT count(*) FROM rels) || ' relations are carried by a field. The red edges into code are the gap that matters most: nothing links an idea down to what realises it.*' || chr(10) || chr(10)
+    || 'Ask: `tad q idea-parts` (`--held yes|partly|no`), `tad q idea-relations`' || chr(10)
+
+UNION ALL SELECT 800 + sd.pos, '<details><summary><b>' || sd.label || '</b> (' || count(p.id) || ') - ' || sd.says || '</summary>' || chr(10) || chr(10)
+    || '| Part | What it is | Named by | In this research | Held here | |' || chr(10) || '|---|---|---|---|---|---|' || chr(10)
+    || string_agg('| **' || p.name || '** | ' || replace(p.defined, '|', '/') || ' | ' || replace(p.named_by, '|', '/') || ' | ' || replace(coalesce(p.example, ''), '|', '/')
+        || ' | ' || replace(coalesce(p.held_in, '-'), '|', '/') || ' | ' || p.held || ' |', chr(10) ORDER BY p.pos) || chr(10) || chr(10) || '</details>' || chr(10)
+    FROM sides sd JOIN parts p ON p.side = sd.side GROUP BY sd.pos, sd.label, sd.says
+
+UNION ALL SELECT 805, '<details><summary><b>The ' || count(*) || ' relations</b>, each with who names it and the field that carries it here</summary>' || chr(10) || chr(10)
+    || '| From | Relation | To | Named by | Carried by | Held |' || chr(10) || '|---|---|---|---|---|---|' || chr(10)
+    || string_agg('| ' || r.from_part || ' | **' || r.relation || '** | ' || r.to_part || ' | ' || replace(replace(r.named_by, '|', '/'), '\', '') || ' | ' || replace(coalesce(r.held_in, '-'), '|', '/') || ' | ' || r.held || ' |', chr(10) ORDER BY r.from_part, r.relation) || chr(10) || chr(10) || '</details>' || chr(10)
+    FROM rels r
+
+UNION ALL SELECT 810, '### Who held ideas as structure' || chr(10) || chr(10)
+    || '| System | The structure it holds | Where it stopped, or what was learned | Stance |' || chr(10) || '|---|---|---|---|' || chr(10)
+    || string_agg('| ' || CASE WHEN c.home IS NOT NULL THEN '[' || c.name || '](' || c.home || ')' ELSE c.name END || ' | ' || replace(coalesce(c.holds, ''), '|', '/') || ' - ' || replace(c.types, '|', '/')
+        || ' | ' || replace(coalesce(c.broke, ''), '|', '/') || ' | **' || c.stance || '** ' || replace(coalesce(c.why, ''), '|', '/') || ' |', chr(10) ORDER BY c.stance, c.name) || chr(10) || chr(10)
+    || '*What to see: reasoning, goals and meaning are all modelled apart from words somewhere; only the Lean blueprints carry an idea down to code and let the machine check the link.* Ask: `tad q candidates --family idea-model`' || chr(10)
+    FROM itools c
+
+UNION ALL SELECT 820, '### This research, as an idea graph' || chr(10) || chr(10)
+    || 'The same idea as the prose of this page, drawn from the rows alone - turns, the question, research, decisions, backlog, tests - with no sentence re-read. The prose is one rendering; this is another.' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
+    || '    q(("question:<br/>' || (SELECT id FROM qid) || '"))' || chr(10)
+    || (SELECT string_agg('    t_' || replace(t.id, '-', '_') || '[/"the author, ' || substr(CAST(t."at" AS VARCHAR), 12, 5) || '"/] -->|asks| q', chr(10) ORDER BY t."at") FROM turns t WHERE t.about = (SELECT id FROM qid)) || chr(10)
+    || coalesce((SELECT string_agg('    t_' || replace(t.after, '-', '_') || ' -.->|then| t_' || replace(t.id, '-', '_'), chr(10)) FROM turns t WHERE t.about = (SELECT id FROM qid) AND t.after IS NOT NULL), '') || chr(10)
+    || (SELECT string_agg('    r_' || replace(r.id, '-', '_') || '["research:<br/>' || replace(r.id, '-', ' ') || '"] -->|evidence for| q', chr(10) ORDER BY r.pos) FROM res r) || chr(10)
+    || (SELECT string_agg('    r_' || replace(x.research, '-', '_') || ' ==>|supports| d_' || replace(x.id, '-', '_'), chr(10)) FROM da x WHERE x.research IS NOT NULL) || chr(10)
+    || (SELECT string_agg('    d_' || replace(x.id, '-', '_') || '{{"decision:<br/>' || replace(substr(x.id, 12), '-', ' ') || '"}}', chr(10)) FROM da x) || chr(10)
+    || coalesce((SELECT string_agg('    d_' || replace(x.id, '-', '_') || ' -->|amends| d_' || replace(x.amends, '-', '_'), chr(10)) FROM da x WHERE x.amends IS NOT NULL), '') || chr(10)
+    || coalesce((SELECT '    d_' || replace(answered_by, '-', '_') || ' ==>|answers| q' FROM questions WHERE id = (SELECT id FROM qid) AND answered_by IS NOT NULL), '') || chr(10)
+    || (SELECT string_agg('    d_' || replace(x.id, '-', '_') || ' -->|carried out by| b_' || replace(x.tracked_by, '-', '_'), chr(10)) FROM da x WHERE x.tracked_by IS NOT NULL) || chr(10)
+    || (SELECT string_agg('    b_' || replace(st.id, '-', '_') || '["work:<br/>' || replace(st.id, '-', ' ') || '"]', chr(10) ORDER BY st.pos) FROM steps st) || chr(10)
+    || coalesce((SELECT string_agg('    b_' || replace(trim(b), '-', '_') || ' -.->|before| b_' || replace(st.id, '-', '_'), chr(10)) FROM steps st, unnest(string_split(st.blocked_by, ',')) AS u(b) WHERE st.blocked_by IS NOT NULL), '') || chr(10)
+    || coalesce((SELECT string_agg('    b_' || replace(st.id, '-', '_') || ' -->|proved by| f_' || replace(regexp_extract(st.proof, '([a-z_]+)\.rs', 1), '-', '_') || '[["test:<br/>' || regexp_extract(st.proof, '([a-z_]+\.rs)', 1) || '"]]', chr(10)) FROM steps st WHERE st.proof LIKE '%.rs%'), '') || chr(10)
+    || '    classDef dec fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10) || '    classDef tst fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10)
+    || '    class ' || (SELECT string_agg('d_' || replace(id, '-', '_'), ',') FROM da) || ' dec' || chr(10)
+    || coalesce('    class ' || (SELECT string_agg('f_' || regexp_extract(proof, '([a-z_]+)\.rs', 1), ',') FROM steps WHERE proof LIKE '%.rs%') || ' tst' || chr(10), '')
+    || '```' || chr(10) || chr(10)
+    || '*What to see: every edge here is a field of a row (turns.about and after, decisions.research, amends and tracked_by, questions.answered_by, backlog.blocked_by and proof). The red tests fail today - the leaves still to be realised.*' || chr(10)
+
+-- 9: from idea to bytes
+UNION ALL SELECT 900, '## 9. From idea to bytes, in one drawing' || chr(10) || chr(10)
+    || 'Every layer this research found, from the idea down to the CPU, with the relations between them. It can be drawn honestly only with its seams marked: the step from idea to code is made by people and is held nowhere today; the steps from code to bytes are computed; and the reasons do not travel below the source text.' || chr(10) || chr(10)
+    || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
+    || '    subgraph idea["The idea - its parts and relations (tad rows)"]' || chr(10) || '        direction LR' || chr(10)
+    || (SELECT string_agg('        i_' || sd.side || '["<b>' || sd.label || '</b><br/>' || (SELECT string_agg(lower(p.name), '<br/>' ORDER BY p.pos) FROM parts p WHERE p.side = sd.side) || '"]', chr(10) ORDER BY sd.pos) FROM sides sd) || chr(10)
+    || '        i_why -->|asks for| i_what' || chr(10) || '        i_what -->|weighed in| i_whether' || chr(10) || '        i_whether -->|decides| i_how' || chr(10)
+    || '    end' || chr(10)
+    || '    subgraph code["The program written"]' || chr(10) || '        src["source text<br/>held as the lossless tree"]' || chr(10) || '    end' || chr(10)
+    || (SELECT string_agg('    subgraph g_' || st.stage || '["' || st.label || '"]' || chr(10) || '        n_' || st.stage || '["' || (SELECT string_agg(m.name, '<br/>' ORDER BY m.pos) FROM main m WHERE m.stage = st.stage AND m.pos > 0) || '"]' || chr(10) || '    end', chr(10) ORDER BY st.pos) FROM cstages st) || chr(10)
+    || '    i_how -. "is realised by<br/>(made by people; checked as the Lean blueprints check it -<br/>held nowhere today)" .-> src' || chr(10)
+    || '    src -->|"parsed, expanded,<br/>typed (rustc)"| n_front' || chr(10) || '    n_front --> n_middle' || chr(10) || '    n_middle -->|"hand-over to LLVM"| n_back' || chr(10)
+    || '    n_back --> n_object --> n_link --> n_load --> n_run' || chr(10)
+    || '    lost["does not travel down:<br/>' || (SELECT replace(replace(drops, '"', ''), ',', ',<br/>') FROM stages WHERE track = 'software' AND pos = 2) || '"]' || chr(10)
+    || '    src -.- lost' || chr(10)
+    || '    classDef seam fill:#fee2e2,stroke:#b91c1c,color:#111827' || chr(10) || '    classDef ideaclass fill:#dbeafe,stroke:#1d4ed8,color:#111827' || chr(10)
+    || '    class lost seam' || chr(10) || '    class i_why,i_what,i_whether,i_how ideaclass' || chr(10)
+    || '```' || chr(10) || chr(10)
+    || '*What to see: blue is held as rows and rendered by queries; below the source text everything is computed (section 2). The dashed red seam is where the honesty of the drawing lies: the link from an idea to its code is not computed but made, and the reasons, the rejected ways and what was taken for granted stay above it - the base''s own stages table says so (stage 2, source text, drops them), after Naur: the theory of a program lives in people, and in rows if they are kept.*' || chr(10)
+
+-- 10: the findings
+UNION ALL SELECT 1050, '## 10. What was found' || chr(10) || chr(10)
     || string_agg(pos || '. **' || brief || '**', chr(10) ORDER BY pos) || chr(10) FROM res
-UNION ALL SELECT 800 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
+UNION ALL SELECT 1050 + r.pos, '<details><summary>' || r.brief || '</summary>' || chr(10) || chr(10)
     || '*Asked:* ' || r.question || chr(10) || chr(10) || r.found || chr(10) || chr(10)
     || coalesce('*Material:* [' || r.material || '](../' || r.material || ')' || chr(10) || chr(10), '')
     || 'Ask: `tad q row --id ' || r.id || '`' || chr(10) || chr(10) || '</details>' || chr(10) FROM res r
 
 -- 9: the decision
-UNION ALL SELECT 900, '## 9. The decision' || chr(10) || chr(10) || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
+UNION ALL SELECT 1100 + CASE WHEN d.amends IS NULL THEN 0 ELSE 1 END, CASE WHEN d.amends IS NULL THEN '## 11. The decisions' || chr(10) || chr(10) ELSE '' END || '**' || d.brief || '** (`' || d.id || '`, ' || CAST(d.date AS VARCHAR) || ')' || chr(10) || chr(10)
     || d.decision || chr(10) || chr(10) || '*Why.* ' || d.why || chr(10) || chr(10)
     || '<details><summary>What was weighed and not chosen</summary>' || chr(10) || chr(10) || d.rejected || chr(10) || chr(10) || '</details>' || chr(10) || chr(10)
-    || '*Binds:* ' || coalesce(d.scope, 'not said') || '.' || chr(10) FROM d
+    || '*Binds:* ' || coalesce(d.scope, 'not said') || '.' || coalesce(' *Amends:* `' || d.amends || '`.', '') || chr(10) FROM da d
 
 -- 10: next
-UNION ALL SELECT 1000, '## 10. Next, and what proves each done' || chr(10) || chr(10)
+UNION ALL SELECT 1200, '## 12. Next, and what proves each done' || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart LR' || chr(10)
     || string_agg('    ' || replace(id, '-', '_') || '["' || replace(id, '-', ' ') || '"]', chr(10) ORDER BY pos) || chr(10)
     || coalesce((SELECT string_agg('    ' || replace(trim(b), '-', '_') || ' --> ' || replace(st.id, '-', '_'), chr(10))
                  FROM steps st, unnest(string_split(st.blocked_by, ',')) AS u(b) WHERE st.blocked_by IS NOT NULL), '') || chr(10)
     || '```' || chr(10) || chr(10)
     || '| Step | For | Waits on | Proof |' || chr(10) || '|---|---|---|---|' || chr(10)
-    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'rust-ide-one%' THEN 'rust-ide-one' WHEN needs = 'research' THEN 'one-research' ELSE 'its builder' END
+    || string_agg('| ' || replace(title, '|', '/') || ' | ' || CASE WHEN title LIKE 'rust-ide-one%' THEN 'rust-ide-one' WHEN title LIKE 'A blueprint%' THEN 'tad or rust-ide-one' WHEN needs = 'research' THEN 'one-research' ELSE 'its builder' END
         || ' | ' || replace(coalesce(waits, '-'), '|', '/') || ' | ' || replace(coalesce(proof, 'not said'), '|', '/') || ' |', chr(10) ORDER BY pos) || chr(10) || chr(10)
-    || 'The failing test: [skin_round_trip.rs](../research/a-program-composition/2026-12-07/skin_round_trip.rs). Ask: `tad q next --about a-program-composition`' || chr(10) FROM steps
+    || 'The failing tests: [skin_round_trip.rs](../research/a-program-composition/2026-12-07/skin_round_trip.rs), [idea_realised_by.rs](../research/a-program-composition/2026-12-07/idea_realised_by.rs). Ask: `tad q next --about a-program-composition`' || chr(10) FROM steps
 
 -- 11: where it came from
-UNION ALL SELECT 1100, '## 11. Where it came from' || chr(10) || chr(10)
+UNION ALL SELECT 1300, '## 13. Where it came from' || chr(10) || chr(10)
     || string_agg('*The author, ' || CAST(t."at" AS VARCHAR) || ':* "' || t.text || '" (`tad q row --id ' || t.id || '`)', chr(10) || chr(10) ORDER BY t."at") || chr(10)
     FROM turns t WHERE t.about = (SELECT id FROM qid)
-UNION ALL SELECT 1101, '<details><summary>The ' || count(*) || ' sources, each with what was taken and the day it was read</summary>' || chr(10) || chr(10)
+UNION ALL SELECT 1301, '<details><summary>The ' || count(*) || ' sources, each with what was taken and the day it was read</summary>' || chr(10) || chr(10)
     || string_agg('- [' || src.title || '](' || src.url || ') - ' || coalesce(src.takes, ''), chr(10) ORDER BY src.id) || chr(10) || chr(10) || '</details>' || chr(10)
     FROM sources src JOIN cited c ON c.sid = src.id
 ORDER BY ord;

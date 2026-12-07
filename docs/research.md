@@ -1288,3 +1288,78 @@ About
 
 Material
 : research/a-programs-surface/2026-12-07/
+
+
+<a id="ideas-as-structure-systems"></a>
+### ideas-as-structure-systems
+
+Date
+: 2026-12-07
+
+Brief
+: 34 systems held ideas as structure; only the Lean blueprints link an idea down to code with a machine check; the rest stop at reasoning, or link code by marker or prose
+
+Question
+: Who has modelled ideas, reasoning or design intent as structure apart from its words - and who follows it down to code?
+
+Found
+: Read 2026-12-07 (tad q candidates --family idea-model). Reasoning: IBIS (issue, position, argument), Toulmin (claim, data, warrant, backing, qualifier, rebuttal), AIF (statements joined only through typed inference, conflict and preference nodes - every relation a node), Argdown (text to maps), Kialo. Rationale: QOC, DRL, ADRs and MADR. Goals: KAOS (refinement, obstacles, agents, operations), i* (standard unfinished), GSN (goal to strategy to evidence - our failing-test convention). Meaning: concept maps, conceptual graphs, OWL and BFO, AMR (one graph for sentences that mean the same, one sentence at a time), FrameNet, RST. Down to code: literate programming and org-babel hold code inside one-order prose; traceability (OSLC RM's implementedBy, validatedBy; ReqIF; SysML v2; Sphinx-Needs and StrictDoc markers) links code but only checks the link exists; the Lean blueprints (leanblueprint 2020, Verso Blueprint, LeanArchitect 2026) keep a graph of statements with uses edges, each realised by a Lean declaration that the checker confirms, sorry marking not done, rendered as prose, PDF, an interactive graph and a progress page - and LeanArchitect now works the edges out of the code because writing them twice drifted. Renderings: Victor's explorable explanations make an idea something to move. Obstacles named by those who tried: capture costs now and pays later (Burge; Buckingham Shum and Hammond), decisions vaporise unrecorded (Jansen and Bosch), what is written twice diverges (LeanArchitect), formality fights adoption (iStar, Formal Abstracts, AMR's cost, RST's disagreement).
+
+Sources
+: leanblueprint-repo,verso-blueprint-repo,leanarchitect-2026,lean-fro-roadmap-y4,formal-abstracts,aif-wikipedia,ibis-wikipedia,argdown,kialo-wikipedia,madr,istar2-guide,gsn-v3,bfo-iso,novak-canas-cmap,amr-2013,rst-sfu,reqif-omg,oslc-rm-21,sysml-v2-release,sphinx-codelinks,strictdoc-guide,pide-2019,victor-ladder,victor-explorable,burge-dr-uncertainty,shum-hammond-1994,jansen-bosch-2005,knuth-literate
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
+
+
+<a id="the-parts-of-an-idea"></a>
+### the-parts-of-an-idea
+
+Date
+: 2026-12-07
+
+Brief
+: An idea is 20 kinds of part on four sides - why, what, whether, how - joined by 29 typed relations; the traditions share a core, and none claims the set is complete
+
+Question
+: What is the complete set of what makes an idea, and how do its parts relate?
+
+Found
+: Read 2026-12-07 across philosophy (Aristotle's four causes, Peirce's abduction-deduction-induction, Hempel), argument (Toulmin, Walton, AIF), knowledge representation (frames, conceptual graphs, OWL, AMR and PropBank, FrameNet, Schank, RST), learning (Bloom's knowledge types, Novak), design (Polya, IBIS, QOC, KAOS, Alexander's pattern form) and mathematics (definition, statement, proof, Hoare's specification). The 20 parts (tad q idea-parts): why - question, purpose, consequence; what - concept, definition, instance, part, analogy; whether - claim, reason, evidence, assumption, criterion, option, objection, decision; how - procedure, agent, specification, test. The 29 relations (tad q idea-relations): answers, supports, licenses, attacks, is preferred to, assesses, must hold for, is refined into, achieves, answers for, obstructs, resolves, is an instance of, is a kind of, defines, uses, is part of, verifies, is tested by, causes, is a perspective on, replaces, was said by, waits on - and, leaving the idea, is realised by (code) and is lowered to (bytes). Four rules recur: a relation is itself a thing that can be backed or attacked (AIF; Toulmin's warrant is a statement); status (hypothesis, proved, probable) is a property, not a part (Toulmin's qualifier, Peirce's modes, the blueprint's colours); purpose is disputed as an explanation (Aristotle's final cause against Hempel's laws); and no tradition gives the whole - each covers one side, so the set stays open, with Novak's free linking phrase as the fallback. The author's four - reasonings, purposes, concepts, algorithms - are reason, purpose, concept and procedure here; the traditions add sixteen.
+
+Sources
+: aristotle-causes,peirce-sep,hempel-dn,toulmin-model,walton-schemes,aif-wikipedia,sowa-thematic,owl2-primer,amr-guidelines,framenet-wikipedia,schank-cd,rst-sfu,bloom-revised,novak-canas-cmap,ibis-wikipedia,qoc-maclean,kaos-lamsweerde,alexandrian-form,leanblueprint-repo,hoare-1969,gsn-v3,oslc-rm-21
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/
+
+
+<a id="the-base-as-idea-layers"></a>
+### the-base-as-idea-layers
+
+Date
+: 2026-12-07
+
+Brief
+: This base already holds 9 of an idea's 20 parts as rows and 9 of its relations as fields; assumption, procedure and consequence are nowhere, and nothing links an idea down to code
+
+Question
+: Which of tad's existing tables already are idea layers, what is missing, and can one drawing go from idea to bytes honestly?
+
+Found
+: Counted 2026-12-07 from idea_parts.held and idea_relations.held (tad q idea-parts, tad q idea-relations). Rows of their own: question (questions), concept and definition (notions), instance (examples), evidence (sources, measures, material), decision (decisions), analogy (teachings) and more. Inside other records' text only: purpose (turns, plain), claim (a research's brief holds one, found the rest), reason (decisions.why), criterion (rulings), option (candidates; decisions.rejected), objection (pains, risks), agent (decisions.scope), part, specification and test (backlog.proof names a test). Nowhere: assumption, procedure, consequence. Relations carried by a field: decisions.research (supports), questions.answered_by (answers), examples.notion (instance of), teachings.feeds (perspective on), decisions.supersedes and amends (replaces), turns.about (was said by), backlog.blocked_by (waits on), decisions.tracked_by (achieves, in part), pains.root (causes). Missing: assumes, is a kind of, uses, is part of - and the downward link, is realised by code. The base's own stages table already names the idea layer - stage 1, 'a wish, and an understanding in someone's head' (Naur's theory building) - and says what source text drops: the reasons, the ways rejected, what was taken for granted. So one drawing from idea to bytes can be drawn honestly only with its seams marked: idea to code is many-to-many and made by people (held nowhere today, checkable only as the blueprints check it); code to bytes is computed (the 21 layers); and below source text the idea does not travel - only names (as symbols, until stripped) and the code's own structure, never the reasons.
+
+Sources
+: naur-theory-building,jansen-bosch-2005,leanarchitect-2026,composition-run-2026-12-07
+
+About
+: a-program-composition
+
+Material
+: research/a-program-composition/2026-12-07/

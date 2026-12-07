@@ -19,3 +19,8 @@ The page docs/a-program-composition.md quotes these files; the rows (tad q layer
 - `skin_round_trip.rs` - the failing test: Rust shown in an s-expression skin over rust-analyzer's lossless tree and
   read back must give the same text byte for byte; what the skin cannot spell is listed. It fails today: no skin.
 - Absolute paths of the scratch directory are replaced by `.`; nothing else was edited.
+- `idea_realised_by.rs` - the failing test of the idea layers (added the same day, after the author's second turn):
+  an idea row names the Rust items that realise it, and a check reading the code says whether each exists and is
+  done (todo!() is not), and works out which ideas use which from the calls. It fails today: no blueprint crate.
+  The two surveys behind the idea layers were read-only research; their findings are the rows `ideas-as-structure-systems` and
+  `the-parts-of-an-idea`, their sources in `tad q row`.
