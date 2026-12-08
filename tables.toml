@@ -2755,7 +2755,8 @@ field = "stage_hooks.layer"
 to = ["layers"]
 
 # A composed page: a page for people written whole by one query - its md column, in order - beside the pages tad
-# renders one per table. page: where it is written, from the base's top (docs/composed/NAME.md; OVERVIEW.md, the
+# renders one per table. page: where it is written, from the base's top (docs/composed/NAME.md, or docs/composed/FOLDER/NAME.md
+# for a kind of page that has its own folder - how-is/ for how a thing of the world works; OVERVIEW.md, the
 # front page, stays at the top); query: the named query that writes it (queries/QUERY.sql); about: the subject it
 # answers; brief: what the page holds, in a line. bin/compose-pages.sh writes every one, and CI fails when a page
 # is not what its query writes (decision 2026-12-07-composed-pages-are-rows-and-checked).
@@ -2766,7 +2767,7 @@ key = ["page"]
 name = "page"
 type = "string"
 required = true
-pattern = "^(docs/composed/([a-z0-9]+(-[a-z0-9]+)*|README)\\.md|OVERVIEW\\.md)$"
+pattern = "^(docs/composed/([a-z0-9]+(-[a-z0-9]+)*/)?[a-z0-9]+(-[a-z0-9]+)*\\.md|docs/composed/README\\.md|OVERVIEW\\.md)$"
 
 [[tables.composed_pages.fields]]
 name = "query"
@@ -2787,3 +2788,206 @@ required = true
 [[rules.references]]
 field = "composed_pages.about"
 to = ["notions", "candidates", "pains", "questions", "backlog"]
+
+# A stage of Rust's compilation, from the build plan to the executable, or one of its substages (parent names the
+# stage it is part of; flow: next when it takes what the substage before it gives, under when it serves its whole
+# stage): what lives there (the data), what happens there, what comes in from the step before and what
+# goes out to the next, the program or crate that does it with where it is in the world (where_url: its source or
+# its page on crates.io), and what puts it on the pipeline (started_by: who calls it). short is an abbreviation the
+# stage is known by and short_for what its letters stand for; layer names the form of the program it makes (the
+# layers table). One structure for docs/composed/how-is/compilation-lowering-pipeline.md and every page that draws
+# the pipeline. observed_on and observed_from: the day and what the names were checked against.
+[tables.pipeline_stages]
+key = ["id"]
+
+[[tables.pipeline_stages.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.pipeline_stages.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "parent"
+type = "string"
+
+[[tables.pipeline_stages.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "flow"
+type = "string"
+required = true
+enum = ["next", "under"]
+
+[[tables.pipeline_stages.fields]]
+name = "short"
+type = "string"
+
+[[tables.pipeline_stages.fields]]
+name = "short_for"
+type = "string"
+
+[[tables.pipeline_stages.fields]]
+name = "lives"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "happens"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "comes_in"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "goes_out"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "done_by"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "where_url"
+type = "string"
+required = true
+pattern = "^https://"
+
+[[tables.pipeline_stages.fields]]
+name = "started_by"
+type = "string"
+required = true
+
+[[tables.pipeline_stages.fields]]
+name = "layer"
+type = "string"
+
+[[tables.pipeline_stages.fields]]
+name = "observed_on"
+type = "date"
+
+[[tables.pipeline_stages.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.pipeline_stages.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[rules.references]]
+field = "pipeline_stages.parent"
+to = ["pipeline_stages"]
+
+[[rules.references]]
+field = "pipeline_stages.layer"
+to = ["layers"]
+
+# A graph that lives along Rust's lowering chain (question graph-in-lowering-chain), at one step of the pipeline
+# (step: a row of pipeline_stages): its nodes and edges in words, what holds it, what goes in and comes out, how a
+# Rust program reaches it - entry (stable, crate: a published crate linked in, nightly, rustc-dev, file: only as a
+# file written out, none) and live (held in our own process as it changes, read from a file written out, or not
+# reached) - and its cost to take into the project. nodes and edges are what our own run counted on the day and from
+# what observed_on and observed_from name; null is not measured yet.
+[tables.chain_graphs]
+key = ["id"]
+
+[[tables.chain_graphs.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.chain_graphs.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "step"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "name"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "holds"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "graph"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "goes_in"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "comes_out"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "entry"
+type = "string"
+required = true
+enum = ["stable", "crate", "nightly", "rustc-dev", "file", "none"]
+
+[[tables.chain_graphs.fields]]
+name = "how"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "live"
+type = "string"
+required = true
+enum = ["in-process", "written-out", "none"]
+
+[[tables.chain_graphs.fields]]
+name = "cost"
+type = "string"
+required = true
+
+[[tables.chain_graphs.fields]]
+name = "nodes"
+type = "integer"
+
+[[tables.chain_graphs.fields]]
+name = "edges"
+type = "integer"
+
+[[tables.chain_graphs.fields]]
+name = "observed_on"
+type = "date"
+
+[[tables.chain_graphs.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.chain_graphs.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[rules.references]]
+field = "chain_graphs.step"
+to = ["pipeline_stages"]

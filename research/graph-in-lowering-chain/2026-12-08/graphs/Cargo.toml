@@ -1,0 +1,30 @@
+# The graphs along Rust's lowering chain, read live by one Rust program (research graph-in-lowering-chain, 2026-12-08).
+# src/bin/ra.rs - rust-analyzer's crate graph, definitions, the graph of references between definitions and each
+# function's control flow (its own MIR), held in-process from grenudi's rhizoid cutting of rust-analyzer;
+# src/bin/llvm.rs - LLVM's values and their uses, through the system's libLLVM (llvm-sys); src/bin/objects.rs - the
+# linker's graph of symbols and relocations (object); src/bin/dumps.rs - what rustc only writes out (its query
+# dependency graph, its MIR), counted. ../units/ holds cargo's unit graph, kept apart: the cargo crate is heavy.
+[package]
+name = "graphs"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+description = "The graphs along Rust's lowering chain, read live by one Rust program and counted"
+
+[dependencies]
+# rust-analyzer from grenudi's rhizoid cutting, at the cut tag rust-lowering-chains-lensed pins: the crates as they
+# are, by their own names. `--config 'patch."https://github.com/grenudi/rust-analyzer".NAME.path=DIR'` (what
+# `rhizoid use-worktree` writes) builds against a worktree of the cutting instead.
+cfg = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+hir-def = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+hir = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+ide-db = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+load-cargo = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+project-model = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+syntax = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+vfs = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+# the system's LLVM 23, which Arch's rustc itself links (libLLVM.so.23.1)
+llvm-sys = { version = "231", features = ["prefer-dynamic"] }
+object = "0.37"
+triomphe = "0.1.14"

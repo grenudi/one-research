@@ -1,0 +1,58 @@
+# Runs of 2026-12-08 on the author's desktop (x86_64, 12 threads, 31 GiB; Arch rustc 1.100.1, system LLVM 23.1.5).
+# Subject: grenudi/rust-ide-one at 36a7fa4 (one package, 8336 lines of Rust), read only; its build went to a scratch target dir.
+
+## rust-analyzer's graphs, in-process: graphs/target/release/ra ~/Projects/grenudi/rust-ide-one
+loaded into rust-analyzer's database in-process in 282.327436ms
+crate graph: 68 crates, 487 dependency edges; 24 of them the workspace's own
+name resolution (DefMap), every crate: 1805 modules, 25784 definitions (541 in the workspace's own crates), asked in 3.275993188s
+reference graph, 40 files of the workspace: 10658 names read, 5373 resolved to a definition; 1081 definitions, 4060 edges (3092 of them to definitions outside, in dependencies or std), asked in 1.111271413s
+  most outgoing: [("run", 231), ("start", 164), ("new", 85), ("route", 81), ("serve", 80)]
+MIR (rust-analyzer's own), 850 functions: 802 bodies lowered (5 not), 39781 basic blocks, 39633 control-flow edges, asked in 627.098107ms
+after one edit in memory (a call to black_box(Duration::ZERO) added to one function): applied in 10.382604ms; graph asked again in 216.772447ms: 1086 definitions (+5), 4066 edges (+6): 6 edges came, 0 went
+
+## the same on one-research's lens crate (research/lens-into-lowering-chain/2026-12-08/lens)
+loaded into rust-analyzer's database in-process in 437.153869ms
+crate graph: 216 crates, 1698 dependency edges; 6 of them the workspace's own
+name resolution (DefMap), every crate: 4137 modules, 50795 definitions (19 in the workspace's own crates), asked in 6.48435378s
+reference graph, 6 files of the workspace: 966 names read, 504 resolved to a definition; 236 definitions, 351 edges (327 of them to definitions outside, in dependencies or std), asked in 1.190250522s
+  most outgoing: [("main", 154), ("host", 47), ("hover", 43), ("made", 27), ("function", 14)]
+MIR (rust-analyzer's own), 15 functions: 14 bodies lowered (0 not), 756 basic blocks, 760 control-flow edges, asked in 5.898151ms
+after one edit in memory (a call to black_box(Duration::ZERO) added to one function): applied in 11.596842ms; graph asked again in 11.723402ms: 242 definitions (+6), 357 edges (+6): 6 edges came, 0 went
+
+## cargo's unit graph, in-process (cargo 0.101.0 linked): units/target/release/units Cargo.toml
+cargo's unit graph for `cargo build`, made in-process in 17.136824ms: 44 units of 25 packages (14 of them build scripts or their runs), 90 dependency edges, 6 roots
+units build itself: cargo crate and its dependencies, 2 min 08 s release from nothing
+
+## rustc's query dependency graph: RUSTC_BOOTSTRAP=1 cargo rustc --lib -- -Z query-dep-graph -Z dump-dep-graph -Z incremental-info --emit=mir,llvm-bc,obj,metadata -C codegen-units=1
+[incremental] Total Node Count: 258206
+[incremental] Total Edge Count: 1576950
+dep_graph.txt as dumped: 1779 lines (rustc's -Z dump-dep-graph keeps only the edges between kinds of query it filters to)
+
+## rustc's MIR as written (--emit=mir): graphs/target/release/dumps OUT/rust_ide_one.mir
+rustc's MIR as written: 652 bodies, 9990 basic blocks, 15565 control-flow edges
+
+## LLVM's values and uses (llvm-sys 231, system libLLVM 23): graphs/target/release/llvm OUT/rust_ide_one.bc
+LLVM module, read in 383.74854ms: 5069 functions defined (589 declared only), 1389 globals; 38506 basic blocks, 198478 instructions; 160549 def-use edges, 41486 control-flow edges, 13963 call edges between functions; counted in 10.481534ms
+
+## the linker's graph of symbols (object 0.37): graphs/target/release/objects OUT/rust_ide_one.o
+object file: 12292 sections; 13213 symbols defined, 569 undefined (to be found in other files); 215147 relocations, 215147 naming a symbol; 15937 edges between symbols
+
+## what a small change rebuilds: graphs built (dev profile, bin ra) against a worktree of the rust-analyzer cutting at 2026-12-07-cut.1,
+## each of its 7 crates patched to the worktree as rhizoid use-worktree writes it (--config patch."https://github.com/grenudi/rust-analyzer".NAME.path=...)
+full, from nothing: 177 crates compiled (28 of them the cutting's), 51.8 s
+nothing changed: 0 crates, 0.1 s
+one line in our own src/bin/ra.rs: 1 crate (graphs), 1.0 s
+one function added to the cutting's hir crate: 4 crates (hir ide-db load-cargo graphs), 2.7 s
+one function added to the cutting's syntax crate: 18 crates (syntax span tt cfg syntax-bridge proc-macro-api base-db mbe hir-expand project-model hir-def test-fixture hir-ty hir-ide hir ide-db load-cargo graphs), 9.8 s
+syntax put back: the same 18 crates, 9.6 s
+
+## the identity tests: cargo test --release --test identity
+test the_names_of_locals_are_not_part_of_a_definition ... FAILED
+test formatting_is_not_part_of_a_definition ... ok
+test a_definition_is_what_it_uses ... FAILED
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+## the machine
+rustc links: librustc_driver-50aae87d32cf0b58.so librustc_driver-50aae87d32cf0b58.so libLLVM.so.23.1 libLLVM.so.23.1 
+rustc-dev: Version : 1:1.100.1-1;Download Size : 85,15 MiB;Installed Size : 343,65 MiB;Build Date : Sat 28 Nov 2026 12:45:00 CET; installed: error: package 'rustc-dev' was not found
+rustup: rustup not found; sccache: sccache not found
