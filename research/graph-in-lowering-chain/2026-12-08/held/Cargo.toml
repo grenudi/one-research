@@ -1,0 +1,12 @@
+# rustc's own graphs held live in our process (research graph-in-lowering-chain, 2026-12-08, backlog rustc-graphs-held):
+# a rustc_driver program linked against Arch's rustc-dev (matched to the installed rust), run by cargo as the
+# workspace's rustc (RUSTC_WORKSPACE_WRAPPER). Built with RUSTC_BOOTSTRAP=1 - the one unstable door: rustc_private.
+[package]
+name = "held"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+description = "rustc's name resolution, DefPathHashes, MIR and query dependency graph held in-process; the reference graph written out"
+
+[workspace]

@@ -15,7 +15,12 @@ desktop, and what a small change in a rhizoid cutting rebuilds.
   `dumps` the MIR rustc writes out. Its tests (`tests/identity.rs`) are the failing test of decision
   2026-12-08-the-rhizome-graph-is-held-at-rust-analyzer: two of three fail until the definition fingerprint exists.
 - [units/](units/) - cargo's unit graph, held by linking cargo 0.101.0 as a crate.
+- [held/](held/) - rustc's own graphs held live, added the same day once the author installed Arch's rustc-dev
+  (research rustc-graphs-measured): a rustc_driver program cargo runs as the library's rustc, built with
+  RUSTC_BOOTSTRAP=1; it holds the crate's definitions, DefPathHashes, MIR and query dependency graph in its process
+  and writes rustc's reference graph. `graphs/src/bin/raedges.rs` writes rust-analyzer's the same way,
+  `graphs/src/compare.rs` lays them side by side and names each difference, `graphs/tests/held.rs` checks that none
+  is unnamed. [held-runs.txt](held-runs.txt) - its counts, and rustc's stable hash asked on identity.rs's cases.
 
-Not here: rustc's graphs held live (rustc-dev is not installed; Arch ships it as the package rustc-dev, the author's
-call), and the rebuild measure's scratch copy (it ran in a scratch folder against a worktree of the cutting, the way
+Not here: the rebuild measure's scratch copy (it ran in a scratch folder against a worktree of the cutting, the way
 `rhizoid use-worktree` patches it - the flags are in runs.txt).

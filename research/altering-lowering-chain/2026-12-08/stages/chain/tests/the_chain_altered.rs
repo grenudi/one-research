@@ -1,9 +1,9 @@
 // The tests of decision 2026-12-08-rust-alters-the-chain-at-its-ends (question altering-lowering-chain): a Rust
 // program alters the lowering chain at its open stages - tokens, the lossless tree, the linker, the binary - and
 // reads MIR through rustc_public, never writing it. Run on 2026-12-08 on grig (Arch rust 1.100.1): the four open
-// stages pass; `mir_is_read_through_rustc_public` fails - rustc_public's rmeta is shipped, rustc-dev is not, so the
-// reader does not link. It passes where rustc-dev is installed, or once rustc_public is on crates.io
-// (backlog mir-read-measured).
+// stages pass; `mir_is_read_through_rustc_public` failed until Arch's rustc-dev 1.100.1 was installed the same day,
+// and passes since (backlog mir-read-measured). rustc-dev must match the installed rust: a rust upgrade without
+// rustc-dev's breaks the reader's build.
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -81,5 +81,12 @@ fn mir_is_read_through_rustc_public() {
     assert!(ok.success(), "mirread links against rustc_public, rustc_driver and rustc_middle - it needs rustc-dev");
     let out = Command::new(dir.join("target/release/mirread")).arg(here().join("inputs/sum.rs")).output().unwrap();
     let said = String::from_utf8_lossy(&out.stdout);
-    assert!(said.lines().any(|l| l.starts_with("sum_of_squares\tblocks ")), "each local function with its MIR counted: {said}");
+    // the same counts as `-Z unpretty=mir` prints as text (4, 2 and 10 blocks, cleanup blocks counted)
+    for line in ["sum::sum_of_squares\tblocks 4\t", "sum::sum_of_squares::{closure#0}\tblocks 2\t", "sum::main\tblocks 10\t"] {
+        assert!(said.lines().any(|l| l.starts_with(line)), "each local function with its MIR counted ({line}): {said}");
+    }
+    // what the text does not give as values: a call's callee as a definition in its crate, each local's type
+    assert!(said.contains("calls\tsum::sum_of_squares\tin crate sum"), "the callee as a definition: {said}");
+    assert!(said.contains("calls\tstd::ops::Mul::mul\tin crate core"), "the closure's multiply, the trait's method: {said}");
+    assert!(said.contains("local types\tu32 | &[u32] |"), "each local's type: {said}");
 }

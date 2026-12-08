@@ -146,7 +146,7 @@ UNION ALL SELECT 500, '## 5. Taking the pipeline into the project' || chr(10) ||
     || '    subgraph pre["`prebuilt by Arch: what we only run`"]' || chr(10) || '        direction LR' || chr(10)
     || '        p1["`librustc_driver.so, which rustc is`"]' || chr(10) || '        p2["`libLLVM.so.23.1, which rustc and llvm-sys link`"]' || chr(10)
     || '    end' || chr(10)
-    || '    dev["`rustc-dev: rustc''s crates to compile against<br/>Arch package, the author''s call`"]' || chr(10)
+    || '    dev["`rustc-dev: rustc''s crates to compile against<br/>Arch package, installed 2026-12-08, kept at rust''s version`"]' || chr(10)
     || '    ra -- "`by tag, or a worktree while we change it (rhizoid use-worktree)`" --> ours' || chr(10)
     || '    pub --> ours' || chr(10) || '    p2 --> ours' || chr(10)
     || '    dev -. "`to hold rustc''s own graphs`" .-> ours' || chr(10) || '    dev -.- p1' || chr(10)
