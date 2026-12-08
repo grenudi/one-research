@@ -1,6 +1,6 @@
 -- The composed pages, as the index of docs/composed/: each page written whole by one query, with what it holds
 -- and the subject it answers, the front page first; how they are made and checked below. Written with the others
--- by bin/compose-pages.sh (its row is docs/composed/README.md). One row per block, in order:
+-- by ikb compose (its row is docs/composed/README.md). One row per block, in order:
 SELECT 0 AS ord, '# The composed pages' || chr(10) || chr(10)
     || '*Each page here is the answer of one query, written down whole from the rows of this base - never by hand. The pages one per table are made on demand, not kept: `tad render` writes them into docs/ (or ask `tad q`). The front page for any reader is [OVERVIEW.md](../../OVERVIEW.md).*' || chr(10) AS md
 UNION ALL SELECT 1, '| Page | What it holds | Subject | Query |' || chr(10) || '|---|---|---|---|' || chr(10)

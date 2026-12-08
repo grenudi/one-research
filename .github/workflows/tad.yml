@@ -14,16 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: tad, from its pinned release
-        run: TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: tad and ikb, from their pinned releases
+        run: TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && IKB_DEST="$HOME/.local/bin" sh bin/install-ikb.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: every row and every rule
         run: tad check
       - name: canonical, the table pages render, and the composed pages fresh
         run: |
           tad engine >/dev/null
-          tad canon && tad render --docs "$RUNNER_TEMP/pages" && sh bin/compose-pages.sh
+          tad canon && tad render --docs "$RUNNER_TEMP/pages" && ikb compose --check
           git add --intent-to-add . && git diff --exit-code --stat || {
             git diff | head -80
-            echo "data/ or docs/composed/ is not what the data writes: run tad canon && sh bin/compose-pages.sh, and commit"; exit 1; }
+            echo "data/ or docs/composed/ is not what the data writes: run tad canon && ikb compose, and commit"; exit 1; }
       - name: every tracked file has a licence (REUSE.toml), its text present
         run: sh bin/check-licences.sh
