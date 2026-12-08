@@ -1,0 +1,25 @@
+# The lens, measured: an editor core and rust-analyzer's tree-maker in one Rust program, sharing the tree in memory.
+# src/lib.rs - what the probes and tests share; src/bin/shape.rs - the lossless tree (ra_ap_syntax) held and edited;
+# src/bin/analysis.rs - the same one level up (ra_ap_ide's analysis host, in-process); tests/ - the decision's tests.
+[package]
+name = "lens"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+description = "The lens measured: rust-analyzer's tree and analysis linked into one Rust program with an editor core"
+
+[dependencies]
+ra_ap_syntax = "=0.0.370"
+ra_ap_ide = "=0.0.370"
+ra_ap_ide_db = "=0.0.370"
+ra_ap_hir = "=0.0.370"
+ra_ap_cfg = "=0.0.370"
+triomphe = "0.1.14"
+# The rejected, measured (src/bin/others.rs): syn, which keeps no comments or spacing, and tree-sitter-rust (C), whose
+# tree holds no text.
+syn = { version = "2", features = ["full", "parsing", "printing"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+prettyplease = "0.2"
+tree-sitter = "0.25"
+tree-sitter-rust = "0.24"

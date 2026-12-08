@@ -1,0 +1,31 @@
+# 2026-12-08 on grig (Arch rust 1.100.1), FILE = rust-ide-one a3fcb00 src/broker.rs (890 lines)
+$ shape FILE
+first shape: 32506 bytes, 16095 elements, 2.647164ms
+keystroke: a letter typed at the end of a name (plan_eviction -> plan_evictions)
+  made anew 4 of 16095 elements (0.02%), 1 tokens, 14 of 32507 bytes re-lexed (0.04%), 94µs; re-shaped: IDENT of 14 bytes; same tree as a full parse: true
+keystroke: a statement typed into a body (tick)
+  made anew 6210 of 16106 elements (38.56%), 3178 tokens, 11957 of 32529 bytes re-lexed (36.76%), 1.222747ms; re-shaped: ASSOC_ITEM_LIST of 11957 bytes; same tree as a full parse: true
+keystroke: a statement typed into a small body (pid)
+  made anew 87 of 16119 elements (0.54%), 40 tokens, 95 of 32551 bytes re-lexed (0.29%), 52.819µs; re-shaped: STMT_LIST of 95 bytes; same tree as a full parse: true
+keystroke: an unbalanced brace typed into a body (tick) - the fallback
+  made anew 16124 of 16124 elements (100.00%), 8479 tokens, 32552 of 32552 bytes re-lexed (100.00%), 3.168293ms; re-shaped: SOURCE_FILE of 32552 bytes; same tree as a full parse: true
+typed edit: fn route's name node replaced (SyntaxEditor; the new name made by make::name, which parses "mod route_to;")
+  made anew 6 of 16119 elements (0.04%), 1 tokens, 8 of 32554 bytes (0.02%), 98.63µs; renamed: true; same tree as a full parse: true
+kernel I/O while editing: read 96 bytes in 4 calls, wrote 0 bytes in 0 calls
+$ analysis FILE
+host made in-process, 32592 bytes in, first type asked in 5.431138ms: let p: u32
+keystroke u32 -> u64: 3 bytes changed, 32592 bytes handed to the host (the whole file), applied in 16.11µs, type asked again in 2.988544ms: let p: u64
+the host's tree: 16181 elements, 0 of them the editor's own (16181 made by the host itself); same text: true
+$ others FILE
+syn: 44 items; printed back 32614 of 32506 bytes, byte for byte: false; plain // comments 3 -> 0
+tree-sitter: 9780 nodes; one letter typed: 32507 bytes handed to the parser (the whole text), 0 changed range(s) of 0 bytes; the tree's text: none, a node is a byte range (0..32507 for the root)
+$ cargo test --release --no-fail-fast
+test the_analysis_host_holds_the_editors_tree ... FAILED
+test the_analysis_host_answers_in_process ... ok
+thread 'the_analysis_host_holds_the_editors_tree' (317043) panicked at tests/analysis.rs:40:5:
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test a_keystroke_reshapes_only_what_it_touched_and_no_text_crosses ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'the_analysis_host_holds_the_editors_tree' (318957) panicked at tests/analysis.rs:40:5:
+the host takes the edit (3 bytes), not the whole file (6391 bytes handed)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
