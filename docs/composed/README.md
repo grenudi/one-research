@@ -9,6 +9,7 @@
 | [a-programs-surface](a-programs-surface.md) | A program's surface: 62 surfaces by what crosses and when, how each is contracted, 32 systems that tried, the decision and its failing tests | `a-programs-surface` | `tad q a-programs-surface` |
 | [actors](actors.md) | Every program an actor with declared inputs: 25 systems by what isolates a program and when an input is swapped, the decision and its failing test | `every-program-an-actor-with-declared-inputs` | `tad q actors` |
 | [altering-lowering-chain](altering-lowering-chain.md) | Altering the lowering chain with Rust: 18 hooks into 11 stages by channel and what each writes, one alteration per open stage counted, Oxur's round trip, the decisions and the failing test | `altering-lowering-chain` | `tad q altering-lowering-chain` |
+| [concepts/lens](concepts/lens.md) | The lens: join where a shape is made, keep it as live data, draw text only when someone looks - what it is, as the world knows it, the decisions it rests on, where it was first used, the author's words | `lens-into-lowering-chain` | `tad q concept` |
 | [event-based-model](event-based-model.md) | The event-based model: a change told to all it affects with who, when and why; 40 ways a change reaches others, the decision as amended | `event-based-model` | `tad q event-based-model` |
 | [event-lisps-and-layers](event-lisps-and-layers.md) | Event Lisps and the shared layers: 14 Lisps by how deep their events go and which layer they share, 16 paths to the missing hardware | `event-lisps-and-layers` | `tad q event-lisps-and-layers` |
 | [graph-in-lowering-chain](graph-in-lowering-chain.md) | The graph in the lowering chain: seven graphs from Cargo to the linker placed at their steps, which a Rust program holds live, the rhizome's graph smeared across them, the pipeline taken in as cuttings and prebuilt crates, the decisions and the failing test | `graph-in-lowering-chain` | `tad q graph-in-lowering-chain` |
@@ -29,6 +30,7 @@ A page sits at the top here when it answers one of our questions; a kind of page
 
 | Folder | What its pages are | Pages |
 |---|---|---|
+| `concepts/` | A concept of ours, one page each - what it is, where it came from, the decisions it rests on - composed from the same rows as the research it came out of | 1 |
 | `how-is/` | How a thing of the world works - the Rust compilation pipeline, say - in plain words with exact names and where each lives; a research page draws on it by link and by the same rows | 1 |
 
 ## How a page is made and kept
