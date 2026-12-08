@@ -68,7 +68,7 @@ UNION ALL SELECT 100, '## 1. The pipeline, and the graphs that live on it' || ch
     || '    classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000' || chr(10)
     || '    classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000' || chr(10)
     || '    class ' || string_agg(c.nid, ',' ORDER BY c.pos) || ',beside stage' || chr(10)
-    || (SELECT string_agg('    class ' || ids || ' ' || best, chr(10)) FROM (
+    || (SELECT string_agg('    class ' || ids || ' ' || best, chr(10) ORDER BY best) FROM (
           SELECT best, string_agg('g_' || replace(top_id, '-', '_'), ',' ORDER BY top_id) AS ids FROM (
             SELECT top_id, CASE WHEN bool_or(cls = 'live') THEN 'live' WHEN bool_or(cls = 'file') THEN 'file' ELSE 'none' END AS best FROM g GROUP BY top_id)
           GROUP BY best)) || chr(10)
@@ -101,7 +101,7 @@ UNION ALL SELECT 300 + t.n * 10, '### ' || t.name || chr(10) || chr(10)
     || '    classDef live fill:#cdeccd,stroke:#2e7d32,color:#000' || chr(10)
     || '    classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000' || chr(10)
     || '    classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000' || chr(10)
-    || (SELECT string_agg('    class ' || ids || ' ' || cls, chr(10)) FROM (SELECT cls, string_agg(gid, ',' ORDER BY pos) AS ids FROM g WHERE g.top_id = t.id GROUP BY cls)) || chr(10)
+    || (SELECT string_agg('    class ' || ids || ' ' || cls, chr(10) ORDER BY cls) FROM (SELECT cls, string_agg(gid, ',' ORDER BY pos) AS ids FROM g WHERE g.top_id = t.id GROUP BY cls)) || chr(10)
     || '```' || chr(10) || chr(10)
     || (SELECT string_agg('**' || name || '.** ' || graph || chr(10) || chr(10) || '*How a Rust program reaches it* (' || entry || ', ' || held || '): ' || how || '. *Cost to take in:* ' || cost || '. *Counted:* ' || counted || coalesce(' - ' || observed_from, '') || coalesce(', ' || CAST(observed_on AS VARCHAR), '') || '.', chr(10) || chr(10) ORDER BY pos) FROM g WHERE g.top_id = t.id) || chr(10)
     FROM top t LEFT JOIN sub s ON s.parent = t.id

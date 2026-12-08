@@ -53,8 +53,8 @@ flowchart TB
     classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000
     classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000
     class build,driver,front,middle,back,object,link,beside stage
-    class g_beside,g_build live
     class g_back,g_driver,g_link,g_middle file
+    class g_beside,g_build live
     class g_front none
 ```
 
@@ -191,8 +191,8 @@ flowchart TB
     classDef live fill:#cdeccd,stroke:#2e7d32,color:#000
     classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000
     classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000
-    class rustc_mono_items none
     class rustc_mir_cfg file
+    class rustc_mono_items none
 ```
 
 **The control-flow graph inside each function, in rustc's MIR.** nodes: basic blocks; edges: each terminator's targets
