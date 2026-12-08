@@ -1,0 +1,36 @@
+# nini measured, 2026-12-08, on the author's desktop (AMD Ryzen 5 3600, 12 threads, CachyOS, Linux 7.3.8)
+
+## entries per directory: find DIR -xdev -printf '%h
+' | sort | uniq -c, then median, p99, p99.9 (p99.99 on /), max
+~/Projects: 105270 directories; median 4, p99 163, p99.9 654, max 5382 entries
+/ (the root file system, /home apart): 86356 directories; median 1, p99 104, p99.99 3901, max 23175 entries
+
+## names programs look up by name, under ~/Projects (.git, target, node_modules not entered)
+files: 1302323; named Cargo.toml, Cargo.lock, README.md, Makefile, flake.nix, package.json, LICENSE, .gitignore, AGENTS.md, CLAUDE.md, build.rs, main.rs, lib.rs, mod.rs, PKGBUILD, Dockerfile or tables.toml: 30098 (2.3%; a floor - the list is twenty names)
+.git entries: 65, of which 9 are worktree files holding an absolute path
+
+## the probe: cargo run --release --bin probe -- 1000000 (twice)
+ids 1000000, widths 9 to 9
+build: by number 62.507144ms, by written id 155.257764ms
+lookup per id: by number 55.3 ns, by written id 116.2 ns, written id read to its number then looked up 139.4 ns
+key size: number 8 bytes; written id 33 bytes (a String's 24 and 9 on the heap)
+a vocabulary of 1000 entries: EDN 102850 bytes, JSON 112844 bytes (9.7% more)
+lookup per id: by number 55.5 ns, by written id 118.4 ns, written id read to its number then looked up 140.0 ns
+
+## cargo test (tests/id.rs passes; tests/vocabulary.rs fails by design: the core is todo!())
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test ids_are_safe_as_file_names_urls_and_identifiers_and_fold_to_nothing_else ... ok
+test an_id_is_written_with_its_prefix_at_the_default_width ... ok
+test the_width_grows_one_digit_by_itself_and_each_number_has_one_spelling ... ok
+test ids_of_mixed_widths_are_keys_of_one_hash_map ... ok
+test ids_of_one_width_sort_as_their_numbers_and_across_widths_do_not ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test a_move_gives_a_new_id_there_carries_the_names_and_leaves_the_path_here ... FAILED
+test a_removed_id_is_not_given_again_before_the_cap ... FAILED
+test a_rename_changes_the_vocabulary_and_never_the_id ... FAILED
+test at_the_cap_the_lowest_freed_id_is_taken_and_the_level_says_it_wrapped ... FAILED
+test drift_is_what_the_disk_holds_that_no_entry_explains_and_the_reverse ... FAILED
+test ids_are_given_in_sequence_and_names_are_unique_by_one_lookup ... FAILED
+test the_level_file_is_edn_and_reads_back_whole ... FAILED
+test result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

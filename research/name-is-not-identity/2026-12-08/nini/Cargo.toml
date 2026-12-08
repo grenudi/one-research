@@ -1,0 +1,13 @@
+# nini measured and specified: name is not identity. src/lib.rs - the id (a counter written in lowercase Crockford
+# base32 behind the prefix nini_, one spelling per number) and the shape of the core the builder makes, its operations
+# still todo!(); src/bin/probe.rs - a vocabulary held as a hash map keyed by the number against by the written id, and
+# one vocabulary's file size per format; tests/id.rs passes today; tests/vocabulary.rs is the failing test of the core.
+[package]
+name = "nini"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+description = "nini (name is not identity) measured: ids as counters in a hash map, names a vocabulary beside them"
+
+[dependencies]
