@@ -8,9 +8,9 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q lens-into-lowering-chain`) - 3 findings, 2 decisions, 3 steps ahead, 25 sources each read on the day it names. It builds on [altering the lowering chain](altering-lowering-chain.md) (where a Rust program can enter the chain) and [a program's composition](a-program-composition.md) (the lossless tree held, a skin measured).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q lens-into-lowering-chain`) - 3 findings, 3 decisions, 3 steps ahead, 25 sources each read on the day it names. It builds on [altering the lowering chain](altering-lowering-chain.md) (where a Rust program can enter the chain) and [a program's composition](a-program-composition.md) (the lossless tree held, a skin measured).*
 
-*The word.* **The lens (a way of working)** - Join where a shape is made instead of taking what is thrown out at the end: the shape (parts, order, relations) is the truth, kept as live data; a representation (text, a file) is a projection made at the moment someone looks, and nothing relies on it. First case: an editor and rust-analyzer's tree-maker as one Rust program, sharing the tree both ways (decision 2026-12-08-the-lens-joins-at-rust-analyzers-tree). Not Boomerang's lenses, Haskell's optics, Cambria's lenses or LSP's CodeLens (decision 2026-12-08-lens-names-a-way-of-working).
+*The word.* **The lens (a way of working)** - Join where a shape is made instead of taking what is thrown out at the end: the shape (parts, order, relations) is the truth, kept as live data; a representation (text, a file) is a projection made at the moment someone looks, and nothing relies on it. First case: an editor and rust-analyzer's tree-maker as one Rust program, sharing the tree both ways (decision 2026-12-08-the-lens-joins-at-rust-analyzers-tree). Not Boomerang's lenses, Haskell's optics, Cambria's lenses or LSP's CodeLens (decision 2026-12-08-lens-names-a-way-of-working). The concept on its own page: [concepts/lens.md](concepts/lens.md).
 
 ## 1. Today's seam, and the lens
 
@@ -110,6 +110,24 @@ rustc's own parser (rustc_parse): nightly rustc_private, not linkable on Arch's 
 
 *Binds:* one-research; the builder of the editor core (lens-editor-core) and of the shared analysis (lens-host-takes-the-tree); rust-ide-one if it becomes the editor's home.
 
+**Each concept of ours gets a page in docs/composed/concepts/, all written by one query (concept --of NOTION) from the notion's row and the decisions it names; the lens is the first** (`2026-12-08-a-concept-has-a-page-in-concepts`, 2026-12-08, amends `2026-12-08-composed-pages-may-have-a-folder`)
+
+A concept is a notion (tad q notions) with its plain explanation, its place in the world and the decisions its line names. Its page is docs/composed/concepts/NOTION.md, written by the one query concept, asked with the notion's id: composed_pages gains param, the value a page's query is asked with (--of), and bin/compose-pages.sh passes it. The page shows what the concept is, in plain words, as the world knows it, the decisions it rests on, where it was first used (the questions those decisions answer, with their pages and findings), the author's words and the sources; the research page of that question links to it and shows the same rows. A new concept needs no new query: its notion row, notion-explained, notion-in-the-world, the decisions named in its line, and one ikb composed-page --query concept --param NOTION.
+
+*Why.* The author asked to extract the lens from the research and compose it in docs/composed/concepts, with more concepts to come (turn 2026-12-08-154017, relayed by the Top). One query per concept would copy the same SQL each time; a param keeps one structure for all, and the research pages share its rows instead of pasting.
+
+<details><summary>What was weighed and not chosen</summary>
+
+A query per concept (queries/concept-lens.sql, ...): the same SQL copied for every concept, drifting apart.
+
+Moving the lens out of lens-into-lowering-chain's page: the research page keeps its own view of the same rows and links to the concept.
+
+A hand-written concepts/README.md: docs/composed/README.md is the composed map and lists the folder with its pages.
+
+</details>
+
+*Binds:* one-research: docs/composed/concepts/, the composed_pages table (its param), bin/compose-pages.sh, the query concept; every session that brings a new concept.
+
 **"Lens" stays the author's word, for a way of working only - join where the shape is made; the drawn text is a projection; never a crate, type or function named lens** (`2026-12-08-lens-names-a-way-of-working`, 2026-12-08)
 
 1. The lens is the author's word and stays: it names a way of working - join where a shape is made and keep the shape as live data - never a part of a program. Nothing we build is named lens (no crate, type or function), so the word keeps one meaning in our code. 2. What is drawn for a reader (text, a file) is a projection. 3. Where a reader may know the other meanings, the first use says it: 'the lens (a way of working: join where the shape is made)'. It is not Boomerang's get/put lenses, Haskell's optics, Cambria's schema lenses (our notion translate-on-read) or LSP's CodeLens. The notion is lens.
@@ -143,6 +161,8 @@ The tests are in [lens/tests](../../research/lens-into-lowering-chain/2026-12-08
 *The author, 2026-12-08T08:26:35+01:00:* "yes, it does match. "rust-analyzer is closer than either. Its syntax tree (the rowan crate) is lossless and incremental. An edit reparses only the part it touched, and the rest of the tree is kept. But the editor talks to it over LSP, which sends text diffs. The shape stays on one side and the text crosses the boundary. That's exactly the seam you want to remove." that looks like a nice crossing to poke into with that sense, but rustanalyzer is a whole composition or part of that lowering chain, we need to findout exactly where its best to poke into the lowering chain and how, as part of a rust program, not some external toolings with cli'es (again, rust-analyzer fits, if we can use the ast part as if it and and editor were the same rust program so that they could share compile and runtime real datastructure. i think you got the idea, right?)" (`tad q row --id 2026-12-08-082635`)
 
 *The author, 2026-12-08T08:28:59+01:00:* "yes" (`tad q row --id 2026-12-08-082859`)
+
+*The author, 2026-12-08T15:40:17+01:00:* "and lets extract lens concept from the research and compose it in docs/composed/concepts and i have another thing to research, design and compose in concepts that i will explain" (`tad q row --id 2026-12-08-154017`)
 
 *Between his turns the Top relayed the concept back in its own words; the last "yes" confirmed the relay and started this research.*
 

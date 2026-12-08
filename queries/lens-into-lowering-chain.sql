@@ -24,7 +24,7 @@ SELECT 0 AS ord, '# The lens into the lowering chain: one Rust program, one shap
     || (SELECT count(*) FROM res) || ' findings, ' || (SELECT count(*) FROM d) || ' decisions, ' || (SELECT count(*) FROM steps) || ' steps ahead, '
     || (SELECT count(*) FROM cited) || ' sources each read on the day it names. '
     || 'It builds on [altering the lowering chain](altering-lowering-chain.md) (where a Rust program can enter the chain) and [a program''s composition](a-program-composition.md) (the lossless tree held, a skin measured).*' || chr(10) || chr(10)
-    || '*The word.* **' || (SELECT name FROM n) || '** - ' || (SELECT what FROM n) || chr(10) AS md
+    || '*The word.* **' || (SELECT name FROM n) || '** - ' || (SELECT what FROM n) || ' The concept on its own page: [concepts/lens.md](concepts/lens.md).' || chr(10) AS md
 
 -- 1: today's seam beside the lens
 UNION ALL SELECT 100, '## 1. Today''s seam, and the lens' || chr(10) || chr(10)

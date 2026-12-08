@@ -2759,7 +2759,8 @@ to = ["layers"]
 # for a kind of page that has its own folder - how-is/ for how a thing of the world works; OVERVIEW.md, the
 # front page, stays at the top); query: the named query that writes it (queries/QUERY.sql); about: the subject it
 # answers; brief: what the page holds, in a line. bin/compose-pages.sh writes every one, and CI fails when a page
-# is not what its query writes (decision 2026-12-07-composed-pages-are-rows-and-checked).
+# is not what its query writes (decision 2026-12-07-composed-pages-are-rows-and-checked). param: the one value the
+# query is asked with, as --of VALUE, when one query writes many pages of a kind (concepts/: the notion's id).
 [tables.composed_pages]
 key = ["page"]
 
@@ -2784,6 +2785,11 @@ required = true
 name = "brief"
 type = "string"
 required = true
+
+[[tables.composed_pages.fields]]
+name = "param"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
 
 [[rules.references]]
 field = "composed_pages.about"
