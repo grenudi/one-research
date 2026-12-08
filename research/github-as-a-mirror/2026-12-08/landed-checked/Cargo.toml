@@ -1,0 +1,9 @@
+[package]
+name = "landed-checked"
+version = "0.0.0"
+edition = "2021"
+license = "0BSD"
+description = "The failing test of github-as-a-mirror: main moved only to a tree the local check passed, and the commit says so"
+publish = false
+
+[dependencies]
