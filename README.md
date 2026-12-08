@@ -25,7 +25,7 @@ still open, the decisions, and the author's words that started it.
 | `AGENTS.md` | how to ask and record |
 | `idealkb.toml`, `REUSE.toml`, `.gitignore` | the ideal-knowledge-base release this base follows; the licence of every path; the table pages kept out of git |
 
-A page in `docs/composed/`, and `OVERVIEW.md`, is never edited by hand: change the rows (or the query), then `sh bin/compose-pages.sh`, and commit the pages with the change - CI refuses a page that is not what the data writes. A new composed page is a query plus a row: `ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`.
+A page in `docs/composed/`, and `OVERVIEW.md`, is never edited by hand: change the rows (or the query), then `ikb compose`, and commit the pages with the change - CI refuses a page that is not what the data writes. A new composed page is a query plus a row: `ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`.
 
 Ask: `tad q about --subject one`, `tad q pains`, `tad q notions`, `tad q answers`, `tad q candidates`, `tad q questions`, `tad q shrinking`.
 
