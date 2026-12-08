@@ -2,13 +2,13 @@
 
 **The question.** The rhizome, the author's picture of software as one graph, has no files: it has definitions - a function, a type, a constant - each linked to the definitions it uses, each named by a fingerprint of its structure rather than by a name or a place, and anything built from them kept by that fingerprint, so changing one line rebuilds one thing. Rust's compiler already works out much of such a graph while it turns text into a program, then throws it away. The question: where along that chain - Cargo, the compiler, its optimiser LLVM, the linker - does such a graph already live; can our own Rust program hold it as live data in the same process, the way the lens holds the syntax tree; and how do we bring the whole chain into our project so that a small change rebuilds little?
 
-**The answer.** Seven graphs live along the chain, and the rhizome's is smeared across them. Its links - which definition uses which - are made where names are resolved. rust-analyzer, the program behind Rust's editors, makes them too, and links into our program on stable Rust: on an 8,000-line project of ours it gave 1,081 definitions and 4,060 links in about a second, and after an edit in memory it answered again in a fifth of a second. rustc's own graphs need its internal crates, which Arch Linux now ships as a package (rustc-dev). The fingerprint exists nowhere: every hash along the chain keeps names. So the fingerprint is ours, made over rust-analyzer's view of each definition. A change to the part of rust-analyzer we carry as a rhizoid cutting rebuilds 4 to 18 crates in seconds, not all 177.
+**The answer.** Seven graphs live along the chain, and the rhizome's is smeared across them. Its links - which definition uses which - are made where names are resolved. rust-analyzer, the program behind Rust's editors, makes them too, and links into our program on stable Rust: on an 8,000-line project of ours it gave 1,081 definitions and 4,060 links in about a second, and after an edit in memory it answered again in a fifth of a second. rustc, the compiler, now shows its own graphs to our program too, through its internal crates that Arch Linux ships as a package (rustc-dev): on that project's library both find the same 1,973 links, and every link only one of them has is explained - most are names inside macro expansions, which the compiler sees and rust-analyzer's reading of the source does not. The fingerprint exists nowhere: every hash along the chain keeps names, the compiler's included. So the fingerprint is ours, made over rust-analyzer's view of each definition, with the compiler as its check. A change to the part of rust-analyzer we carry as a rhizoid cutting rebuilds 4 to 18 crates in seconds, not all 177.
 
-**What comes next.** Build the fingerprint: two of three tests fail on purpose until it exists - two definitions that differ only in the name of a local must be one, and the same text using different things must be two. The author decides whether to install Arch's rustc-dev (no rustup needed); with it, rustc's own graphs are held live to check ours against the compiler's.
+**What comes next.** Build the fingerprint: two of three tests fail on purpose until it exists - two definitions that differ only in the name of a local must be one, and the same text using different things must be two. Its walk must also read names in patterns, and settle whether calling a trait's method uses the trait's method or the implementation that runs. The compiler's graph checks it; the compiler's crates must be upgraded together with Rust itself.
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q graph-in-lowering-chain`) - 13 graphs (table chain_graphs, `tad q chain-graphs`), 5 findings, 3 decisions, 2 steps ahead, 28 sources each read on the day it names. The stages are the rows the pipeline's own page is made of: what lives and happens at each step, with exact names and where each lives, is on [how Rust compiles](how-is/compilation-lowering-pipeline.md); here each graph is placed at its step. It builds on [the lens into the lowering chain](lens-into-lowering-chain.md) (rust-analyzer's tree held live) and [altering the lowering chain](altering-lowering-chain.md) (where a Rust program can enter at all).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q graph-in-lowering-chain`) - 13 graphs (table chain_graphs, `tad q chain-graphs`), 6 findings, 4 decisions, 2 steps ahead, 28 sources each read on the day it names. The stages are the rows the pipeline's own page is made of: what lives and happens at each step, with exact names and where each lives, is on [how Rust compiles](how-is/compilation-lowering-pipeline.md); here each graph is placed at its step. It builds on [the lens into the lowering chain](lens-into-lowering-chain.md) (rust-analyzer's tree held live) and [altering the lowering chain](altering-lowering-chain.md) (where a Rust program can enter at all).*
 
 ## 1. The pipeline, and the graphs that live on it
 
@@ -38,11 +38,11 @@ flowchart TB
     build -.-> g_build
     g_beside("`**rust-analyzer's crate graph**: 68 nodes, 487 edges, live<br/>**rust-analyzer's database of queries and their dependencies**: not measured yet, not reached<br/>**Name resolution: modules and the definitions they declare**: 25,784 nodes, live<br/>**The graph of references between definitions**: 1,081 nodes, 4,060 edges, live<br/>**rust-analyzer's control-flow graph per function**: 39,781 nodes, 39,633 edges, live`")
     beside -.-> g_beside
-    g_front("`**rustc's name resolution: each name linked to its definition**: not measured yet, not reached<br/>**rustc's HIR owners and their hashes**: not measured yet, not reached`")
+    g_front("`**rustc's name resolution: each name linked to its definition**: 2,056 nodes, 4,860 edges, live<br/>**rustc's HIR owners and their hashes**: 2,056 nodes, live`")
     front -.-> g_front
-    g_driver("`**rustc's query dependency graph, which drives incremental builds**: 258,206 nodes, 1,576,950 edges, a file`")
+    g_driver("`**rustc's query dependency graph, which drives incremental builds**: 97,490 nodes, 577,124 edges, live`")
     driver -.-> g_driver
-    g_middle("`**The control-flow graph inside each function, in rustc's MIR**: 9,990 nodes, 15,565 edges, a file<br/>**rustc's mono items and their uses**: not measured yet, not reached`")
+    g_middle("`**The control-flow graph inside each function, in rustc's MIR**: 9,842 nodes, 15,563 edges, live<br/>**rustc's mono items and their uses**: not measured yet, not reached`")
     middle -.-> g_middle
     g_back("`**LLVM's graph of values and their uses**: 198,478 nodes, 160,549 edges, a file`")
     back -.-> g_back
@@ -53,9 +53,8 @@ flowchart TB
     classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000
     classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000
     class build,driver,front,middle,back,object,link,beside stage
-    class g_back,g_driver,g_link,g_middle file
-    class g_beside,g_build live
-    class g_front none
+    class g_back,g_link file
+    class g_beside,g_build,g_driver,g_front,g_middle live
 ```
 
 *What to see: the program's own graph - definitions and what each uses - is made at name resolution, and only rust-analyzer's is held live on stable Rust; rustc's graphs below need rustc's own crates (rustc-dev); LLVM's and the linker's reach us as files.*
@@ -72,10 +71,10 @@ Entry is how a Rust program reaches the graph: **stable** (any Rust), **crate** 
 | [Beside rustc: rust-analyzer, the front end for editors](how-is/compilation-lowering-pipeline.md#beside-rustc-rust-analyzer-the-front-end-for-editors) | **Name resolution: modules and the definitions they declare** - nodes: modules and definitions; edges: module declares definition, module contains module, name in scope means definition | rust-analyzer's DefMap per crate | syntax trees, the crate graph | each module's scope | crate | held live, in our process | in the same build as the crate graph; every crate's definitions asked in 3.1 s | 25,784 nodes |
 | [Beside rustc: rust-analyzer, the front end for editors](how-is/compilation-lowering-pipeline.md#beside-rustc-rust-analyzer-the-front-end-for-editors) | **The graph of references between definitions** - nodes: definitions (functions, types, constants, fields, modules ...); edges: a definition names another - each name in its source resolved to the definition it means. The rhizome's graph without its fingerprints. | rust-analyzer's Semantics, asked name by name | the workspace's files, its DefMaps and bodies | definition to definition edges, inside the workspace and out to its dependencies and std | crate | held live, in our process | in the same build; asked whole in 1.1 s, again after an edit in memory in 0.2 s, 6 edges came and none went | 1,081 nodes, 4,060 edges |
 | [Beside rustc: rust-analyzer, the front end for editors](how-is/compilation-lowering-pipeline.md#beside-rustc-rust-analyzer-the-front-end-for-editors) | **rust-analyzer's control-flow graph per function** - nodes: basic blocks; edges: a terminator's next blocks (goto, switch targets, call return and cleanup, drop, assert) | hir-ty's own MIR | bodies and their inferred types | MIR bodies, unoptimised | crate | held live, in our process | in the same build; 802 bodies asked in 0.6 s | 39,781 nodes, 39,633 edges |
-| [The front end: text to checked types](how-is/compilation-lowering-pipeline.md#the-front-end-text-to-checked-types) | **rustc's name resolution: each name linked to its definition** - nodes: definitions (DefId, named across builds by DefPathHash); edges: a path in the code resolves to a definition (Res) | rustc_resolve, during one compilation | the AST | the expanded AST, names linked | rustc-dev | not reached | rustc-dev installed (Arch: pacman -S rustc-dev, 85 MiB) and a rebuild of our driver at every rustc update; not tried here | not measured yet |
-| [The front end: text to checked types](how-is/compilation-lowering-pipeline.md#the-front-end-text-to-checked-types) | **rustc's HIR owners and their hashes** - nodes: definitions as owners of their HIR nodes, each with a hash of its full HIR, bodies included - names and positions in it; edges: through each body's resolved paths | rustc_hir, one owner per definition | the expanded AST | HIR | rustc-dev | not reached | as rustc's name resolution | not measured yet |
-| [rustc's driver: one crate, one session](how-is/compilation-lowering-pipeline.md#rustcs-driver-one-crate-one-session) | **rustc's query dependency graph, which drives incremental builds** - nodes: queries with their keys (type_of of a definition, optimized_mir of a function, a codegen unit ...), each with a 128-bit fingerprint of its result; edges: query read query. The compiler's cache of its own work over one crate, not the program's definitions. | rustc_middle's DepGraph, saved under target/debug/incremental/ | every query of one compilation | green or red per node at the next build | rustc-dev | read from a file rustc writes | live: rustc-dev, as above; outside: a flag on any rustc | 258,206 nodes, 1,576,950 edges |
-| [The middle: MIR](how-is/compilation-lowering-pipeline.md#the-middle-mir) | **The control-flow graph inside each function, in rustc's MIR** - nodes: basic blocks; edges: each terminator's targets | rustc_middle's mir::Body, per function | THIR | optimized MIR, then codegen units | rustc-dev | read from a file rustc writes | live: rustc-dev; outside: a flag | 9,990 nodes, 15,565 edges |
+| [The front end: text to checked types](how-is/compilation-lowering-pipeline.md#the-front-end-text-to-checked-types) | **rustc's name resolution: each name linked to its definition** - nodes: definitions (DefId, named across builds by DefPathHash); edges: a path in the code resolves to a definition (Res) | rustc_resolve, during one compilation | the AST | the expanded AST, names linked | rustc-dev | held live, in our process | rustc-dev at the installed rust's version (Arch, 85 MiB, installed 2026-12-08) and RUSTC_BOOTSTRAP=1; held builds in 1.3 s, again at every rust upgrade; one crate per compilation, after cargo check | 2,056 nodes, 4,860 edges |
+| [The front end: text to checked types](how-is/compilation-lowering-pipeline.md#the-front-end-text-to-checked-types) | **rustc's HIR owners and their hashes** - nodes: definitions as owners of their HIR nodes, each with a hash of its full HIR, bodies included - names and positions in it; edges: through each body's resolved paths | rustc_hir, one owner per definition | the expanded AST | HIR | rustc-dev | held live, in our process | as rustc's name resolution | 2,056 nodes |
+| [rustc's driver: one crate, one session](how-is/compilation-lowering-pipeline.md#rustcs-driver-one-crate-one-session) | **rustc's query dependency graph, which drives incremental builds** - nodes: queries with their keys (type_of of a definition, optimized_mir of a function, a codegen unit ...), each with a 128-bit fingerprint of its result; edges: query read query. The compiler's cache of its own work over one crate, not the program's definitions. | rustc_middle's DepGraph, saved under target/debug/incremental/ | every query of one compilation | green or red per node at the next build | rustc-dev | held live, in our process | rustc-dev at the installed rust's version (Arch, 85 MiB, installed 2026-12-08) and RUSTC_BOOTSTRAP=1; held builds in 1.3 s, again at every rust upgrade; one crate per compilation, after cargo check; -Zquery-dep-graph added by held | 97,490 nodes, 577,124 edges |
+| [The middle: MIR](how-is/compilation-lowering-pipeline.md#the-middle-mir) | **The control-flow graph inside each function, in rustc's MIR** - nodes: basic blocks; edges: each terminator's targets | rustc_middle's mir::Body, per function | THIR | optimized MIR, then codegen units | rustc-dev | held live, in our process | live: as rustc's name resolution (or rustc_public, research mir-read-counted); outside: a flag | 9,842 nodes, 15,563 edges |
 | [The middle: MIR](how-is/compilation-lowering-pipeline.md#the-middle-mir) | **rustc's mono items and their uses** - nodes: concrete instances of functions and statics; edges: an instance uses another (a call, a reference, a drop) - the program's graph of definitions with generics filled in | rustc_monomorphize's collector | optimized MIR, from the roots | codegen units | rustc-dev | not reached | rustc-dev, as above | not measured yet |
 | [The back end: code generation and LLVM](how-is/compilation-lowering-pipeline.md#the-back-end-code-generation-and-llvm) | **LLVM's graph of values and their uses** - nodes: values - functions, blocks, instructions, globals; edges: a value's uses (def-use, SSA), the jumps between blocks, the calls between functions | an LLVM module per codegen unit | MIR of a codegen unit | optimised IR, then machine code | file | read from a file rustc writes | llvm-sys built against the system's LLVM (seconds; prefer-dynamic); a plugin would need bindings of our own | 198,478 nodes, 160,549 edges |
 | [Linking](how-is/compilation-lowering-pipeline.md#linking) | **The linker's graph of symbols** - nodes: symbols (functions and data, names mangled from definitions' paths); edges: a relocation inside one symbol naming another - what keeps sections alive | the linker, across every object of the program | objects and rlibs | the executable | file | read from a file rustc writes | the object crate (seconds) | 13,213 nodes, 15,937 edges |
@@ -120,17 +119,17 @@ flowchart TB
     driver_metadata["`**Crates joined: metadata**`"]
     in_driver -.-> driver_queries
     in_driver -.-> driver_metadata
-    rustc_dep_graph{{"`rustc's query dependency graph, which drives incremental builds<br/>rustc-dev, 258,206 nodes, 1,576,950 edges`"}}
+    rustc_dep_graph{{"`rustc's query dependency graph, which drives incremental builds<br/>rustc-dev, 97,490 nodes, 577,124 edges`"}}
     driver_queries -.- rustc_dep_graph
     classDef live fill:#cdeccd,stroke:#2e7d32,color:#000
     classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000
     classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000
-    class rustc_dep_graph file
+    class rustc_dep_graph live
 ```
 
 **rustc's query dependency graph, which drives incremental builds.** nodes: queries with their keys (type_of of a definition, optimized_mir of a function, a codegen unit ...), each with a 128-bit fingerprint of its result; edges: query read query. The compiler's cache of its own work over one crate, not the program's definitions.
 
-*How a Rust program reaches it* (rustc-dev, read from a file rustc writes): inside: a rustc_driver program reading tcx.dep_graph; outside: RUSTC_BOOTSTRAP=1 with -Z query-dep-graph -Z dump-dep-graph (a text file) and -Z incremental-info (counts). *Cost to take in:* live: rustc-dev, as above; outside: a flag on any rustc. *Counted:* 258,206 nodes, 1,576,950 edges - -Z incremental-info on grenudi/rust-ide-one's library at 36a7fa4, dev profile (research/graph-in-lowering-chain/2026-12-08/runs.txt), 2026-12-08.
+*How a Rust program reaches it* (rustc-dev, held live, in our process): inside: a rustc_driver program (held) with -Zquery-dep-graph reads tcx.dep_graph.retained_dep_graph(); outside: RUSTC_BOOTSTRAP=1 with -Z query-dep-graph -Z dump-dep-graph (a text file) and -Z incremental-info (counts). *Cost to take in:* rustc-dev at the installed rust's version (Arch, 85 MiB, installed 2026-12-08) and RUSTC_BOOTSTRAP=1; held builds in 1.3 s, again at every rust upgrade; one crate per compilation, after cargo check; -Zquery-dep-graph added by held. *Counted:* 97,490 nodes, 577,124 edges - held (research/graph-in-lowering-chain/2026-12-08/held, graphs/tests/held.rs) in-process on grenudi/rust-ide-one's library at 36a7fa4 (held-runs.txt), after analysis (cargo check): 97490 nodes, 577124 edges; a full build with codegen counted 258206 and 1576950 by -Z incremental-info (runs.txt), 2026-12-08.
 
 ### The front end: text to checked types
 
@@ -151,23 +150,23 @@ flowchart TB
     front_expand --> front_hir
     front_hir --> front_typeck
     front_typeck --> front_thir
-    rustc_name_resolution{{"`rustc's name resolution: each name linked to its definition<br/>rustc-dev, not measured yet`"}}
+    rustc_name_resolution{{"`rustc's name resolution: each name linked to its definition<br/>rustc-dev, 2,056 nodes, 4,860 edges`"}}
     front_expand -.- rustc_name_resolution
-    rustc_hir_owners{{"`rustc's HIR owners and their hashes<br/>rustc-dev, not measured yet`"}}
+    rustc_hir_owners{{"`rustc's HIR owners and their hashes<br/>rustc-dev, 2,056 nodes`"}}
     front_hir -.- rustc_hir_owners
     classDef live fill:#cdeccd,stroke:#2e7d32,color:#000
     classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000
     classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000
-    class rustc_name_resolution,rustc_hir_owners none
+    class rustc_name_resolution,rustc_hir_owners live
 ```
 
 **rustc's name resolution: each name linked to its definition.** nodes: definitions (DefId, named across builds by DefPathHash); edges: a path in the code resolves to a definition (Res)
 
-*How a Rust program reaches it* (rustc-dev, not reached): a rustc_driver program (Callbacks::after_expansion, tcx.resolutions) compiled against rustc's own crates, nightly or RUSTC_BOOTSTRAP=1 with the matching rustc-dev. *Cost to take in:* rustc-dev installed (Arch: pacman -S rustc-dev, 85 MiB) and a rebuild of our driver at every rustc update; not tried here. *Counted:* not measured yet - not measured: rustc-dev not installed, 2026-12-08.
+*How a Rust program reaches it* (rustc-dev, held live, in our process): a rustc_driver program (held): Callbacks::after_analysis, a HIR visitor over every item - each path's resolution, each method call and field by the body's TypeckResults - from the enclosing definition to the definition named. *Cost to take in:* rustc-dev at the installed rust's version (Arch, 85 MiB, installed 2026-12-08) and RUSTC_BOOTSTRAP=1; held builds in 1.3 s, again at every rust upgrade; one crate per compilation, after cargo check. *Counted:* 2,056 nodes, 4,860 edges - held (research/graph-in-lowering-chain/2026-12-08/held, graphs/tests/held.rs) in-process on grenudi/rust-ide-one's library at 36a7fa4 (held-runs.txt): 2056 definitions (DefIds), 4860 edges between them (3266 under a macro's expansion); against rust-analyzer's 2353 by place, 1973 in both, every difference named, 2026-12-08.
 
 **rustc's HIR owners and their hashes.** nodes: definitions as owners of their HIR nodes, each with a hash of its full HIR, bodies included - names and positions in it; edges: through each body's resolved paths
 
-*How a Rust program reaches it* (rustc-dev, not reached): a rustc_driver program: tcx.hir_crate_items, tcx.opt_hir_owner_nodes(def).opt_hash, tcx.def_path_hash(def). *Cost to take in:* as rustc's name resolution. *Counted:* not measured yet - not measured: rustc-dev not installed, 2026-12-08.
+*How a Rust program reaches it* (rustc-dev, held live, in our process): a rustc_driver program (held): tcx.def_path_hash(def) for every definition; the stable hash of a body by StableHash with tcx.with_stable_hashing_context. *Cost to take in:* as rustc's name resolution. *Counted:* 2,056 nodes - held (research/graph-in-lowering-chain/2026-12-08/held, graphs/tests/held.rs) in-process on grenudi/rust-ide-one's library at 36a7fa4 (held-runs.txt): 2056 DefPathHashes for 2056 definitions, unique; the stable hash of a body differs for identical text under two names - it carries the definition's own path (HIR owner hashes themselves not counted), 2026-12-08.
 
 ### The middle: MIR
 
@@ -184,20 +183,20 @@ flowchart TB
     middle_build --> middle_borrowck
     middle_borrowck --> middle_opt
     middle_opt --> middle_mono
-    rustc_mir_cfg{{"`The control-flow graph inside each function, in rustc's MIR<br/>rustc-dev, 9,990 nodes, 15,565 edges`"}}
+    rustc_mir_cfg{{"`The control-flow graph inside each function, in rustc's MIR<br/>rustc-dev, 9,842 nodes, 15,563 edges`"}}
     middle_opt -.- rustc_mir_cfg
     rustc_mono_items{{"`rustc's mono items and their uses<br/>rustc-dev, not measured yet`"}}
     middle_mono -.- rustc_mono_items
     classDef live fill:#cdeccd,stroke:#2e7d32,color:#000
     classDef file fill:#fbe7c0,stroke:#a07a1c,color:#000
     classDef none fill:#f6d0d0,stroke:#b71c1c,color:#000
-    class rustc_mir_cfg file
+    class rustc_mir_cfg live
     class rustc_mono_items none
 ```
 
 **The control-flow graph inside each function, in rustc's MIR.** nodes: basic blocks; edges: each terminator's targets
 
-*How a Rust program reaches it* (rustc-dev, read from a file rustc writes): inside: rustc_public (stable MIR) or tcx.optimized_mir through rustc_driver; outside: --emit=mir (stable) writes it as text. *Cost to take in:* live: rustc-dev; outside: a flag. *Counted:* 9,990 nodes, 15,565 edges - --emit=mir on grenudi/rust-ide-one's library at 36a7fa4, counted by graphs (bin dumps): 652 bodies, 2026-12-08.
+*How a Rust program reaches it* (rustc-dev, held live, in our process): inside: rustc_public (stable MIR) or tcx.optimized_mir through rustc_driver; outside: --emit=mir (stable) writes it as text. *Cost to take in:* live: as rustc's name resolution (or rustc_public, research mir-read-counted); outside: a flag. *Counted:* 9,842 nodes, 15,563 edges - held (research/graph-in-lowering-chain/2026-12-08/held, graphs/tests/held.rs) in-process on grenudi/rust-ide-one's library at 36a7fa4 (held-runs.txt): tcx.optimized_mir of 482 functions and closures, 9842 basic blocks, 15563 control-flow edges; --emit=mir of a full build counted 9990 and 15565 (runs.txt), 2026-12-08.
 
 **rustc's mono items and their uses.** nodes: concrete instances of functions and statics; edges: an instance uses another (a call, a reference, a drop) - the program's graph of definitions with generics filled in
 
@@ -363,7 +362,7 @@ flowchart TB
         p1["`librustc_driver.so, which rustc is`"]
         p2["`libLLVM.so.23.1, which rustc and llvm-sys link`"]
     end
-    dev["`rustc-dev: rustc's crates to compile against<br/>Arch package, the author's call`"]
+    dev["`rustc-dev: rustc's crates to compile against<br/>Arch package, installed 2026-12-08, kept at rust's version`"]
     ra -- "`by tag, or a worktree while we change it (rhizoid use-worktree)`" --> ours
     pub --> ours
     p2 --> ours
@@ -382,6 +381,7 @@ flowchart TB
 3. **Taken as a cutting, a one-line change in rust-analyzer's hir rebuilds 4 crates in 2.7 s, in its syntax 18 in 9.8 s, of 177 in 52 s; Arch now ships rustc-dev, so rustup is not needed**
 4. **The rhizome's graph: definitions as nodes, each named by a fingerprint of its structure and of what it uses; references as edges; names only labels; built results kept per fingerprint**
 5. **The rhizome's graph is smeared: its edges live at name resolution, its fingerprint nowhere (every hash keeps names), its cache per crate; a definition's path joins the stages**
+6. **rustc's graphs held live in a rustc_driver program on Arch's rustc-dev: 1973 reference edges agree with rust-analyzer's, every difference named; rustc's stable hash keeps the definition's own path**
 
 <details><summary>Seven graphs live along the chain; rust-analyzer's (crates, definitions, references, MIR) and cargo's are held live on stable; rustc's need rustc-dev; LLVM's and the linker's arrive as files</summary>
 
@@ -450,6 +450,74 @@ Smeared, in three parts. Its nodes and edges - definitions and what each names -
 Ask: `tad q row --id rhizome-graph-smeared`
 
 </details>
+
+<details><summary>rustc's graphs held live in a rustc_driver program on Arch's rustc-dev: 1973 reference edges agree with rust-analyzer's, every difference named; rustc's stable hash keeps the definition's own path</summary>
+
+*Asked:* Can a Rust program hold rustc's own graphs of rust-ide-one's library live - name resolution, DefPathHashes, MIR, the query dependency graph - and does rust-analyzer's reference graph agree with rustc's? What does it mean for the definition fingerprint? (backlog rustc-graphs-held)
+
+Measured 2026-12-08 on the author's desktop with Arch's rustc-dev 1:1.100.1-1, installed that day (material research/graph-in-lowering-chain/2026-12-08/held-runs.txt). held/ is a rustc_driver program built on stable rust with RUSTC_BOOTSTRAP=1 - the one unstable door, rustc_private - in 1.3 s from nothing (365 KiB over /usr/lib/librustc_driver). cargo runs it as the library's rustc (RUSTC_WORKSPACE_WRAPPER, cargo check --lib); every other crate it compiles as plain rustc. After analysis it holds, in its own process, of rust-ide-one's library at 36a7fa4:
+
+- name resolution's result: 2056 definitions (DefIds; 578 lifetime parameters, 261 methods, 179 uses, 166 fields, 144 closures ...);
+
+- DefPathHashes: 2056 for 2056 definitions, unique;
+
+- MIR (optimized_mir): 482 bodies, 9842 basic blocks, 8189 statements, 15563 control-flow edges (the --emit=mir text of a full build counted 9990 blocks, 15565 edges);
+
+- the query dependency graph after analysis (-Zquery-dep-graph, its RetainedDepGraph): 97490 nodes, 577124 edges (a full build with codegen counted 258206 and 1576950 from outside);
+
+- the reference graph made as rust-analyzer's is (from each function, type, trait, constant or static to each definition it names - paths, method calls, fields), 4860 edges, 3266 of them under a macro's expansion; names resolved to no definition: 364 Self, 298 primitive types.
+
+
+
+rust-analyzer's graph of the same 15 files (raedges, from the cutting): 2384 edges, 2353 by the place of each definition's name. Laid side by side by place: 1973 edges in both. Every other edge falls in a named class, checked by graphs/tests/held.rs (passing):
+
+rust-analyzer only - 129 a trait's method called (rust-analyzer names the impl's method that will run, rustc's type check the trait's), 122 a macro's name (rustc's HIR has only the expansion), 107 a primitive type (no DefId in rustc), 15 a definition a macro made (placed at the macro's call by rust-analyzer, at the name's token inside the macro by rustc), 4 a derive's helper attribute, 3 a field of a tuple type.
+
+rustc only - 2598 names under a macro's expansion (derives' impls, format_args!, macro bodies: rust-analyzer's walk reads only names written in the source), 60 a trait's method called (the other half of the 129), 16 a definition a macro made, 10 a variant or field named in a pattern (None =>, Call { key, .. }: the parser makes it a binding's Name, which our walk over NameRefs misses - a gap in our walk, not in rust-analyzer, whose NameClass resolves it).
+
+Of rustc's 2059 edges from names written in the source, 1973 are rust-analyzer's too (96%); the 86 left are the trait-method, macro-made and pattern classes.
+
+
+
+Two places had to be aligned before the counts meant anything: a module is placed at its `mod NAME` (rust-analyzer's navigation puts it at its file), and a use inside a function counts to the function (rustc's HIR makes the use an item; its last segment's resolution is on the path, the segment's is Err).
+
+
+
+For the definition fingerprint: rustc's stable hashing (StableHash, its incremental cache's) asked on graphs/tests/identity.rs's three cases through held (HELD_SAME) - optimized MIR of retry_a and retry_b, a::run and b::run - says differ in all twelve runs, with spans hashed or left out (-Zincremental-ignore-spans), debuginfo 0 or 2; and differ for two bodies of identical text under two names. The hash carries the definition's own path: it can never call two definitions the same, so it is not the rhizome's identity. DefPathHash is unique per definition and stable across sessions - a name, the join key the decision already gives it, not a fingerprint. So rustc helps the fingerprint as a check, not as its hash. The comparison also says what the fingerprint's walk must settle: read pattern names (Name in IdentPat via NameClass, shorthand fields) as uses; choose whether a call to a trait's method is a use of the trait's method (rustc, what is written) or of the impl (rust-analyzer, what runs); and whether uses inside a macro's expansion belong to the definition.
+
+
+
+Limit: rustc-dev is matched to the installed rust, but Arch's rustc-dev depends on rust with no version; a rust upgraded alone leaves it behind and held no longer builds. Owner: Arch's rust packaging; on this machine the author, who upgrades both together (pacman -Syu does).
+
+*Material:* [research/graph-in-lowering-chain/2026-12-08/](../../research/graph-in-lowering-chain/2026-12-08/)
+
+Ask: `tad q row --id rustc-graphs-measured`
+
+</details>
+
+## 7. The decisions
+
+**rustc's graphs, now held live on Arch's rustc-dev, check rust-analyzer's: the graph stays at rust-analyzer; the fingerprint walk also reads pattern names and settles trait calls and macro uses** (`2026-12-08-rustc-checks-the-rhizome-graph`, 2026-12-08, amends `2026-12-08-the-rhizome-graph-is-held-at-rust-analyzer`)
+
+The graph stays where 2026-12-08-the-rhizome-graph-is-held-at-rust-analyzer put it: rust-analyzer's definitions and references, live from our cutting. rustc's own graphs are now held live too - held, a rustc_driver program built against Arch's rustc-dev with RUSTC_BOOTSTRAP=1, run by cargo as the crate's rustc - and they are the check, kept as graphs/tests/held.rs: rust-analyzer's reference graph and rustc's laid side by side by the place of each definition's name, every difference in a named class, none unnamed.
+
+Amended in part: the fingerprint's walk over rust-analyzer's body (backlog definition-fingerprint) also reads names in patterns (a unit variant or constant in IdentPat, a shorthand field) as uses, which our walk over NameRefs misses today; it says whether a call to a trait's method is a use of the trait's method (what is written, as rustc has it) or of the impl that runs (as rust-analyzer resolves it); and whether the names inside a macro's expansion are uses of the definition that calls the macro. DefPathHash is the join key to rustc's lower graphs, as decided; rustc's stable hashing is not the fingerprint.
+
+Limit, with its owner: rustc-dev must stay at the installed rust's version. Arch's rustc-dev depends on rust without a version, so pacman lets rust move alone; the author, who upgrades the machine, upgrades both together (pacman -Syu does), and a held or mirread that no longer builds says so first.
+
+*Why.* Measured 2026-12-08 (research rustc-graphs-measured, held-runs.txt): of rustc's 2059 edges from names written in rust-ide-one's library, 1973 are rust-analyzer's too (96%); the rest are three named classes - a trait's method (rustc 60, rust-analyzer 129 the impl's), a definition a macro made (16 and 15, placed differently), a name in a pattern (10, a gap in our walk). Beyond them rust-analyzer adds macro names (122), primitive types (107), derive helpers (4), tuple fields (3) that rustc has no definition for, and rustc adds 2598 names under macro expansions that rust-analyzer's walk over the source does not read. Nothing rust-analyzer resolves contradicts rustc. rustc's stable hash of a body differed in all twelve runs on identity.rs's cases, spans hashed or not, and for identical text under two names: it carries the definition's own path. The author installed rustc-dev for this (turn 2026-12-08-155323).
+
+<details><summary>What was weighed and not chosen</summary>
+
+Moving the graph to rustc now that it is held live: rustc's graph is one crate per compilation, after a full check (cargo check of the library, then held's analysis), not an in-memory edit asked again in 0.2 s; it needs rustc-dev at rust's exact version and RUSTC_BOOTSTRAP=1; and it adds what the source does not say (derive impls, format_args! internals - 2598 edges) where the rhizome's definitions are what is written.
+
+rustc's stable hash of a body (StableHash over optimized MIR, spans left out or not) as the fingerprint: it carries the definition's DefPathHash, so two definitions are never the same.
+
+Making the two graphs equal by hiding the classes: each is a real difference in what each side means by a use; named, they are the questions the fingerprint must answer.
+
+</details>
+
+*Binds:* one-research; grenudi/rust-lowering-chains-lensed and whoever builds the definition fingerprint; the author (keeps rustc-dev at rust's version).
 
 ## 7. The decisions
 
@@ -528,7 +596,7 @@ Linking rustc's crates statically: they ship as one shared library, librustc_dri
 | Step | Status | Waits on | Proof |
 |---|---|---|---|
 | A definition's fingerprint, the rhizome's identity, over rust-analyzer's body of it: locals numbered by position, each definition it uses by that one's fingerprint, definitions that use each other fingerprinted together - answering same_definition | open | - | research/graph-in-lowering-chain/2026-12-08/graphs/tests/identity.rs: formatting_is_not_part_of_a_definition, the_names_of_locals_are_not_part_of_a_definition, a_definition_is_what_it_uses all pass (today the last two fail) |
-| rustc's own graphs held live: a rustc_driver program built against Arch's rustc-dev on stable (RUSTC_BOOTSTRAP=1) holds rust-ide-one's name resolution, DefPathHashes, MIR and query dependency graph in its process, and checks rust-analyzer's reference graph against rustc's | open | the author's go to install Arch's rustc-dev (pacman -S rustc-dev, 85 MiB, matched to the installed rust) - or his choice of rustup instead | a test to write: the definition-to-definition edges of rust-ide-one's library, from rustc's resolutions in-process, equal rust-analyzer's (counted 4060 on 2026-12-08), each difference named |
+| rustc's own graphs held live: a rustc_driver program built against Arch's rustc-dev on stable (RUSTC_BOOTSTRAP=1) holds rust-ide-one's name resolution, DefPathHashes, MIR and query dependency graph in its process, and checks rust-analyzer's reference graph against rustc's | done | - | research/graph-in-lowering-chain/2026-12-08/graphs/tests/held.rs: every_difference_between_rustcs_and_rust_analyzers_reference_graphs_is_named passes (2026-12-08): 1973 edges in both, every other one in a named class |
 
 The tests are in [graphs/tests](../../research/graph-in-lowering-chain/2026-12-08/graphs/tests/). Ask: `tad q next --about graph-in-lowering-chain`
 

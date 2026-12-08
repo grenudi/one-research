@@ -1,0 +1,64 @@
+# rustc's graphs held, 2026-12-08 on the author's desktop (Arch rust 1.100.1, rustc-dev 1.100.1 installed that day).
+# Subject: grenudi/rust-ide-one at 36a7fa4, its library (crate rust_ide_one, 15 files), read only.
+# held: RUSTC_BOOTSTRAP=1 cargo build --release - 1.3 s from nothing, a 365 KiB binary over /usr/lib/librustc_driver-50aae87d32cf0b58.so
+
+## graphs/tests/held.rs: cargo test --release --test held -- --nocapture (held run by cargo as RUSTC_WORKSPACE_WRAPPER for cargo check --lib; the whole test 6.5 s)
+definitions (DefIds) of the crate: 2056; by kind, most first: [("LifetimeParam", 578), ("AssocFn", 261), ("Use", 179), ("Field", 166), ("Closure", 144), ("Impl { of_trait: true }", 125), ("TyParam", 115), ("Variant", 91)]
+DefPathHashes: 2056 for 2056 definitions (unique); e.g. author_settings::global_file_text = DefPathHash(Fingerprint(7581331931219886656, 9806415151341817698))
+MIR (optimized_mir) of the crate's functions and closures: 482 bodies, 9842 basic blocks, 8189 statements, 15563 control-flow edges
+reference graph: 4860 edges from definition to definition (3266 of them under a macro's expansion); names resolved to no definition: {"Self": 364, "a primitive type": 298}
+query dependency graph after analysis: 97490 nodes, 577124 edges
+rust-analyzer's reference graph of rust_ide_one, 15 files: 5734 names read, 3191 resolved; 750 definitions, 2384 edges (2355 lines by place)
+edges by place: rust-analyzer 2353, rustc 4657, both 1973
+rust-analyzer only: 15 - a definition a macro made: rust-analyzer places it at the macro's call, rustc at the name's token inside the macro
+    src/broker.rs@11320 -> library/core/src/sync/atomic.rs@185334 (Function)
+    src/broker.rs@16677 -> library/core/src/sync/atomic.rs@192390 (Function)
+    src/broker.rs@16979 -> library/core/src/sync/atomic.rs@192390 (Function)
+rust-analyzer only: 4 - a derive's helper attribute (#[serde(...)]): rust-analyzer resolves it, rustc has no definition for it
+    src/broker.rs@2506 -> ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.229/src/lib.rs@3108 (DeriveHelper)
+    src/languages.rs@1806 -> ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.229/src/lib.rs@3404 (DeriveHelper)
+    src/languages.rs@2213 -> ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.229/src/lib.rs@3404 (DeriveHelper)
+rust-analyzer only: 3 - a field of a tuple type (.0 of a tuple): rust-analyzer's TupleField, rustc has no definition for it
+    src/broker.rs@10477 -> -@TupleField (TupleField)
+    src/scale.rs@1350 -> -@TupleField (TupleField)
+    src/scale.rs@1482 -> -@TupleField (TupleField)
+rust-analyzer only: 122 - a macro's name: rust-analyzer resolves the call to the macro, rustc's HIR has only what it expanded to
+    src/author_settings.rs@1401 -> library/alloc/src/macros.rs@4437 (Macro)
+    src/author_settings.rs@2694 -> library/alloc/src/macros.rs@4437 (Macro)
+    src/author_settings.rs@2897 -> ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.105/src/macros.rs@5822 (Macro)
+rust-analyzer only: 107 - a primitive type (u32, str, bool ...): rust-analyzer's BuiltinType, rustc's Res::PrimTy - not a definition with a DefId
+    src/author_settings.rs@1239 -> -@BuiltinType (BuiltinType)
+    src/author_settings.rs@2897 -> -@BuiltinType (BuiltinType)
+    src/author_settings.rs@3720 -> -@BuiltinType (BuiltinType)
+rust-analyzer only: 129 - a trait's method called: rustc's type check names the trait's method, rust-analyzer the impl's method it will run
+    src/author_settings.rs@2148 -> ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs@3285 (Function of trait impl)
+    src/author_settings.rs@2148 -> library/alloc/src/string.rs@82790 (Function of trait impl)
+    src/author_settings.rs@2148 -> library/alloc/src/vec/mod.rs@141803 (Function of trait impl)
+rustc only: 16 - a definition a macro made: rust-analyzer places it at the macro's call, rustc at the name's token inside the macro
+    src/broker.rs@11320 -> library/core/src/sync/atomic.rs@137447 (AssocFn)
+    src/broker.rs@16677 -> library/core/src/sync/atomic.rs@133700 (AssocFn)
+    src/broker.rs@16979 -> library/core/src/sync/atomic.rs@155481 (AssocFn)
+rustc only: 2598 - a name under a macro's expansion (a derive's impl, format_args!, a macro's body): rustc's HIR holds the expansion, rust-analyzer's walk reads only names written in the source
+    src/author_settings.rs@1401 -> -@crate:alloc (Mod)
+    src/author_settings.rs@1401 -> -@crate:serde_json (Mod)
+    src/author_settings.rs@1401 -> ~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/ser.rs@63449 (Fn)
+rustc only: 60 - a trait's method called: rustc's type check names the trait's method, rust-analyzer the impl's method it will run
+    src/author_settings.rs@3217 -> library/alloc/src/string.rs@97944 (AssocFn of trait)
+    src/author_settings.rs@3217 -> library/core/src/clone.rs@8828 (AssocFn of trait)
+    src/author_settings.rs@3720 -> library/core/src/default.rs@3410 (AssocFn of trait)
+rustc only: 10 - a variant, constant or field named in a pattern (None =>, Call { key, .. }): the parser makes it a binding's Name, which our walk over NameRefs does not read
+    src/broker.rs@17288 -> src/broker.rs@2535 (Field)
+    src/broker.rs@17288 -> src/broker.rs@2553 (Field)
+    src/broker.rs@17288 -> src/broker.rs@2575 (Field)
+test every_difference_between_rustcs_and_rust_analyzers_reference_graphs_is_named ... ok
+
+## rustc's stable hash (StableHash, its incremental cache's hashing) of a function's optimized MIR, asked by held (HELD_SAME=a,b held rustc --crate-type lib FILE)
+# the three cases of graphs/tests/identity.rs, each with -Cdebuginfo=0 and 2, with spans hashed and with -Zincremental-ignore-spans; then a control
+formatted: differ in all four runs
+renamed: differ in all four runs
+uses: differ in all four runs
+identical text under two names (retry_a, retry_b): differ with spans hashed and with spans left out
+# so the hash carries the definition's own path (its DefPathHash): it never calls two definitions the same.
+
+## the limit: pacman -Qi rustc-dev - Depends On: glibc libgcc rust (no version); both 1:1.100.1-1 from the one package base rust.
+# pacman does not stop rust being upgraded alone; then held and mirread no longer build (rustc-dev's metadata is for the old rustc).

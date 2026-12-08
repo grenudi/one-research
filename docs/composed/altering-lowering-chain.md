@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q altering-lowering-chain`, 2026-12-08) - 18 hooks into 11 stages, 15 of them tried on the author's desktop, 25 sources each read on the day it names. It builds on [a program's composition](a-program-composition.md) (every layer printed for one function) and [hardware-aware Rust](hardware-aware-rust.md) (capabilities as needs, adapters chosen per machine); the rows are `tad q stage-hooks`.*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q altering-lowering-chain`, 2026-12-08) - 18 hooks into 11 stages, 15 of them tried on the author's desktop, 26 sources each read on the day it names. It builds on [a program's composition](a-program-composition.md) (every layer printed for one function) and [hardware-aware Rust](hardware-aware-rust.md) (capabilities as needs, adapters chosen per machine); the rows are `tad q stage-hooks`.*
 
 ## 1. The chain, and where a Rust program enters
 
@@ -72,12 +72,12 @@ Reads: yes (as data), text (printed only), no. Writes: yes, own-copy (the tool's
 |---|---|---|:-:|:-:|:-:|---|---|
 | tokens | an attribute or function-like proc macro: TokenStream in, TokenStream out (syn, quote) | stable | yes | yes | yes | every derive; serde, multiversion, html!, sqlx::query! | stages/retoken: #[retoken::cube] rewrote x * x to x * x * x in sum_of_squares; the program exited 100 instead of 30 (2026-12-08) |
 | the lossless tree, beside rustc | rust-analyzer's lossless tree (ra_ap_syntax): parse, find, edit the text; rustc reads the result | crate | yes | yes | no | rust-analyzer's assists; a skin of ours | stages/retree: renamed sum_of_squares in 2 places through the tree; 3 of 3 comments kept, every other byte the same (329 -> 325 bytes); the result built and exited 30 (2026-12-08) |
-| AST and macro expansion | rustc_driver Callbacks: after_crate_root_parsing and after_expansion, with the AST mutable in the first | nightly | yes | yes | yes | clippy (reads); cargo-expand prints the text | not reachable here: Arch's rust ships no rustc-dev, so rustc_driver links only as a metadata stub (same for every nightly hook below) (2026-12-08) |
+| AST and macro expansion | rustc_driver Callbacks: after_crate_root_parsing and after_expansion, with the AST mutable in the first | nightly | yes | yes | yes | clippy (reads); cargo-expand prints the text | rustc_driver links with rustc-dev installed: held, a driver cargo runs as the crate's rustc, builds in 1.3 s (it hooks after_analysis, below); before rustc-dev, rustc_driver linked only as a metadata stub (2026-12-08) |
 | AST and macro expansion | an EarlyLintPass (clippy, dylint): visits the AST before name resolution | nightly | yes | suggests | yes | clippy, dylint libraries | not measured yet |
-| HIR | a LateLintPass, or after_analysis in a driver: HIR with types | nightly | yes | suggests | yes | clippy, dylint, Flux | read as text only: -Z unpretty=hir (RUSTC_BOOTSTRAP=1) printed 15 lines for sum.rs; clippy-driver, shipped built, ran 2 pedantic lints on it - neither is a program of ours (2026-12-08) |
+| HIR | a LateLintPass, or after_analysis in a driver: HIR with types | nightly | yes | suggests | yes | clippy, dylint, Flux | read through after_analysis in held: every path, method call and field of rust-ide-one's library resolved with its types - 4860 edges between definitions, 2056 DefIds, 482 MIR bodies (research rustc-graphs-measured) (2026-12-08) |
 | THIR | tcx.thir_body in a driver | nightly | yes | no | yes | Charon, Creusot | read as text only: -Z unpretty=thir-tree printed 918 lines for sum.rs (2026-12-08) |
 | MIR | Config::override_queries: replace rustc's own query (mir_built, mir_borrowck) with one's own | nightly | yes | yes | yes | Creusot replaces mir_built; Flux and Charon replace mir_borrowck | not measured yet |
-| MIR | rustc_public (stable MIR): a versioned view of MIR and types; MutMirVisitor edits the tool's own copy | nightly | yes | own-copy | yes | Kani's transform passes | stages/mirread did not build: rustc_public's rmeta is shipped, rustc_middle, rustc_interface and rustc_driver's full metadata are not (4 errors) (2026-12-08) |
+| MIR | rustc_public (stable MIR): a versioned view of MIR and types; MutMirVisitor edits the tool's own copy | nightly | yes | own-copy | yes | Kani's transform passes | stages/mirread builds and reads sum.rs's MIR: 4, 2 and 10 basic blocks (as -Zunpretty=mir), each call's callee as a definition in its crate, each local's type (research mir-read-counted); before rustc-dev it did not build (4 errors) (2026-12-08) |
 | MIR | -Z mir-opt-level, -Z mir-enable-passes=+/-PASS: choose among rustc's own MIR passes | nightly | text | chooses | yes | rustc's own tests | with RUSTC_BOOTSTRAP=1: optimised MIR of sum.rs 306 lines, 104 with -Inline, 140 at mir-opt-level=0 (2026-12-08) |
 | the codegen backend | -Z codegen-backend=PATH.so: any dylib implementing CodegenBackend takes optimised MIR and makes the whole output | nightly | yes | yes | yes | rustc_codegen_cranelift, rustc_codegen_gcc, Kani, rust-gpu | not reachable here: -Z codegen-backend=cranelift finds no codegen-backends folder in /usr; building one needs rustc-dev (2026-12-08) |
 | LLVM IR and its passes | -C passes=LIST (adds passes), -C llvm-args, -C no-prepopulate-passes | stable | text | chooses | yes | PGO and BOLT setups | -C passes=strip took sum.rs's optimised IR from 254 to 240 lines (names stripped); -C no-prepopulate-passes gave 900 (2026-12-08) |
@@ -94,7 +94,8 @@ Reads: yes (as data), text (printed only), no. Writes: yes, own-copy (the tool's
 ## 3. What was found
 
 1. **Oxur's oxur-ast 0.2.0 round-trips none of our 204 Rust files: 0 byte for byte, 0 with the same tokens, 0 of 1083 comments; 11 came back, all with meaning changed**
-2. **A Rust program alters the chain on stable at its two ends - tokens, lossless tree, LLVM IR outside rustc, machine code, linker, binary; the middle, AST to backend, is nightly and rustc-dev**
+2. **MIR read through rustc_public once Arch's rustc-dev was in: sum.rs's blocks as the text has them (4, 2, 10), and as values what the text only prints - callees as definitions, locals' types**
+3. **A Rust program alters the chain on stable at its two ends - tokens, lossless tree, LLVM IR outside rustc, machine code, linker, binary; the middle, AST to backend, is nightly and rustc-dev**
 
 <details><summary>Oxur's oxur-ast 0.2.0 round-trips none of our 204 Rust files: 0 byte for byte, 0 with the same tokens, 0 of 1083 comments; 11 came back, all with meaning changed</summary>
 
@@ -117,6 +118,34 @@ So Oxur is not a skin under the law, and adding comments and layout would mean r
 *Material:* [research/hardware-aware-rust/2026-12-08/](../../research/hardware-aware-rust/2026-12-08/)
 
 Ask: `tad q row --id oxur-round-trip-counted`
+
+</details>
+
+<details><summary>MIR read through rustc_public once Arch's rustc-dev was in: sum.rs's blocks as the text has them (4, 2, 10), and as values what the text only prints - callees as definitions, locals' types</summary>
+
+*Asked:* Can a Rust program read MIR through rustc_public (stable MIR) here, and what does it give that -Z unpretty=mir does not? (backlog mir-read-measured)
+
+Measured 2026-12-08 on the author's desktop, after he installed Arch's rustc-dev 1:1.100.1-1 (matching rust 1:1.100.1-1): stages/mirread, the reader that did not link before, builds with RUSTC_BOOTSTRAP=1 cargo build --release (the one unstable door: rustc_private) and the test mir_is_read_through_rustc_public passes, with the other four stages of the_chain_altered.rs (5 of 5).
+
+
+
+Counts on inputs/sum.rs: sum::sum_of_squares 4 basic blocks, 0 statements, 4 locals; its closure 2 blocks, 0 statements, 3 locals; sum::main 10 blocks, 15 statements, 21 locals. -Z unpretty=mir prints the same block counts (main's 10 include its two cleanup blocks, written "bbN (cleanup)").
+
+
+
+What rustc_public gives that the text does not, as values a program can follow: each call's callee as a definition with its crate - main calls sum::sum_of_squares in crate sum, std::hint::black_box in core, std::process::exit in std; the closure calls std::ops::Mul::mul in core (the trait's method, as rustc's type check names it - the impl that runs is chosen later); each local's type as a type, not a printed string; each item's span as lines and columns. The text has the same facts only as text to parse back (<&u32 as Mul>::mul(copy _2, copy _2)).
+
+
+
+rustc_public reads only: MIR comes out, none goes back in. And the item names come crate-qualified (sum::sum_of_squares), which the test written before it could run did not expect; it now checks the counts and the callees.
+
+
+
+Limit: rustc-dev is matched to the installed rust, but Arch's rustc-dev depends on rust with no version (pacman -Qi rustc-dev: Depends On glibc libgcc rust). Both come from the one package base, so a full pacman -Syu moves them together; a rust upgraded alone leaves rustc-dev behind and mirread no longer builds. Owner: Arch's rust packaging (the unversioned dependency); on this machine, whoever upgrades rust upgrades rustc-dev with it - the author.
+
+*Material:* [research/altering-lowering-chain/2026-12-08/](../../research/altering-lowering-chain/2026-12-08/)
+
+Ask: `tad q row --id mir-read-counted`
 
 </details>
 
@@ -198,7 +227,7 @@ Dropping the skin altogether: the law has not been tried on a lossless base yet;
 |---|---|---|---|
 | Run Oxur's oxur-ast two-way converter through skin-round-trip-measured's test on our own crates, before any skin of ours is written: share of files back byte for byte, comments included, and what it cannot spell | done | - | research/a-program-composition/2026-12-07/skin_round_trip.rs run against oxur-ast, counted |
 | A skin measured: an s-expression printer and parser over rust-analyzer's lossless tree, round-tripped on our own Rust crates - share of files back byte for byte, comments included, and every construct it cannot spell | open | - | research/a-program-composition/2026-12-07/skin_round_trip.rs passes, then the count over our crates is recorded as a measure |
-| Read MIR through rustc_public: build stages/mirread where rustc-dev is installed, count each function's blocks and statements for sum.rs, and note what rustc_public gives that -Z unpretty=mir does not | open | rustc-dev on the machine: Arch's package rustc-dev (pacman -S rustc-dev, the author's go) or rustup nightly with its rustc-dev component; or rustc_public published on crates.io | research/altering-lowering-chain/2026-12-08/stages/chain/tests/the_chain_altered.rs: mir_is_read_through_rustc_public passes (fails 2026-12-08: no rustc-dev on grig) |
+| Read MIR through rustc_public: build stages/mirread where rustc-dev is installed, count each function's blocks and statements for sum.rs, and note what rustc_public gives that -Z unpretty=mir does not | done | - | research/altering-lowering-chain/2026-12-08/stages/chain/tests/the_chain_altered.rs: mir_is_read_through_rustc_public passes (2026-12-08, with the other four: 5 of 5) |
 | Offer Oxur's maintainer what the round trip counted - let, & and &mut, macro_rules and bool, char, float literals not read back; parameters and return types lost; comments dropped by syn - as an issue on oxur/oxur | open | the author's go: a message to Oxur's maintainer is sent on his behalf | an upstream item in tad q upstream, sent, with its state moved on as replies come |
 
 Ask: `tad q next --about altering-lowering-chain`
@@ -209,8 +238,9 @@ Ask: `tad q next --about altering-lowering-chain`
 
 *He named it the-lowering-chain altered; a purpose's name is held to 24 characters, so it was handed on as altering-lowering-chain.*
 
-<details><summary>The 25 sources, each with what was taken and the day it was read</summary>
+<details><summary>The 26 sources, each with what was taken and the day it was read</summary>
 
+- [Arch Linux package extra/rustc-dev 1:1.100.1-1](https://archlinux.org/packages/extra/x86_64/rustc-dev/) - Read 2026-12-08 and checked with pacman -Si here: rustc's compiler libraries (231 .rmeta of the rustc_* crates) for exactly the installed rust 1.100.1, built 2026-11-28, 85 MiB to download and 344 MiB installed, depending on rust; its librustc_driver rmeta carries the hash of the installed /usr/lib/librustc_driver-50aae87d32cf0b58.so. Not installed here.
 - [Kobzol/cargo-pgo](https://github.com/Kobzol/cargo-pgo) - instrument, gather, optimise; BOLT experimental; profiles are of workloads (read 2026-12-07)
 - [rust-lang/rustc_codegen_cranelift](https://github.com/rust-lang/rustc_codegen_cranelift) - the Cranelift backend as a nightly rustup preview component; a JIT mode (read 2026-12-07)
 - [rust-lang/rustc_codegen_gcc](https://github.com/rust-lang/rustc_codegen_gcc) - a GCC backend through a patched libgccjit, work in progress (read 2026-12-07)

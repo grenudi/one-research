@@ -18,6 +18,7 @@ description = "The graphs along Rust's lowering chain, read live by one Rust pro
 # `rhizoid use-worktree` writes) builds against a worktree of the cutting instead.
 cfg = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
 hir-def = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
+ide = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
 hir = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
 ide-db = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }
 load-cargo = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.1" }

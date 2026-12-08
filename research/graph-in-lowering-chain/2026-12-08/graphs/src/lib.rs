@@ -5,6 +5,14 @@
 //! left out, and each thing it uses counted by that thing's own fingerprint (a Merkle tree). rust-analyzer already
 //! keeps a function's body as structure apart from its text (hir-def's `Body`, its source map aside); `same_definition`
 //! asks it. tests/identity.rs shows what that gives and where the rhizome's identity is missing.
+//!
+//! [`references`] is the reference graph as the probes make it from rust-analyzer; [`compare`] sets it beside the
+//! one rustc makes in-process (../held), each difference named (tests/held.rs).
+
+pub mod compare;
+pub mod references;
+
+pub use references::{load, references};
 
 use std::sync::Arc as StdArc;
 

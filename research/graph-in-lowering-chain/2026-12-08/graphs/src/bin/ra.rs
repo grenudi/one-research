@@ -15,95 +15,16 @@ use std::path::Path;
 use std::time::Instant;
 
 use hir::{Crate, DefWithBody, ModuleDef, Semantics, db::HirDatabase};
-use ide_db::{
-    EditionedFileId, FileId, RootDatabase,
-    base_db::SourceDatabase,
-    defs::{Definition, NameRefClass},
-};
-use load_cargo::{LoadCargoConfig, ProcMacroServerChoice, load_workspace_at};
-use project_model::{CargoConfig, RustLibSource};
-use syntax::{AstNode, SyntaxNode, ast};
+use ide_db::{EditionedFileId, FileId, RootDatabase, base_db::SourceDatabase};
 
-/// The definition a piece of source sits in: the nearest enclosing item rust-analyzer can name.
-fn owner<'db>(sema: &Semantics<'db, RootDatabase>, node: &SyntaxNode) -> Option<Definition<'db>> {
-    for anc in node.ancestors() {
-        let d: Option<Definition<'db>> = if let Some(it) = ast::Fn::cast(anc.clone()) {
-            sema.to_def(&it).map(Definition::from)
-        } else if let Some(it) = ast::Struct::cast(anc.clone()) {
-            sema.to_def(&it).map(|s| Definition::from(hir::Adt::from(s)))
-        } else if let Some(it) = ast::Enum::cast(anc.clone()) {
-            sema.to_def(&it).map(|s| Definition::from(hir::Adt::from(s)))
-        } else if let Some(it) = ast::Union::cast(anc.clone()) {
-            sema.to_def(&it).map(|s| Definition::from(hir::Adt::from(s)))
-        } else if let Some(it) = ast::Trait::cast(anc.clone()) {
-            sema.to_def(&it).map(Definition::from)
-        } else if let Some(it) = ast::TypeAlias::cast(anc.clone()) {
-            sema.to_def(&it).map(Definition::from)
-        } else if let Some(it) = ast::Const::cast(anc.clone()) {
-            sema.to_def(&it).map(Definition::from)
-        } else if let Some(it) = ast::Static::cast(anc.clone()) {
-            sema.to_def(&it).map(Definition::from)
-        } else {
-            None
-        };
-        if d.is_some() {
-            return d;
-        }
-    }
-    None
-}
-
-/// The graph of references in the given files: from each definition to each definition it names.
-struct Refs<'db> {
-    nodes: HashSet<Definition<'db>>,
-    edges: HashSet<(Definition<'db>, Definition<'db>)>,
-    names: usize,
-    resolved: usize,
-}
-
-fn references<'db>(sema: &Semantics<'db, RootDatabase>, files: &[EditionedFileId]) -> Refs<'db> {
-    let mut r = Refs { nodes: HashSet::new(), edges: HashSet::new(), names: 0, resolved: 0 };
-    for &file in files {
-        let tree = sema.parse(file);
-        for name_ref in tree.syntax().descendants().filter_map(ast::NameRef::cast) {
-            r.names += 1;
-            let Some(from) = owner(sema, name_ref.syntax()) else { continue };
-            let to = match NameRefClass::classify(sema, &name_ref) {
-                Some(NameRefClass::Definition(d, _)) => d,
-                Some(NameRefClass::FieldShorthand { field_ref, .. }) => Definition::Field(field_ref),
-                _ => continue,
-            };
-            if matches!(to, Definition::Local(_) | Definition::GenericParam(_) | Definition::Label(_)) {
-                continue;
-            }
-            r.resolved += 1;
-            r.nodes.insert(from);
-            r.nodes.insert(to);
-            r.edges.insert((from, to));
-        }
-    }
-    r
-}
+use graphs::{load, references};
 
 fn main() {
     let dir = std::env::args().nth(1).expect("usage: ra DIR");
     let mut failed = 0;
 
-    let cargo_config = CargoConfig {
-        sysroot: Some(RustLibSource::Discover),
-        all_targets: true,
-        ..Default::default()
-    };
-    let load_config = LoadCargoConfig {
-        load_out_dirs_from_check: false,
-        with_proc_macro_server: ProcMacroServerChoice::Sysroot,
-        prefill_caches: false,
-        num_worker_threads: 1,
-        proc_macro_processes: 1,
-    };
     let t = Instant::now();
-    let (mut db, _vfs, _pm) =
-        load_workspace_at(Path::new(&dir), &cargo_config, &load_config, &|_| {}).expect("the workspace loads");
+    let (mut db, _vfs) = load(Path::new(&dir));
     println!("loaded into rust-analyzer's database in-process in {:?}", t.elapsed());
 
     let (local_files, local_fns) = {
