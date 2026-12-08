@@ -340,7 +340,7 @@ Each program writing its own --json by hand (util-linux, iproute2 one by one): t
 
 | Step | Status | Waits on | Proof |
 |---|---|---|---|
-| Carry nini's findings to argenv's owner: (a) the contract also as EDN and rendered by the program itself; (b) an output contract beside the input; (c) a call made with a contract document instead of argv; (d) a direction: an interactive presentation completing from the contract's ranges, programs chained by contracts | open | the Top, to carry them to argenv's owner | not said |
+| Carry nini's findings to argenv's owner: (a) the contract also as EDN and rendered by the program itself; (b) an output contract beside the input; (c) a call made with a contract document instead of argv; (d) a direction: an interactive presentation completing from the contract's ranges, programs chained by contracts | done | - | not said |
 | The nini command line, declared with argenv: next, add, rename, also, remove, show, check - it reads and writes only the current directory's nini.edn, never creates or deletes anything else, and answers as EDN, JSON or text | open | nini-core | a test to write: in an empty temporary directory, nini add --name research --format edn answers the entry with id nini_0000, nini.edn is the only file there, and a second add of research is refused with the id that holds the name |
 | The nini core: a Rust crate holding a level's vocabulary as two hash maps (id to entry, name to id) - add, rename, remove, move, the cap and its wrap, drift - with EDN and JSON adapters, no file system in it | open | - | research/name-is-not-identity/2026-12-08/nini/tests/vocabulary.rs: all 7 tests pass against the core (fail 2026-12-08: every operation is todo!()) |
 | A small navigator in Rust that takes nini's core in as a rhizcut: shows names with the id small above, which vocabulary is in use, creates folders and files under their ids, renames in the vocabulary only, keeps nini's records in step on add and delete | open | nini-core | a test to write: driven headless, the navigator creates a folder named research in an empty directory - the disk holds nini_0000 and nini.edn names it research; a rename to notes changes nini.edn and leaves the disk as it was; deleting it leaves nini_0000 as gone |
@@ -350,10 +350,10 @@ The id as decided and the failing test of the core are in [nini/](../../research
 
 **For argenv's owner** (upstream items, carried by the Top; argenv's own base takes them only through its owner):
 
-- A call made with a contract document: prog argenv --edn|--json reads the declared keys' values on stdin and runs as if parsed from argv, with the same checks (`argenv-call-by-contract`, finding, draft)
-- A direction, not a request: an interactive presentation completing values from the contract's ranges, and programs chained by matching output contracts to input contracts (`argenv-contract-chaining`, information, draft)
-- The contract, usage, man page and completions rendered by the program itself (prog argenv contract|completions SHELL), the contract as EDN as well as JSON (`argenv-edn-contract`, finding, draft)
-- An output contract beside the input: each command declares the type it answers with; argenv renders it under one declared --format edn|json|text and publishes its schema (`argenv-output-contract`, finding, draft)
+- A call made with a contract document: prog argenv --edn|--json reads the declared keys' values on stdin and runs as if parsed from argv, with the same checks (`argenv-call-by-contract`, finding, accepted)
+- A direction, not a request: an interactive presentation completing values from the contract's ranges, and programs chained by matching output contracts to input contracts (`argenv-contract-chaining`, information, accepted)
+- The contract, usage, man page and completions rendered by the program itself (prog argenv contract|completions SHELL), the contract as EDN as well as JSON (`argenv-edn-contract`, finding, accepted)
+- An output contract beside the input: each command declares the type it answers with; argenv renders it under one declared --format edn|json|text and publishes its schema (`argenv-output-contract`, finding, accepted)
 
 Ask: `tad q upstream --upstream argenv`
 

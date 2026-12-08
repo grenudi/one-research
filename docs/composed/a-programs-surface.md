@@ -547,20 +547,15 @@ Order: argenv's offered doors first (argenv-declares-offered-doors), then the re
 
 ```mermaid
 flowchart LR
-    argenv_declares_offered_doors["argenv declares offered doors"]
-    argenv_renders_its_doors["argenv renders its doors"]
     surfaces_held_is_a_table["surfaces held is a table"]
     our_programs_surfaces_counted["our programs surfaces counted"]
     remote_door_measured["remote door measured"]
-    argenv_declares_offered_doors --> argenv_renders_its_doors
     argenv_declares_offered_doors --> remote_door_measured
     our_programs_surfaces_counted --> remote_door_measured
 ```
 
 | Step | For | Proof |
 |---|---|---|
-| argenv: an input gets an offered door - direction, kind (value, stream, capability), a local binding (a sealed memfd handed by a typed varlink call) and semantics (order, failure, release, authority) - emitted in the contract; a remote door must declare its failure | argenv | research/a-programs-surface/2026-12-07/surface_doors.rs passes in argenv's tests |
-| argenv: the command line becomes a rendering - argument, variable, --help, man page, completion, a varlink IDL and one door an agent reads alone, all rendered from the one declaration; hand-written verbs on top pass check only over declared doors | argenv | research/a-programs-surface/2026-12-07/render_doors.rs passes in argenv's tests |
 | lab-tools: what a running program holds - its descriptors, sockets, shared mappings and memfds - read as rows (program, surface, kind, target) first through osquery's process_open_files, process_open_sockets and process_memory_map, Rust only where it lacks; drift against declared doors is a query | lab-tools | tad q on one lab machine lists a service's held surfaces beside its declared doors, and names one held but undeclared |
 | Measure: the surfaces our own programs (tad, ikb, conveyor, lab-tools, osctrl) give and offer, each as value, stream or capability - how much a value door covers, and whether any needs to reach another machine | one-research | a measures row: counts by kind and by reach, read from the programs' code and their running descriptors |
 | Measure the network plug: one declared value door served to another machine by zenoh and by varlink over ssh, the far end killed mid-read - latency, what the reader sees, what the contract had to say | one-research | a measures row for both, and a decision choosing the remote binding or none |
