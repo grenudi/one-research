@@ -1,0 +1,10 @@
+[package]
+name = "rellvm"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Stage: LLVM IR and its passes, outside rustc. Sets a CPU on every function and runs a pass pipeline, through llvm-sys"
+
+[dependencies]
+llvm-sys = "231"

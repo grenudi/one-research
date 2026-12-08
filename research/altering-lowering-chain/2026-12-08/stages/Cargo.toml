@@ -1,0 +1,11 @@
+# One small alteration per stage of the lowering chain that a Rust program can reach on stable, each counted by
+# run.sh's neighbour, the README. mirread is apart: it needs rustc_private and is built with RUSTC_BOOTSTRAP=1.
+[workspace]
+resolver = "3"
+members = ["retoken", "sum", "retree", "relink", "rebin", "rellvm", "chain"]
+exclude = ["mirread"]
+
+[workspace.package]
+edition = "2024"
+license = "0BSD"
+publish = false

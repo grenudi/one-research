@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-07) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 128 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-08) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 128 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
 
 ## 1. The thesis, and what survives of it
 

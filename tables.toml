@@ -2672,6 +2672,88 @@ required = true
 field = "layer_reach.layer"
 to = ["layers"]
 
+# A hook into one stage of the lowering chain: a way a Rust program reads or alters what rustc holds at that stage
+# (question altering-lowering-chain). layer_reach says how each layer is reached at all; a stage has several hooks,
+# each with its channel and whether it reads, writes, or only chooses among what is there. measured is what our own
+# run counted on the day and machine named (observed_on, observed_from), or why it could not run there; null is not
+# measured yet. pos orders the stages from text down to the binary.
+[tables.stage_hooks]
+key = ["id"]
+
+[[tables.stage_hooks.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.stage_hooks.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.stage_hooks.fields]]
+name = "stage"
+type = "string"
+required = true
+enum = ["tokens", "lossless-tree", "ast-expansion", "hir", "thir", "mir", "codegen-backend", "llvm-ir", "machine-code", "linker", "binary"]
+
+[[tables.stage_hooks.fields]]
+name = "layer"
+type = "string"
+
+[[tables.stage_hooks.fields]]
+name = "hook"
+type = "string"
+required = true
+
+[[tables.stage_hooks.fields]]
+name = "channel"
+type = "string"
+required = true
+enum = ["stable", "crate", "nightly", "none"]
+
+[[tables.stage_hooks.fields]]
+name = "reads"
+type = "string"
+required = true
+enum = ["yes", "text", "no"]
+
+[[tables.stage_hooks.fields]]
+name = "writes"
+type = "string"
+required = true
+enum = ["yes", "own-copy", "chooses", "suggests", "no"]
+
+[[tables.stage_hooks.fields]]
+name = "inside_rustc"
+type = "boolean"
+required = true
+
+[[tables.stage_hooks.fields]]
+name = "users"
+type = "string"
+
+[[tables.stage_hooks.fields]]
+name = "measured"
+type = "string"
+
+[[tables.stage_hooks.fields]]
+name = "observed_on"
+type = "date"
+
+[[tables.stage_hooks.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.stage_hooks.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[rules.references]]
+field = "stage_hooks.layer"
+to = ["layers"]
+
 # A composed page: a page for people written whole by one query - its md column, in order - beside the pages tad
 # renders one per table. page: where it is written, from the base's top (docs/composed/NAME.md; OVERVIEW.md, the
 # front page, stays at the top); query: the named query that writes it (queries/QUERY.sql); about: the subject it
