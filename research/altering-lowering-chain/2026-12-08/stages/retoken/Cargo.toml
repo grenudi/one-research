@@ -1,0 +1,14 @@
+[package]
+name = "retoken"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Stage: tokens and the AST before expansion. An attribute macro that rewrites a function: every x * x becomes x * x * x"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full", "visit-mut"] }
+quote = "1"

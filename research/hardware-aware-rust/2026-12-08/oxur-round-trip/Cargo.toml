@@ -1,0 +1,16 @@
+[package]
+name = "oxur-round-trip"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+description = "Runs Oxur's oxur-ast two-way converter through one-research's skin round-trip law on our own crates, and counts"
+publish = false
+
+[workspace]
+
+[dependencies]
+oxur-ast = "=0.2.0"
+syn = { version = "2", features = ["full", "parsing", "printing", "visit"] }
+quote = "1"
+prettyplease = "0.2"
+walkdir = "2"

@@ -1,0 +1,219 @@
+file	syn	unspellable	stopped	back	same_bytes	same_tokens	comments_in	comments_out
+~/Projects/grenudi/rust-ide-one/tests/common/mod.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/agent_servers.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/tests/agent_trust.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/tests/arch_package.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/bridge_ends.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/bridge_memory.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/bridge_trial.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/front.rs	yes	1	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/rust-ide-one/tests/installed_is_main.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/kernel.rs	yes	0	Oxur builds its AST again	false	false	false	8	0
+~/Projects/grenudi/rust-ide-one/tests/languages.rs	yes	1	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/rust-ide-one/tests/launcher.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/tests/no_client_options.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/rust-ide-one/tests/one_settings.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/tests/pin_timer.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/plugin_starts.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/tests/rename_after_edit.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/tests/settings_owner.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/tests/zed_topics.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/author_settings.rs	yes	2	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/src/broker.rs	yes	2	Oxur builds its AST again	false	false	false	3	0
+~/Projects/grenudi/rust-ide-one/src/broker_main.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/src/compdb.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/grenudi/rust-ide-one/src/compdb_main.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/compose.rs	yes	0	Oxur builds its AST again	false	false	false	8	0
+~/Projects/grenudi/rust-ide-one/src/compose_main.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/desktop.rs	yes	0	Oxur builds its AST again	false	false	false	7	0
+~/Projects/grenudi/rust-ide-one/src/display.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/rust-ide-one/src/front.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/grenudi/rust-ide-one/src/front_main.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/languages.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/src/launch.rs	yes	1	Oxur builds its AST again	false	false	false	4	0
+~/Projects/grenudi/rust-ide-one/src/lib.rs	yes	0	-	true	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/main.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/rust-ide-one/src/mcp.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/rust-ide-one/src/owners.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/proc.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/scale.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/topics.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/rust-ide-one/src/windows.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/logik-one/src/fuersichseyn.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/daseyn.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/maass.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/quantitaet.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/grund.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/wesen.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/wesenheiten.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/erscheinung.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/existenz.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/substanz.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/verhaeltniss.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/wirklichkeit.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/begriff.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/idee.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/lib.rs	yes	1	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/logik-one/src/seyn.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/main.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/logik-one/src/objektivitaet.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/schluss.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/src/urtheil.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/logik-one/tests/am_text.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/ideal-agent/src/practices.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/ideal-agent/src/prune.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/ideal-agent/src/layout.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/ideal-agent/src/shell.rs	yes	2	Oxur builds its AST again	false	false	false	4	0
+~/Projects/grenudi/ideal-agent/src/guard.rs	yes	4	Oxur builds its AST again	false	false	false	5	0
+~/Projects/grenudi/ideal-agent/src/contract.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/ideal-agent/src/main.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/ideal-agent/src/shell_logic.rs	yes	1	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/ideal-agent/src/cli.rs	yes	3	Oxur builds its AST again	false	false	false	7	0
+~/Projects/grenudi/ideal-agent/src/lib.rs	yes	0	-	true	false	false	0	0
+~/Projects/grenudi/ideal-agent/src/start_env.rs	yes	3	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/ideal-agent/src/roles.rs	yes	1	Oxur builds its AST again	false	false	false	6	0
+~/Projects/grenudi/ideal-agent/tests/ide_rename.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/grenudi/ideal-knowledge-base/ikb/src/edit.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/ideal-knowledge-base/ikb/src/model.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/ideal-knowledge-base/ikb/src/complete.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/grenudi/ideal-knowledge-base/ikb/src/name.rs	yes	1	Oxur builds its AST again	false	false	false	3	0
+~/Projects/grenudi/ideal-knowledge-base/ikb/src/text.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/grenudi/ideal-knowledge-base/ikb/src/main.rs	yes	2	Oxur builds its AST again	false	false	false	6	0
+~/Projects/creation-guidelines/tad-engine/tad/src/render.rs	yes	3	Oxur builds its AST again	false	false	false	5	0
+~/Projects/creation-guidelines/tad-engine/tad/src/sql.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/tad-engine/tad/src/statements.rs	yes	3	Oxur builds its AST again	false	false	false	2	0
+~/Projects/creation-guidelines/tad-engine/tad/src/lib.rs	yes	4	Oxur builds its AST again	false	false	false	2	0
+~/Projects/creation-guidelines/tad-engine/tad/src/base.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/tad-engine/tad/src/contract.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/tad-engine/tad/src/init.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/tad-engine/tad/src/main.rs	yes	2	Oxur builds its AST again	false	false	false	5	0
+~/Projects/creation-guidelines/tad-engine/tad/tests/base.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/tad-engine/tad/tests/pages.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/send_back.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/follow.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/mod.rs	yes	0	-	true	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/bump.rs	yes	2	Oxur builds its AST again	false	false	false	10	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/assemble.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/check.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/cutting.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/commands/status.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/gh_cli.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/git_cli.rs	yes	0	Oxur builds its AST again	false	false	false	5	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/cli.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/git_repos.rs	yes	2	Oxur builds its AST again	false	false	false	14	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/src/main.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/status.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/status_integration.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/send_back.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/cli.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/cutting.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/check.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/bump.rs	yes	0	Oxur builds its AST again	false	false	false	7	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/assemble.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/reference.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-cli/tests/follow_agrees.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/pattern.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/sendback.rs	yes	3	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/module.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/cutting.rs	yes	4	Oxur builds its AST again	false	false	false	11	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/ports.rs	yes	0	-	true	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/text.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/pins.rs	yes	2	Oxur builds its AST again	false	false	false	8	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/assemble.rs	yes	4	Oxur builds its AST again	false	false	false	1	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/finding.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/graph.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/integration.rs	yes	1	Oxur builds its AST again	false	false	false	3	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/lib.rs	yes	0	-	true	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/repos.rs	yes	0	-	true	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/status.rs	yes	0	Oxur builds its AST again	false	false	false	7	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/src/follow.rs	yes	1	Oxur builds its AST again	false	false	false	6	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/tests/graph_file.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/tests/support/mod.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/creation-guidelines/../git-rhizoid/rhizoid/crates/rhizoid-core/tests/graph_drift_cases.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/lab-agent/oco-agent/command-line/src/commands.rs	yes	1	Oxur builds its AST again	false	false	false	4	0
+~/Projects/lab-agent/oco-agent/command-line/src/contract.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/command-line/src/main.rs	yes	1	Oxur builds its AST again	false	false	false	9	0
+~/Projects/lab-agent/oco-agent/command-line/src/ntfy.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/command-line/src/processes.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/lab-agent/oco-agent/command-line/src/pulse.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/command-line/src/speaking.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/lab-agent/oco-agent/core/src/deciding.rs	yes	1	-	true	false	false	2	0
+~/Projects/lab-agent/oco-agent/core/src/doing.rs	yes	1	Oxur builds its AST again	false	false	false	1	0
+~/Projects/lab-agent/oco-agent/core/src/journal.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/core/src/leases.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/core/src/lib.rs	yes	0	-	true	false	false	0	0
+~/Projects/lab-agent/oco-agent/core/src/measure.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/core/src/saying.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/core/tests/chaos.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/core/tests/doing.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/lab-agent/oco-agent/github/src/asking.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/github/src/lib.rs	yes	1	Oxur builds its AST again	false	false	false	8	0
+~/Projects/lab-agent/oco-agent/github/src/pushed.rs	yes	0	Oxur builds its AST again	false	false	false	5	0
+~/Projects/lab-agent/oco-agent/journal-in-tad/examples/a_small_journal.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/journal-in-tad/src/lib.rs	yes	2	Oxur builds its AST again	false	false	false	5	0
+~/Projects/lab-agent/oco-agent/journal-in-tad/tests/chaos.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/oco-agent/journal-in-tad/tests/place.rs	yes	0	Oxur builds its AST again	false	false	false	3	0
+~/Projects/lab-agent/oco-agent/replay/src/main.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/lab-agent/src/agent.rs	yes	2	Oxur builds its AST again	false	false	false	4	0
+~/Projects/lab-agent/src/board.rs	yes	1	Oxur builds its AST again	false	false	false	10	0
+~/Projects/lab-agent/src/board_tui.rs	yes	1	Oxur builds its AST again	false	false	false	24	0
+~/Projects/lab-agent/src/completions.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/src/config.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/lab-agent/src/connect.rs	yes	1	Oxur builds its AST again	false	false	false	9	0
+~/Projects/lab-agent/src/contract.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/src/daemon.rs	yes	6	Oxur builds its AST again	false	false	false	33	0
+~/Projects/lab-agent/src/desktop.rs	yes	2	Oxur builds its AST again	false	false	false	6	0
+~/Projects/lab-agent/src/editor.rs	yes	1	Oxur builds its AST again	false	false	false	0	0
+~/Projects/lab-agent/src/github.rs	yes	1	Oxur builds its AST again	false	false	false	11	0
+~/Projects/lab-agent/src/guide.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/lab-agent/src/job.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/lab-agent/src/jobs.rs	yes	1	Oxur builds its AST again	false	false	false	7	0
+~/Projects/lab-agent/src/main.rs	yes	0	Oxur builds its AST again	false	false	false	6	0
+~/Projects/lab-agent/src/monitor.rs	yes	1	Oxur builds its AST again	false	false	false	10	0
+~/Projects/lab-agent/src/notify.rs	yes	1	Oxur builds its AST again	false	false	false	11	0
+~/Projects/lab-agent/src/self_update.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/lab-agent/src/waits.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/open-commons-observatory/ocoeco/src/pick.rs	yes	3	Oxur builds its AST again	false	false	false	0	0
+~/Projects/open-commons-observatory/ocoeco/src/typed.rs	yes	0	Oxur builds its AST again	false	false	false	5	0
+~/Projects/open-commons-observatory/ocoeco/src/kept.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/open-commons-observatory/ocoeco/src/discover.rs	yes	0	Oxur builds its AST again	false	false	false	8	0
+~/Projects/open-commons-observatory/ocoeco/src/fits.rs	yes	1	Oxur builds its AST again	false	false	false	24	0
+~/Projects/open-commons-observatory/ocoeco/src/entries.rs	yes	0	Oxur builds its AST again	false	false	false	16	0
+~/Projects/open-commons-observatory/ocoeco/src/board.rs	yes	0	Oxur builds its AST again	false	false	false	2	0
+~/Projects/open-commons-observatory/ocoeco/src/manual.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/open-commons-observatory/ocoeco/src/lib.rs	yes	0	-	true	false	false	0	0
+~/Projects/open-commons-observatory/ocoeco/src/glimpse.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/open-commons-observatory/ocoeco/src/note.rs	yes	0	Oxur builds its AST again	false	false	false	19	0
+~/Projects/open-commons-observatory/ocoeco/src/lens_file.rs	yes	10	Oxur builds its AST again	false	false	false	21	0
+~/Projects/open-commons-observatory/ocoeco/src/join.rs	yes	1	Oxur builds its AST again	false	false	false	11	0
+~/Projects/open-commons-observatory/ocoeco/src/moving.rs	yes	1	Oxur builds its AST again	false	false	false	19	0
+~/Projects/open-commons-observatory/ocoeco/src/gather.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/open-commons-observatory/ocoeco/src/relations.rs	yes	4	Oxur builds its AST again	false	false	false	66	0
+~/Projects/open-commons-observatory/ocoeco/src/lenses.rs	yes	0	Oxur builds its AST again	false	false	false	38	0
+~/Projects/open-commons-observatory/ocoeco/src/trail.rs	yes	0	Oxur builds its AST again	false	false	false	10	0
+~/Projects/open-commons-observatory/ocoeco/src/window.rs	yes	1	Oxur builds its AST again	false	false	false	39	0
+~/Projects/open-commons-observatory/ocoeco/src/fulldome.rs	yes	3	Oxur builds its AST again	false	false	false	23	0
+~/Projects/open-commons-observatory/ocoeco/src/dome.rs	yes	1	Oxur builds its AST again	false	false	false	9	0
+~/Projects/open-commons-observatory/ocoeco/src/focus.rs	yes	3	Oxur builds its AST again	false	false	false	177	0
+~/Projects/open-commons-observatory/ocoeco/src/main.rs	yes	3	-	true	false	false	94	0
+~/Projects/open-commons-observatory/ocoeco/src/harvest.rs	yes	1	Oxur builds its AST again	false	false	false	13	0
+~/Projects/open-commons-observatory/ocoeco/src/mark.rs	yes	0	Oxur builds its AST again	false	false	false	4	0
+~/Projects/open-commons-observatory/ocoeco/src/routes.rs	yes	3	Oxur builds its AST again	false	false	false	27	0
+~/Projects/open-commons-observatory/ocoeco/build.rs	yes	0	Oxur builds its AST again	false	false	false	1	0
+~/Projects/open-commons-observatory/ocoeco-engine/src/main.rs	yes	1	-	true	false	false	0	0
+~/Projects/open-commons-observatory/ocoeco-engine/src/i18n.rs	yes	0	Oxur builds its AST again	false	false	false	0	0
+~/Projects/open-commons-observatory/ocoeco-engine/src/site.rs	yes	8	Oxur builds its AST again	false	false	false	25	0
+# files 204, parsed by syn 204, every item spellable 129, Rust came back 11, same bytes 0, same tokens 0, plain comments 1083 in, 0 back, bytes 3036783 of Rust shown as 176271089 of s-expressions
+# 29	stopped at Oxur builds its AST again: Expected Fn, Struct, Enum, Trait, Impl, Use, Static, Const, TyAlias, or Mod, found MacroDef
+# 5	stopped at Oxur builds its AST again: Expected Int or Str, found Bool
+# 6	stopped at Oxur builds its AST again: Expected Int or Str, found Char
+# 2	stopped at Oxur builds its AST again: Expected Int or Str, found Float
+# 116	stopped at Oxur builds its AST again: Expected Semi, Expr, MacCall, or Empty, found Let
+# 7	stopped at Oxur builds its AST again: Expected Supported ExprKind variant, found Let
+# 25	stopped at Oxur builds its AST again: Expected UnOp variant, found Ref
+# 1	stopped at Oxur builds its AST again: Expected UnOp variant, found RefMut
+# 1	stopped at Oxur builds its AST again: Expected list, found Symbol(Symbol { value: "Empty", pos: Position { offset: 27500, line: 1108, column: 25 } })
+# 1	stopped at Oxur builds its AST again: Expected list, found Symbol(Symbol { value: "Empty", pos: Position { offset: 39027, line: 1465, column: 17 } })
+# 135	unspellable: Expected block ending with expression, found block with statements or empty block
+# 6	unspellable: Expected impl method or associated type, found unsupported impl item (const, macro)
+# 1	unspellable: Expected trait method or associated type, found unsupported trait item (const, macro)

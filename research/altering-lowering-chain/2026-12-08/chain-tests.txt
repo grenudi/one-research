@@ -1,0 +1,7 @@
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test mir_is_read_through_rustc_public ... FAILED
+test tokens_are_altered_by_a_proc_macro ... ok
+test the_lossless_tree_is_altered_and_keeps_every_comment ... ok
+test the_binary_is_altered_and_still_runs ... ok
+test the_linker_is_altered_by_a_rust_program ... ok
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s

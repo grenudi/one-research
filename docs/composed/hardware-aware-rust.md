@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, 2026-12-07) - 33 ways a program meets its hardware (14 in Rust, 19 systems, distros and ways around the kernel), 4 CPU capabilities as needs of the tree, measured on the author's desktop, 100 sources each read on the day it names. It builds on [the tree of needs](the-tree-of-needs.md) (a capability is a need with providers), [a program's composition](a-program-composition.md) (Rust's layers, measured), [a program's surface](a-programs-surface.md) (doors declared once in Rust), [every program an actor](actors.md) (needs bound to providers) and [event Lisps and layers](event-lisps-and-layers.md) (the CPU's own events first).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, 2026-12-08) - 33 ways a program meets its hardware (14 in Rust, 19 systems, distros and ways around the kernel), 4 CPU capabilities as needs of the tree, measured on the author's desktop, 100 sources each read on the day it names. It builds on [the tree of needs](the-tree-of-needs.md) (a capability is a need with providers), [a program's composition](a-program-composition.md) (Rust's layers, measured), [a program's surface](a-programs-surface.md) (doors declared once in Rust), [every program an actor](actors.md) (needs bound to providers) and [event Lisps and layers](event-lisps-and-layers.md) (the CPU's own events first).*
 
 ## 1. The stack, bottom up, and where the adapters sit
 
@@ -334,6 +334,27 @@ Writing our own skin before trying Oxur: practice 13, build on what exists first
 
 *Binds:* one-research; a-program-composition's skin (skin-round-trip-measured); rust-ide-one, where a skin would live.
 
+*Amended by:* **Oxur is not our skin: it round-trips none of our 204 files; ours is written over rust-analyzer's lossless tree, sized by Oxur's gaps, under the same law; Oxur gets an offer, not a fork** (`2026-12-08-oxur-is-not-our-skin-ours-is-on-the-tree`, 2026-12-08)
+
+Point 7's honest test ran against Oxur first, as decided: Oxur's two-way converter (oxur-ast 0.2.0) is not taken as the skin. The skin of skin-round-trip-measured is written by us, over rust-analyzer's lossless tree, and must pass skin_round_trip.rs and the count oxur-round-trip-counted made, over the same 204 files.
+
+Oxur's gaps are the skin's first requirements: spell let, & and &mut, macro_rules as tokens, and every literal; keep every comment and the layout; print a notation people read, not rustc's AST node by node.
+
+What the round trip counted is offered to Oxur's maintainer as an issue, only on the author's go (oxur-gaps-told); we do not fork Oxur or build on it.
+
+*Why.* oxur-round-trip-counted, 2026-12-08: of 204 files of our own, 0 came back byte for byte, 0 with the same token trees, 0 of 1083 comments; reading its own s-expressions back stops at let in 123 files; the 11 that came back changed meaning (parameters as param: i32). Its base, syn, holds no plain comments or layout, so passing the law would mean replacing its base - at which point it is our skin, not Oxur. retree showed rust-analyzer's tree keeps every byte and comment through an edit. The author's turn 2026-12-08-073605 asked for this test project.
+
+<details><summary>What was weighed and not chosen</summary>
+
+Taking Oxur and fixing it: its base is syn, which drops comments and layout by design; the fix is a new base, and its s-expressions are rustc's AST dumped (58 times the bytes), not a notation - two rewrites of its core, not patches.
+Forking Oxur: a second copy of a work in progress, against practice 13's contribute-back; an offer of what was counted serves it better.
+Sending the issue now: a message on the author's behalf; proposed only (oxur-gaps-told).
+Dropping the skin altogether: the law has not been tried on a lossless base yet; Oxur failing says nothing of it.
+
+</details>
+
+*Binds:* one-research; a-program-composition's skin (skin-round-trip-measured) and whoever builds it; Oxur only by an offer the author sends (oxur-gaps-told).
+
 ## 8. Next, and what proves each done
 
 | Step | Waits on | Proof |
@@ -342,7 +363,7 @@ Writing our own skin before trying Oxur: practice 13, build on what exists first
 | Count the CPU probes in our own crates' dependency trees - std_detect, cpufeatures, memchr's, pulp's, each crate asking cpuid on its own - and the adapters each keeps; a measure per lane | - | a measure row per lane: kind cpu-probes |
 | Build one of our Rust tools at the baseline, at x86-64-v3, and with multiversion on its hot path; measure time, size and what each run chose, to say whether a recipe per machine pays beside run-time dispatch | - | measure rows per build: kind build-per-level |
 | a-program-composition calls the whole of its layers the lowering chain, each layer with its binding time (compile, link, load, run) and how a Rust program reaches it (layer_reach), on its page and in tad q layers | - | tad q layers shows binding time and reach for all 21 layers |
-| Run Oxur's oxur-ast two-way converter through skin-round-trip-measured's test on our own crates, before any skin of ours is written: share of files back byte for byte, comments included, and what it cannot spell | - | research/a-program-composition/2026-12-07/skin_round_trip.rs run against oxur-ast, counted |
+| Offer Oxur's maintainer what the round trip counted - let, & and &mut, macro_rules and bool, char, float literals not read back; parameters and return types lost; comments dropped by syn - as an issue on oxur/oxur | the author's go: a message to Oxur's maintainer is sent on his behalf | an upstream item in tad q upstream, sent, with its state moved on as replies come |
 
 Ask: `tad q next --about hardware-aware-rust`
 
