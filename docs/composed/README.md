@@ -10,6 +10,7 @@
 | [actors](actors.md) | Every program an actor with declared inputs: 25 systems by what isolates a program and when an input is swapped, the decision and its failing test | `every-program-an-actor-with-declared-inputs` | `tad q actors` |
 | [altering-lowering-chain](altering-lowering-chain.md) | Altering the lowering chain with Rust: 18 hooks into 11 stages by channel and what each writes, one alteration per open stage counted, Oxur's round trip, the decisions and the failing test | `altering-lowering-chain` | `tad q altering-lowering-chain` |
 | [concepts/lens](concepts/lens.md) | The lens: join where a shape is made, keep it as live data, draw text only when someone looks - what it is, as the world knows it, the decisions it rests on, where it was first used, the author's words | `lens-into-lowering-chain` | `tad q concept` |
+| [concepts/nini](concepts/nini.md) | nini, name is not identity: a thing is its id and nothing relies on a name; a name is a convenient, reliable way to reach the id | `name-is-not-identity` | `tad q concept` |
 | [event-based-model](event-based-model.md) | The event-based model: a change told to all it affects with who, when and why; 40 ways a change reaches others, the decision as amended | `event-based-model` | `tad q event-based-model` |
 | [event-lisps-and-layers](event-lisps-and-layers.md) | Event Lisps and the shared layers: 14 Lisps by how deep their events go and which layer they share, 16 paths to the missing hardware | `event-lisps-and-layers` | `tad q event-lisps-and-layers` |
 | [graph-in-lowering-chain](graph-in-lowering-chain.md) | The graph in the lowering chain: seven graphs from Cargo to the linker placed at their steps, which a Rust program holds live, the rhizome's graph smeared across them, the pipeline taken in as cuttings and prebuilt crates, the decisions and the failing test | `graph-in-lowering-chain` | `tad q graph-in-lowering-chain` |
@@ -18,6 +19,7 @@
 | [idea-koyaanisqatsi](idea-koyaanisqatsi.md) | Koyaanisqatsi, software out of balance: 13 symptoms of bloat with evidence and a measure here, the thesis and counter-thesis, the decision amended | `idea-koyaanisqatsi` | `tad q idea-koyaanisqatsi` |
 | [lens-into-lowering-chain](lens-into-lowering-chain.md) | The lens into the lowering chain: where an editor and rust-analyzer's tree-maker become one Rust program, measured - today's seam beside the lens, the places weighed, prior work, the word, the decisions and the failing test | `lens-into-lowering-chain` | `tad q lens-into-lowering-chain` |
 | [lisp](lisp.md) | A Lisp for one: the field of Lisps by group, how the nearest would sit beside Rust, the decision (not yet) and its measure | `a-lisp-for-one` | `tad q lisp` |
+| [name-is-not-identity](name-is-not-identity.md) | nini for directories: a thing is its id, a name how you reach it - ids as counters in a hash map, nini.edn per directory, a command and a navigator over one core, what argenv is asked, the decisions and the failing test | `name-is-not-identity` | `tad q name-is-not-identity` |
 | [needs](needs.md) | What a script needs: 136 tools by who makes a need true, the decision (declared once in Rust, made true by each fact's owner) | `a-script-that-declares-its-needs` | `tad q needs` |
 | [os-data](os-data.md) | The OS described as data: tad rows, one Rust crate per owner (render, read live, check), drift a query, the field of formats and engines | `the-os-described-as-data` | `tad q os-data` |
 | [the-tree-of-needs](the-tree-of-needs.md) | The tree of needs: every need a program has as one tree, what provides each here and how many duplicate it, the decision and its failing test | `the-tree-of-needs` | `tad q the-tree-of-needs` |
@@ -30,7 +32,7 @@ A page sits at the top here when it answers one of our questions; a kind of page
 
 | Folder | What its pages are | Pages |
 |---|---|---|
-| `concepts/` | A concept of ours, one page each - what it is, where it came from, the decisions it rests on - composed from the same rows as the research it came out of | 1 |
+| `concepts/` | A concept of ours, one page each - what it is, where it came from, the decisions it rests on - composed from the same rows as the research it came out of | 2 |
 | `how-is/` | How a thing of the world works - the Rust compilation pipeline, say - in plain words with exact names and where each lives; a research page draws on it by link and by the same rows | 1 |
 
 ## How a page is made and kept

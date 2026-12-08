@@ -102,4 +102,5 @@ The whole of it: [lens-into-lowering-chain.md](../lens-into-lowering-chain.md).
 ## The concepts
 
 - **The lens (a way of working)** (this page) - The lens: join where a shape is made, keep it as live data, draw text only when someone looks - what it is, as the world knows it, the decisions it rests on, where it was first used, the author's words
+- [nini (name is not identity)](nini.md) - nini, name is not identity: a thing is its id and nothing relies on a name; a name is a convenient, reliable way to reach the id
 
