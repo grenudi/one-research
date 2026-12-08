@@ -427,7 +427,7 @@ Ask: `tad q next --about hardware-aware-rust`
 - [MLIR Toy tutorial, chapter 5: partial lowering](https://mlir.llvm.org/docs/Tutorials/Toy/Ch-5/) - progressive lowering through dialects; it stops at the object file (read 2026-12-07)
 - [hexagonal-sun/moss-kernel](https://github.com/hexagonal-sun/moss-kernel) - Rust AArch64 kernel, 109 Linux syscalls, Arch Linux ARM userspace; syscalls as async fns (read 2026-12-07)
 - [multiversion attribute documentation](https://docs.rs/multiversion/latest/multiversion/attr.multiversion.html) - clones per target, static, indirect or direct dispatch; dispatcher removed when features are on at compile time (read 2026-12-07)
-- [object on crates.io](https://crates.io/crates/object) - read and write object files (read 2026-12-07)
+- [object (crates.io)](https://crates.io/crates/object) - Used 2026-12-08 (0.37): reads an ELF object's symbols, sections and relocations; our count: 13213 symbols defined, 569 undefined, 215147 relocations, 15937 symbol-to-symbol edges in rust-ide-one's library object.
 - [oxur (oubiwann, 2026)](https://docs.rs/crate/oxur/0.1.0) - Rust semantics, Lisp syntax: s-expressions to Rust AST to Rust source; oxur-ast two-way, about 80% (read 2026-12-07)
 - [proc_macro](https://doc.rust-lang.org/proc_macro/) - TokenStream in and out of a macro: the stable reach into tokens (read 2026-12-07)
 - [pulp crate documentation](https://docs.rs/pulp/latest/pulp/) - code written once over a Simd trait; typed tokens (V3::try_new) prove the CPU has a level (read 2026-12-07)

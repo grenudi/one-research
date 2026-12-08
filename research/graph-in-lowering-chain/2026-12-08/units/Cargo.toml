@@ -1,0 +1,13 @@
+# Cargo's graph of build units, held in-process by linking cargo itself as a crate (research
+# graph-in-lowering-chain, 2026-12-08). Kept apart from ../graphs: the cargo crate is heavy and its API is not meant
+# for others (its README says so).
+[package]
+name = "units"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+description = "Cargo's unit graph, held live by linking cargo as a library, and counted"
+
+[dependencies]
+cargo = "=0.101.0"
