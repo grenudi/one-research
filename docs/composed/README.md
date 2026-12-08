@@ -23,6 +23,14 @@
 | [there-is-no-one-offs](there-is-no-one-offs.md) | There are no one-offs: 27 of ours with what each cost later and who paid, the world's debt and drift, the decision and its failing test | `there-is-no-one-offs` | `tad q there-is-no-one-offs` |
 | [ways](ways.md) | The six findings proposed for the ways agents and people learn from, each change with the text now beside the text proposed | `one` | `tad q ways` |
 
+## The folders
+
+A page sits at the top here when it answers one of our questions; a kind of page that is not an answer has its own folder (decision `2026-12-08-composed-pages-may-have-a-folder`).
+
+| Folder | What its pages are | Pages |
+|---|---|---|
+| `how-is/` | How a thing of the world works - the Rust compilation pipeline, say - in plain words with exact names and where each lives; a research page draws on it by link and by the same rows | 1 |
+
 ## How a page is made and kept
 
 A composed page is a row of `composed_pages` (`ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`) and a named query, `queries/NAME.sql`, whose `md` column is the page in order. `sh bin/compose-pages.sh` writes every page from its query; CI runs it after `tad render` and fails when a page is not what its query writes, so a page is renewed in the same change as the rows it is made of. How the pages are laid out and why: decision `2026-12-07-composed-pages-are-rows-and-checked` (`tad q row --id 2026-12-07-composed-pages-are-rows-and-checked`).

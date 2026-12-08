@@ -2793,7 +2793,9 @@ to = ["notions", "candidates", "pains", "questions", "backlog"]
 # stage it is part of; flow: next when it takes what the substage before it gives, under when it serves its whole
 # stage): what lives there (the data), what happens there, what comes in from the step before and what
 # goes out to the next, the program or crate that does it with where it is in the world (where_url: its source or
-# its page on crates.io), and what puts it on the pipeline (started_by: who calls it). short is an abbreviation the
+# its page on crates.io), where it is explained (guide_url: the rustc-dev-guide chapter, the Cargo or LLVM document)
+# and where its API is documented (api_url: docs.rs, nightly-rustc docs, LLVM's doxygen), and what puts it on the
+# pipeline (started_by: who calls it). short is an abbreviation the
 # stage is known by and short_for what its letters stand for; layer names the form of the program it makes (the
 # layers table). One structure for docs/composed/how-is/compilation-lowering-pipeline.md and every page that draws
 # the pipeline. observed_on and observed_from: the day and what the names were checked against.
@@ -2863,6 +2865,16 @@ required = true
 name = "where_url"
 type = "string"
 required = true
+pattern = "^https://"
+
+[[tables.pipeline_stages.fields]]
+name = "guide_url"
+type = "string"
+pattern = "^https://"
+
+[[tables.pipeline_stages.fields]]
+name = "api_url"
+type = "string"
 pattern = "^https://"
 
 [[tables.pipeline_stages.fields]]

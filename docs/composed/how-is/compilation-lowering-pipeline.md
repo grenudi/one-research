@@ -60,7 +60,7 @@ flowchart TB
 
 *What happens.* Cargo reads the manifests, settles one version of every dependency, works out each crate to compile and in which order, and runs the compiler, rustc, once per crate - handing each the compiled description of the crates it uses. It is what brings the pipeline together across crates.
 
-*Done by* [cargo: the binary from Arch's rust package, and the same code published as the crate cargo on crates.io](https://github.com/rust-lang/cargo). *Put on the pipeline by* a person or a tool typing cargo build (or check, test, run).
+*Done by* [cargo: the binary from Arch's rust package, and the same code published as the crate cargo on crates.io](https://github.com/rust-lang/cargo). *Explained in* [the Cargo contributor guide, index](https://doc.crates.io/contrib/architecture/index.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo). *Put on the pipeline by* a person or a tool typing cargo build (or check, test, run).
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -88,7 +88,7 @@ flowchart TB
 
 *Comes in:* the manifests and the registry's index of versions (crates.io). *Goes out:* the resolved package graph (cargo metadata prints it as JSON; rust-analyzer reads that).
 
-*Done by* [cargo's resolver, src/resolver in rust-lang/cargo](https://github.com/rust-lang/cargo/tree/master/src/resolver). *Put on the pipeline by* cargo, before any build.
+*Done by* [cargo's resolver, src/resolver in rust-lang/cargo](https://github.com/rust-lang/cargo/tree/master/src/resolver). *Explained in* [the Cargo book, resolver](https://doc.rust-lang.org/cargo/reference/resolver.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo). *Put on the pipeline by* cargo, before any build.
 
 ### The unit graph and freshness
 
@@ -100,7 +100,7 @@ flowchart TB
 
 *Comes in:* the resolved package graph and the command's profile (dev, release). *Goes out:* the units that must run, in dependency order.
 
-*Done by* [cargo: src/compiler (unit_dependencies.rs, unit_graph.rs, fingerprint/)](https://github.com/rust-lang/cargo/tree/master/src/compiler). *Put on the pipeline by* cargo build, after resolving.
+*Done by* [cargo: src/compiler (unit_dependencies.rs, unit_graph.rs, fingerprint/)](https://github.com/rust-lang/cargo/tree/master/src/compiler). *Explained in* [the Cargo book, build-cache](https://doc.rust-lang.org/cargo/reference/build-cache.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo). *Put on the pipeline by* cargo build, after resolving.
 
 ### Running the compiler, crate by crate
 
@@ -110,7 +110,7 @@ flowchart TB
 
 *Comes in:* the units that must run. *Goes out:* for each crate a .rlib (its compiled code and its metadata) or an executable, under target/.
 
-*Done by* [cargo: src/compiler/job_queue](https://github.com/rust-lang/cargo/tree/master/src/compiler/job_queue). *Put on the pipeline by* cargo build.
+*Done by* [cargo: src/compiler/job_queue](https://github.com/rust-lang/cargo/tree/master/src/compiler/job_queue). *Explained in* [the Cargo contributor guide, compilation](https://doc.crates.io/contrib/architecture/compilation.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo). *Put on the pipeline by* cargo build.
 
 ## rustc's driver: one crate, one session
 
@@ -120,14 +120,14 @@ flowchart TB
 
 *What happens.* rustc starts, reads its arguments, loads the metadata of every crate named by --extern, and asks for the crate's outputs. Everything below happens as the answer to an ask (a query), each answer remembered. This is what brings the stages of one crate together.
 
-*Done by* [rustc_driver_impl (the main function), rustc_interface (the session and its passes), rustc_session; the rustc binary is a thin main over the shared library librustc_driver-*.so (on Arch in /usr/lib)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_driver_impl). *Put on the pipeline by* cargo, one process per crate.
+*Done by* [rustc_driver_impl (the main function), rustc_interface (the session and its passes), rustc_session; the rustc binary is a thin main over the shared library librustc_driver-*.so (on Arch in /usr/lib)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_driver_impl). *Explained in* [the rustc-dev-guide, rustc-driver: intro](https://rustc-dev-guide.rust-lang.org/rustc-driver/intro.html). *Its API:* [rustc_driver_impl in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver_impl/index.html). *Put on the pipeline by* cargo, one process per crate.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
 ```mermaid
 flowchart TB
     in_driver(["`the rustc command Cargo wrote`"])
-    driver_queries["`**Queries and the incremental cache**<br/>TyCtxt`"]
+    driver_queries["`**Queries and the incremental cache**<br/>TyCtxt, DepGraph`"]
     driver_metadata["`**Crates joined: metadata**<br/>rmeta`"]
     in_driver -. "`asks`" .-> driver_queries
     in_driver -. "`asks`" .-> driver_metadata
@@ -140,7 +140,7 @@ flowchart TB
 
 ### Queries and the incremental cache
 
-**TyCtxt** - the type context: rustc's central store, the handle every query goes through.
+**TyCtxt, DepGraph** - TyCtxt: the type context, rustc's central store, the handle every query goes through; DepGraph: the dependency graph, which query read which, kept for incremental builds.
 
 *What lives there.* Every fact the compiler works out about the crate, each a query with a key and a remembered result (type_of of a definition, optimized_mir of a function ...). Under incremental compilation (cargo's dev profile), a dependency graph of which query read which, with a 128-bit fingerprint of each result, saved in target/debug/incremental/.
 
@@ -148,7 +148,7 @@ flowchart TB
 
 *Comes in:* asks from the driver and from other queries. *Goes out:* answers to the asks; the saved dependency graph for the next build.
 
-*Done by* [rustc_middle (TyCtxt; the dep_graph module: DepNode, DepGraph), rustc_query_impl, rustc_incremental](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/dep_graph). *Put on the pipeline by* the driver's first ask; every step below is reached through it.
+*Done by* [rustc_middle (TyCtxt; the dep_graph module: DepNode, DepGraph), rustc_query_impl, rustc_incremental](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/dep_graph). *Explained in* [the rustc-dev-guide, queries: incremental-compilation](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation.html). *Its API:* [rustc_middle::dep_graph in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/dep_graph/index.html). *Put on the pipeline by* the driver's first ask; every step below is reached through it.
 
 ### Crates joined: metadata
 
@@ -160,7 +160,7 @@ flowchart TB
 
 *Comes in:* the --extern paths, and std from the sysroot. *Goes out:* the other crates' definitions, usable as if local.
 
-*Done by* [rustc_metadata](https://github.com/rust-lang/rust/tree/main/compiler/rustc_metadata). *Put on the pipeline by* name resolution and type checking, asking for another crate's items.
+*Done by* [rustc_metadata](https://github.com/rust-lang/rust/tree/main/compiler/rustc_metadata). *Explained in* [the rustc-dev-guide, backend: libs-and-metadata](https://rustc-dev-guide.rust-lang.org/backend/libs-and-metadata.html). *Its API:* [rustc_metadata in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_metadata/index.html). *Put on the pipeline by* name resolution and type checking, asking for another crate's items.
 
 ## The front end: text to checked types
 
@@ -168,7 +168,7 @@ flowchart TB
 
 *What happens.* The text is cut into tokens, parsed into a syntax tree, its macros run and its names linked to what they mean; then it is lowered to a smaller tree in which every expression gets a type and every use of a trait is proven.
 
-*Done by* [rustc_lexer, rustc_parse, rustc_expand, rustc_resolve, rustc_ast_lowering, rustc_hir_analysis, rustc_hir_typeck, rustc_mir_build](https://github.com/rust-lang/rust/tree/main/compiler). *Put on the pipeline by* the driver, through rustc_interface's passes.
+*Done by* [rustc_lexer, rustc_parse, rustc_expand, rustc_resolve, rustc_ast_lowering, rustc_hir_analysis, rustc_hir_typeck, rustc_mir_build](https://github.com/rust-lang/rust/tree/main/compiler). *Explained in* [the rustc-dev-guide, overview](https://rustc-dev-guide.rust-lang.org/overview.html). *Its API:* [rustc_interface in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_interface/index.html). *Put on the pipeline by* the driver, through rustc_interface's passes.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -202,7 +202,7 @@ flowchart TB
 
 *Comes in:* the file's text. *Goes out:* a stream of token trees (what a procedural macro receives as a TokenStream).
 
-*Done by* [rustc_lexer (raw tokens; the same crate is published on crates.io as ra-ap-rustc_lexer and used by rust-analyzer), rustc_parse's lexer (token trees)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_lexer). *Put on the pipeline by* the parser, file by file.
+*Done by* [rustc_lexer (raw tokens; the same crate is published on crates.io as ra-ap-rustc_lexer and used by rust-analyzer), rustc_parse's lexer (token trees)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_lexer). *Explained in* [the rustc-dev-guide, the-parser](https://rustc-dev-guide.rust-lang.org/the-parser.html). *Its API:* [rustc_lexer in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_lexer/index.html). *Put on the pipeline by* the parser, file by file.
 
 *The form it makes:* Tokens and token trees - Ident fn / Ident sum_of_squares / Group Parenthesis [Ident xs, Punct :, Punct &, Group Bracket [Ident u32]] / Punct - Joint, Punct > Alone ... (`tad q row --id rust-tokens`)
 
@@ -216,7 +216,7 @@ flowchart TB
 
 *Comes in:* token trees. *Goes out:* the AST of the crate.
 
-*Done by* [rustc_parse (the parser), rustc_ast (the tree's types)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_parse). *Put on the pipeline by* the driver, from the crate's root file.
+*Done by* [rustc_parse (the parser), rustc_ast (the tree's types)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_parse). *Explained in* [the rustc-dev-guide, the-parser](https://rustc-dev-guide.rust-lang.org/the-parser.html). *Its API:* [rustc_ast in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast/index.html). *Put on the pipeline by* the driver, from the crate's root file.
 
 *The form it makes:* AST - Fn { ident: sum_of_squares, sig: FnSig { decl: FnDecl { inputs: [Param { ty: Ref(Slice(u32)) }] } }, body: MethodCall(MethodCall(MethodCall(xs.iter).map).sum) } - 755 lines for 11 of text (`tad q row --id rust-ast`)
 
@@ -230,7 +230,7 @@ flowchart TB
 
 *Comes in:* the AST. *Goes out:* the expanded AST, every name linked to its definition.
 
-*Done by* [rustc_expand, rustc_builtin_macros, rustc_proc_macro (the bridge to procedural macros), rustc_resolve](https://github.com/rust-lang/rust/tree/main/compiler/rustc_resolve). *Put on the pipeline by* the driver, after parsing.
+*Done by* [rustc_expand, rustc_builtin_macros, rustc_proc_macro (the bridge to procedural macros), rustc_resolve](https://github.com/rust-lang/rust/tree/main/compiler/rustc_resolve). *Explained in* [the rustc-dev-guide, macro-expansion](https://rustc-dev-guide.rust-lang.org/macro-expansion.html). *Its API:* [rustc_resolve in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_resolve/index.html). *Put on the pipeline by* the driver, after parsing.
 
 *The form it makes:* Expanded AST, names resolved - vec![1, 2, 3, 4] became ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(Box::new_uninit(), [1, 2, 3, 4])); the comment printed beside it landed on the wrong line (`tad q row --id rust-expanded`)
 
@@ -244,7 +244,7 @@ flowchart TB
 
 *Comes in:* the expanded, resolved AST. *Goes out:* the crate's HIR.
 
-*Done by* [rustc_ast_lowering (AST to HIR), rustc_hir (its types)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_ast_lowering). *Put on the pipeline by* the hir_crate query.
+*Done by* [rustc_ast_lowering (AST to HIR), rustc_hir (its types)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_ast_lowering). *Explained in* [the rustc-dev-guide, hir](https://rustc-dev-guide.rust-lang.org/hir.html). *Its API:* [rustc_hir in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir/index.html). *Put on the pipeline by* the hir_crate query.
 
 *The form it makes:* HIR - #[attr = Inline(Never)] fn sum_of_squares(xs: &'_ [u32]) -> u32 { ... } - 1260 lines as a tree (`tad q row --id rust-hir`)
 
@@ -256,7 +256,7 @@ flowchart TB
 
 *Comes in:* HIR. *Goes out:* typed HIR.
 
-*Done by* [rustc_hir_analysis (signatures, coherence), rustc_hir_typeck (function bodies), rustc_infer, rustc_trait_selection, rustc_next_trait_solver and rustc_type_ir (both also published on crates.io as ra-ap-rustc_next_trait_solver and ra-ap-rustc_type_ir, which rust-analyzer uses)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_hir_typeck). *Put on the pipeline by* the typeck query, per body.
+*Done by* [rustc_hir_analysis (signatures, coherence), rustc_hir_typeck (function bodies), rustc_infer, rustc_trait_selection, rustc_next_trait_solver and rustc_type_ir (both also published on crates.io as ra-ap-rustc_next_trait_solver and ra-ap-rustc_type_ir, which rust-analyzer uses)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_hir_typeck). *Explained in* [the rustc-dev-guide, hir-typeck: summary](https://rustc-dev-guide.rust-lang.org/hir-typeck/summary.html). *Its API:* [rustc_hir_typeck in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir_typeck/index.html). *Put on the pipeline by* the typeck query, per body.
 
 ### THIR
 
@@ -268,7 +268,7 @@ flowchart TB
 
 *Comes in:* typed HIR. *Goes out:* THIR.
 
-*Done by* [rustc_mir_build (builds it; its types in rustc_middle/src/thir.rs), rustc_pattern_analysis (exhaustiveness; also on crates.io as ra-ap-rustc_pattern_analysis)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_build). *Put on the pipeline by* the thir_body query, per function.
+*Done by* [rustc_mir_build (builds it; its types in rustc_middle/src/thir.rs), rustc_pattern_analysis (exhaustiveness; also on crates.io as ra-ap-rustc_pattern_analysis)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_build). *Explained in* [the rustc-dev-guide, thir](https://rustc-dev-guide.rust-lang.org/thir.html). *Its API:* [rustc_middle::thir in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/thir/index.html). *Put on the pipeline by* the thir_body query, per function.
 
 *The form it makes:* THIR - Call { ty: FnDef(core::iter::traits::iterator::Iterator::sum, [Map<slice::Iter<u32>, Closure(sum_of_squares::{closure#0})>, u32]) } - 908 lines (`tad q row --id rust-thir`)
 
@@ -280,7 +280,7 @@ flowchart TB
 
 *What happens.* MIR is built from THIR, the borrow checker proves every reference safe, optimisations run, and the generic functions in use are made concrete (monomorphised) and grouped into codegen units.
 
-*Done by* [rustc_mir_build, rustc_borrowck, rustc_mir_transform, rustc_const_eval, rustc_monomorphize; the types in rustc_middle/src/mir](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/mir). *Put on the pipeline by* the optimized_mir and collect_and_partition_mono_items queries.
+*Done by* [rustc_mir_build, rustc_borrowck, rustc_mir_transform, rustc_const_eval, rustc_monomorphize; the types in rustc_middle/src/mir](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/mir). *Explained in* [the rustc-dev-guide, mir: index](https://rustc-dev-guide.rust-lang.org/mir/index.html). *Its API:* [rustc_middle::mir in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/index.html). *Put on the pipeline by* the optimized_mir and collect_and_partition_mono_items queries.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -310,7 +310,7 @@ flowchart TB
 
 *Comes in:* THIR. *Goes out:* built MIR.
 
-*Done by* [rustc_mir_build](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_build). *Put on the pipeline by* the mir_built query.
+*Done by* [rustc_mir_build](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_build). *Explained in* [the rustc-dev-guide, mir: construction](https://rustc-dev-guide.rust-lang.org/mir/construction.html). *Its API:* [rustc_mir_build in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_build/index.html). *Put on the pipeline by* the mir_built query.
 
 *The form it makes:* MIR, as built - bb0: _3 = core::slice::<impl [u32]>::iter(copy _1) -> [return: bb1, unwind continue]; bb1: _2 = <Iter<u32> as Iterator>::map(move _3, const ZeroSized) ...; closure: _0 = <&u32 as Mul>::mul(copy _2, copy _2) (`tad q row --id rust-mir-built`)
 
@@ -322,7 +322,7 @@ flowchart TB
 
 *Comes in:* built MIR. *Goes out:* MIR proven safe, or errors.
 
-*Done by* [rustc_borrowck, with rustc_mir_dataflow](https://github.com/rust-lang/rust/tree/main/compiler/rustc_borrowck). *Put on the pipeline by* the mir_borrowck query, per function.
+*Done by* [rustc_borrowck, with rustc_mir_dataflow](https://github.com/rust-lang/rust/tree/main/compiler/rustc_borrowck). *Explained in* [the rustc-dev-guide, borrow_check](https://rustc-dev-guide.rust-lang.org/borrow_check.html). *Its API:* [rustc_borrowck in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/index.html). *Put on the pipeline by* the mir_borrowck query, per function.
 
 ### MIR optimised
 
@@ -334,7 +334,7 @@ flowchart TB
 
 *Comes in:* borrow-checked MIR. *Goes out:* optimized_mir, per function.
 
-*Done by* [rustc_mir_transform, rustc_const_eval](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_transform). *Put on the pipeline by* the optimized_mir query.
+*Done by* [rustc_mir_transform, rustc_const_eval](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_transform). *Explained in* [the rustc-dev-guide, mir: optimizations](https://rustc-dev-guide.rust-lang.org/mir/optimizations.html). *Its API:* [rustc_mir_transform in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_transform/index.html). *Put on the pipeline by* the optimized_mir query.
 
 *The form it makes:* MIR, optimised and made monomorphic - iter, map and sum inlined into one call of Iterator::fold with the closure; 105 lines grew to 293, mostly inlining scopes (`tad q row --id rust-mir-optimised`)
 
@@ -348,7 +348,7 @@ flowchart TB
 
 *Comes in:* optimized MIR. *Goes out:* codegen units of mono items.
 
-*Done by* [rustc_monomorphize (the collector and the partitioner); symbol names by rustc_symbol_mangling](https://github.com/rust-lang/rust/tree/main/compiler/rustc_monomorphize). *Put on the pipeline by* the collect_and_partition_mono_items query, asked by code generation.
+*Done by* [rustc_monomorphize (the collector and the partitioner); symbol names by rustc_symbol_mangling](https://github.com/rust-lang/rust/tree/main/compiler/rustc_monomorphize). *Explained in* [the rustc-dev-guide, backend: monomorph](https://rustc-dev-guide.rust-lang.org/backend/monomorph.html). *Its API:* [rustc_monomorphize in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_monomorphize/index.html). *Put on the pipeline by* the collect_and_partition_mono_items query, asked by code generation.
 
 ## The back end: code generation and LLVM
 
@@ -356,9 +356,9 @@ flowchart TB
 
 *What lives there.* For each codegen unit, an LLVM module: functions in SSA form, later the target CPU's machine instructions.
 
-*What happens.* Each codegen unit's MIR is translated into LLVM IR; LLVM optimises it and turns it into machine code for the target.
+*What happens.* Each codegen unit's MIR is translated into LLVM IR; LLVM optimises it and turns it into machine code for the target. The backend is chosen at this step: rustc_codegen_ssa defines what any backend must do, and LLVM is the default one (rustc_codegen_cranelift and rustc_codegen_gcc are the others).
 
-*Done by* [rustc_codegen_ssa (backend-neutral), rustc_codegen_llvm (through LLVM's C++ API; rustc_llvm holds the C++ glue), and LLVM itself: on Arch the system's /usr/lib/libLLVM.so.23.1, linked by rustc](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_llvm). *Put on the pipeline by* the driver's code generation step (rustc_codegen_ssa::base::codegen_crate), one thread per codegen unit.
+*Done by* [rustc_codegen_ssa (backend-neutral), rustc_codegen_llvm (through LLVM's C++ API; rustc_llvm holds the C++ glue), and LLVM itself: on Arch the system's /usr/lib/libLLVM.so.23.1, linked by rustc](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_llvm). *Explained in* [the rustc-dev-guide, backend: codegen](https://rustc-dev-guide.rust-lang.org/backend/codegen.html). *Its API:* [rustc_codegen_ssa in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/index.html). *Put on the pipeline by* the driver's code generation step (rustc_codegen_ssa::base::codegen_crate), one thread per codegen unit.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -392,7 +392,7 @@ flowchart TB
 
 *Comes in:* the MIR of a codegen unit's mono items. *Goes out:* LLVM IR.
 
-*Done by* [rustc_codegen_llvm; the IR's types in llvm/include/llvm/IR and llvm/lib/IR](https://github.com/llvm/llvm-project/tree/main/llvm/lib/IR). *Put on the pipeline by* rustc_codegen_ssa, per codegen unit.
+*Done by* [rustc_codegen_llvm; the IR's types in llvm/include/llvm/IR and llvm/lib/IR](https://github.com/llvm/llvm-project/tree/main/llvm/lib/IR). *Explained in* [LLVM's documentation, docs/LangRef](https://llvm.org/docs/LangRef.html). *Its API:* [llvm::Module in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1Module.html). *Put on the pipeline by* rustc_codegen_ssa, per codegen unit.
 
 *The form it makes:* LLVM IR, as rustc hands it over - define internal fastcc noundef i32 @_RNvCs3ffa20hPz6a_3sum14sum_of_squares(ptr noalias nofree noundef nonnull readonly align 4 %xs.0, i64 noundef range(i64 0, 2305843009213693952) %xs.1) (`tad q row --id llvm-ir-unoptimised`)
 
@@ -404,7 +404,7 @@ flowchart TB
 
 *Comes in:* LLVM IR. *Goes out:* optimised LLVM IR.
 
-*Done by* [LLVM: llvm/lib/Passes (the pipeline), llvm/lib/Transforms (the passes)](https://github.com/llvm/llvm-project/tree/main/llvm/lib/Passes). *Put on the pipeline by* rustc_codegen_llvm's back::write, per module.
+*Done by* [LLVM: llvm/lib/Passes (the pipeline), llvm/lib/Transforms (the passes)](https://github.com/llvm/llvm-project/tree/main/llvm/lib/Passes). *Explained in* [LLVM's documentation, docs/NewPassManager](https://llvm.org/docs/NewPassManager.html). *Its API:* [llvm::PassBuilder in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1PassBuilder.html). *Put on the pipeline by* rustc_codegen_llvm's back::write, per module.
 
 *The form it makes:* LLVM optimisation passes - default<O3>: 1626 pass runs, 176 changed the IR; LoopVectorize turned the loop into two <4 x i32> multiplies per step and a reduction (`tad q row --id llvm-passes`)
 
@@ -418,7 +418,7 @@ flowchart TB
 
 *Comes in:* optimised LLVM IR. *Goes out:* machine instructions with virtual registers.
 
-*Done by* [LLVM: llvm/lib/CodeGen/SelectionDAG, llvm/lib/CodeGen/GlobalISel, llvm/lib/Target/X86](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen/SelectionDAG). *Put on the pipeline by* LLVM's code generator, per function.
+*Done by* [LLVM: llvm/lib/CodeGen/SelectionDAG, llvm/lib/CodeGen/GlobalISel, llvm/lib/Target/X86](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen/SelectionDAG). *Explained in* [LLVM's documentation, docs/CodeGenerator](https://llvm.org/docs/CodeGenerator.html). *Its API:* [llvm::SelectionDAG in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1SelectionDAG.html). *Put on the pipeline by* LLVM's code generator, per function.
 
 *The form it makes:* SelectionDAG to machine instructions - %29:vr128 = PMULUDQrr %27, %27; %30:vr128 = PSHUFDri killed %29, -24 - SSE2 has no 32-bit vector multiply, so mul <4 x i32> became two pmuludq and shuffles (`tad q row --id llvm-selectiondag`)
 
@@ -432,7 +432,7 @@ flowchart TB
 
 *Comes in:* machine instructions with virtual registers. *Goes out:* final machine instructions.
 
-*Done by* [LLVM: llvm/lib/CodeGen (RegAllocGreedy.cpp, MachineScheduler.cpp, PrologEpilogInserter.cpp)](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen). *Put on the pipeline by* LLVM's code generator, per function.
+*Done by* [LLVM: llvm/lib/CodeGen (RegAllocGreedy.cpp, MachineScheduler.cpp, PrologEpilogInserter.cpp)](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen). *Explained in* [LLVM's documentation, docs/MIRLangRef](https://llvm.org/docs/MIRLangRef.html). *Its API:* [llvm::MachineInstr in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1MachineInstr.html). *Put on the pipeline by* LLVM's code generator, per function.
 
 *The form it makes:* MachineInstr after register allocation - renamable $ecx = MOV32r0 implicit-def dead $eflags; CMP64ri32 renamable $rsi, 8; JCC_1 %bb.4, 3 - 203 machine passes in llc's pipeline (`tad q row --id llvm-machineinstr`)
 
@@ -446,7 +446,7 @@ flowchart TB
 
 *Comes in:* final machine instructions. *Goes out:* bytes, symbols and relocations for an object file.
 
-*Done by* [LLVM: llvm/lib/MC, llvm/lib/Target/X86/MCTargetDesc, the AsmPrinter in llvm/lib/CodeGen/AsmPrinter](https://github.com/llvm/llvm-project/tree/main/llvm/lib/MC). *Put on the pipeline by* LLVM's AsmPrinter, per function.
+*Done by* [LLVM: llvm/lib/MC, llvm/lib/Target/X86/MCTargetDesc, the AsmPrinter in llvm/lib/CodeGen/AsmPrinter](https://github.com/llvm/llvm-project/tree/main/llvm/lib/MC). *Explained in* [LLVM's documentation, docs/CodeGenerator](https://llvm.org/docs/CodeGenerator.html). *Its API:* [llvm::MCStreamer in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1MCStreamer.html). *Put on the pipeline by* LLVM's AsmPrinter, per function.
 
 *The form it makes:* MC: instructions as bytes - movl (%rdi,%rcx,4), %edx  # encoding: [0x8b,0x14,0x8f]  <MCInst MOV32rm <Reg:EDX> <Reg:RDI> <Imm:4> <Reg:RCX>>; imull %edx, %edx = 0f af d2 (`tad q row --id llvm-mc`)
 
@@ -458,7 +458,7 @@ flowchart TB
 
 *What happens.* LLVM writes each object; for a library crate rustc bundles the objects and the metadata into one .rlib.
 
-*Done by* [LLVM's ELF writer (llvm/lib/MC/ELFObjectWriter.cpp); rustc_codegen_ssa's back::archive for the .rlib; rustc_symbol_mangling for the names](https://github.com/llvm/llvm-project/blob/main/llvm/lib/MC/ELFObjectWriter.cpp). *Put on the pipeline by* the back end, per codegen unit.
+*Done by* [LLVM's ELF writer (llvm/lib/MC/ELFObjectWriter.cpp); rustc_codegen_ssa's back::archive for the .rlib; rustc_symbol_mangling for the names](https://github.com/llvm/llvm-project/blob/main/llvm/lib/MC/ELFObjectWriter.cpp). *Explained in* [the System V ABI's ELF chapters (gABI)](https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html). *Its API:* [object on docs.rs](https://docs.rs/object). *Put on the pipeline by* the back end, per codegen unit.
 
 
 ## Linking
@@ -467,7 +467,7 @@ flowchart TB
 
 *What happens.* rustc writes a command for the system's C compiler driver (cc), which runs the linker (GNU ld, or lld or mold when asked). Each undefined symbol is found in another object, sections nothing reaches are dropped (--gc-sections), addresses are fixed and relocations filled in.
 
-*Done by* [rustc_codegen_ssa's back::link (the command), cc, ld or lld (on Arch /usr/bin/ld.lld 23.1.5)](https://github.com/rust-lang/rust/blob/main/compiler/rustc_codegen_ssa/src/back/link.rs). *Put on the pipeline by* rustc, last, for a binary crate; -C linker=PROGRAM puts another program there.
+*Done by* [rustc_codegen_ssa's back::link (the command), cc, ld or lld (on Arch /usr/bin/ld.lld 23.1.5)](https://github.com/rust-lang/rust/blob/main/compiler/rustc_codegen_ssa/src/back/link.rs). *Explained in* [LLD's documentation](https://lld.llvm.org/). *Its API:* [rustc_codegen_ssa::back::link in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/back/link/index.html). *Put on the pipeline by* rustc, last, for a binary crate; -C linker=PROGRAM puts another program there.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -491,17 +491,19 @@ flowchart TB
 
 *Comes in:* the linked sections. *Goes out:* the running program.
 
-*Done by* [the linker; at run time the kernel and /usr/lib/ld-linux-x86-64.so.2](https://gitlab.com/x86-psABIs/x86-64-ABI). *Put on the pipeline by* the linker; then a person or a service starting the program.
+*Done by* [the linker; at run time the kernel and /usr/lib/ld-linux-x86-64.so.2](https://gitlab.com/x86-psABIs/x86-64-ABI). *Explained in* [the System V ABI's ELF chapters (gABI)](https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html). *Put on the pipeline by* the linker; then a person or a service starting the program.
 
 *The form it makes:* ELF executable - DYN (position-independent), entry 0x14650, 12 program headers: INTERP /lib64/ld-linux-x86-64.so.2, LOAD R / R E / RW / RW, NEEDED libgcc_s.so.1, libc.so.6; 438,600 bytes, 1,079 symbols (`tad q row --id elf-executable`)
 
 ## Beside rustc: rust-analyzer, the front end for editors
 
+**LSP** - Language Server Protocol: how an editor and a language's tool talk - text, positions and answers as JSON messages between two processes.
+
 *What lives there.* A database of queries over the whole workspace, held in memory: every file's lossless syntax tree, the crate graph, name resolution, types, and its own MIR, recomputed only where an edit reaches.
 
 *What happens.* The same front-end work as rustc's, written separately to answer an editor at every keystroke; it makes no code. It shares some of rustc's own crates, published on crates.io as ra-ap-rustc_lexer, ra-ap-rustc_type_ir, ra-ap-rustc_next_trait_solver, ra-ap-rustc_pattern_analysis and others.
 
-*Done by* [rust-analyzer (rust-lang/rust-analyzer; its crates published weekly on crates.io as ra_ap_*); ours from the rhizoid cutting grenudi/rust-analyzer at 2026-12-07-cut.1](https://github.com/rust-lang/rust-analyzer). *Put on the pipeline by* an editor, over LSP; or our own program, linking its crates.
+*Done by* [rust-analyzer (rust-lang/rust-analyzer; its crates published weekly on crates.io as ra_ap_*); ours from the rhizoid cutting grenudi/rust-analyzer at 2026-12-07-cut.1](https://github.com/rust-lang/rust-analyzer). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_ide_db on docs.rs](https://docs.rs/ra_ap_ide_db). *Put on the pipeline by* an editor, over LSP; or our own program, linking its crates.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -536,7 +538,7 @@ flowchart TB
 
 *Comes in:* inputs set by the editor or by our program. *Goes out:* answers to queries.
 
-*Done by* [salsa (crates.io), ide-db's RootDatabase](https://crates.io/crates/salsa). *Put on the pipeline by* every ask of rust-analyzer.
+*Done by* [salsa (crates.io), ide-db's RootDatabase](https://crates.io/crates/salsa). *Explained in* [the salsa book](https://salsa-rs.github.io/salsa/). *Its API:* [salsa on docs.rs](https://docs.rs/salsa). *Put on the pipeline by* every ask of rust-analyzer.
 
 ### The lossless syntax tree
 
@@ -546,7 +548,7 @@ flowchart TB
 
 *Comes in:* a file's text. *Goes out:* the tree, for the steps below and for the editor.
 
-*Done by* [rust-analyzer's syntax and parser crates (ra_ap_syntax on crates.io), rowan](https://github.com/rust-lang/rust-analyzer/tree/master/crates/syntax). *Put on the pipeline by* the parse query.
+*Done by* [rust-analyzer's syntax and parser crates (ra_ap_syntax on crates.io), rowan](https://github.com/rust-lang/rust-analyzer/tree/master/crates/syntax). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_syntax on docs.rs](https://docs.rs/ra_ap_syntax). *Put on the pipeline by* the parse query.
 
 ### Name resolution: item trees and DefMaps
 
@@ -558,7 +560,7 @@ flowchart TB
 
 *Comes in:* the syntax trees and the crate graph. *Goes out:* each module's scope.
 
-*Done by* [hir-def, hir-expand](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir-def). *Put on the pipeline by* the crate_def_map query.
+*Done by* [hir-def, hir-expand](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir-def). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_hir_def on docs.rs](https://docs.rs/ra_ap_hir_def). *Put on the pipeline by* the crate_def_map query.
 
 ### Semantics: definitions, references, types
 
@@ -570,7 +572,7 @@ flowchart TB
 
 *Comes in:* DefMaps and syntax trees. *Goes out:* definitions, references, types.
 
-*Done by* [hir, hir-ty, ide-db](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir). *Put on the pipeline by* an ask from the editor or our program.
+*Done by* [hir, hir-ty, ide-db](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_hir on docs.rs](https://docs.rs/ra_ap_hir). *Put on the pipeline by* an ask from the editor or our program.
 
 ### rust-analyzer's own MIR
 
@@ -580,39 +582,42 @@ flowchart TB
 
 *Comes in:* bodies and their types. *Goes out:* MIR bodies.
 
-*Done by* [hir-ty (its mir module; re-exported as hir::mir)](https://github.com/rust-lang/rust-analyzer/blob/master/crates/hir-ty/src/mir.rs). *Put on the pipeline by* the mir_body query.
+*Done by* [hir-ty (its mir module; re-exported as hir::mir)](https://github.com/rust-lang/rust-analyzer/blob/master/crates/hir-ty/src/mir.rs). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_hir_ty on docs.rs](https://docs.rs/ra_ap_hir_ty). *Put on the pipeline by* the mir_body query.
 
 ## The abbreviations and short names
 
-| Short | Stands for | Where it lives |
-|---|---|---|
-| **unit** | one crate built once for one purpose: a library, a binary, a test, a build script, or the run of a build script | [The unit graph and freshness](https://github.com/rust-lang/cargo/tree/master/src/compiler) |
-| **rustc** | the Rust compiler | [rustc's driver: one crate, one session](https://github.com/rust-lang/rust/tree/main/compiler/rustc_driver_impl) |
-| **TyCtxt** | the type context: rustc's central store, the handle every query goes through | [Queries and the incremental cache](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/dep_graph) |
-| **rmeta** | Rust metadata: a crate's compiled description - its items, their types, the MIR of its generic and inline functions - written beside its code | [Crates joined: metadata](https://github.com/rust-lang/rust/tree/main/compiler/rustc_metadata) |
-| **AST** | abstract syntax tree: the program's structure, with layout and comments dropped | [Parsing](https://github.com/rust-lang/rust/tree/main/compiler/rustc_parse) |
-| **DefId, DefPath** | a definition's number inside one compilation, and the path that names it across compilations (crate, modules, name), hashed into a DefPathHash | [Macro expansion and name resolution](https://github.com/rust-lang/rust/tree/main/compiler/rustc_resolve) |
-| **HIR** | high-level intermediate representation: the AST with its sugar removed (a for loop becomes a loop over an iterator, ? becomes a match), each definition the owner of its own nodes | [Lowering to HIR](https://github.com/rust-lang/rust/tree/main/compiler/rustc_ast_lowering) |
-| **THIR** | typed high-level intermediate representation: a function's body with every type, method and coercion written in, nothing left to infer | [THIR](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_build) |
-| **MIR** | mid-level intermediate representation: each function as a graph of basic blocks - straight runs of statements, each ending in a jump, a branch, a call or a return | [The middle: MIR](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/mir) |
-| **CTFE** | compile-time function evaluation: constants computed by an interpreter of MIR inside rustc, the same engine Miri runs | [MIR optimised](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_transform) |
-| **CGU** | codegen unit: a group of functions compiled together by the back end - the unit of parallel work and of reuse in code generation | [Monomorphisation and codegen units](https://github.com/rust-lang/rust/tree/main/compiler/rustc_monomorphize) |
-| **LLVM** | the LLVM compiler infrastructure (once Low Level Virtual Machine, now just its name): a C++ library of optimisers and code generators for many CPUs | [The back end: code generation and LLVM](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_llvm) |
-| **IR, SSA** | intermediate representation, in static single assignment form: every value is defined once, and each use points at its one definition | [LLVM IR](https://github.com/llvm/llvm-project/tree/main/llvm/lib/IR) |
-| **SelectionDAG, GlobalISel** | two ways LLVM picks the CPU's instructions: a graph of target operations per block, or generic machine instructions legalised step by step | [Instruction selection](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen/SelectionDAG) |
-| **MachineInstr** | LLVM's form of one target instruction inside its code generator | [Register allocation and scheduling](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen) |
-| **MC** | LLVM's machine-code layer: instructions as bytes, with the symbols and relocations an object file needs | [Machine code](https://github.com/llvm/llvm-project/tree/main/llvm/lib/MC) |
-| **ELF, rlib** | ELF: Executable and Linkable Format, Linux's format for objects and programs; rlib: a Rust library - an ar archive of a crate's objects with its .rmeta | [Object files and Rust libraries](https://github.com/llvm/llvm-project/blob/main/llvm/lib/MC/ELFObjectWriter.cpp) |
-| **salsa** | a name, not an acronym: the incremental query framework rust-analyzer is built on | [The query database](https://crates.io/crates/salsa) |
-| **DefMap** | definition map: for each module of a crate, what each name means there | [Name resolution: item trees and DefMaps](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir-def) |
-| **hir** | rust-analyzer's high-level API over definitions - its own, not rustc's HIR | [Semantics: definitions, references, types](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir) |
+| Short | Stands for | Where it lives | Explained in |
+|---|---|---|---|
+| **unit** | one crate built once for one purpose: a library, a binary, a test, a build script, or the run of a build script | [The unit graph and freshness](https://github.com/rust-lang/cargo/tree/master/src/compiler) | [guide](https://doc.rust-lang.org/cargo/reference/build-cache.html), [API](https://docs.rs/cargo) |
+| **rustc** | the Rust compiler | [rustc's driver: one crate, one session](https://github.com/rust-lang/rust/tree/main/compiler/rustc_driver_impl) | [guide](https://rustc-dev-guide.rust-lang.org/rustc-driver/intro.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver_impl/index.html) |
+| **TyCtxt, DepGraph** | TyCtxt: the type context, rustc's central store, the handle every query goes through; DepGraph: the dependency graph, which query read which, kept for incremental builds | [Queries and the incremental cache](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/dep_graph) | [guide](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/dep_graph/index.html) |
+| **rmeta** | Rust metadata: a crate's compiled description - its items, their types, the MIR of its generic and inline functions - written beside its code | [Crates joined: metadata](https://github.com/rust-lang/rust/tree/main/compiler/rustc_metadata) | [guide](https://rustc-dev-guide.rust-lang.org/backend/libs-and-metadata.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_metadata/index.html) |
+| **AST** | abstract syntax tree: the program's structure, with layout and comments dropped | [Parsing](https://github.com/rust-lang/rust/tree/main/compiler/rustc_parse) | [guide](https://rustc-dev-guide.rust-lang.org/the-parser.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast/index.html) |
+| **DefId, DefPath** | a definition's number inside one compilation, and the path that names it across compilations (crate, modules, name), hashed into a DefPathHash | [Macro expansion and name resolution](https://github.com/rust-lang/rust/tree/main/compiler/rustc_resolve) | [guide](https://rustc-dev-guide.rust-lang.org/macro-expansion.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_resolve/index.html) |
+| **HIR** | high-level intermediate representation: the AST with its sugar removed (a for loop becomes a loop over an iterator, ? becomes a match), each definition the owner of its own nodes | [Lowering to HIR](https://github.com/rust-lang/rust/tree/main/compiler/rustc_ast_lowering) | [guide](https://rustc-dev-guide.rust-lang.org/hir.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir/index.html) |
+| **THIR** | typed high-level intermediate representation: a function's body with every type, method and coercion written in, nothing left to infer | [THIR](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_build) | [guide](https://rustc-dev-guide.rust-lang.org/thir.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/thir/index.html) |
+| **MIR** | mid-level intermediate representation: each function as a graph of basic blocks - straight runs of statements, each ending in a jump, a branch, a call or a return | [The middle: MIR](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/mir) | [guide](https://rustc-dev-guide.rust-lang.org/mir/index.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/index.html) |
+| **CTFE** | compile-time function evaluation: constants computed by an interpreter of MIR inside rustc, the same engine Miri runs | [MIR optimised](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_transform) | [guide](https://rustc-dev-guide.rust-lang.org/mir/optimizations.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_transform/index.html) |
+| **CGU** | codegen unit: a group of functions compiled together by the back end - the unit of parallel work and of reuse in code generation | [Monomorphisation and codegen units](https://github.com/rust-lang/rust/tree/main/compiler/rustc_monomorphize) | [guide](https://rustc-dev-guide.rust-lang.org/backend/monomorph.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_monomorphize/index.html) |
+| **LLVM** | the LLVM compiler infrastructure (once Low Level Virtual Machine, now just its name): a C++ library of optimisers and code generators for many CPUs | [The back end: code generation and LLVM](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_llvm) | [guide](https://rustc-dev-guide.rust-lang.org/backend/codegen.html), [API](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/index.html) |
+| **IR, SSA** | intermediate representation, in static single assignment form: every value is defined once, and each use points at its one definition | [LLVM IR](https://github.com/llvm/llvm-project/tree/main/llvm/lib/IR) | [guide](https://llvm.org/docs/LangRef.html), [API](https://llvm.org/doxygen/classllvm_1_1Module.html) |
+| **SelectionDAG, GlobalISel** | two ways LLVM picks the CPU's instructions: a graph of target operations per block, or generic machine instructions legalised step by step | [Instruction selection](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen/SelectionDAG) | [guide](https://llvm.org/docs/CodeGenerator.html), [API](https://llvm.org/doxygen/classllvm_1_1SelectionDAG.html) |
+| **MachineInstr** | LLVM's form of one target instruction inside its code generator | [Register allocation and scheduling](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen) | [guide](https://llvm.org/docs/MIRLangRef.html), [API](https://llvm.org/doxygen/classllvm_1_1MachineInstr.html) |
+| **MC** | LLVM's machine-code layer: instructions as bytes, with the symbols and relocations an object file needs | [Machine code](https://github.com/llvm/llvm-project/tree/main/llvm/lib/MC) | [guide](https://llvm.org/docs/CodeGenerator.html), [API](https://llvm.org/doxygen/classllvm_1_1MCStreamer.html) |
+| **ELF, rlib** | ELF: Executable and Linkable Format, Linux's format for objects and programs; rlib: a Rust library - an ar archive of a crate's objects with its .rmeta | [Object files and Rust libraries](https://github.com/llvm/llvm-project/blob/main/llvm/lib/MC/ELFObjectWriter.cpp) | [guide](https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html), [API](https://docs.rs/object) |
+| **LSP** | Language Server Protocol: how an editor and a language's tool talk - text, positions and answers as JSON messages between two processes | [Beside rustc: rust-analyzer, the front end for editors](https://github.com/rust-lang/rust-analyzer) | [guide](https://rust-analyzer.github.io/book/contributing/architecture.html), [API](https://docs.rs/ra_ap_ide_db) |
+| **salsa** | a name, not an acronym: the incremental query framework rust-analyzer is built on | [The query database](https://crates.io/crates/salsa) | [guide](https://salsa-rs.github.io/salsa/), [API](https://docs.rs/salsa) |
+| **DefMap** | definition map: for each module of a crate, what each name means there | [Name resolution: item trees and DefMaps](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir-def) | [guide](https://rust-analyzer.github.io/book/contributing/architecture.html), [API](https://docs.rs/ra_ap_hir_def) |
+| **hir** | rust-analyzer's high-level API over definitions - its own, not rustc's HIR | [Semantics: definitions, references, types](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir) | [guide](https://rust-analyzer.github.io/book/contributing/architecture.html), [API](https://docs.rs/ra_ap_hir) |
 
 ## What brings the pipeline together
 
-Two programs hold the whole together; everything else is a step they call.
+Four joints hold the whole together: Cargo starts rustc once per crate; inside rustc the driver and its queries call every step; the codegen backend is where MIR leaves Rust's own crates for LLVM; and the linker driver joins every crate's objects into one program.
 
-- **Across crates: [Cargo: the build plan](#cargo-the-build-plan).** Cargo reads the manifests, settles one version of every dependency, works out each crate to compile and in which order, and runs the compiler, rustc, once per crate - handing each the compiled description of the crates it uses. It is what brings the pipeline together across crates.
-- **Across the steps of one crate: [rustc's driver: one crate, one session](#rustcs-driver-one-crate-one-session).** rustc starts, reads its arguments, loads the metadata of every crate named by --extern, and asks for the crate's outputs. Everything below happens as the answer to an ask (a query), each answer remembered. This is what brings the stages of one crate together.
+- **Across crates: [Cargo: the build plan](#cargo-the-build-plan).** Cargo reads the manifests, settles one version of every dependency, works out each crate to compile and in which order, and runs the compiler, rustc, once per crate - handing each the compiled description of the crates it uses. It is what brings the pipeline together across crates. *Done by* [cargo: the binary from Arch's rust package, and the same code published as the crate cargo on crates.io](https://github.com/rust-lang/cargo). *Explained in* [the Cargo contributor guide, index](https://doc.crates.io/contrib/architecture/index.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo).
+- **Within one crate: [rustc's driver: one crate, one session](#rustcs-driver-one-crate-one-session).** rustc starts, reads its arguments, loads the metadata of every crate named by --extern, and asks for the crate's outputs. Everything below happens as the answer to an ask (a query), each answer remembered. This is what brings the stages of one crate together. *Done by* [rustc_driver_impl (the main function), rustc_interface (the session and its passes), rustc_session; the rustc binary is a thin main over the shared library librustc_driver-*.so (on Arch in /usr/lib)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_driver_impl). *Explained in* [the rustc-dev-guide, rustc-driver: intro](https://rustc-dev-guide.rust-lang.org/rustc-driver/intro.html). *Its API:* [rustc_driver_impl in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_driver_impl/index.html).
+- **From MIR to machine code: [The back end: code generation and LLVM](#the-back-end-code-generation-and-llvm).** Each codegen unit's MIR is translated into LLVM IR; LLVM optimises it and turns it into machine code for the target. The backend is chosen at this step: rustc_codegen_ssa defines what any backend must do, and LLVM is the default one (rustc_codegen_cranelift and rustc_codegen_gcc are the others). *Done by* [rustc_codegen_ssa (backend-neutral), rustc_codegen_llvm (through LLVM's C++ API; rustc_llvm holds the C++ glue), and LLVM itself: on Arch the system's /usr/lib/libLLVM.so.23.1, linked by rustc](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_llvm). *Explained in* [the rustc-dev-guide, backend: codegen](https://rustc-dev-guide.rust-lang.org/backend/codegen.html). *Its API:* [rustc_codegen_ssa in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/index.html).
+- **Into one program: [Linking](#linking).** rustc writes a command for the system's C compiler driver (cc), which runs the linker (GNU ld, or lld or mold when asked). Each undefined symbol is found in another object, sections nothing reaches are dropped (--gc-sections), addresses are fixed and relocations filled in. *Done by* [rustc_codegen_ssa's back::link (the command), cc, ld or lld (on Arch /usr/bin/ld.lld 23.1.5)](https://github.com/rust-lang/rust/blob/main/compiler/rustc_codegen_ssa/src/back/link.rs). *Explained in* [LLD's documentation](https://lld.llvm.org/). *Its API:* [rustc_codegen_ssa::back::link in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/back/link/index.html).
 
 <details><summary>The 16 sources, each with what was taken and the day it was read</summary>
 

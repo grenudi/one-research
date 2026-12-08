@@ -12,7 +12,22 @@ st AS (
          replace(replace(p.name, '"', ''''), ';', ',') AS lab,
          replace(replace(p.goes_out, '"', ''''), ';', ',') AS outlab,
          replace(replace(p.comes_in, '"', ''''), ';', ',') AS inlab,
-         lower(regexp_replace(regexp_replace(p.name, '[^A-Za-z0-9 _-]', '', 'g'), ' ', '-', 'g')) AS anchor
+         lower(regexp_replace(regexp_replace(p.name, '[^A-Za-z0-9 _-]', '', 'g'), ' ', '-', 'g')) AS anchor,
+         CASE WHEN p.guide_url IS NULL THEN ''
+              ELSE ' *Explained in* [' || CASE WHEN p.guide_url LIKE '%rustc-dev-guide%' THEN 'the rustc-dev-guide, ' || regexp_replace(regexp_extract(p.guide_url, 'rust-lang\.org/(.+)\.html$', 1), '/', ': ', 'g')
+                    WHEN p.guide_url LIKE '%doc.crates.io/contrib%' THEN 'the Cargo contributor guide, ' || regexp_extract(p.guide_url, '/([a-z-]+)\.html$', 1)
+                    WHEN p.guide_url LIKE '%doc.rust-lang.org/cargo%' THEN 'the Cargo book, ' || regexp_extract(p.guide_url, '/([a-z-]+)\.html$', 1)
+                    WHEN p.guide_url LIKE '%llvm.org/docs%' THEN 'LLVM''s documentation, ' || regexp_extract(p.guide_url, '/([A-Za-z/]+)\.html$', 1)
+                    WHEN p.guide_url LIKE '%lld.llvm.org%' THEN 'LLD''s documentation'
+                    WHEN p.guide_url LIKE '%refspecs%' THEN 'the System V ABI''s ELF chapters (gABI)'
+                    WHEN p.guide_url LIKE '%salsa-rs%' THEN 'the salsa book'
+                    WHEN p.guide_url LIKE '%rust-analyzer%' THEN 'rust-analyzer''s architecture'
+                    ELSE p.guide_url END || '](' || p.guide_url || ').' END
+         || CASE WHEN p.api_url IS NULL THEN ''
+              ELSE ' *Its API:* [' || CASE WHEN p.api_url LIKE '%docs.rs/%' THEN regexp_extract(p.api_url, 'docs\.rs/([^/]+)', 1) || ' on docs.rs'
+                    WHEN p.api_url LIKE '%nightly-rustc%' THEN regexp_replace(regexp_extract(p.api_url, 'nightly-rustc/(.+)/index\.html$', 1), '/', '::', 'g') || ' in rustc''s API docs'
+                    WHEN p.api_url LIKE '%llvm.org/doxygen%' THEN 'llvm::' || regexp_extract(p.api_url, 'classllvm_1_1([A-Za-z]+)\.html', 1) || ' in LLVM''s API docs'
+                    ELSE p.api_url END || '](' || p.api_url || ').' END AS refs
     FROM pipeline_stages p),
 top AS (SELECT *, row_number() OVER (ORDER BY pos) AS n FROM st WHERE parent IS NULL),
 chain AS (SELECT * FROM top WHERE id <> 'beside'),
@@ -68,7 +83,7 @@ UNION ALL SELECT 300 + t.n * 10, '## ' || t.name || chr(10) || chr(10)
     || coalesce('**' || t.short || '** - ' || t.short_for || '.' || chr(10) || chr(10), '')
     || '*What lives there.* ' || t.lives || chr(10) || chr(10)
     || '*What happens.* ' || t.happens || chr(10) || chr(10)
-    || '*Done by* [' || t.done_by || '](' || t.wh || '). *Put on the pipeline by* ' || t.started_by || '.' || chr(10) || chr(10)
+    || '*Done by* [' || t.done_by || '](' || t.wh || ').' || t.refs || ' *Put on the pipeline by* ' || t.started_by || '.' || chr(10) || chr(10)
     || CASE WHEN count(s.id) = 0 THEN ''
        ELSE 'Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:' || chr(10) || chr(10)
          || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
@@ -87,14 +102,14 @@ UNION ALL SELECT 300 + t.n * 10, '## ' || t.name || chr(10) || chr(10)
          || '```' || chr(10)
        END
     FROM (SELECT *, where_url AS wh FROM top) t LEFT JOIN sub s ON s.parent = t.id
-    GROUP BY t.n, t.id, t.nid, t.name, t.short, t.short_for, t.lives, t.happens, t.done_by, t.wh, t.started_by, t.inlab, t.outlab
+    GROUP BY t.n, t.id, t.nid, t.name, t.short, t.short_for, t.lives, t.happens, t.done_by, t.wh, t.refs, t.started_by, t.inlab, t.outlab
 UNION ALL SELECT 300 + t.n * 10 + 1, string_agg(
        '### ' || s.name || chr(10) || chr(10)
     || coalesce('**' || s.short || '** - ' || s.short_for || '.' || chr(10) || chr(10), '')
     || '*What lives there.* ' || s.lives || chr(10) || chr(10)
     || '*What happens.* ' || s.happens || chr(10) || chr(10)
     || '*Comes in:* ' || s.comes_in || '. *Goes out:* ' || s.goes_out || '.' || chr(10) || chr(10)
-    || '*Done by* [' || s.done_by || '](' || s.where_url || '). *Put on the pipeline by* ' || s.started_by || '.' || chr(10)
+    || '*Done by* [' || s.done_by || '](' || s.where_url || ').' || s.refs || ' *Put on the pipeline by* ' || s.started_by || '.' || chr(10)
     || coalesce(chr(10) || '*The form it makes:* ' || l.name || ' - ' || l.form || ' (`tad q row --id ' || l.id || '`)' || chr(10), ''),
     chr(10) ORDER BY s.pos)
     FROM top t JOIN sub s ON s.parent = t.id LEFT JOIN lay l ON l.id = s.layer
@@ -102,15 +117,15 @@ UNION ALL SELECT 300 + t.n * 10 + 1, string_agg(
 
 -- 4: the abbreviations
 UNION ALL SELECT 800, '## The abbreviations and short names' || chr(10) || chr(10)
-    || '| Short | Stands for | Where it lives |' || chr(10) || '|---|---|---|' || chr(10)
-    || string_agg('| **' || short || '** | ' || replace(short_for, '|', '/') || ' | [' || name || '](' || where_url || ') |', chr(10) ORDER BY pos) || chr(10)
+    || '| Short | Stands for | Where it lives | Explained in |' || chr(10) || '|---|---|---|---|' || chr(10)
+    || string_agg('| **' || short || '** | ' || replace(short_for, '|', '/') || ' | [' || name || '](' || where_url || ') | ' || coalesce('[guide](' || guide_url || ')', '-') || coalesce(', [API](' || api_url || ')', '') || ' |', chr(10) ORDER BY pos) || chr(10)
     FROM st WHERE short IS NOT NULL
 
 -- 5: what brings it together
 UNION ALL SELECT 900, '## What brings the pipeline together' || chr(10) || chr(10)
-    || 'Two programs hold the whole together; everything else is a step they call.' || chr(10) || chr(10)
-    || string_agg('- **Across ' || CASE WHEN id = 'build' THEN 'crates' ELSE 'the steps of one crate' END || ': [' || name || '](#' || anchor || ').** ' || happens, chr(10) ORDER BY pos) || chr(10)
-    FROM top WHERE id IN ('build', 'driver')
+    || 'Four joints hold the whole together: Cargo starts rustc once per crate; inside rustc the driver and its queries call every step; the codegen backend is where MIR leaves Rust''s own crates for LLVM; and the linker driver joins every crate''s objects into one program.' || chr(10) || chr(10)
+    || string_agg('- **' || CASE id WHEN 'build' THEN 'Across crates' WHEN 'driver' THEN 'Within one crate' WHEN 'back' THEN 'From MIR to machine code' ELSE 'Into one program' END || ': [' || name || '](#' || anchor || ').** ' || happens || ' *Done by* [' || done_by || '](' || where_url || ').' || refs, chr(10) ORDER BY pos) || chr(10)
+    FROM top WHERE id IN ('build', 'driver', 'back', 'link')
 UNION ALL SELECT 990, '<details><summary>The ' || count(*) || ' sources, each with what was taken and the day it was read</summary>' || chr(10) || chr(10)
     || string_agg('- [' || s.title || '](' || s.url || ') - ' || coalesce(s.takes, ''), chr(10) ORDER BY s.id) || chr(10) || chr(10) || '</details>' || chr(10)
     FROM sources s JOIN cited c ON c.sid = s.id
