@@ -2715,7 +2715,10 @@ to = ["layers"]
 # (question altering-lowering-chain). layer_reach says how each layer is reached at all; a stage has several hooks,
 # each with its channel and whether it reads, writes, or only chooses among what is there. measured is what our own
 # run counted on the day and machine named (observed_on, observed_from), or why it could not run there; null is not
-# measured yet. pos orders the stages from text down to the binary.
+# measured yet. pos orders the stages from text down to the binary. stage names a stage of Rust's chain; a hook into
+# another chain (the JVM's: question clojure-lowering-chain) leaves stage empty and names its step instead (a row of
+# pipeline_stages, whose chain says whose it is) - one way to name a stage, not two. inside_rustc: whether the hook
+# runs inside the compiler or VM (rustc, Clojure's compiler, HotSpot) or around it.
 [tables.stage_hooks]
 key = ["id"]
 
@@ -2733,8 +2736,11 @@ required = true
 [[tables.stage_hooks.fields]]
 name = "stage"
 type = "string"
-required = true
 enum = ["tokens", "lossless-tree", "ast-expansion", "hir", "thir", "mir", "codegen-backend", "llvm-ir", "machine-code", "linker", "binary"]
+
+[[tables.stage_hooks.fields]]
+name = "step"
+type = "string"
 
 [[tables.stage_hooks.fields]]
 name = "layer"
@@ -2797,7 +2803,9 @@ to = ["layers"]
 field = "composed_pages.about"
 to = ["notions", "candidates", "pains", "questions", "backlog"]
 
-# A stage of Rust's compilation, from the build plan to the executable, or one of its substages (parent names the
+# A stage of a lowering chain, or one of its substages - chain says whose: rust (Rust's compilation, from the build plan
+# to the executable) or clojure-jvm (Clojure's compiler and the JVM, from a namespace loaded to machine code and the
+# collector: question clojure-lowering-chain). parent names the
 # stage it is part of; flow: next when it takes what the substage before it gives, under when it serves its whole
 # stage): what lives there (the data), what happens there, what comes in from the step before and what
 # goes out to the next, the program or crate that does it with where it is in the world (where_url: its source or
@@ -2815,6 +2823,12 @@ name = "id"
 type = "string"
 required = true
 pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.pipeline_stages.fields]]
+name = "chain"
+type = "string"
+required = true
+enum = ["rust", "clojure-jvm"]
 
 [[tables.pipeline_stages.fields]]
 name = "pos"
@@ -2915,9 +2929,11 @@ to = ["pipeline_stages"]
 field = "pipeline_stages.layer"
 to = ["layers"]
 
-# A graph that lives along Rust's lowering chain (question graph-in-lowering-chain), at one step of the pipeline
+# A graph that lives along a lowering chain - Rust's (question graph-in-lowering-chain) or Clojure's and the JVM's
+# (question clojure-lowering-chain) - at one step of the pipeline
 # (step: a row of pipeline_stages): its nodes and edges in words, what holds it, what goes in and comes out, how a
-# Rust program reaches it - entry (stable, crate: a published crate linked in, nightly, rustc-dev, file: only as a
+# program of that chain reaches it - entry (stable, crate: a published crate linked in, nightly, rustc-dev, internal:
+# an internal class reached only by reflection, file: only as a
 # file written out, none) and live (held in our own process as it changes, read from a file written out, or not
 # reached) - and its cost to take into the project. nodes and edges are what our own run counted on the day and from
 # what observed_on and observed_from name; null is not measured yet.
@@ -2969,7 +2985,7 @@ required = true
 name = "entry"
 type = "string"
 required = true
-enum = ["stable", "crate", "nightly", "rustc-dev", "file", "none"]
+enum = ["stable", "crate", "nightly", "rustc-dev", "internal", "file", "none"]
 
 [[tables.chain_graphs.fields]]
 name = "how"
@@ -3010,4 +3026,65 @@ pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
 
 [[rules.references]]
 field = "chain_graphs.step"
+to = ["pipeline_stages"]
+
+[[rules.references]]
+field = "stage_hooks.step"
+to = ["pipeline_stages"]
+
+# A parallel between a stage of one lowering chain and a stage of another (question clojure-lowering-chain): from_step a
+# stage of the JVM's chain (pipeline_stages, chain clojure-jvm), to_step the Rust stage it is laid beside. kind: same
+# (the one idea, done the same way), alike (the one idea, done differently), differs-in-kind (the stage answers the
+# Rust stage's question in a way of another kind - a collector against ownership checked at compile time), none (the
+# stage has no counterpart in the other chain: to_step is then empty, and only then - the record refuses otherwise).
+# alike and differs say what in plain words. Both how-is pages read their side-by-side tables from these rows.
+[tables.stage_parallels]
+key = ["id"]
+
+[[tables.stage_parallels.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.stage_parallels.fields]]
+name = "from_step"
+type = "string"
+required = true
+
+[[tables.stage_parallels.fields]]
+name = "to_step"
+type = "string"
+
+[[tables.stage_parallels.fields]]
+name = "kind"
+type = "string"
+required = true
+enum = ["same", "alike", "differs-in-kind", "none"]
+
+[[tables.stage_parallels.fields]]
+name = "alike"
+type = "string"
+
+[[tables.stage_parallels.fields]]
+name = "differs"
+type = "string"
+required = true
+
+[[tables.stage_parallels.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.stage_parallels.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "stage_parallels.from_step"
+to = ["pipeline_stages"]
+
+[[rules.references]]
+field = "stage_parallels.to_step"
 to = ["pipeline_stages"]

@@ -17,6 +17,7 @@
 | [github-as-a-mirror](github-as-a-mirror.md) | GitHub as a mirror: checks and merges run here - a lock per repository, the merged tree checked in a fresh worktree, the commit says so - 30 days of our CI counted, the decisions and the failing test | `github-as-a-mirror` | `tad q github-as-a-mirror` |
 | [graph-in-lowering-chain](graph-in-lowering-chain.md) | The graph in the lowering chain: seven graphs from Cargo to the linker placed at their steps, which a Rust program holds live, the rhizome's graph smeared across them, the pipeline taken in as cuttings and prebuilt crates, the decisions and the failing test | `graph-in-lowering-chain` | `tad q graph-in-lowering-chain` |
 | [hardware-aware-rust](hardware-aware-rust.md) | Hardware-aware Rust: ports and adapters over hardware capabilities, 33 ways a program meets its hardware, the lowering chain, the decision | `hardware-aware-rust` | `tad q hardware-aware-rust` |
+| [how-is/clojure-jvm-lowering-pipeline](how-is/clojure-jvm-lowering-pipeline.md) | How Clojure runs on the JVM, stage by stage: Clojure's compiler (reader, macros, analyzer, bytecode) and the JVM (loading and verifying, interpreter, JIT tiers C1 and C2, deoptimization, heap and collector), each with its graph, how a program reaches in, and the Rust stage it parallels - from the same rows as the Rust page | `clojure-lowering-chain` | `tad q clojure-jvm-lowering-pipeline` |
 | [how-is/compilation-lowering-pipeline](how-is/compilation-lowering-pipeline.md) | How Rust compiles: the lowering pipeline from Cargo's plan through rustc's front end, MIR and LLVM to the linker, with rust-analyzer beside - each stage and step in plain words, exact names and where each lives, every abbreviation, diagrams | `graph-in-lowering-chain` | `tad q compilation-lowering-pipeline` |
 | [idea-koyaanisqatsi](idea-koyaanisqatsi.md) | Koyaanisqatsi, software out of balance: 13 symptoms of bloat with evidence and a measure here, the thesis and counter-thesis, the decision amended | `idea-koyaanisqatsi` | `tad q idea-koyaanisqatsi` |
 | [lens-into-lowering-chain](lens-into-lowering-chain.md) | The lens into the lowering chain: where an editor and rust-analyzer's tree-maker become one Rust program, measured - today's seam beside the lens, the places weighed, prior work, the word, the decisions and the failing test | `lens-into-lowering-chain` | `tad q lens-into-lowering-chain` |
@@ -35,7 +36,7 @@ A page sits at the top here when it answers one of our questions; a kind of page
 | Folder | What its pages are | Pages |
 |---|---|---|
 | `concepts/` | A concept of ours, one page each - what it is, where it came from, the decisions it rests on - composed from the same rows as the research it came out of | 2 |
-| `how-is/` | How a thing of the world works - the Rust compilation pipeline, say - in plain words with exact names and where each lives; a research page draws on it by link and by the same rows | 1 |
+| `how-is/` | How a thing of the world works - the Rust compilation pipeline, say - in plain words with exact names and where each lives; a research page draws on it by link and by the same rows | 2 |
 
 ## How a page is made and kept
 

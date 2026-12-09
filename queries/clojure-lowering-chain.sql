@@ -36,7 +36,7 @@ SELECT 0 AS ord, '# Clojure and the JVM, seen through our lowering chain' || chr
     || (SELECT CAST(max(checked_on) AS VARCHAR) FROM ours) || ') - ' || (SELECT count(*) FROM ours WHERE toolchain = 'clojure') || ' layers of Clojure''s and '
     || (SELECT count(*) FROM ours WHERE toolchain = 'hotspot') || ' of the JVM''s, printed for one function on the author''s desktop; '
     || (SELECT count(*) FROM res) || ' findings; ' || (SELECT count(*) FROM cited) || ' sources, each read on the day it names. '
-    || 'It builds on [how Rust compiles](how-is/compilation-lowering-pipeline.md), [altering the lowering chain](altering-lowering-chain.md) (a Rust program alters its chain only at the ends), '
+    || 'The chain stage by stage, beside Rust''s, is on its own page: [How Clojure runs on the JVM](how-is/clojure-jvm-lowering-pipeline.md). It builds on [how Rust compiles](how-is/compilation-lowering-pipeline.md),[altering the lowering chain](altering-lowering-chain.md) (a Rust program alters its chain only at the ends), '
     || '[graphs in the lowering chain](graph-in-lowering-chain.md) (the rhizome''s graph held at rust-analyzer), [a program''s composition](a-program-composition.md) (languages meet below their meaning) and [a Lisp for one](lisp.md) (not yet). '
     || 'The rows are `tad q layers --toolchain clojure` and `--toolchain hotspot`; the counts are in [counts.md](../../research/clojure-lowering-chain/2026-12-09/counts.md).*' || chr(10) AS md
 

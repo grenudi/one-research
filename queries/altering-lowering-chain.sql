@@ -24,7 +24,7 @@ steps AS (SELECT *, row_number() OVER (ORDER BY coalesce(rank, 999), opened, id)
 cited AS (
     SELECT DISTINCT trim(s) AS sid FROM (
         SELECT unnest(string_split(sources, ',')) AS s FROM res WHERE sources IS NOT NULL
-        UNION ALL SELECT unnest(string_split(sources, ',')) FROM stage_hooks WHERE sources IS NOT NULL))
+        UNION ALL SELECT unnest(string_split(sources, ',')) FROM stage_hooks WHERE sources IS NOT NULL AND stage IS NOT NULL))
 
 SELECT 0 AS ord, '# Altering the lowering chain with Rust itself' || chr(10) || chr(10)
     || '**The question.** ' || (SELECT says FROM pl WHERE aspect = 'problem') || chr(10) || chr(10)
@@ -32,8 +32,8 @@ SELECT 0 AS ord, '# Altering the lowering chain with Rust itself' || chr(10) || 
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q altering-lowering-chain`, '
-    || (SELECT CAST(max(observed_on) AS VARCHAR) FROM stage_hooks) || ') - ' || (SELECT count(*) FROM stage_hooks) || ' hooks into '
-    || (SELECT count(*) FROM st) || ' stages, ' || (SELECT count(*) FROM stage_hooks WHERE measured IS NOT NULL) || ' of them tried on the author''s desktop, '
+    || (SELECT CAST(max(observed_on) AS VARCHAR) FROM stage_hooks WHERE stage IS NOT NULL) || ') - ' || (SELECT count(*) FROM stage_hooks WHERE stage IS NOT NULL) || ' hooks into '
+    || (SELECT count(*) FROM st) || ' stages, ' || (SELECT count(*) FROM stage_hooks WHERE measured IS NOT NULL AND stage IS NOT NULL) || ' of them tried on the author''s desktop, '
     || (SELECT count(*) FROM cited) || ' sources each read on the day it names. '
     || 'It builds on [a program''s composition](a-program-composition.md) (every layer printed for one function) and [hardware-aware Rust](hardware-aware-rust.md) (capabilities as needs, adapters chosen per machine); the rows are `tad q stage-hooks`.*' || chr(10) AS md
 

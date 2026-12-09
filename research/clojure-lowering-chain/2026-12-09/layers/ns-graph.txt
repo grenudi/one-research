@@ -1,0 +1,2 @@
+namespaces: 15 - vars interned: 1166 - refers: 9174 - aliases: 11
+probe.sumsq interns: (-main sum-sq)

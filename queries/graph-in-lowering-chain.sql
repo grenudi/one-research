@@ -20,7 +20,7 @@ st AS (
          replace(replace(p.goes_out, '"', ''''), ';', ',') AS outlab,
          replace(replace(p.comes_in, '"', ''''), ';', ',') AS inlab,
          lower(regexp_replace(regexp_replace(p.name, '[^A-Za-z0-9 _-]', '', 'g'), ' ', '-', 'g')) AS anchor
-    FROM pipeline_stages p),
+    FROM pipeline_stages p WHERE p.chain = 'rust'),
 top AS (SELECT *, row_number() OVER (ORDER BY pos) AS n FROM st WHERE parent IS NULL),
 chain AS (SELECT * FROM top WHERE id <> 'beside'),
 sub AS (SELECT s.*, row_number() OVER (PARTITION BY s.parent ORDER BY s.pos) AS k,
@@ -35,7 +35,7 @@ g AS (SELECT c.*, replace(c.id, '-', '_') AS gid, replace(replace(c.name, '"', '
         FROM chain_graphs c JOIN st p ON p.id = c.step),
 cited AS (SELECT DISTINCT trim(x) AS sid FROM (
             SELECT unnest(string_split(sources, ',')) AS x FROM res WHERE sources IS NOT NULL
-            UNION ALL SELECT unnest(string_split(sources, ',')) FROM chain_graphs WHERE sources IS NOT NULL))
+            UNION ALL SELECT unnest(string_split(sources, ',')) FROM chain_graphs WHERE sources IS NOT NULL AND step IN (SELECT id FROM st)))
 
 SELECT 0 AS ord, '# The graph in the lowering chain: where a graph like the rhizome''s lives, and how a Rust program holds it' || chr(10) || chr(10)
     || '**The question.** ' || (SELECT says FROM pl WHERE aspect = 'problem') || chr(10) || chr(10)
@@ -43,7 +43,7 @@ SELECT 0 AS ord, '# The graph in the lowering chain: where a graph like the rhiz
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q graph-in-lowering-chain`) - '
-    || (SELECT count(*) FROM chain_graphs) || ' graphs (table chain_graphs, `tad q chain-graphs`), ' || (SELECT count(*) FROM res) || ' findings, ' || (SELECT count(*) FROM d) || ' decisions, ' || (SELECT count(*) FROM steps) || ' steps ahead, '
+    || (SELECT count(*) FROM chain_graphs WHERE step IN (SELECT id FROM st)) || ' graphs (table chain_graphs, `tad q chain-graphs`), ' || (SELECT count(*) FROM res) || ' findings, ' || (SELECT count(*) FROM d) || ' decisions, ' || (SELECT count(*) FROM steps) || ' steps ahead, '
     || (SELECT count(*) FROM cited) || ' sources each read on the day it names. '
     || 'The stages are the rows the pipeline''s own page is made of: what lives and happens at each step, with exact names and where each lives, is on [how Rust compiles](how-is/compilation-lowering-pipeline.md); here each graph is placed at its step. '
     || 'It builds on [the lens into the lowering chain](lens-into-lowering-chain.md) (rust-analyzer''s tree held live) and [altering the lowering chain](altering-lowering-chain.md) (where a Rust program can enter at all).*' || chr(10) AS md

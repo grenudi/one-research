@@ -28,7 +28,7 @@ st AS (
                     WHEN p.api_url LIKE '%nightly-rustc%' THEN regexp_replace(regexp_extract(p.api_url, 'nightly-rustc/(.+)/index\.html$', 1), '/', '::', 'g') || ' in rustc''s API docs'
                     WHEN p.api_url LIKE '%llvm.org/doxygen%' THEN 'llvm::' || regexp_extract(p.api_url, 'classllvm_1_1([A-Za-z]+)\.html', 1) || ' in LLVM''s API docs'
                     ELSE p.api_url END || '](' || p.api_url || ').' END AS refs
-    FROM pipeline_stages p),
+    FROM pipeline_stages p WHERE p.chain = 'rust'),
 top AS (SELECT *, row_number() OVER (ORDER BY pos) AS n FROM st WHERE parent IS NULL),
 chain AS (SELECT * FROM top WHERE id <> 'beside'),
 sub AS (SELECT s.*, row_number() OVER (PARTITION BY s.parent ORDER BY s.pos) AS k,
@@ -36,7 +36,13 @@ sub AS (SELECT s.*, row_number() OVER (PARTITION BY s.parent ORDER BY s.pos) AS 
                lag(s.outlab) OVER (PARTITION BY s.parent, s.flow ORDER BY s.pos) AS prev_out
           FROM st s WHERE s.parent IS NOT NULL),
 lay AS (SELECT * FROM layers),
-cited AS (SELECT DISTINCT trim(x) AS sid FROM (SELECT unnest(string_split(sources, ',')) AS x FROM pipeline_stages WHERE sources IS NOT NULL))
+-- the stages of other chains laid beside a Rust stage (stage_parallels), linked into the page that walks that chain;
+-- the same rows the JVM's page reads from its side
+jvm AS (SELECT p.*, f.pos AS fpos,
+               CASE p.kind WHEN 'same' THEN 'the same' WHEN 'alike' THEN 'alike' ELSE 'differs in kind' END AS klabel,
+               '[' || f.name || '](clojure-jvm-lowering-pipeline.md#' || lower(regexp_replace(regexp_replace(f.name, '[^A-Za-z0-9 _-]', '', 'g'), ' ', '-', 'g')) || ')' AS jlink
+          FROM stage_parallels p JOIN pipeline_stages f ON f.id = p.from_step AND f.chain = 'clojure-jvm' WHERE p.to_step IS NOT NULL),
+cited AS (SELECT DISTINCT trim(x) AS sid FROM (SELECT unnest(string_split(sources, ',')) AS x FROM pipeline_stages WHERE sources IS NOT NULL AND chain = 'rust'))
 
 SELECT 0 AS ord, '# How Rust compiles: the lowering pipeline, stage by stage' || chr(10) || chr(10)
     || 'A Rust program starts as text and ends as bytes a CPU runs. Between the two, each stage takes the program in one form and hands it on in a form closer to the machine - it *lowers* it; the whole chain is the lowering pipeline. This page walks it from the top: Cargo, which plans the build; rustc, the compiler, with its front end, middle and back end (LLVM); the object files; the linker; and, beside rustc, rust-analyzer, which does the front end''s work again for editors. For each stage and each of its steps: what lives there, what happens there, what comes in and what goes out, which program or crate does it and where that is in the world, and what puts it on the pipeline.' || chr(10) || chr(10)
@@ -44,8 +50,9 @@ SELECT 0 AS ord, '# How Rust compiles: the lowering pipeline, stage by stage' ||
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q compilation-lowering-pipeline`) - '
     || (SELECT count(*) FROM top) || ' stages and ' || (SELECT count(*) FROM sub) || ' steps (table pipeline_stages, `tad q pipeline-stages`), the forms they make (table layers, `tad q layers`), '
     || (SELECT count(*) FROM cited) || ' sources. Names of crates and programs are exact and linked to where they live; every name was checked on '
-    || (SELECT CAST(max(observed_on) AS VARCHAR) FROM pipeline_stages) || ' against rust-lang/rust, rust-lang/cargo, llvm-project and rust-analyzer as they stood. '
-    || 'The graphs that live along this pipeline, and how a Rust program can hold each, are on their own page: [the graph in the lowering chain](../graph-in-lowering-chain.md).*' || chr(10) AS md
+    || (SELECT CAST(max(observed_on) AS VARCHAR) FROM pipeline_stages WHERE chain = 'rust') || ' against rust-lang/rust, rust-lang/cargo, llvm-project and rust-analyzer as they stood. '
+    || 'The graphs that live along this pipeline, and how a Rust program can hold each, are on their own page: [the graph in the lowering chain](../graph-in-lowering-chain.md). '
+    || 'Where a stage has a parallel on the JVM, a line *On the JVM* names it, from the ' || (SELECT count(*) FROM jvm) || ' rows of stage_parallels that [How Clojure runs on the JVM](clojure-jvm-lowering-pipeline.md) reads from its side; [the two chains side by side](#beside-the-jvm-the-two-chains-side-by-side) are at the end.*' || chr(10) AS md
 
 -- 1: the whole, top to bottom
 UNION ALL SELECT 100, '## The whole, top to bottom' || chr(10) || chr(10)
@@ -84,6 +91,7 @@ UNION ALL SELECT 300 + t.n * 10, '## ' || t.name || chr(10) || chr(10)
     || '*What lives there.* ' || t.lives || chr(10) || chr(10)
     || '*What happens.* ' || t.happens || chr(10) || chr(10)
     || '*Done by* [' || t.done_by || '](' || t.wh || ').' || t.refs || ' *Put on the pipeline by* ' || t.started_by || '.' || chr(10) || chr(10)
+    || coalesce((SELECT string_agg('*On the JVM:* ' || j.jlink || ', ' || j.klabel || '. ' || coalesce(j.alike || ' ', '') || j.differs, chr(10) || chr(10) ORDER BY j.fpos, j.id) FROM jvm j WHERE j.to_step = t.id) || chr(10) || chr(10), '')
     || CASE WHEN count(s.id) = 0 THEN ''
        ELSE 'Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:' || chr(10) || chr(10)
          || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
@@ -110,10 +118,18 @@ UNION ALL SELECT 300 + t.n * 10 + 1, string_agg(
     || '*What happens.* ' || s.happens || chr(10) || chr(10)
     || '*Comes in:* ' || s.comes_in || '. *Goes out:* ' || s.goes_out || '.' || chr(10) || chr(10)
     || '*Done by* [' || s.done_by || '](' || s.where_url || ').' || s.refs || ' *Put on the pipeline by* ' || s.started_by || '.' || chr(10)
-    || coalesce(chr(10) || '*The form it makes:* ' || l.name || ' - ' || l.form || ' (`tad q row --id ' || l.id || '`)' || chr(10), ''),
+    || coalesce(chr(10) || '*The form it makes:* ' || l.name || ' - ' || l.form || ' (`tad q row --id ' || l.id || '`)' || chr(10), '')
+    || coalesce(chr(10) || (SELECT string_agg('*On the JVM:* ' || j.jlink || ', ' || j.klabel || '. ' || coalesce(j.alike || ' ', '') || j.differs, chr(10) || chr(10) ORDER BY j.fpos, j.id) FROM jvm j WHERE j.to_step = s.id) || chr(10), ''),
     chr(10) ORDER BY s.pos)
     FROM top t JOIN sub s ON s.parent = t.id LEFT JOIN lay l ON l.id = s.layer
     GROUP BY t.n
+
+-- 3b: beside the JVM, side by side
+UNION ALL SELECT 700, '## Beside the JVM: the two chains side by side' || chr(10) || chr(10)
+    || 'Each Rust stage with the stages of [How Clojure runs on the JVM](clojure-jvm-lowering-pipeline.md) laid beside it, from the rows of stage_parallels. A Rust stage with no row has no JVM stage laid beside it; the JVM stages with no Rust counterpart at all - profiles, tiers, deoptimization, the collector, safepoints - are listed on that page.' || chr(10) || chr(10)
+    || '| Rust and rustc | Clojure and the JVM | How | What differs |' || chr(10) || '|---|---|---|---|' || chr(10)
+    || string_agg('| [' || s.name || '](#' || s.anchor || ') | ' || j.jlink || ' | ' || j.klabel || ' | ' || replace(j.differs, '|', '/') || ' |', chr(10) ORDER BY s.pos, j.fpos, j.id) || chr(10)
+    FROM st s JOIN jvm j ON j.to_step = s.id
 
 -- 4: the abbreviations
 UNION ALL SELECT 800, '## The abbreviations and short names' || chr(10) || chr(10)

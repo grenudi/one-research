@@ -4,7 +4,7 @@ A Rust program starts as text and ends as bytes a CPU runs. Between the two, eac
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q compilation-lowering-pipeline`) - 8 stages and 26 steps (table pipeline_stages, `tad q pipeline-stages`), the forms they make (table layers, `tad q layers`), 16 sources. Names of crates and programs are exact and linked to where they live; every name was checked on 2026-12-08 against rust-lang/rust, rust-lang/cargo, llvm-project and rust-analyzer as they stood. The graphs that live along this pipeline, and how a Rust program can hold each, are on their own page: [the graph in the lowering chain](../graph-in-lowering-chain.md).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q compilation-lowering-pipeline`) - 8 stages and 26 steps (table pipeline_stages, `tad q pipeline-stages`), the forms they make (table layers, `tad q layers`), 16 sources. Names of crates and programs are exact and linked to where they live; every name was checked on 2026-12-08 against rust-lang/rust, rust-lang/cargo, llvm-project and rust-analyzer as they stood. The graphs that live along this pipeline, and how a Rust program can hold each, are on their own page: [the graph in the lowering chain](../graph-in-lowering-chain.md). Where a stage has a parallel on the JVM, a line *On the JVM* names it, from the 25 rows of stage_parallels that [How Clojure runs on the JVM](clojure-jvm-lowering-pipeline.md) reads from its side; [the two chains side by side](#beside-the-jvm-the-two-chains-side-by-side) are at the end.*
 
 ## The whole, top to bottom
 
@@ -62,6 +62,8 @@ flowchart TB
 
 *Done by* [cargo: the binary from Arch's rust package, and the same code published as the crate cargo on crates.io](https://github.com/rust-lang/cargo). *Explained in* [the Cargo contributor guide, index](https://doc.crates.io/contrib/architecture/index.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo). *Put on the pipeline by* a person or a tool typing cargo build (or check, test, run).
 
+*On the JVM:* [Loading a namespace: require and RT.load](clojure-jvm-lowering-pipeline.md#loading-a-namespace-require-and-rtload), alike. Both decide what to compile and in what order, one unit at a time: a namespace for Clojure, a crate for Cargo. Cargo plans the whole build before anything runs and starts rustc once per crate; Clojure loads a namespace while the program runs, when a require first names it - loading is compiling, on demand.
+
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
 ```mermaid
@@ -101,6 +103,8 @@ flowchart TB
 *Comes in:* the resolved package graph and the command's profile (dev, release). *Goes out:* the units that must run, in dependency order.
 
 *Done by* [cargo: src/compiler (unit_dependencies.rs, unit_graph.rs, fingerprint/)](https://github.com/rust-lang/cargo/tree/master/src/compiler). *Explained in* [the Cargo book, build-cache](https://doc.rust-lang.org/cargo/reference/build-cache.html). *Its API:* [cargo on docs.rs](https://docs.rs/cargo). *Put on the pipeline by* cargo build, after resolving.
+
+*On the JVM:* [Finding it, and deciding source or classes](clojure-jvm-lowering-pipeline.md#finding-it-and-deciding-source-or-classes), alike. Both ask whether a unit's compiled form is fresh, to skip compiling it again. Cargo's fingerprint covers a unit's inputs and its dependencies' fingerprints; Clojure compares one timestamp - the __init class against the .clj - and knows nothing of what the namespace depends on.
 
 ### Running the compiler, crate by crate
 
@@ -149,6 +153,8 @@ flowchart TB
 *Comes in:* asks from the driver and from other queries. *Goes out:* answers to the asks; the saved dependency graph for the next build.
 
 *Done by* [rustc_middle (TyCtxt; the dep_graph module: DepNode, DepGraph), rustc_query_impl, rustc_incremental](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/dep_graph). *Explained in* [the rustc-dev-guide, queries: incremental-compilation](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation.html). *Its API:* [rustc_middle::dep_graph in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/dep_graph/index.html). *Put on the pipeline by* the driver's first ask; every step below is reached through it.
+
+*On the JVM:* [One form at a time: read, compile, run](clojure-jvm-lowering-pipeline.md#one-form-at-a-time-read-compile-run), differs in kind. Both are what drives the compiler through one unit. rustc's driver asks queries over the whole crate before any of it runs; Clojure reads, compiles and runs one top-level form before reading the next, so a macro defined earlier in a file shapes how later forms compile.
 
 ### Crates joined: metadata
 
@@ -206,6 +212,8 @@ flowchart TB
 
 *The form it makes:* Tokens and token trees - Ident fn / Ident sum_of_squares / Group Parenthesis [Ident xs, Punct :, Punct &, Group Bracket [Ident u32]] / Punct - Joint, Punct > Alone ... (`tad q row --id rust-tokens`)
 
+*On the JVM:* [Reading: text to data](clojure-jvm-lowering-pipeline.md#reading-text-to-data), alike. Both turn characters into the first units of the program. rustc makes tokens - not yet a tree, and private to the compiler; Clojure's reader goes straight to a tree, and that tree is ordinary data the program itself holds.
+
 ### Parsing
 
 **AST** - abstract syntax tree: the program's structure, with layout and comments dropped.
@@ -219,6 +227,8 @@ flowchart TB
 *Done by* [rustc_parse (the parser), rustc_ast (the tree's types)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_parse). *Explained in* [the rustc-dev-guide, the-parser](https://rustc-dev-guide.rust-lang.org/the-parser.html). *Its API:* [rustc_ast in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_ast/index.html). *Put on the pipeline by* the driver, from the crate's root file.
 
 *The form it makes:* AST - Fn { ident: sum_of_squares, sig: FnSig { decl: FnDecl { inputs: [Param { ty: Ref(Slice(u32)) }] } }, body: MethodCall(MethodCall(MethodCall(xs.iter).map).sum) } - 755 lines for 11 of text (`tad q row --id rust-ast`)
+
+*On the JVM:* [Reading: text to data](clojure-jvm-lowering-pipeline.md#reading-text-to-data), alike. Both make the program's tree from text, dropping comments and layout. Rust's AST has a type per construct (an item, an expression, a pattern) and exists only inside rustc; Clojure's forms are lists, vectors and symbols, the same values any program uses - code as data, which is why its macros need no syntax library.
 
 ### Macro expansion and name resolution
 
@@ -234,6 +244,8 @@ flowchart TB
 
 *The form it makes:* Expanded AST, names resolved - vec![1, 2, 3, 4] became ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(Box::new_uninit(), [1, 2, 3, 4])); the comment printed beside it landed on the wrong line (`tad q row --id rust-expanded`)
 
+*On the JVM:* [Macro expansion](clojure-jvm-lowering-pipeline.md#macro-expansion), alike. Both rewrite the program before its meaning is fixed, by running code the program brings: macros. Rust's procedural macros are separate compiled crates loaded into rustc, working on tokens, with hygiene; Clojure's macros are functions in the same running program, working on its data, with no hygiene beyond qualified symbols and gensyms - and expansion is interleaved with analysis, form by form.
+
 ### Lowering to HIR
 
 **HIR** - high-level intermediate representation: the AST with its sugar removed (a for loop becomes a loop over an iterator, ? becomes a match), each definition the owner of its own nodes.
@@ -248,6 +260,8 @@ flowchart TB
 
 *The form it makes:* HIR - #[attr = Inline(Never)] fn sum_of_squares(xs: &'_ [u32]) -> u32 { ... } - 1260 lines as a tree (`tad q row --id rust-hir`)
 
+*On the JVM:* [Analysis: special forms to Expr objects](clojure-jvm-lowering-pipeline.md#analysis-special-forms-to-expr-objects), alike. Both take the expanded program to a form with sugar removed and every name bound to what it means. HIR is one form among several in rustc (then THIR, then MIR); Clojure's Expr graph is its only one - it evaluates or emits itself directly.
+
 ### Type checking and trait solving
 
 *What lives there.* For each function the type of every expression, which method each call means and every coercion (its TypeckResults); proofs that each use of a trait holds.
@@ -257,6 +271,8 @@ flowchart TB
 *Comes in:* HIR. *Goes out:* typed HIR.
 
 *Done by* [rustc_hir_analysis (signatures, coherence), rustc_hir_typeck (function bodies), rustc_infer, rustc_trait_selection, rustc_next_trait_solver and rustc_type_ir (both also published on crates.io as ra-ap-rustc_next_trait_solver and ra-ap-rustc_type_ir, which rust-analyzer uses)](https://github.com/rust-lang/rust/tree/main/compiler/rustc_hir_typeck). *Explained in* [the rustc-dev-guide, hir-typeck: summary](https://rustc-dev-guide.rust-lang.org/hir-typeck/summary.html). *Its API:* [rustc_hir_typeck in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_hir_typeck/index.html). *Put on the pipeline by* the typeck query, per body.
+
+*On the JVM:* [Analysis: special forms to Expr objects](clojure-jvm-lowering-pipeline.md#analysis-special-forms-to-expr-objects), differs in kind. Both look up what a call refers to. rustc proves every expression's type and every trait bound and refuses a program that fails; Clojure checks no types: where a Java type is unknown it emits a reflective call made at run time, warned of only if *warn-on-reflection* is set.
 
 ### THIR
 
@@ -281,6 +297,8 @@ flowchart TB
 *What happens.* MIR is built from THIR, the borrow checker proves every reference safe, optimisations run, and the generic functions in use are made concrete (monomorphised) and grouped into codegen units.
 
 *Done by* [rustc_mir_build, rustc_borrowck, rustc_mir_transform, rustc_const_eval, rustc_monomorphize; the types in rustc_middle/src/mir](https://github.com/rust-lang/rust/tree/main/compiler/rustc_middle/src/mir). *Explained in* [the rustc-dev-guide, mir: index](https://rustc-dev-guide.rust-lang.org/mir/index.html). *Its API:* [rustc_middle::mir in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/index.html). *Put on the pipeline by* the optimized_mir and collect_and_partition_mono_items queries.
+
+*On the JVM:* [Emitting bytecode: one class per fn](clojure-jvm-lowering-pipeline.md#emitting-bytecode-one-class-per-fn), differs in kind. Both stand between the checked program and the code generator. Rust has a middle of its own - MIR, a control-flow graph where borrows are checked and the program optimised; Clojure has none: the Expr graph emits bytecode at once, and every optimisation is left to the JVM's JIT.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -324,6 +342,10 @@ flowchart TB
 
 *Done by* [rustc_borrowck, with rustc_mir_dataflow](https://github.com/rust-lang/rust/tree/main/compiler/rustc_borrowck). *Explained in* [the rustc-dev-guide, borrow_check](https://rustc-dev-guide.rust-lang.org/borrow_check.html). *Its API:* [rustc_borrowck in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_borrowck/index.html). *Put on the pipeline by* the mir_borrowck query, per function.
 
+*On the JVM:* [Verification](clojure-jvm-lowering-pipeline.md#verification), differs in kind. Both are a check on the program's lowered form that refuses what would be unsafe for memory. The verifier checks types on the operand stack and in the locals - that bytecode cannot forge a pointer - at load time, in the VM, for code from anyone; the borrow checker proves aliasing and lifetimes at compile time, which is what lets Rust have no collector. Bytecode can still leak, race and be freed only by the GC.
+
+*On the JVM:* [The runtime under every stage: heap and collector](clojure-jvm-lowering-pipeline.md#the-runtime-under-every-stage-heap-and-collector), differs in kind. Both answer when memory may be freed. Rust answers at compile time: ownership and borrows, checked in MIR, free each value when its owner goes out of scope, and no runtime is needed. The JVM answers at run time: a collector finds what nothing reaches, at the cost of a runtime under every stage, barriers compiled into the code, and pauses.
+
 ### MIR optimised
 
 **CTFE** - compile-time function evaluation: constants computed by an interpreter of MIR inside rustc, the same engine Miri runs.
@@ -337,6 +359,8 @@ flowchart TB
 *Done by* [rustc_mir_transform, rustc_const_eval](https://github.com/rust-lang/rust/tree/main/compiler/rustc_mir_transform). *Explained in* [the rustc-dev-guide, mir: optimizations](https://rustc-dev-guide.rust-lang.org/mir/optimizations.html). *Its API:* [rustc_mir_transform in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_mir_transform/index.html). *Put on the pipeline by* the optimized_mir query.
 
 *The form it makes:* MIR, optimised and made monomorphic - iter, map and sum inlined into one call of Iterator::fold with the closure; 105 lines grew to 293, mostly inlining scopes (`tad q row --id rust-mir-optimised`)
+
+*On the JVM:* [Running bytecode](clojure-jvm-lowering-pipeline.md#running-bytecode), differs in kind. Both interpret the program's IR: HotSpot's interpreter runs bytecode, rustc's CTFE runs MIR to compute constants (Miri runs whole programs on the same engine). rustc interprets only at compile time, for constants; the JVM begins every run of every method in its interpreter, and compiles only what turns hot.
 
 ### Monomorphisation and codegen units
 
@@ -359,6 +383,8 @@ flowchart TB
 *What happens.* Each codegen unit's MIR is translated into LLVM IR; LLVM optimises it and turns it into machine code for the target. The backend is chosen at this step: rustc_codegen_ssa defines what any backend must do, and LLVM is the default one (rustc_codegen_cranelift and rustc_codegen_gcc are the others).
 
 *Done by* [rustc_codegen_ssa (backend-neutral), rustc_codegen_llvm (through LLVM's C++ API; rustc_llvm holds the C++ glue), and LLVM itself: on Arch the system's /usr/lib/libLLVM.so.23.1, linked by rustc](https://github.com/rust-lang/rust/tree/main/compiler/rustc_codegen_llvm). *Explained in* [the rustc-dev-guide, backend: codegen](https://rustc-dev-guide.rust-lang.org/backend/codegen.html). *Its API:* [rustc_codegen_ssa in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/index.html). *Put on the pipeline by* the driver's code generation step (rustc_codegen_ssa::base::codegen_crate), one thread per codegen unit.
+
+*On the JVM:* [A JIT written in Java: JVMCI and Graal, until JDK 26](clojure-jvm-lowering-pipeline.md#a-jit-written-in-java-jvmci-and-graal-until-jdk-26), alike. Both were a back end that can be swapped: Graal for C2 through JVMCI, as Cranelift or GCC for LLVM through rustc's codegen backend. rustc's codegen backend stays a published choice (Cranelift as a component, GCC experimental); JVMCI was removed from OpenJDK for JDK 27, so the JVM's back end is no longer swappable there.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -396,6 +422,8 @@ flowchart TB
 
 *The form it makes:* LLVM IR, as rustc hands it over - define internal fastcc noundef i32 @_RNvCs3ffa20hPz6a_3sum14sum_of_squares(ptr noalias nofree noundef nonnull readonly align 4 %xs.0, i64 noundef range(i64 0, 2305843009213693952) %xs.1) (`tad q row --id llvm-ir-unoptimised`)
 
+*On the JVM:* [Bytecode for each fn](clojure-jvm-lowering-pipeline.md#bytecode-for-each-fn), alike. Both are where the language hands its program to someone else's back end, in a form many languages share: JVM bytecode as LLVM IR is for Rust, Clang, Swift. Bytecode is specified and stable (the JVM specification), and checked by the VM before it runs; LLVM IR changes with each LLVM release and is trusted. Bytecode is a stack machine with names; LLVM IR is SSA with registers.
+
 ### LLVM's optimisation passes
 
 *What lives there.* The IR, rewritten pass by pass: inlining, loop vectorising, dead-code removal.
@@ -407,6 +435,10 @@ flowchart TB
 *Done by* [LLVM: llvm/lib/Passes (the pipeline), llvm/lib/Transforms (the passes)](https://github.com/llvm/llvm-project/tree/main/llvm/lib/Passes). *Explained in* [LLVM's documentation, docs/NewPassManager](https://llvm.org/docs/NewPassManager.html). *Its API:* [llvm::PassBuilder in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1PassBuilder.html). *Put on the pipeline by* rustc_codegen_llvm's back::write, per module.
 
 *The form it makes:* LLVM optimisation passes - default<O3>: 1626 pass runs, 176 changed the IR; LoopVectorize turned the loop into two <4 x i32> multiplies per step and a reduction (`tad q row --id llvm-passes`)
+
+*On the JVM:* [C1: the quick compiler](clojure-jvm-lowering-pipeline.md#c1-the-quick-compiler), alike. Both compile from an SSA graph of basic blocks to machine code, choosing speed of compiling over speed of the result - as a Rust debug build (opt-level 0) does. C1 compiles one hot method while the program runs, in milliseconds; LLVM at opt-level 0 compiles every function of a crate before it runs.
+
+*On the JVM:* [C2: the optimizing compiler](clojure-jvm-lowering-pipeline.md#c2-the-optimizing-compiler), alike. Both optimise an SSA graph hard - inlining, value numbering, loop work, escape analysis or its equal - and pick instructions by rules written per CPU (C2's .ad files, LLVM's TableGen). C2 speculates: it inlines along the one target this run has seen and leaves out branches never taken, guarded by checks that deoptimize if wrong. LLVM must be right for every possible run, so it cannot guess - it inlines what it can prove.
 
 ### Instruction selection
 
@@ -421,6 +453,8 @@ flowchart TB
 *Done by* [LLVM: llvm/lib/CodeGen/SelectionDAG, llvm/lib/CodeGen/GlobalISel, llvm/lib/Target/X86](https://github.com/llvm/llvm-project/tree/main/llvm/lib/CodeGen/SelectionDAG). *Explained in* [LLVM's documentation, docs/CodeGenerator](https://llvm.org/docs/CodeGenerator.html). *Its API:* [llvm::SelectionDAG in LLVM's API docs](https://llvm.org/doxygen/classllvm_1_1SelectionDAG.html). *Put on the pipeline by* LLVM's code generator, per function.
 
 *The form it makes:* SelectionDAG to machine instructions - %29:vr128 = PMULUDQrr %27, %27; %30:vr128 = PSHUFDri killed %29, -24 - SSE2 has no 32-bit vector multiply, so mul <4 x i32> became two pmuludq and shuffles (`tad q row --id llvm-selectiondag`)
+
+*On the JVM:* [C2: the optimizing compiler](clojure-jvm-lowering-pipeline.md#c2-the-optimizing-compiler), alike. Both turn a graph of generic operations into the CPU's instructions by patterns written per architecture. C2's patterns are its .ad architecture descriptions, made into C++ by adlc when HotSpot is built; LLVM's are TableGen files made into SelectionDAG and GlobalISel tables.
 
 ### Register allocation and scheduling
 
@@ -450,6 +484,8 @@ flowchart TB
 
 *The form it makes:* MC: instructions as bytes - movl (%rdi,%rcx,4), %edx  # encoding: [0x8b,0x14,0x8f]  <MCInst MOV32rm <Reg:EDX> <Reg:RDI> <Imm:4> <Reg:RCX>>; imull %edx, %edx = 0f af d2 (`tad q row --id llvm-mc`)
 
+*On the JVM:* [The code cache](clojure-jvm-lowering-pipeline.md#the-code-cache), alike. Both end in machine code for the CPU, with the relocations it needs. LLVM's MC writes bytes into an object file, kept; HotSpot installs them in the code cache in memory, replaces them when a better tier is ready, and throws them away at exit - unless Leyden's AOT cache keeps them.
+
 ## Object files and Rust libraries
 
 **ELF, rlib** - ELF: Executable and Linkable Format, Linux's format for objects and programs; rlib: a Rust library - an ar archive of a crate's objects with its .rmeta.
@@ -460,6 +496,8 @@ flowchart TB
 
 *Done by* [LLVM's ELF writer (llvm/lib/MC/ELFObjectWriter.cpp); rustc_codegen_ssa's back::archive for the .rlib; rustc_symbol_mangling for the names](https://github.com/llvm/llvm-project/blob/main/llvm/lib/MC/ELFObjectWriter.cpp). *Explained in* [the System V ABI's ELF chapters (gABI)](https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html). *Its API:* [object on docs.rs](https://docs.rs/object). *Put on the pipeline by* the back end, per codegen unit.
 
+*On the JVM:* [Handing the class to the JVM, or to a file](clojure-jvm-lowering-pipeline.md#handing-the-class-to-the-jvm-or-to-a-file), alike. Both are bytes with holes: symbolic references to be filled in later - a constant pool, relocations. An object file is written to disk once per crate for the linker; a Clojure class is one per fn, usually never written anywhere - defined in memory, straight into the running VM.
+
 
 ## Linking
 
@@ -468,6 +506,8 @@ flowchart TB
 *What happens.* rustc writes a command for the system's C compiler driver (cc), which runs the linker (GNU ld, or lld or mold when asked). Each undefined symbol is found in another object, sections nothing reaches are dropped (--gc-sections), addresses are fixed and relocations filled in.
 
 *Done by* [rustc_codegen_ssa's back::link (the command), cc, ld or lld (on Arch /usr/bin/ld.lld 23.1.5)](https://github.com/rust-lang/rust/blob/main/compiler/rustc_codegen_ssa/src/back/link.rs). *Explained in* [LLD's documentation](https://lld.llvm.org/). *Its API:* [rustc_codegen_ssa::back::link in rustc's API docs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_codegen_ssa/back/link/index.html). *Put on the pipeline by* rustc, last, for a binary crate; -C linker=PROGRAM puts another program there.
+
+*On the JVM:* [Linking, resolution and initialisation](clojure-jvm-lowering-pipeline.md#linking-resolution-and-initialisation), alike. Both resolve symbolic references to real definitions - a call to a method, a name to its address. The linker resolves every symbol of the program once, before it runs, into one file; the JVM resolves each reference lazily, the first time it is used, and a class can arrive later and be linked then - so the program's graph of calls is never closed.
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -495,6 +535,8 @@ flowchart TB
 
 *The form it makes:* ELF executable - DYN (position-independent), entry 0x14650, 12 program headers: INTERP /lib64/ld-linux-x86-64.so.2, LOAD R / R E / RW / RW, NEEDED libgcc_s.so.1, libc.so.6; 438,600 bytes, 1,079 symbols (`tad q row --id elf-executable`)
 
+*On the JVM:* [The code cache](clojure-jvm-lowering-pipeline.md#the-code-cache), differs in kind. Both are where the program's machine code lives while it runs. A Rust executable is the machine code, fixed before the run; the code cache is filled during the run, method by method, and differs from one run to the next.
+
 ## Beside rustc: rust-analyzer, the front end for editors
 
 **LSP** - Language Server Protocol: how an editor and a language's tool talk - text, positions and answers as JSON messages between two processes.
@@ -504,6 +546,8 @@ flowchart TB
 *What happens.* The same front-end work as rustc's, written separately to answer an editor at every keystroke; it makes no code. It shares some of rustc's own crates, published on crates.io as ra-ap-rustc_lexer, ra-ap-rustc_type_ir, ra-ap-rustc_next_trait_solver, ra-ap-rustc_pattern_analysis and others.
 
 *Done by* [rust-analyzer (rust-lang/rust-analyzer; its crates published weekly on crates.io as ra_ap_*); ours from the rhizoid cutting grenudi/rust-analyzer at 2026-12-07-cut.1](https://github.com/rust-lang/rust-analyzer). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_ide_db on docs.rs](https://docs.rs/ra_ap_ide_db). *Put on the pipeline by* an editor, over LSP; or our own program, linking its crates.
+
+*On the JVM:* [Beside the compiler: Clojure analysed in Clojure](clojure-jvm-lowering-pipeline.md#beside-the-compiler-clojure-analysed-in-clojure), alike. Both do the front end's work again, apart from the compiler, for tools and editors. rust-analyzer is one project holding the whole crate graph incrementally; Clojure has two that do part of it each - tools.analyzer.jvm analyses as the compiler does, clj-kondo reads without running - and in a running Clojure program the definitions are already live (all-ns).
 
 Its steps, top to bottom; a step drawn to the side serves the whole stage rather than following the one before:
 
@@ -550,6 +594,8 @@ flowchart TB
 
 *Done by* [rust-analyzer's syntax and parser crates (ra_ap_syntax on crates.io), rowan](https://github.com/rust-lang/rust-analyzer/tree/master/crates/syntax). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_syntax on docs.rs](https://docs.rs/ra_ap_syntax). *Put on the pipeline by* the parse query.
 
+*On the JVM:* [Reading: text to data](clojure-jvm-lowering-pipeline.md#reading-text-to-data), differs in kind. Both are the program's text as a tree. rust-analyzer's tree keeps every character and gives the text back exactly; Clojure's reader keeps only line and column, so text does not come back from forms - an editor or clj-kondo parses again for that.
+
 ### Name resolution: item trees and DefMaps
 
 **DefMap** - definition map: for each module of a crate, what each name means there.
@@ -561,6 +607,8 @@ flowchart TB
 *Comes in:* the syntax trees and the crate graph. *Goes out:* each module's scope.
 
 *Done by* [hir-def, hir-expand](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir-def). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_hir_def on docs.rs](https://docs.rs/ra_ap_hir_def). *Put on the pipeline by* the crate_def_map query.
+
+*On the JVM:* [clj-kondo: reading without running](clojure-jvm-lowering-pipeline.md#clj-kondo-reading-without-running), alike. Both resolve what each name means without compiling the code, to serve an editor. clj-kondo exports its definitions and uses as data; rust-analyzer's DefMap stays inside its database.
 
 ### Semantics: definitions, references, types
 
@@ -574,6 +622,8 @@ flowchart TB
 
 *Done by* [hir, hir-ty, ide-db](https://github.com/rust-lang/rust-analyzer/tree/master/crates/hir). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_hir on docs.rs](https://docs.rs/ra_ap_hir). *Put on the pipeline by* an ask from the editor or our program.
 
+*On the JVM:* [tools.analyzer.jvm: the analysis as maps](clojure-jvm-lowering-pipeline.md#toolsanalyzerjvm-the-analysis-as-maps), alike. Both give a program the analysed form of the code, names resolved, as an API. tools.analyzer's AST is plain maps any Clojure function can walk and rewrite; rust-analyzer's semantics are Rust types behind an unstable API (ra_ap_hir).
+
 ### rust-analyzer's own MIR
 
 *What lives there.* Per function its own MIR: basic blocks and the terminators that link them - not rustc's.
@@ -583,6 +633,38 @@ flowchart TB
 *Comes in:* bodies and their types. *Goes out:* MIR bodies.
 
 *Done by* [hir-ty (its mir module; re-exported as hir::mir)](https://github.com/rust-lang/rust-analyzer/blob/master/crates/hir-ty/src/mir.rs). *Explained in* [rust-analyzer's architecture](https://rust-analyzer.github.io/book/contributing/architecture.html). *Its API:* [ra_ap_hir_ty on docs.rs](https://docs.rs/ra_ap_hir_ty). *Put on the pipeline by* the mir_body query.
+
+## Beside the JVM: the two chains side by side
+
+Each Rust stage with the stages of [How Clojure runs on the JVM](clojure-jvm-lowering-pipeline.md) laid beside it, from the rows of stage_parallels. A Rust stage with no row has no JVM stage laid beside it; the JVM stages with no Rust counterpart at all - profiles, tiers, deoptimization, the collector, safepoints - are listed on that page.
+
+| Rust and rustc | Clojure and the JVM | How | What differs |
+|---|---|---|---|
+| [Cargo: the build plan](#cargo-the-build-plan) | [Loading a namespace: require and RT.load](clojure-jvm-lowering-pipeline.md#loading-a-namespace-require-and-rtload) | alike | Cargo plans the whole build before anything runs and starts rustc once per crate; Clojure loads a namespace while the program runs, when a require first names it - loading is compiling, on demand. |
+| [The unit graph and freshness](#the-unit-graph-and-freshness) | [Finding it, and deciding source or classes](clojure-jvm-lowering-pipeline.md#finding-it-and-deciding-source-or-classes) | alike | Cargo's fingerprint covers a unit's inputs and its dependencies' fingerprints; Clojure compares one timestamp - the __init class against the .clj - and knows nothing of what the namespace depends on. |
+| [Queries and the incremental cache](#queries-and-the-incremental-cache) | [One form at a time: read, compile, run](clojure-jvm-lowering-pipeline.md#one-form-at-a-time-read-compile-run) | differs in kind | rustc's driver asks queries over the whole crate before any of it runs; Clojure reads, compiles and runs one top-level form before reading the next, so a macro defined earlier in a file shapes how later forms compile. |
+| [Lexing](#lexing) | [Reading: text to data](clojure-jvm-lowering-pipeline.md#reading-text-to-data) | alike | rustc makes tokens - not yet a tree, and private to the compiler; Clojure's reader goes straight to a tree, and that tree is ordinary data the program itself holds. |
+| [Parsing](#parsing) | [Reading: text to data](clojure-jvm-lowering-pipeline.md#reading-text-to-data) | alike | Rust's AST has a type per construct (an item, an expression, a pattern) and exists only inside rustc; Clojure's forms are lists, vectors and symbols, the same values any program uses - code as data, which is why its macros need no syntax library. |
+| [Macro expansion and name resolution](#macro-expansion-and-name-resolution) | [Macro expansion](clojure-jvm-lowering-pipeline.md#macro-expansion) | alike | Rust's procedural macros are separate compiled crates loaded into rustc, working on tokens, with hygiene; Clojure's macros are functions in the same running program, working on its data, with no hygiene beyond qualified symbols and gensyms - and expansion is interleaved with analysis, form by form. |
+| [Lowering to HIR](#lowering-to-hir) | [Analysis: special forms to Expr objects](clojure-jvm-lowering-pipeline.md#analysis-special-forms-to-expr-objects) | alike | HIR is one form among several in rustc (then THIR, then MIR); Clojure's Expr graph is its only one - it evaluates or emits itself directly. |
+| [Type checking and trait solving](#type-checking-and-trait-solving) | [Analysis: special forms to Expr objects](clojure-jvm-lowering-pipeline.md#analysis-special-forms-to-expr-objects) | differs in kind | rustc proves every expression's type and every trait bound and refuses a program that fails; Clojure checks no types: where a Java type is unknown it emits a reflective call made at run time, warned of only if *warn-on-reflection* is set. |
+| [The middle: MIR](#the-middle-mir) | [Emitting bytecode: one class per fn](clojure-jvm-lowering-pipeline.md#emitting-bytecode-one-class-per-fn) | differs in kind | Rust has a middle of its own - MIR, a control-flow graph where borrows are checked and the program optimised; Clojure has none: the Expr graph emits bytecode at once, and every optimisation is left to the JVM's JIT. |
+| [Borrow checking](#borrow-checking) | [Verification](clojure-jvm-lowering-pipeline.md#verification) | differs in kind | The verifier checks types on the operand stack and in the locals - that bytecode cannot forge a pointer - at load time, in the VM, for code from anyone; the borrow checker proves aliasing and lifetimes at compile time, which is what lets Rust have no collector. Bytecode can still leak, race and be freed only by the GC. |
+| [Borrow checking](#borrow-checking) | [The runtime under every stage: heap and collector](clojure-jvm-lowering-pipeline.md#the-runtime-under-every-stage-heap-and-collector) | differs in kind | Rust answers at compile time: ownership and borrows, checked in MIR, free each value when its owner goes out of scope, and no runtime is needed. The JVM answers at run time: a collector finds what nothing reaches, at the cost of a runtime under every stage, barriers compiled into the code, and pauses. |
+| [MIR optimised](#mir-optimised) | [Running bytecode](clojure-jvm-lowering-pipeline.md#running-bytecode) | differs in kind | rustc interprets only at compile time, for constants; the JVM begins every run of every method in its interpreter, and compiles only what turns hot. |
+| [The back end: code generation and LLVM](#the-back-end-code-generation-and-llvm) | [A JIT written in Java: JVMCI and Graal, until JDK 26](clojure-jvm-lowering-pipeline.md#a-jit-written-in-java-jvmci-and-graal-until-jdk-26) | alike | rustc's codegen backend stays a published choice (Cranelift as a component, GCC experimental); JVMCI was removed from OpenJDK for JDK 27, so the JVM's back end is no longer swappable there. |
+| [LLVM IR](#llvm-ir) | [Bytecode for each fn](clojure-jvm-lowering-pipeline.md#bytecode-for-each-fn) | alike | Bytecode is specified and stable (the JVM specification), and checked by the VM before it runs; LLVM IR changes with each LLVM release and is trusted. Bytecode is a stack machine with names; LLVM IR is SSA with registers. |
+| [LLVM's optimisation passes](#llvms-optimisation-passes) | [C1: the quick compiler](clojure-jvm-lowering-pipeline.md#c1-the-quick-compiler) | alike | C1 compiles one hot method while the program runs, in milliseconds; LLVM at opt-level 0 compiles every function of a crate before it runs. |
+| [LLVM's optimisation passes](#llvms-optimisation-passes) | [C2: the optimizing compiler](clojure-jvm-lowering-pipeline.md#c2-the-optimizing-compiler) | alike | C2 speculates: it inlines along the one target this run has seen and leaves out branches never taken, guarded by checks that deoptimize if wrong. LLVM must be right for every possible run, so it cannot guess - it inlines what it can prove. |
+| [Instruction selection](#instruction-selection) | [C2: the optimizing compiler](clojure-jvm-lowering-pipeline.md#c2-the-optimizing-compiler) | alike | C2's patterns are its .ad architecture descriptions, made into C++ by adlc when HotSpot is built; LLVM's are TableGen files made into SelectionDAG and GlobalISel tables. |
+| [Machine code](#machine-code) | [The code cache](clojure-jvm-lowering-pipeline.md#the-code-cache) | alike | LLVM's MC writes bytes into an object file, kept; HotSpot installs them in the code cache in memory, replaces them when a better tier is ready, and throws them away at exit - unless Leyden's AOT cache keeps them. |
+| [Object files and Rust libraries](#object-files-and-rust-libraries) | [Handing the class to the JVM, or to a file](clojure-jvm-lowering-pipeline.md#handing-the-class-to-the-jvm-or-to-a-file) | alike | An object file is written to disk once per crate for the linker; a Clojure class is one per fn, usually never written anywhere - defined in memory, straight into the running VM. |
+| [Linking](#linking) | [Linking, resolution and initialisation](clojure-jvm-lowering-pipeline.md#linking-resolution-and-initialisation) | alike | The linker resolves every symbol of the program once, before it runs, into one file; the JVM resolves each reference lazily, the first time it is used, and a class can arrive later and be linked then - so the program's graph of calls is never closed. |
+| [The executable](#the-executable) | [The code cache](clojure-jvm-lowering-pipeline.md#the-code-cache) | differs in kind | A Rust executable is the machine code, fixed before the run; the code cache is filled during the run, method by method, and differs from one run to the next. |
+| [Beside rustc: rust-analyzer, the front end for editors](#beside-rustc-rust-analyzer-the-front-end-for-editors) | [Beside the compiler: Clojure analysed in Clojure](clojure-jvm-lowering-pipeline.md#beside-the-compiler-clojure-analysed-in-clojure) | alike | rust-analyzer is one project holding the whole crate graph incrementally; Clojure has two that do part of it each - tools.analyzer.jvm analyses as the compiler does, clj-kondo reads without running - and in a running Clojure program the definitions are already live (all-ns). |
+| [The lossless syntax tree](#the-lossless-syntax-tree) | [Reading: text to data](clojure-jvm-lowering-pipeline.md#reading-text-to-data) | differs in kind | rust-analyzer's tree keeps every character and gives the text back exactly; Clojure's reader keeps only line and column, so text does not come back from forms - an editor or clj-kondo parses again for that. |
+| [Name resolution: item trees and DefMaps](#name-resolution-item-trees-and-defmaps) | [clj-kondo: reading without running](clojure-jvm-lowering-pipeline.md#clj-kondo-reading-without-running) | alike | clj-kondo exports its definitions and uses as data; rust-analyzer's DefMap stays inside its database. |
+| [Semantics: definitions, references, types](#semantics-definitions-references-types) | [tools.analyzer.jvm: the analysis as maps](clojure-jvm-lowering-pipeline.md#toolsanalyzerjvm-the-analysis-as-maps) | alike | tools.analyzer's AST is plain maps any Clojure function can walk and rewrite; rust-analyzer's semantics are Rust types behind an unstable API (ra_ap_hir). |
 
 ## The abbreviations and short names
 
