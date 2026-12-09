@@ -513,7 +513,7 @@ flowchart LR
 6. **linux-phone-oco: one base let work cross six layers and twenty places; 8 of 11 items landed in our tools, 1 of 34 in the world's; 20 unsent wait on the author**
 7. **Rhizoid, the rhizome's present-day moment, eliminates waiting on upstream (22 topics carried), moves acceptance and review (20 unsent wait on one sign-off), leaves licences**
 8. **The rhizome's own texts read the same symptoms and name the cause as identity by name: a computed fingerprint is a contract nobody writes; it challenges declared needs**
-9. **Now, code is all-rights-reserved by default and 0BSD is the vision's nearest form; licence lines already shrink to one SPDX line or one row of data; no licences needs the law changed**
+9. **Now, code is all-rights-reserved by default and 0BSD, said once at a project's root, is the vision's nearest form; no licences needs the law changed**
 10. **Browsers, VMs, Electron, containers each contracted the seam below and left their own open: the cause moved up; the web platform escaped, npm and bundled runtimes carried it**
 11. **A layer is natural when its seam can be printed, asked, stepped through and adds a contract; a layer that works around a fault below fails the last and is bloat**
 12. **State and action is one of two equivalent floors (Turing, actors, Lamport, Gurevich; lambda calculus the other) and the fitting one for one: rows are state, programs actions**
@@ -649,7 +649,7 @@ Ask: `tad q row --id the-rhizome-reads-the-same-cause-2026-12-07`
 
 </details>
 
-<details><summary>Now, code is all-rights-reserved by default and 0BSD is the vision's nearest form; licence lines already shrink to one SPDX line or one row of data; no licences needs the law changed</summary>
+<details><summary>Now, code is all-rights-reserved by default and 0BSD, said once at a project's root, is the vision's nearest form; no licences needs the law changed</summary>
 
 *Asked:* The author's vision: licences obsolete, dead weight in one shared mergeable system. What does the world know about licence-free sharing, licences in content-addressed systems, and what stands today?
 
@@ -786,14 +786,14 @@ Keeping the verdict 'a culture claim, not a structural cause': the author's shar
 
 ### Amended, 2026-12-07: rhizoid apart from the rhizome, and licences
 
-**Rhizoid is the present-day tool, the rhizome the vision; licences: 0BSD now, as one line or one row, because the law makes code all-rights-reserved; none in the vision** (`2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
+**Rhizoid is the present-day tool, the rhizome the vision; the licence is 0BSD, said once at a project's root, because the law makes code all-rights-reserved; none in the vision** (`2026-12-07-rhizoid-now-the-rhizome-the-vision-0bsd-until-the-law-turns`, 2026-12-07, amends `2026-12-07-the-mess-is-the-split-without-a-contract`)
 
 Amends 2026-12-07-the-mess-is-the-split-without-a-contract, after the author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi.
 1. Names: rhizoid is the git tool that carries topics today, a lesser, present-day moment of the rhizome; the rhizome is what its own texts say (the gist, rhizome-oco/rhizome); the author's soup over DHT or torrent and the end of licences are his speculations and are labelled so. The amendment 2026-12-07-a-shared-view-is-the-cure-the-rhizome-offers-by-default measured rhizoid where it says the rhizome.
 2. The rhizome reads the same symptoms and names the cause as identity by name (the-rhizome-reads-the-same-cause-2026-12-07): a fingerprint computed from content is a contract nobody writes or keeps. One holds both: a declared need is the contract with the distro, a computed closure would be its proof; which owns what is open (question needs-declared-or-computed).
-3. Licences, now and the vision (rhizome-and-licences-2026-12-07): now, the law makes code all-rights-reserved by default, so one keeps 0BSD - the vision's nearest present-day form, a grant with no conditions that waives nothing - and keeps it as little text as the law allows: one SPDX line per file or one row of data per base, never boilerplate propagated through files. In the vision there are no licences; nothing one builds puts a licence inside the content, so nothing has to be taken out when the law allows it.
+3. The licence, now and in the vision (rhizome-and-licences-2026-12-07): now, the law makes code all-rights-reserved by default, so one keeps 0BSD - the vision's nearest present-day form, a grant with no conditions that waives nothing - and says it once, at a project's root, never through its files. In the vision there are no licences; nothing one builds puts a licence inside the content, so nothing has to be taken out when the law allows it.
 
-*Why.* The author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi; the rhizome's own texts say nothing of licences, DHT or torrents (the-rhizome-reads-the-same-cause-2026-12-07); Berne makes code all-rights-reserved without formality, 0BSD waives nothing so it holds everywhere, licence text already shrinks to one SPDX line (84% of Linux 7.3's files) or to data beside content (Software Heritage, Unison) - rhizome-and-licences-2026-12-07.
+*Why.* The author's turns 2026-12-07-162520 and 2026-12-07-162714-idea-koyaanisqatsi; the rhizome's own texts say nothing of licences, DHT or torrents (the-rhizome-reads-the-same-cause-2026-12-07); Berne makes code all-rights-reserved without formality, 0BSD waives nothing so it holds everywhere, a licence already sits beside content rather than in it (Software Heritage, Unison) - rhizome-and-licences-2026-12-07.
 
 <details><summary>What was weighed and not chosen</summary>
 
@@ -801,7 +801,7 @@ Dropping licence lines now, as the vision would: under Berne the code would beco
 
 </details>
 
-*Binds:* one-research; the author's vision of the rhizome, kept apart from rhizoid; every base's licence lines.
+*Binds:* one-research; the author's vision of the rhizome, kept apart from rhizoid; every base's licence.
 
 
 ### Amended, 2026-12-07: the layers above the OS, and when a layer is natural
