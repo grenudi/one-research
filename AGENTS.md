@@ -1,5 +1,9 @@
 # AGENTS.md - one-research
 
+**Owner**: the builder that keeps this repository, whichever session holds it, its session titled
+`b-or-o--builder--one-research--owner` (decision 2026-12-09-one-lasting-owner-per-project); another session sends
+it the change - a message, or an upstream item naming grenudi/one-research - and does not land here itself.
+
 Probing toward "one": the machine as one typed system of related data, programs as views over it. This
 repository is a tad knowledge base and nothing else - the pains of our own work that ask for it, the notions as
 they emerge, the systems of the world that hold a piece, the open questions, the author's words. Licence 0BSD.

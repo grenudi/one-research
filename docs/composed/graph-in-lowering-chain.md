@@ -595,7 +595,7 @@ Linking rustc's crates statically: they ship as one shared library, librustc_dri
 
 | Step | Status | Waits on | Proof |
 |---|---|---|---|
-| A definition's fingerprint, the rhizome's identity, over rust-analyzer's body of it: locals numbered by position, each definition it uses by that one's fingerprint, definitions that use each other fingerprinted together - answering same_definition | open | - | research/graph-in-lowering-chain/2026-12-08/graphs/tests/identity.rs: formatting_is_not_part_of_a_definition, the_names_of_locals_are_not_part_of_a_definition, a_definition_is_what_it_uses all pass (today the last two fail) |
+| A definition's fingerprint, the rhizome's identity, over rust-analyzer's body of it: locals numbered by position, each definition it uses by that one's fingerprint, definitions that use each other fingerprinted together - answering same_definition | done | - | research/graph-in-lowering-chain/2026-12-08/graphs/tests/identity.rs: formatting_is_not_part_of_a_definition, the_names_of_locals_are_not_part_of_a_definition, a_definition_is_what_it_uses all pass (today the last two fail) |
 | rustc's own graphs held live: a rustc_driver program built against Arch's rustc-dev on stable (RUSTC_BOOTSTRAP=1) holds rust-ide-one's name resolution, DefPathHashes, MIR and query dependency graph in its process, and checks rust-analyzer's reference graph against rustc's | done | - | research/graph-in-lowering-chain/2026-12-08/graphs/tests/held.rs: every_difference_between_rustcs_and_rust_analyzers_reference_graphs_is_named passes (2026-12-08): 1973 edges in both, every other one in a named class |
 
 The tests are in [graphs/tests](../../research/graph-in-lowering-chain/2026-12-08/graphs/tests/). Ask: `tad q next --about graph-in-lowering-chain`

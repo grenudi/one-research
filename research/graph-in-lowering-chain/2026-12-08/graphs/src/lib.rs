@@ -1,20 +1,20 @@
 //! What the probes and the tests share: rust-analyzer's database made from one file held in memory, and the identity
-//! of a definition as the model has it today.
+//! of a definition.
 //!
 //! The rhizome identifies a definition by a fingerprint of its structure: formatting and the names of its locals
-//! left out, and each thing it uses counted by that thing's own fingerprint (a Merkle tree). rust-analyzer already
-//! keeps a function's body as structure apart from its text (hir-def's `Body`, its source map aside); `same_definition`
-//! asks it. tests/identity.rs shows what that gives and where the rhizome's identity is missing.
+//! left out, and each thing it uses counted by that thing's own fingerprint (a Merkle tree), a cycle of definitions
+//! counted as one group. [`fingerprint`] makes it from what rust-analyzer holds - the function's syntax and its
+//! resolutions - and `same_definition` compares two. tests/identity.rs holds what it must and must not tell apart.
 //!
 //! [`references`] is the reference graph as the probes make it from rust-analyzer; [`compare`] sets it beside the
 //! one rustc makes in-process (../held), each difference named (tests/held.rs).
 
 pub mod compare;
+pub mod fingerprint;
 pub mod references;
 
+pub use fingerprint::{Fingerprint, fingerprint};
 pub use references::{load, references};
-
-use std::sync::Arc as StdArc;
 
 use cfg::CfgOptions;
 use hir::{Crate, ModuleDef};
@@ -75,18 +75,16 @@ fn function(db: &RootDatabase, path: &str) -> hir::Function {
         .expect("the function")
 }
 
-/// Whether two functions in `text` are the same definition, as the model holds a definition today: their bodies
-/// as rust-analyzer keeps them (structure, without text or positions). The rhizome's fingerprint, when it is made,
-/// answers here instead.
+/// Whether two functions in `text` are the same definition: their [`fingerprint`]s are equal - the same structure
+/// over the same things, whatever the formatting, the names of locals and the names of the functions.
 pub fn same_definition(text: &str, a: &str, b: &str) -> bool {
     let (db, _) = db_of(text);
-    hir::attach_db(&db, || {
-        let body = |path: &str| {
-            let f = function(&db, path);
-            let id = hir_def::DefWithBodyId::try_from(hir::DefWithBody::from(f)).expect("a body");
-            hir_def::expr_store::Body::of(&db, id)
-        };
-        let (x, y): (StdArc<_>, StdArc<_>) = (body(a).into(), body(b).into());
-        *x == *y
-    })
+    let of = |path: &str| fingerprint(&db, hir::attach_db(&db, || function(&db, path)));
+    of(a) == of(b)
+}
+
+/// The fingerprint of the function at `path` (`name`, or `module::name`) in `text`.
+pub fn fingerprint_of(text: &str, path: &str) -> Fingerprint {
+    let (db, _) = db_of(text);
+    fingerprint(&db, hir::attach_db(&db, || function(&db, path)))
 }

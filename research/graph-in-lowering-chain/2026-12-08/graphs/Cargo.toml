@@ -29,3 +29,6 @@ vfs = { git = "https://github.com/grenudi/rust-analyzer", tag = "2026-12-07-cut.
 llvm-sys = { version = "231", features = ["prefer-dynamic"] }
 object = "0.37"
 triomphe = "0.1.14"
+# the hash of a definition's fingerprint (src/fingerprint.rs): BLAKE3, its output fixed by its specification; the pure
+# Rust build, so no C is compiled for it
+blake3 = { version = "1", default-features = false, features = ["pure"] }
