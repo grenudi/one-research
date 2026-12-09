@@ -1,7 +1,7 @@
-# This database holds, as tad (creation-guidelines/tad-engine) checks it: every row and every rule, the
-# files in canonical form, the pages one per table rendering (into a temporary folder: they are made on demand, never
-# committed), and the composed pages exactly what their queries write. tad comes from its pinned release
-# (bin/install-tad.sh: the version there is the pin), its checksum checked.
+# The checks are declared once, in the Makefile's land-check (backlog item checks-declared-once): every row and every
+# rule, the data canonical, the table pages render, the composed pages exactly what the data writes, every tracked
+# file licensed - with tad and ikb from their pinned releases, their checksums checked. land's local route runs it on
+# the merged tree here; this shallow workflow runs the same on GitHub (`ideal-agent checks-declared` holds it so).
 name: tad
 on:
   push:
@@ -14,16 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: tad and ikb, from their pinned releases
-        run: TAD_DEST="$HOME/.local/bin" ./bin/install-tad.sh && IKB_DEST="$HOME/.local/bin" sh bin/install-ikb.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: every row and every rule
-        run: tad check
-      - name: canonical, the table pages render, and the composed pages fresh
-        run: |
-          tad engine >/dev/null
-          tad canon && tad render --docs "$RUNNER_TEMP/pages" && ikb compose --check
-          git add --intent-to-add . && git diff --exit-code --stat || {
-            git diff | head -80
-            echo "data/ or docs/composed/ is not what the data writes: run tad canon && ikb compose, and commit"; exit 1; }
-      - name: every tracked file has a licence (REUSE.toml), its text present
-        run: sh bin/check-licences.sh
+      - run: make land-check
