@@ -21,6 +21,7 @@ still open, the decisions, and the author's words that started it.
 | `docs/` | the composed pages above, and on your own machine the pages tad renders one per table (`tad render`; ikb renders them after each record) - those are made on demand and never committed (`.gitignore`) |
 | `research/` | each research row's own material, by subject and date: `research/SUBJECT/YYYY-MM-DD/` |
 | `bin/` | the base's scripts: install tad and ikb at their pins, write the composed pages, check the licences |
+| `Makefile` | `make land-check`: the checks every change passes, the steps CI runs - land runs it on the merged tree before main moves |
 | `.github/workflows/` | the check every change passes: rows and rules, canonical data, the table pages render, the composed pages exactly what the data writes, licences |
 | `AGENTS.md` | how to ask and record |
 | `idealkb.toml`, `REUSE.toml`, `.gitignore` | the ideal-knowledge-base release this base follows; the licence of every path; the table pages kept out of git |
