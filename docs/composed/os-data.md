@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, 2026-12-08) - 23 formats and engines in 3 groups, 46 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, 2026-12-09) - 23 formats and engines in 3 groups, 46 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*
 
 ## 1. The stack
 
@@ -343,7 +343,7 @@ In a triple/datom (EAV) representation, that single service map expands into fla
 - [crates.io API: ascent, crepe, datafrog, cozo, oxigraph, nickel-lang-core, kdl, indradb-lib, pkl-rs, duckdb, dhall](https://crates.io/api/v1/crates/) - read 2026-12-07: nickel-lang-core 0.19.0, kdl 6.7.1, dhall 0.13.0 (behind the spec), pkl-rs an empty 0.0.0, duckdb crate 1.20001.0
 - [crepe: Datalog in Rust procedural macros](https://github.com/ekzhang/crepe) - read 2026-12-07: rules compiled from a macro; facts given at run time with extend(); stratified negation
 - [CUE documentation: Introduction](https://cuelang.org/docs/introduction/) - read 2026-12-02: types and values share one lattice; combining values is associative, commutative and idempotent; constraints may not contradict; definitions can be extracted from Go and Protobuf.
-- [Datomic data model](https://docs.datomic.com/whatis/data-model.html) - read 2026-12-02: a database is a set of immutable datoms (entity, attribute, value, transaction, add/retract); universal schema of attributes; a db is an immutable point-in-time value.
+- [Datomic: the data model](https://docs.datomic.com/whatis/data-model.html) - read 2026-12-09: a datom is 'an immutable atomic fact': entity, attribute, value, transaction, added or retracted
 - [Datomic is Free](https://blog.datomic.com/2023/04/datomic-is-free.html) - read 2026-12-02: on 2023-04-27 Datomic binaries were released under Apache 2.0 without fees; the source is not open; development continues at Nubank.
 - [Datomic Pro releases](https://docs.datomic.com/releases-pro.html) - read 2026-12-07: 1.0.7745 of 2026-10-16; binaries Apache-2.0, source closed; JVM
 - [DuckDB: USING KEY in recursive CTEs](https://duckdb.org/2025/05/23/using-key.html) - read 2026-12-07: since 1.3 a recursive CTE can update rows by key instead of appending, so graph walks and fixpoints stay small

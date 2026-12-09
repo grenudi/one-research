@@ -27,7 +27,7 @@ cited AS (
     SELECT DISTINCT trim(s) AS sid FROM (
         SELECT unnest(string_split(sources, ',')) AS s FROM research WHERE about = (SELECT id FROM qid) AND sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM hardware_ways WHERE sources IS NOT NULL
-        UNION ALL SELECT unnest(string_split(sources, ',')) FROM layer_reach WHERE sources IS NOT NULL))
+        UNION ALL SELECT unnest(string_split(r.sources, ',')) FROM layer_reach r JOIN layers l ON l.id = r.layer WHERE r.sources IS NOT NULL AND (l.toolchain LIKE 'rustc-%' OR l.toolchain = 'linux')))
 
 SELECT 0 AS ord, '# Hardware-aware Rust' || chr(10) || chr(10)
     || '**The question.** ' || (SELECT says FROM pl WHERE aspect = 'problem') || chr(10) || chr(10)
@@ -75,7 +75,7 @@ UNION ALL SELECT 250, '## 3. A program on its own layers: the lowering chain' ||
     || string_agg('| ' || CAST(l.pos AS VARCHAR) || '. ' || replace(l.name, '|', '/') || ' | ' || l.toolchain || ' | ' || replace(r.how, '|', '/') || ' | ' || replace(r.tools, '|', '/') || ' | '
         || CASE r.stable WHEN 'stable' THEN 'stable' WHEN 'crate' THEN 'a stable crate' WHEN 'unstable-api' THEN 'published, API unstable' WHEN 'nightly' THEN 'nightly only' ELSE 'no way' END || ' | ' || replace(coalesce(r.users, '-'), '|', '/') || ' |', chr(10) ORDER BY l.pos, l.toolchain) || chr(10) || chr(10)
     || '*What to see: the top (tokens, a syntax tree) and the bottom (objects, linking, the loader, the CPU) are open to a stable Rust program; the middle - expanded AST, HIR, THIR, MIR - is open only to nightly, and rustc''s own instruction selection to nobody. Ask: `tad q row --id lowering-chain-2026-12-07`.*' || chr(10)
-    FROM layers l JOIN layer_reach r ON r.layer = l.id
+    FROM layers l JOIN layer_reach r ON r.layer = l.id WHERE l.toolchain LIKE 'rustc-%' OR l.toolchain = 'linux'
 
 -- 3b: dialects on the chain
 UNION ALL SELECT 260, '### Other languages as dialects of it' || chr(10) || chr(10) || p.says || chr(10) || chr(10)

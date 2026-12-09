@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q actors`, 2026-12-08) - 25 systems in 6 groups, 33 sources each read on the day it names. It builds on [what a script needs](needs.md) and [the OS described as data](os-data.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q actors`, 2026-12-09) - 25 systems in 6 groups, 33 sources each read on the day it names. It builds on [what a script needs](needs.md) and [the OS described as data](os-data.md).*
 
 ## 1. The shape
 

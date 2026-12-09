@@ -12,7 +12,7 @@
 -- --keeps         string?   what of the program survives into it
 -- --loses         string?   what is gone in it
 -- --reverse       string    yes | partly | no: whether the layer above can be had back from it
--- --toolchain     string    rustc-llvm | rustc-cranelift | rustc-gcc | linux
+-- --toolchain     string    rustc-llvm | rustc-cranelift | rustc-gcc | linux | clojure | hotspot
 -- --observed      string?   on what it was seen: tool versions and the machine
 -- --sources       string?   ids of the sources it was read from, comma-separated
 DELETE FROM layers WHERE id = $id;

@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, 2026-12-08) - 33 ways a program meets its hardware (14 in Rust, 19 systems, distros and ways around the kernel), 4 CPU capabilities as needs of the tree, measured on the author's desktop, 100 sources each read on the day it names. It builds on [the tree of needs](the-tree-of-needs.md) (a capability is a need with providers), [a program's composition](a-program-composition.md) (Rust's layers, measured), [a program's surface](a-programs-surface.md) (doors declared once in Rust), [every program an actor](actors.md) (needs bound to providers) and [event Lisps and layers](event-lisps-and-layers.md) (the CPU's own events first).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q hardware-aware-rust`, 2026-12-09) - 33 ways a program meets its hardware (14 in Rust, 19 systems, distros and ways around the kernel), 4 CPU capabilities as needs of the tree, measured on the author's desktop, 100 sources each read on the day it names. It builds on [the tree of needs](the-tree-of-needs.md) (a capability is a need with providers), [a program's composition](a-program-composition.md) (Rust's layers, measured), [a program's surface](a-programs-surface.md) (doors declared once in Rust), [every program an actor](actors.md) (needs bound to providers) and [event Lisps and layers](event-lisps-and-layers.md) (the CPU's own events first).*
 
 ## 1. The stack, bottom up, and where the adapters sit
 

@@ -1,0 +1,10 @@
+[package]
+name = "edn-query"
+version = "0.0.0"
+edition = "2024"
+license = "0BSD"
+description = "The failing test of clojure-lowering-chain: an EDN Datalog query answered by Rust over a uses graph"
+publish = false
+
+[dependencies]
+clojure-reader = "0.7"

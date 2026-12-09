@@ -1,4 +1,4 @@
--- How a Rust program reaches each layer of its own composition, from a survey, at once: a file of JSON Lines a
+-- How a program reaches each layer of its own composition (a Rust program, or a Clojure program its own and the JVM's), from a survey, at once: a file of JSON Lines a
 -- research's material holds (one object per line: layer, how, tools, stable, users, sources). A row of the same layer
 -- is replaced.
 -- --survey   string   the JSON Lines file, a path in research/SUBJECT/DATE/

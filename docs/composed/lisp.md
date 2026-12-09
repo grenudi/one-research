@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q lisp`, 2026-12-08) - 113 Lisps and Lisp-like systems in 5 groups, 55 sources each read on the day it names. The evidence is folded under lines you can open. The scripts question that grew out of this one has its own page: [what a script needs](needs.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q lisp`, 2026-12-09) - 113 Lisps and Lisp-like systems in 5 groups, 55 sources each read on the day it names. The evidence is folded under lines you can open. The scripts question that grew out of this one has its own page: [what a script needs](needs.md).*
 
 ## 1. The whole field
 

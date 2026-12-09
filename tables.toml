@@ -329,7 +329,8 @@ enum = ["first", "rendered", "beside", "none"]
 # where the toolchain defines it (crate, directory or file); performed_by: the program, flag or call that makes it and
 # shows it; keeps and loses: what of the program survives the step into it and what is gone; reverse: whether the
 # layer above can be had back from it - yes (exactly), partly (a readable program, not the one written), no;
-# toolchain: whose layer it is; observed: on what it was seen (the tool versions and the machine), and checked_on
+# toolchain: whose layer it is - rustc-llvm, rustc-cranelift, rustc-gcc, linux, or clojure (Clojure's own, text to
+# bytecode) and hotspot (the JVM's, bytecode to the CPU); observed: on what it was seen (the tool versions and the machine), and checked_on
 # the day.
 [tables.layers]
 key = ["id"]
@@ -398,7 +399,7 @@ enum = ["yes", "partly", "no"]
 name = "toolchain"
 type = "string"
 required = true
-enum = ["rustc-llvm", "rustc-cranelift", "rustc-gcc", "linux"]
+enum = ["rustc-llvm", "rustc-cranelift", "rustc-gcc", "linux", "clojure", "hotspot"]
 
 [[tables.layers.fields]]
 name = "observed"
@@ -2664,7 +2665,10 @@ required = true
 # 2026-12-07-221112): one row per layer of a-program-composition's table, as a Rust program itself - reading or acting
 # on that layer with crates and tools that exist. stable: stable (the language or std), crate (a stable crates.io
 # crate, its API its own), unstable-api (published, but its API changes without notice: ra_ap_*, rustc_public),
-# nightly (rustc_private, -Z flags), none (no way for a program). users: who already does it.
+# nightly (rustc_private, -Z flags), none (no way for a program). users: who already does it. A layer of another
+# toolchain (clojure, hotspot: question clojure-lowering-chain) is reached the same way by a program of that toolchain -
+# a Clojure program on Clojure's and the JVM's layers; unstable-api there is an internal class reached by reflection or
+# a flag marked experimental, nightly does not occur.
 [tables.layer_reach]
 key = ["layer"]
 

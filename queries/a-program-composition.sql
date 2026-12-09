@@ -16,7 +16,7 @@ rels AS (SELECT * FROM idea_relations),
 sides AS (SELECT * FROM (VALUES ('why', 1, 'Why', 'what it is for and what it asks'), ('what', 2, 'What', 'what it is about'), ('whether', 3, 'Whether', 'what holds it up, what speaks against, what was chosen'), ('how', 4, 'How', 'how it is made so, and known to be so')) AS s(side, pos, label, says)),
 itools AS (SELECT * FROM candidates WHERE family = 'idea-model'),
 pl AS (SELECT p.aspect, p.says FROM plain p JOIN d ON p.about = d.id),
-l AS (SELECT *, replace(id, '-', '_') AS nid FROM layers),
+l AS (SELECT *, replace(id, '-', '_') AS nid FROM layers WHERE toolchain LIKE 'rustc-%' OR toolchain = 'linux'),
 main AS (SELECT * FROM l WHERE toolchain IN ('rustc-llvm', 'linux')),
 ex AS (SELECT filename, string_split(rtrim(content, chr(10)), chr(10)) AS lines, rtrim(content, chr(10)) AS content FROM read_text('research/a-program-composition/2026-12-07/*/*')),
 cstages AS (SELECT * FROM (VALUES
@@ -48,7 +48,7 @@ res AS (SELECT *, row_number() OVER (ORDER BY CASE id WHEN 'rust-to-bytes-follow
 cited AS (
     SELECT DISTINCT trim(x) AS sid FROM (
         SELECT unnest(string_split(sources, ',')) AS x FROM research WHERE about = (SELECT id FROM qid) AND sources IS NOT NULL
-        UNION ALL SELECT unnest(string_split(sources, ',')) FROM layers WHERE sources IS NOT NULL
+        UNION ALL SELECT unnest(string_split(sources, ',')) FROM l WHERE sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM languages WHERE sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM tools WHERE sources IS NOT NULL
         UNION ALL SELECT unnest(string_split(sources, ',')) FROM itools WHERE sources IS NOT NULL
@@ -64,7 +64,7 @@ SELECT 0 AS ord, '# A program''s composition' || chr(10) || chr(10)
     || '**What comes next.** ' || (SELECT says FROM pl WHERE aspect = 'next') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, '
-    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM layers) || ' layers, ' || (SELECT count(*) FROM langs) || ' languages, '
+    || (SELECT CAST(max(day) AS VARCHAR) FROM (SELECT date AS day FROM research UNION ALL SELECT date FROM decisions)) || ') - ' || (SELECT count(*) FROM l) || ' layers, ' || (SELECT count(*) FROM langs) || ' languages, '
     || (SELECT count(*) FROM tools) || ' entries of systems that made syntax a view (some name a family), ' || (SELECT count(*) FROM cited) || ' sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). '
     || 'It is the pair of [a program''s surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*' || chr(10) AS md
 
@@ -129,7 +129,7 @@ UNION ALL SELECT 300, '## 3. The other backends' || chr(10) || chr(10)
     || 'rustc''s back end is a seam: after monomorphic MIR, `rustc_codegen_ssa` hands the program to a backend crate. LLVM is the default; two others exist.' || chr(10) || chr(10)
     || '| Backend | What it does | Defined in | Made by | Gains, loses | Seen |' || chr(10) || '|---|---|---|---|---|---|' || chr(10)
     || string_agg('| **' || x.name || '** | ' || x.defined || ' | ' || x.defined_in || ' | `' || x.performed_by || '` | ' || coalesce(x.loses, '') || ' | ' || coalesce(x.observed, '') || ' |', chr(10) ORDER BY x.toolchain) || chr(10)
-    FROM l x WHERE x.toolchain NOT IN ('rustc-llvm', 'linux')
+    FROM l x WHERE x.toolchain IN ('rustc-cranelift', 'rustc-gcc')
 
 -- 4: beside C and Go
 UNION ALL SELECT 400, '## 4. The same function in C and in Go' || chr(10) || chr(10)

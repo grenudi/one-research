@@ -1,0 +1,187 @@
+
+== 1. text: what the reader is given
+(defn sum-sq
+  "The sum of the squares of xs."
+  [xs]
+  (let [sq (fn [x] (* x x))]
+    (reduce + (map sq xs))))
+
+
+
+== 2. read: LispReader turns text into data - lists, vectors, symbols
+(defn
+ sum-sq
+ "The sum of the squares of xs."
+ [xs]
+ (let [sq (fn [x] (* x x))] (reduce + (map sq xs))))
+types: (Symbol Symbol String PersistentVector PersistentList)
+metadata the reader kept on the form: {:line 4, :column 1}
+
+== 3. macroexpand: macros (Clojure functions) rewrite the data until only special forms remain
+one step, defn ->
+(def
+ sum-sq
+ (clojure.core/fn
+  ([xs] (let [sq (fn [x] (* x x))] (reduce + (map sq xs))))))
+all the way down ->
+(def
+ sum-sq
+ (fn* ([xs] (let* [sq (fn* ([x] (* x x)))] (reduce + (map sq xs))))))
+special forms the compiler knows (Compiler/specials): (& . case* catch clojure.core/import* def deftype* do finally fn* if let* letfn* loop* monitor-enter monitor-exit new quote recur reify* set! throw try var)
+
+== 4. analyze: Compiler.analyze (Java) turns the expanded data into a tree of Expr objects
+root: FnExpr - class public? true - its interface Compiler$Expr public? false
+{"FnExpr"
+ {"methods"
+  [{"FnMethod"
+    {"body"
+     {"BodyExpr"
+      {"exprs"
+       [{"LetExpr"
+         {"bindingInits"
+          [{"BindingInit"
+            {"binding"
+             {"LocalBinding"
+              {"init"
+               {"FnExpr"
+                {"methods"
+                 [{"FnMethod"
+                   {"body" {"BodyExpr" {"exprs" ["StaticMethodExpr"]}},
+                    "reqParms" ["LocalBinding"]}}]}}}},
+             "init"
+             {"FnExpr"
+              {"methods"
+               [{"FnMethod"
+                 {"body"
+                  {"BodyExpr"
+                   {"exprs"
+                    [{"StaticMethodExpr"
+                      {"args"
+                       ["LocalBindingExpr" "LocalBindingExpr"]}}]}},
+                  "reqParms" ["LocalBinding"]}}]}}}}],
+          "body"
+          {"BodyExpr"
+           {"exprs"
+            [{"InvokeExpr"
+              {"args"
+               ["VarExpr"
+                {"InvokeExpr"
+                 {"args" ["LocalBindingExpr" "LocalBindingExpr"],
+                  "fexpr" "VarExpr"}}],
+               "fexpr" "VarExpr"}}]}}}}]}},
+     "reqParms" ["LocalBinding"]}}]}}
+A Clojure program reaches this tree only by reflection, as above: no Clojure function reads or changes it.
+
+== 5. emit: the Expr tree emits JVM bytecode through ASM (vendored as clojure.asm); compile writes it as .class files
+classes written: (sumsq$_main.class sumsq$fn__8541.class sumsq$loading__1611__auto____8539.class sumsq$sum_sq$sq__8543.class sumsq$sum_sq.class sumsq__init.class)
+
+== 6. bytecode: what the JVM is given for sum-sq (javap -c, the invoke method)
+Compiled from "sumsq.clj"
+public final class probe.sumsq$sum_sq extends clojure.lang.AFunction {
+  public static final clojure.lang.Var const__0;
+
+  public static final clojure.lang.Var const__1;
+
+  public static final clojure.lang.Var const__2;
+
+  public probe.sumsq$sum_sq();
+    Code:
+         0: aload_0
+         1: invokespecial #9                  // Method clojure/lang/AFunction."<init>":()V
+         4: return
+
+  public static java.lang.Object invokeStatic(java.lang.Object);
+    Code:
+         0: new           #13                 // class probe/sumsq$sum_sq$sq__8543
+         3: dup
+         4: invokespecial #14                 // Method probe/sumsq$sum_sq$sq__8543."<init>":()V
+         7: astore_1
+         8: getstatic     #18                 // Field const__0:Lclojure/lang/Var;
+        11: invokevirtual #24                 // Method clojure/lang/Var.getRawRoot:()Ljava/lang/Object;
+        14: checkcast     #26                 // class clojure/lang/IFn
+        17: getstatic     #29                 // Field const__1:Lclojure/lang/Var;
+        20: invokevirtual #24                 // Method clojure/lang/Var.getRawRoot:()Ljava/lang/Object;
+        23: getstatic     #32                 // Field const__2:Lclojure/lang/Var;
+        26: invokevirtual #24                 // Method clojure/lang/Var.getRawRoot:()Ljava/lang/Object;
+        29: checkcast     #26                 // class clojure/lang/IFn
+        32: aload_1
+        33: aconst_null
+        34: astore_1
+        35: aload_0
+        36: aconst_null
+        37: astore_0
+        38: invokeinterface #36,  3           // InterfaceMethod clojure/lang/IFn.invoke:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        43: invokeinterface #36,  3           // InterfaceMethod clojure/lang/IFn.invoke:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        48: areturn
+
+  public java.lang.Object invoke(java.lang.Object);
+    Code:
+         0: aload_1
+         1: aconst_null
+         2: astore_1
+         3: invokestatic  #41                 // Method invokeStatic:(Ljava/lang/Object;)Ljava/lang/Object;
+         6: areturn
+
+  public static {};
+    Code:
+         0: ldc           #44                 // String clojure.core
+         2: ldc           #46                 // String reduce
+         4: invokestatic  #52                 // Method clojure/lang/RT.var:(Ljava/lang/String;Ljava/lang/String;)Lclojure/lang/Var;
+         7: checkcast     #20                 // class clojure/lang/Var
+        10: putstatic     #18                 // Field const__0:Lclojure/lang/Var;
+        13: ldc           #44                 // String clojure.core
+        15: ldc           #54                 // String +
+        17: invokestatic  #52                 // Method clojure/lang/RT.var:(Ljava/lang/String;Ljava/lang/String;)Lclojure/lang/Var;
+        20: checkcast     #20                 // class clojure/lang/Var
+        23: putstatic     #29                 // Field const__1:Lclojure/lang/Var;
+        26: ldc           #44                 // String clojure.core
+        28: ldc           #56                 // String map
+        30: invokestatic  #52                 // Method clojure/lang/RT.var:(Ljava/lang/String;Ljava/lang/String;)Lclojure/lang/Var;
+        33: checkcast     #20                 // class clojure/lang/Var
+        36: putstatic     #32                 // Field const__2:Lclojure/lang/Var;
+        39: return
+}
+
+== 7. class loading: the JVM loads, verifies and links the classes (-Xlog:class+load, ours only)
+-- 7a. from source: Clojure compiles each form as it loads and defines its classes in memory (DynamicClassLoader)
+[1,597s][info][class,load] probe.sumsq$eval6831 source: __JVM_DefineClass__
+[1,598s][info][class,load] probe.sumsq$eval6833$loading__1611__auto____6834 source: __JVM_DefineClass__
+[1,598s][info][class,load] probe.sumsq$eval6833 source: __JVM_DefineClass__
+[1,600s][info][class,load] probe.sumsq$eval6837$fn__6838 source: __JVM_DefineClass__
+[1,600s][info][class,load] probe.sumsq$eval6837 source: __JVM_DefineClass__
+[1,601s][info][class,load] probe.sumsq$sum_sq$sq__6841 source: __JVM_DefineClass__
+[1,601s][info][class,load] probe.sumsq$sum_sq source: __JVM_DefineClass__
+[1,603s][info][class,load] probe.sumsq$_main source: __JVM_DefineClass__
+sum-sq of 0..999: 332833500
+-- 7b. ahead of time: the same classes read from the .class files compile wrote in 5
+[1,635s][info][class,load] probe.sumsq__init source: classes/ (written in 5)
+[1,636s][info][class,load] probe.sumsq$loading__1611__auto____8539 source: classes/ (written in 5)
+[1,637s][info][class,load] probe.sumsq$fn__8541 source: classes/ (written in 5)
+[1,638s][info][class,load] probe.sumsq$sum_sq source: classes/ (written in 5)
+[1,638s][info][class,load] probe.sumsq$_main source: classes/ (written in 5)
+[1,638s][info][class,load] probe.sumsq$sum_sq$sq__8543 source: classes/ (written in 5)
+sum-sq of 0..999: 332833500
+
+== 8. JIT: HotSpot interprets, then compiles hot methods in tiers 1-4 (C1 then C2) (-XX:+PrintCompilation, ours only)
+1672 3758       2       probe.sumsq$sum_sq$sq__8543::invoke (10 bytes)
+1672 3769       3       probe.sumsq$sum_sq$sq__8543::invoke (10 bytes)
+1672 3758       2       probe.sumsq$sum_sq$sq__8543::invoke (10 bytes)   made not entrant: not used
+1686 3779       4       probe.sumsq$sum_sq$sq__8543::invoke (10 bytes)
+1687 3769       3       probe.sumsq$sum_sq$sq__8543::invoke (10 bytes)   made not entrant: not used
+1690 3798       2       probe.sumsq$sum_sq::invoke (7 bytes)
+1690 3799       2       probe.sumsq$sum_sq::invokeStatic (49 bytes)
+1736 3825       3       probe.sumsq$sum_sq::invoke (7 bytes)
+1736 3798       2       probe.sumsq$sum_sq::invoke (7 bytes)   made not entrant: not used
+1736 3826       3       probe.sumsq$sum_sq::invokeStatic (49 bytes)
+1736 3799       2       probe.sumsq$sum_sq::invokeStatic (49 bytes)   made not entrant: not used
+1870 3833       4       probe.sumsq$sum_sq::invoke (7 bytes)
+1871 3834       4       probe.sumsq$sum_sq::invokeStatic (49 bytes)
+1877 3825       3       probe.sumsq$sum_sq::invoke (7 bytes)   made not entrant: not used
+1878 3826       3       probe.sumsq$sum_sq::invokeStatic (49 bytes)   made not entrant: not used
+sum-sq of 0..999: 332833500
+
+== 9. machine code: -XX:+PrintAssembly needs the hsdis disassembler plugin
+[0,011s][warning][os] Loading hsdis library failed
+Loading hsdis library failed, undisassembled code is shown in MachCode section
+  0x00007f1f6c1fe100: 0f1f 8400 | 0000 0000 | 0f1f 8000 | 0000 004c | 8b16 49c1 | ea2a 443b 
+  0x00007f1f6c1fe118: ;   {runtime_call ic_miss_blob (shared runtime)}
