@@ -20,11 +20,11 @@ still open, the decisions, and the author's words that started it.
 | [`docs/composed/`](docs/composed/README.md) | the research pages, each the answer of one query written down whole - a Lisp for one, what a script needs, the OS as data, actors, a program's surface and composition, no one-offs, Koyaanisqatsi, the tree of needs, event Lisps, the event-based model, hardware-aware Rust, the ways; its README is their index, made from the rows |
 | `docs/` | the composed pages above, and on your own machine the pages tad renders one per table (`tad render`; ikb renders them after each record) - those are made on demand and never committed (`.gitignore`) |
 | `research/` | each research row's own material, by subject and date: `research/SUBJECT/YYYY-MM-DD/` |
-| `bin/` | the base's scripts: install tad and ikb at their pins, write the composed pages, check the licences |
+| `bin/` | the base's scripts: install tad and ikb at their pins, write the composed pages |
 | `Makefile` | `make land-check`: the checks every change passes, the steps CI runs - land runs it on the merged tree before main moves |
-| `.github/workflows/` | the check every change passes: rows and rules, canonical data, the table pages render, the composed pages exactly what the data writes, licences |
+| `.github/workflows/` | the check every change passes: rows and rules, canonical data, the table pages render, the composed pages exactly what the data writes |
 | `AGENTS.md` | how to ask and record |
-| `idealkb.toml`, `REUSE.toml`, `.gitignore` | the ideal-knowledge-base release this base follows; the licence of every path; the table pages kept out of git |
+| `idealkb.toml`, `.gitignore` | the ideal-knowledge-base release this base follows; the table pages kept out of git |
 
 A page in `docs/composed/`, and `OVERVIEW.md`, is never edited by hand: change the rows (or the query), then `ikb compose`, and commit the pages with the change - CI refuses a page that is not what the data writes. A new composed page is a query plus a row: `ikb composed-page --page docs/composed/NAME.md --query NAME --about SUBJECT --brief ...`.
 
@@ -35,4 +35,4 @@ over mainline Linux - recorded as decision `2026-12-02-one-is-the-join-among-own
 
 ## Licence
 
-0BSD: [LICENSE](LICENSE).
+[0BSD](LICENSE).

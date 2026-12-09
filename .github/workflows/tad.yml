@@ -1,6 +1,6 @@
 # The checks are declared once, in the Makefile's land-check (backlog item checks-declared-once): every row and every
-# rule, the data canonical, the table pages render, the composed pages exactly what the data writes, every tracked
-# file licensed - with tad and ikb from their pinned releases, their checksums checked. land's local route runs it on
+# rule, the data canonical, the table pages render, the composed pages exactly what the data writes - with tad and
+# ikb from their pinned releases, their checksums checked. land's local route runs it on
 # the merged tree here; this shallow workflow runs the same on GitHub (`ideal-agent checks-declared` holds it so).
 name: tad
 on:
