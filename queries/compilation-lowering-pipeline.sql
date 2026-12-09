@@ -6,6 +6,9 @@
 -- One row per block:
 --   tad q compilation-lowering-pipeline --format json | jq -r '.[].md' > docs/composed/how-is/compilation-lowering-pipeline.md
 WITH
+-- the page's prose, in plain words for the research that measured the chain's graphs: the opening (plainly), the
+-- drawing (map), the side by side with the JVM (grid), what joins the whole (mechanisms) - never typed into this query
+pl AS (SELECT aspect, says FROM plain WHERE about = 'chain-graphs-measured'),
 st AS (
   SELECT p.*,
          replace(p.id, '-', '_') AS nid,
@@ -45,18 +48,18 @@ jvm AS (SELECT p.*, f.pos AS fpos,
 cited AS (SELECT DISTINCT trim(x) AS sid FROM (SELECT unnest(string_split(sources, ',')) AS x FROM pipeline_stages WHERE sources IS NOT NULL AND chain = 'rust'))
 
 SELECT 0 AS ord, '# How Rust compiles: the lowering pipeline, stage by stage' || chr(10) || chr(10)
-    || 'A Rust program starts as text and ends as bytes a CPU runs. Between the two, each stage takes the program in one form and hands it on in a form closer to the machine - it *lowers* it; the whole chain is the lowering pipeline. This page walks it from the top: Cargo, which plans the build; rustc, the compiler, with its front end, middle and back end (LLVM); the object files; the linker; and, beside rustc, rust-analyzer, which does the front end''s work again for editors. For each stage and each of its steps: what lives there, what happens there, what comes in and what goes out, which program or crate does it and where that is in the world, and what puts it on the pipeline.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'plainly') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q compilation-lowering-pipeline`) - '
     || (SELECT count(*) FROM top) || ' stages and ' || (SELECT count(*) FROM sub) || ' steps (table pipeline_stages, `tad q pipeline-stages`), the forms they make (table layers, `tad q layers`), '
     || (SELECT count(*) FROM cited) || ' sources. Names of crates and programs are exact and linked to where they live; every name was checked on '
-    || (SELECT CAST(max(observed_on) AS VARCHAR) FROM pipeline_stages WHERE chain = 'rust') || ' against rust-lang/rust, rust-lang/cargo, llvm-project and rust-analyzer as they stood. '
+    || (SELECT CAST(max(observed_on) AS VARCHAR) FROM pipeline_stages WHERE chain = 'rust') || ' against the source each stage''s observed_from names, as it stood. '
     || 'The graphs that live along this pipeline, and how a Rust program can hold each, are on their own page: [the graph in the lowering chain](../graph-in-lowering-chain.md). '
     || 'Where a stage has a parallel on the JVM, a line *On the JVM* names it, from the ' || (SELECT count(*) FROM jvm) || ' rows of stage_parallels that [How Clojure runs on the JVM](clojure-jvm-lowering-pipeline.md) reads from its side; [the two chains side by side](#beside-the-jvm-the-two-chains-side-by-side) are at the end.*' || chr(10) AS md
 
 -- 1: the whole, top to bottom
 UNION ALL SELECT 100, '## The whole, top to bottom' || chr(10) || chr(10)
-    || 'Each box is a stage; each arrow says what the next stage receives. The large box is one run of rustc, the compiler: Cargo starts one per crate. The dotted box is rust-analyzer: it reads the same crates and does the same front-end work, for an editor, and makes no code.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'map') || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
     || '    start(["`' || (SELECT inlab FROM top WHERE id = 'build') || '`"])' || chr(10)
     || string_agg(CASE WHEN c.id NOT IN ('driver', 'front', 'middle', 'back') THEN '    ' || c.nid || '["`**' || c.lab || '**`"]' END, chr(10) ORDER BY c.pos) || chr(10)
@@ -126,7 +129,7 @@ UNION ALL SELECT 300 + t.n * 10 + 1, string_agg(
 
 -- 3b: beside the JVM, side by side
 UNION ALL SELECT 700, '## Beside the JVM: the two chains side by side' || chr(10) || chr(10)
-    || 'Each Rust stage with the stages of [How Clojure runs on the JVM](clojure-jvm-lowering-pipeline.md) laid beside it, from the rows of stage_parallels. A Rust stage with no row has no JVM stage laid beside it; the JVM stages with no Rust counterpart at all - profiles, tiers, deoptimization, the collector, safepoints - are listed on that page.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'grid') || chr(10) || chr(10)
     || '| Rust and rustc | Clojure and the JVM | How | What differs |' || chr(10) || '|---|---|---|---|' || chr(10)
     || string_agg('| [' || s.name || '](#' || s.anchor || ') | ' || j.jlink || ' | ' || j.klabel || ' | ' || replace(j.differs, '|', '/') || ' |', chr(10) ORDER BY s.pos, j.fpos, j.id) || chr(10)
     FROM st s JOIN jvm j ON j.to_step = s.id
@@ -139,7 +142,7 @@ UNION ALL SELECT 800, '## The abbreviations and short names' || chr(10) || chr(1
 
 -- 5: what brings it together
 UNION ALL SELECT 900, '## What brings the pipeline together' || chr(10) || chr(10)
-    || 'Four joints hold the whole together: Cargo starts rustc once per crate; inside rustc the driver and its queries call every step; the codegen backend is where MIR leaves Rust''s own crates for LLVM; and the linker driver joins every crate''s objects into one program.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'mechanisms') || chr(10) || chr(10)
     || string_agg('- **' || CASE id WHEN 'build' THEN 'Across crates' WHEN 'driver' THEN 'Within one crate' WHEN 'back' THEN 'From MIR to machine code' ELSE 'Into one program' END || ': [' || name || '](#' || anchor || ').** ' || happens || ' *Done by* [' || done_by || '](' || where_url || ').' || refs, chr(10) ORDER BY pos) || chr(10)
     FROM top WHERE id IN ('build', 'driver', 'back', 'link')
 UNION ALL SELECT 990, '<details><summary>The ' || count(*) || ' sources, each with what was taken and the day it was read</summary>' || chr(10) || chr(10)

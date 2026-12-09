@@ -7,6 +7,9 @@
 -- One row per block:
 --   tad q clojure-jvm-lowering-pipeline --format json | jq -r '.[].md' > docs/composed/how-is/clojure-jvm-lowering-pipeline.md
 WITH
+-- the page's prose, in plain words for the research that printed the chain: the opening (plainly), the drawing (map),
+-- what the side-by-side table shows (grid), and the stages that differ in kind (kinds) - never typed into this query
+pl AS (SELECT aspect, says FROM plain WHERE about = 'clojure-chain-printed'),
 anchors AS (SELECT p.*, replace(p.id, '-', '_') AS nid,
                    replace(replace(p.name, '"', ''''), ';', ',') AS lab,
                    replace(replace(p.goes_out, '"', ''''), ';', ',') AS outlab,
@@ -35,19 +38,21 @@ cited AS (SELECT DISTINCT trim(x) AS sid FROM (
             UNION ALL SELECT unnest(string_split(sources, ',')) FROM graphs WHERE sources IS NOT NULL))
 
 SELECT 0 AS ord, '# How Clojure runs on the JVM: the lowering chain, stage by stage' || chr(10) || chr(10)
-    || 'A Clojure program starts as text and ends as machine code a CPU runs - but, unlike a Rust program, it gets there while it runs. Clojure''s own compiler reads the text as data, lets macros rewrite it, analyses it and writes JVM bytecode, one class per function, straight into the running Java Virtual Machine. The JVM then checks and links each class, interprets it, watches how it runs, and compiles the hot parts to machine code in tiers - throwing that code away again when a guess turns out wrong - over a heap whose garbage collector runs beneath every stage. This page walks that chain from the top, as [How Rust compiles](compilation-lowering-pipeline.md) walks Rust''s, and lays each stage beside the Rust stage it parallels: what is alike, what differs, and which stages have no counterpart at all.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'plainly') || chr(10) || chr(10)
     || '---' || chr(10) || chr(10)
     || '*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q clojure-jvm-lowering-pipeline`) - '
     || (SELECT count(*) FROM top) || ' stages and ' || (SELECT count(*) FROM sub) || ' steps (table pipeline_stages, chain clojure-jvm), '
     || (SELECT count(*) FROM graphs) || ' graphs they hold (chain_graphs), ' || (SELECT count(*) FROM hooks) || ' ways a program reaches in (stage_hooks), '
     || (SELECT count(*) FROM par) || ' parallels with Rust''s chain (stage_parallels) - the same rows [the Rust page](compilation-lowering-pipeline.md) reads for its lines on the JVM - and '
-    || (SELECT count(*) FROM cited) || ' sources. Names are exact and linked to Clojure 1.12.8 and OpenJDK jdk-27-ga; every name was checked on '
+    || (SELECT count(*) FROM cited) || ' sources. Names are exact and linked to '
+    || (SELECT string_agg(DISTINCT v, ' and ' ORDER BY v) FROM (SELECT unnest(regexp_extract_all(observed_from, '(clojure-[0-9]+(\.[0-9]+)*|jdk-[0-9]+-ga)')) AS v FROM st))
+    || ', as each stage''s observed_from names it; every name was checked on '
     || (SELECT CAST(max(observed_on) AS VARCHAR) FROM st) || '. One function went through the whole chain on the author''s desktop: [layers.txt](../../../research/clojure-lowering-chain/2026-12-09/layers/layers.txt). '
     || 'What the chain means for The ONE is on [Clojure and the JVM, seen through our lowering chain](../clojure-lowering-chain.md).*' || chr(10) AS md
 
 -- 1: the whole, top to bottom
 UNION ALL SELECT 100, '## The whole, top to bottom' || chr(10) || chr(10)
-    || 'Each box is a stage; each arrow says what the next stage receives. The left box is Clojure''s compiler, inside the running program; the right box is the JVM. The dotted box is what reads Clojure beside the compiler, as rust-analyzer does for Rust. The heap and its collector sit under every stage below bytecode.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'map') || chr(10) || chr(10)
     || '```mermaid' || chr(10) || 'flowchart TB' || chr(10)
     || '    start(["`' || (SELECT inlab FROM top WHERE id = 'cj-load') || '`"])' || chr(10)
     || '    subgraph clj["`Clojure''s compiler, in the running program`"]' || chr(10) || '        direction TB' || chr(10)
@@ -79,12 +84,12 @@ UNION ALL SELECT 200, '## Side by side: the JVM''s chain and Rust''s' || chr(10)
     || '| Clojure and the JVM | Rust and rustc | How | What differs |' || chr(10) || '|---|---|---|---|' || chr(10)
     || string_agg('| [' || s.name || '](#' || s.anchor || ') | ' || coalesce(p.rlink, '*not laid beside one*') || ' | ' || coalesce(p.klabel, '-') || ' | ' || replace(coalesce(p.differs, '-'), '|', '/') || ' |',
         chr(10) ORDER BY s.pos, p.id) || chr(10) || chr(10)
-    || '*What to see: the top half pairs off - reading, macros, analysis, bytecode, the object - each alike with a difference of degree. The middle of Rust''s chain, MIR and its borrow checker, has no Clojure stage: Clojure goes from its analysis straight to bytecode. And the bottom half of the JVM''s chain - profiles, tiers, deoptimization, the collector, safepoints - has nothing in Rust''s at all: it is work Rust does once before the run, or proves unneeded, done again in every run.*' || chr(10)
+    || '*What to see: ' || (SELECT says FROM pl WHERE aspect = 'grid') || '*' || chr(10)
     FROM st s LEFT JOIN par p ON p.from_step = s.id
 
 -- 3: side by side, where a stage differs in kind or has no counterpart
 UNION ALL SELECT 210, '## Side by side: where the chains differ in kind' || chr(10) || chr(10)
-    || 'The stages whose Rust counterpart is of another kind, or missing: the JIT''s tiers and profiles, deoptimization, the heap and its collector. Each row says what the JVM does at that point, and how Rust settles the same question - or why it never has it.' || chr(10) || chr(10)
+    || (SELECT says FROM pl WHERE aspect = 'kinds') || chr(10) || chr(10)
     || '| The JVM does | When | Rust instead | What differs |' || chr(10) || '|---|---|---|---|' || chr(10)
     || string_agg('| [' || f.name || '](#' || f.anchor || ') | at run time, in every run | ' || CASE WHEN p.to_step IS NULL THEN '*nothing: no counterpart*' ELSE p.rlink || ', before the run' END || ' | ' || replace(p.differs, '|', '/') || ' |',
         chr(10) ORDER BY f.pos, p.id) || chr(10)
