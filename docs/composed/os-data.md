@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, 2026-12-09) - 23 formats and engines in 3 groups, 46 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q os-data`, 2026-12-10) - 23 formats and engines in 3 groups, 46 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) and [what a script needs](needs.md).*
 
 ## 1. The stack
 

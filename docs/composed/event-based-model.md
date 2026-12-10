@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q event-based-model`, 2026-12-09) - 40 ways a change reaches others, 7 findings, 86 sources each read on the day it names, and read-only counts on the author's desktop. It builds on [a program's surface](a-programs-surface.md) (doors), [Koyaanisqatsi](idea-koyaanisqatsi.md) (state and action, sending by default, the missing contract at a seam), [no one-offs](there-is-no-one-offs.md) (killing a process is one) and [the tree of needs](the-tree-of-needs.md), where sharing state is now a need of its own.*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q event-based-model`, 2026-12-10) - 40 ways a change reaches others, 7 findings, 86 sources each read on the day it names, and read-only counts on the author's desktop. It builds on [a program's surface](a-programs-surface.md) (doors), [Koyaanisqatsi](idea-koyaanisqatsi.md) (state and action, sending by default, the missing contract at a seam), [no one-offs](there-is-no-one-offs.md) (killing a process is one) and [the tree of needs](the-tree-of-needs.md), where sharing state is now a need of its own.*
 
 ## 1. A change discovered after, and a change told
 

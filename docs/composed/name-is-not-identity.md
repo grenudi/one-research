@@ -359,6 +359,7 @@ Ask: `tad q upstream --upstream argenv`
 
 ## 6. Still open
 
+- What happens when every abbreviated name in one of our kernel drivers is spelled out in full under a frame like the agents' ABBR--role--domain--purpose (the first part the abbreviation of the rest): does the compiled code stay the same, what changes for its readers, and which frame of groups fits every kind of name in code and describes itself? (`kernel-names-spelled-out`)
 - How does nini apply to code - identifiers of a program as ids in a hash map with names a vocabulary beside them, as Unison does by hash - and where along the lowering chain would such a vocabulary live? The author, 2026-12-08: it depends on the structure the file is used in, so that structure is adapted to have a notion of nini; for Rust it is a research of its own, with the IDE accounted for (a language without its IDE is not a language) - later. (`nini-in-code`)
 - When two machines (or two clones synced by git) each add to the same directory's vocabulary, both counters give the same next id: is a level's counter owned by one machine, split by a prefix per machine, or merged by renumbering one side - and what does a merge of nini.edn look like? (`nini-two-writers`)
 
