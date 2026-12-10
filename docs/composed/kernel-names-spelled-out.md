@@ -79,7 +79,7 @@ The S6E3FA5 panel driver of the Pixel 2, copied byte for byte from linux-phone-o
 
 What a rename does change in the .ko: the symbol and string tables, the debug information, the build id, and modpost's device-table symbol (read at build time only); and at run time the names kallsyms gives a stack trace. File name, module name, vermagic and aliases are the same.
 
-Against the module proven-4 ships in its ramdisk, the abbreviated build here differs only in .modinfo: the shipped one says intree=Y and depends=drm,backlight, an out-of-tree build without the kernel's Module.symvers says neither.
+Against the module proven-4 ships in its ramdisk, the abbreviated build here is the same machine code, and its .modinfo differs only by the intree=Y modpost writes into a module built inside the kernel's tree (test the_abbreviated_build_is_the_module_the_proven_kernel_ships, with the kernel's Module.symvers from a full build of proven-4's tag; without it depends= is empty too). So the out-of-tree build stands for what the phone runs. For the phone the spelled-out source was also built inside that tree, as proven-4's modules were: intree=Y, depends=drm,backlight, vermagic 7.3.0-proven-4; stripped of debug like the ramdisk's modules it is 13,064 bytes against the shipped 12,336 (the abbreviated in-tree build stripped is 12,336 too, its bytes not the shipped ones: the build id hashes the whole file).
 
 *Material:* [research/kernel-names-spelled-out/2026-12-10/](../../research/kernel-names-spelled-out/2026-12-10/)
 
