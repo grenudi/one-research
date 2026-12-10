@@ -74,3 +74,4 @@
 {"id":"2026-12-10-kernel-names-go","at":"2026-12-10T02:07:32+01:00","by":"author","text":"Yes, start it","about":"kernel-names-spelled-out","after":"2026-12-10-kernel-names-ask"}
 {"id":"2026-12-10-kernel-names-page","at":"2026-12-10T02:07:32+01:00","by":"author","text":"and research lead will compose the document in one-research, by the end of experiment, with excerpts from the code, and our discoveries, with infographics where needed and so on","about":"kernel-names-spelled-out","after":"2026-12-10-kernel-names-go"}
 {"id":"2026-12-10-kernel-names-7-11","at":"2026-12-10T02:07:32+01:00","by":"author","text":"maybe the research should take our 7 11 discovery into consideration for naming","about":"kernel-names-spelled-out","after":"2026-12-10-kernel-names-page"}
+{"id":"2026-12-10-kernel-names-no-phone","at":"2026-12-10T02:55:31+01:00","by":"author","text":"ok, no need for the phone run","about":"kns-phone-one-boot","after":"2026-12-10-kernel-names-7-11"}

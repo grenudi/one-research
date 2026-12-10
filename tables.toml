@@ -3088,3 +3088,309 @@ to = ["pipeline_stages"]
 [[rules.references]]
 field = "stage_parallels.to_step"
 to = ["pipeline_stages"]
+
+# The kernel-names-spelled-out experiment's own rows (question kernel-names-spelled-out): the code it changed, side by
+# side; the driver's names, its own renamed and the ones other code depends on kept; the measures of the two twins;
+# and the naming frame's parts with the question each answers. Each is filled at once from JSON Lines a research's
+# material holds (records *-surveyed); the composed page docs/composed/kernel-names-spelled-out.md reads them.
+
+[tables.code_excerpts]
+key = ["id"]
+
+[[tables.code_excerpts.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.code_excerpts.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "place"
+type = "string"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "lines"
+type = "string"
+required = true
+pattern = "^[0-9]+-[0-9]+$"
+
+[[tables.code_excerpts.fields]]
+name = "before"
+type = "string"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "after"
+type = "string"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "shows"
+type = "string"
+required = true
+
+# whose code the excerpt is and under what terms - the files, the commit, the licence, the authors - shown under it;
+# third-party code keeps its own terms where it is shown
+[[tables.code_excerpts.fields]]
+name = "attribution"
+type = "string"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "source"
+type = "string"
+required = true
+
+[[tables.code_excerpts.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "code_excerpts.about"
+to = ["questions"]
+
+[[rules.references]]
+field = "code_excerpts.source"
+to = ["sources"]
+
+[tables.name_renames]
+key = ["id"]
+
+[[tables.name_renames.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.name_renames.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.name_renames.fields]]
+name = "abbreviated"
+type = "string"
+required = true
+
+[[tables.name_renames.fields]]
+name = "spelled_out"
+type = "string"
+required = true
+
+[[tables.name_renames.fields]]
+name = "scope"
+type = "string"
+required = true
+enum = ["file", "field", "parameter", "local"]
+
+[[tables.name_renames.fields]]
+name = "kind"
+type = "string"
+required = true
+
+[[tables.name_renames.fields]]
+name = "nature"
+type = "string"
+required = true
+
+[[tables.name_renames.fields]]
+name = "declared_at"
+type = "integer"
+required = true
+
+[[tables.name_renames.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "name_renames.about"
+to = ["questions"]
+
+[[rules.references]]
+field = "name_renames.nature"
+to = ["notions"]
+
+[tables.name_groups]
+key = ["id"]
+
+[[tables.name_groups.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.name_groups.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.name_groups.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.name_groups.fields]]
+name = "group_name"
+type = "string"
+required = true
+
+[[tables.name_groups.fields]]
+name = "renamed"
+type = "boolean"
+required = true
+
+[[tables.name_groups.fields]]
+name = "depended_on_by"
+type = "string"
+required = true
+
+[[tables.name_groups.fields]]
+name = "names"
+type = "string"
+required = true
+
+[[tables.name_groups.fields]]
+name = "count"
+type = "integer"
+required = true
+
+[[tables.name_groups.fields]]
+name = "how_counted"
+type = "string"
+required = true
+
+[[tables.name_groups.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "name_groups.about"
+to = ["questions"]
+
+[tables.twin_measures]
+key = ["id"]
+
+[[tables.twin_measures.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.twin_measures.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.twin_measures.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.twin_measures.fields]]
+name = "measure"
+type = "string"
+required = true
+
+[[tables.twin_measures.fields]]
+name = "abbreviated"
+type = "string"
+required = true
+
+[[tables.twin_measures.fields]]
+name = "spelled_out"
+type = "string"
+required = true
+
+[[tables.twin_measures.fields]]
+name = "chart"
+type = "string"
+required = true
+enum = ["bars", "none"]
+
+[[tables.twin_measures.fields]]
+name = "how"
+type = "string"
+required = true
+
+[[tables.twin_measures.fields]]
+name = "counted_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "twin_measures.about"
+to = ["questions"]
+
+[tables.frame_parts]
+key = ["id"]
+
+[[tables.frame_parts.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.frame_parts.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "part"
+type = "string"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "answers"
+type = "string"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "written"
+type = "string"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "example"
+type = "string"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "says"
+type = "string"
+required = true
+
+[[tables.frame_parts.fields]]
+name = "decided_by"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "frame_parts.about"
+to = ["questions"]
+
+[[rules.references]]
+field = "frame_parts.answers"
+to = ["thing_questions"]
+
+[[rules.references]]
+field = "frame_parts.decided_by"
+to = ["decisions"]
