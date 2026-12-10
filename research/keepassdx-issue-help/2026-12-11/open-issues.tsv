@@ -1,0 +1,578 @@
+2846	2026-12-10	2026-12-10	0	bug	Low memory crash using merge data and reload data
+2844	2026-12-09	2026-12-09	0	feature	Update Bouncy Castle to 1.85 (CVE-2026-8763, CVE-2026-13506)
+2843	2026-12-09	2026-12-10	4	bug,out of scope,FileSync	Cannot save database on OneDrive
+2842	2026-12-09	2026-12-09	0	feature	Search by custom field name
+2841	2026-12-09	2026-12-09	0	feature	Simplify entry screens
+2840	2026-12-08	2026-12-08	0	bug	Remove unlocking by param
+2839	2026-12-08	2026-12-08	0	bug	Database doesn't open, instead KP get's back to start.
+2837	2026-12-08	2026-12-08	1	feature	Migration to Compose
+2836	2026-12-08	2026-12-08	0	feature	SDK 37
+2835	2026-12-07	2026-12-07	4	bug	Magikeyboard cannot autofill usernames and passwords on web pages
+2834	2026-12-07	2026-12-08	1	bug	Random "Keystore -49" (SECURE_HW_COMMUNICATION_FAILED, StrongBox) on fingerprint unlock, Xiaomi 17 Ultra (HyperOS 4.0.3)
+2833	2026-12-07	2026-12-07	0	feature	WearOS version
+2832	2026-12-06	2026-12-06	0	feature,wiki	Modify the wiki for application signatures.
+2829	2026-12-05	2026-12-06	6	bug,enhancement	Cromite can't be added to Privileged apps
+2827	2026-12-05	2026-12-05	0	feature	Username + email entry template
+2825	2026-12-02	2026-12-09	6	bug,out of scope,FileSync	Access to Onedrive shared Folder
+2824	2026-12-02	2026-12-06	2	feature	Per-entry (on-demand) encryption
+2821	2026-11-27	2026-11-27	0	feature	KDBX 4.2 Format
+2819	2026-11-26	2026-11-30	1	feature,ergonomics	Idea for a possible redesign of the user interface
+2814	2026-11-23	2026-11-25	1	bug	Bug Report: Passkey Cross-Device Authentication Fails in Libre Build but Succeeds in Google Play Build
+2812	2026-11-21	2026-12-06	8	enhancement,feature,security	[Suggestion]: Anthropic OSS scanner
+2803	2026-11-17	2026-11-17	0	feature	Allow changing encryption settings when saving a database copy
+2801	2026-11-16	2026-11-20	4	feature	Work with KeePassXC for secure desktop-to-phone password sharing via QR code
+2795	2026-11-13	2026-11-20	6	feature,out of scope	passkey qr scan flow
+2794	2026-11-12	2026-12-06	3	question	Improve Security of Device Unlocking
+2791	2026-11-09	2026-11-09	0	feature	Allow Apps to Store and Retrieve Their Settings in KeePassDX
+2790	2026-11-09	2026-11-09	0	feature	Add Material 3 Expressive toggles with on/off indicators
+2789	2026-11-09	2026-11-09	0	feature	FIDO MDS Migration
+2787	2026-11-07	2026-11-10	3	feature	Clearer user verification screen.
+2786	2026-11-07	2026-11-24	2	bug	Database closes automatically when the app in which password is filled is minimized
+2784	2026-11-06	2026-11-23	1	bug	[Bug] Cannot save a second account for an existing website via Autofill (missing SaveInfo in FillResponse)
+2781	2026-11-01	2026-11-17	2	feature	Feature: The password generator always available
+2780	2026-11-01	2026-11-01	0	feature	Mixed Case for Passphrase Generation
+2777	2026-10-31	2026-11-01	1	question,feature	Request to verify official Google Play signing certificate
+2775	2026-10-31	2026-10-31	0	feature	[Feature]: Display overlay windows when making passkey
+2773	2026-10-30	2026-11-30	2	feature	Redirect to system language selection
+2766	2026-10-24	2026-10-24	0	feature	Custom entry arrangement
+2765	2026-10-21	2026-12-09	14	bug,FileSync	Warning after every save
+2764	2026-10-21	2026-12-08	9	bug	Fingerprint stopped working only on database unlock
+2763	2026-10-19	2026-10-19	0	feature	FR ability to tag all new enries with device name
+2762	2026-10-18	2026-10-19	0	feature	FR: take application icon for entries with AndroidApp
+2761	2026-10-17	2026-10-17	0	feature	Add the option to pin to the top
+2760	2026-10-16	2026-10-31	6	bug,out of scope,FileSync	"Document content is unavailable" error when opening OneDrive stored DB file on Android 17
+2759	2026-10-16	2026-10-17	2	feature	Request a QR code scanning for TOTP
+2751	2026-10-12	2026-10-20	2	feature	Show next OTP code
+2750	2026-10-12	2026-10-12	0	feature	UI feedback
+2748	2026-10-10	2026-10-10	1	question	Keepassxd fingerprint unavailable!!
+2743	2026-10-07	2026-10-08	0	feature	TAN / Recovery Code / Static one time password support
+2742	2026-10-02	2026-10-02	1	feature	Add database repair mode for corrupted KDBX files
+2741	2026-10-01	2026-10-03	2	bug	Random lock out
+2740	2026-09-30	2026-09-30	0	feature	Add "default" button to KDF memory selection
+2731	2026-09-26	2026-10-10	11	bug,wontfix	"Too little memory to load the entire database" when unlocking database
+2730	2026-09-25	2026-10-14	12	feature	Option to disable passkeys
+2729	2026-09-24	2026-10-06	3	feature	Automatic settings backup
+2720	2026-09-19	2026-12-04	15	bug	"Could not load the database" from Secrets Gnome database
+2715	2026-09-19	2026-09-19	0	feature	Add a specific Logger
+2707	2026-09-13	2026-10-05	1	feature	Expiry Reminder
+2705	2026-09-11	2026-09-11	2	feature	Implement Credential transfer API (CXF-based credentials import / export)
+2702	2026-09-09	2026-10-05	1	feature	Markdown rendering for the Notes field
+2700	2026-09-09	2026-10-02	3	feature	Temp entry data after database lock
+2699	2026-09-08	2026-09-12	4	feature	Feature Request: Add a Simple Input Key (Secure Keyboard) to Magic Keyboard
+2689	2026-09-05	2026-10-07	18	bug,wiki	Entry Selection Option Missing in Magikeyboard Settings
+2687	2026-09-04	2026-09-07	2	bug	Long notes are truncated
+2685	2026-09-04	2026-09-04	2	bug,wiki,FileSync	Database changes can't be saved when opening from Material Files or Amaze
+2681	2026-09-03	2026-09-04	5	bug,ergonomics	UI bug: delay and jerky autoscroll when returning from the password card (since v4.5.2)
+2677	2026-09-02	2026-09-02	1	bug,out of scope	Not able to enable biometric unlocking on Xiaomi device
+2676	2026-09-02	2026-09-02	1	feature	Biometric-gated keyfile storage via Android Keystore (app-managed, encrypted at rest)
+2671	2026-08-30	2026-09-23	19	bug,enhancement	"Could not load the database" with high memory usage
+2669	2026-08-30	2026-08-30	1	feature	Clipboard manager in Magikeyboard
+2668	2026-08-30	2026-09-01	3	bug,wiki,out of scope,FileSync	Synology Drive does not synchronize properly
+2664	2026-08-28	2026-09-07	3	bug,enhancement	Self-sufficiency of autofill
+2663	2026-08-27	2026-08-27	0	feature	File errors do not distinguish between the database and the keyfile
+2662	2026-08-25	2026-08-26	1	enhancement,ergonomics	Ambiguous font (unlocking screen)
+2661	2026-08-24	2026-11-22	4	feature	do not update Last Access Time
+2659	2026-08-22	2026-08-22	0	feature	Improve Passkey creation and `Signature missing` message by checking if the appid is a browser
+2657	2026-08-21	2026-09-07	2	bug,enhancement	Database timeout is not obvious
+2654	2026-08-16	2026-12-06	7	bug	Inline autofill doesn't work, and some other weird autofill behaviour.
+2649	2026-08-12	2026-08-13	1	feature	Protect settings with biometric authentication
+2645	2026-08-10	2026-08-10	0	feature	Set expires field with a relative time duration
+2644	2026-08-10	2026-08-10	0	feature	Password Reminder
+2642	2026-08-07	2026-09-03	10	feature	Get the assetLink file to recognize packages managed by Passkey
+2638	2026-08-04	2026-08-04	2	enhancement,ergonomics	"Sort" ->"Recycle bin at the bottom": Enabled, grayed out, and non-functional
+2636	2026-08-02	2026-08-03	1	feature	AutoFill Popup Respects App Theme
+2634	2026-08-01	2026-08-03	1	ergonomics	The icon for deleting a database entry has shifted
+2633	2026-08-01	2026-08-03	1	feature,out of scope	Add external FIDO2 support
+2624	2026-07-26	2026-08-29	1	bug,out of scope,FileSync	Attempting to unlock DB while running under waydroid causes nullpointerexception
+2618	2026-07-25	2026-11-09	6	bug,out of scope	OS don't provide Passkey auth when KeePassDX is activated
+2611	2026-07-15	2026-07-15	2	feature,ergonomics	Add Monochrome theme
+2607	2026-07-12	2026-07-12	0	feature	Optional grouped/colored display for passwords to make manual typing easier
+2602	2026-07-09	2026-08-05	5	feature	Magikeyboard: show TOTP on hold
+2599	2026-07-09	2026-07-23	4	bug	Autofill not working in some Android apps and Brazilian gov.br login pages
+2598	2026-07-08	2026-08-14	4	feature	Support import of Bitwarden's JSON export
+2589	2026-06-30	2026-06-30	0	feature	Add progress to *Loading database...* *Decrypting database content...*
+2587	2026-06-28	2026-09-01	0	bug,ergonomics	*Password* strength indicator shield is temporarily shown as red when loading
+2581	2026-06-21	2026-08-29	8	enhancement	Custom icons loading
+2580	2026-06-20	2026-06-20	1	feature	Add a "Phone Number" attribute to the "Fields"☎️ feature.
+2573	2026-06-15	2026-12-09	30	bug	App periodically loses access to database file [GrapheneOS?]
+2566	2026-06-03	2026-06-03	0	feature	Manual Search for tags
+2565	2026-06-03	2026-06-05	0	question	Open database from external storage (question)
+2564	2026-06-03	2026-08-17	6	question	Question about the disappearance of data
+2561	2026-06-01	2026-06-03	1	feature	Explain User Modification mode
+2559	2026-05-31	2026-10-06	1	enhancement	Create Domain Layer
+2558	2026-05-31	2026-05-31	0	enhancement	Dependency Injection
+2555	2026-05-28	2026-06-04	2	bug	Autofill not working with Fennec on aliexpress sign in (login) form
+2536	2026-05-14	2026-05-14	0	feature	ability to set default templates (other than standard)
+2535	2026-05-12	2026-05-12	0	feature	Option to allow either biometrics or device credential for unlocking
+2531	2026-05-09	2026-05-11	0	feature	Reset password generator parameters and profiles
+2525	2026-05-06	2026-05-20	1	feature	passphrase in other languages, no only in english
+2522	2026-05-04	2026-05-04	1	bug,wontfix	KitKat fill workflow
+2519	2026-05-04	2026-05-05	2	feature	Improve the “UV not allowed” error
+2517	2026-05-03	2026-05-11	7	bug	Add Keyboard Switcher link in Setting and Onboarding
+2516	2026-05-03	2026-05-03	0	feature	Metrics screen
+2514	2026-05-02	2026-05-04	15	bug	Already-open DB fails to react to passkey request
+2513	2026-05-01	2026-07-31	0	feature,ergonomics	Magikeyboard UI
+2510	2026-04-30	2026-04-30	0	feature	Request optional permissions after install
+2508	2026-04-30	2026-04-30	0	feature	Set security settings when creating the database
+2507	2026-04-30	2026-04-30	0	feature	Ability to change the KDF benchmark duration
+2506	2026-04-29	2026-04-29	0	feature	User setting to display all custom fields above Notes
+2504	2026-04-28	2026-10-31	5	bug	Invalid operation handle (-28) on KeystoreOperation::finish for both Biometric and Device Credentials
+2501	2026-04-26	2026-04-30	2	feature	Better onboarding
+2497	2026-04-21	2026-04-21	1	feature	Timer Autosave
+2495	2026-04-21	2026-04-21	1	feature	Improvements to templates
+2492	2026-04-19	2026-11-04	4	bug	Database not locking after screen lock
+2490	2026-04-17	2026-11-01	8	bug	autofill only working directly after DB unlock
+2487	2026-04-15	2026-04-21	0	security	AutofillValue logged in debug output
+2486	2026-04-15	2026-04-15	0	security	Device unlock uses AES-CBC instead of AES-GCM
+2485	2026-04-15	2026-04-21	1	security	MasterCredential Plain text
+2479	2026-04-15	2026-04-15	1	feature	Adapt KeePassDX for Apple devices
+2472	2026-04-12	2026-04-12	1	feature	Secret generation for custom field
+2470	2026-04-09	2026-04-09	0	feature	Script to create Changelog
+2467	2026-04-05	2026-04-05	0	feature	Password practice mode
+2455	2026-03-22	2026-03-22	0	feature	Show release notes in-app after major updates
+2453	2026-03-20	2026-06-13	4	feature	Provide full-screen optimization for Magikeyboard
+2451	2026-03-19	2026-10-07	4	feature	Support PGP encryption/decryption
+2441	2026-03-02	2026-03-05	1	feature	Proton Pass PassKey & Password Importing
+2437	2026-02-25	2026-02-25	1	bug,out of scope	Autofill not working in discord app
+2432	2026-02-18	2026-02-18	0	feature	Magikeyboard: Select from the group that the previous entry was selected from
+2430	2026-02-15	2026-09-09	2	feature,out of scope	[FR] sync multiple URLs support with keepassxc desktop app
+2424	2026-02-11	2026-02-11	0	feature	Close app when lock database by button
+2415	2026-02-06	2026-02-06	0	feature	Add the ability to export custom icons
+2414	2026-02-05	2026-02-07	1	bug	Diacritical character being displayed when it shouldn't in the database password.
+2410	2026-02-03	2026-02-03	4	bug	Some additional attributes are not visible in KeePassDX
+2409	2026-02-03	2026-02-03	0	enhancement,feature,security	Native AES and Argon2 crypto libs to Rust
+2403	2026-01-30	2026-01-30	1	feature	Lock the app after multiple unsuccessful attempts to open vault
+2402	2026-01-29	2026-01-31	4	feature	Bold fonts, easy backup[
+2396	2026-01-26	2026-04-30	2	bug,out of scope	KeePassXC doesn't detect login fields on i.metcom.ru
+2395	2026-01-25	2026-01-30	1	feature	Configurable Seed Phrase Length (12 or 24 Words)
+2393	2026-01-21	2026-01-24	1	bug,wiki	Nextcoud file URI persistence handling inconsistency
+2390	2026-01-19	2026-01-19	0	feature	Merge diff
+2388	2026-01-19	2026-08-30	4	feature	Internal clipboard
+2387	2026-01-19	2026-01-19	0	feature	Display URL and AndroidApp Autofill Fields in a Separate Section
+2384	2026-01-14	2026-01-15	1	feature	[Request] Rename the Title of KeePassDX Free and Libre
+2381	2026-01-13	2026-01-13	2	feature	Copy TOTP code after clicking notification button
+2380	2026-01-13	2026-10-10	7	feature	UI for additional URLs
+2379	2026-01-13	2026-01-13	0	feature,ergonomics	[Entry list and search results] Show specific fields
+2378	2026-01-13	2026-01-13	0	feature	Auto allow "searchable" if current unsearchable group is selected for search
+2376	2026-01-11	2026-01-11	0	feature	Feature Request: Simplified/Traditional Chinese Interoperability in Search
+2375	2026-01-10	2026-01-15	3	bug	since few versions it show keyboard before showing fingerprint prompt
+2372	2026-01-09	2026-01-09	1	feature	Add an option to disable " settings editing" in the database login page
+2366	2026-01-07	2026-01-07	0	feature	Batch operations
+2362	2026-01-06	2026-01-06	0	feature	Highlight search results
+2360	2026-01-06	2026-01-06	0	feature	Search all fields simultaneously
+2359	2026-01-06	2026-03-22	1	feature	Open attachment without saving it to storage
+2358	2026-01-06	2026-01-06	2	feature	Hide any field
+2351	2026-01-04	2026-10-10	1	feature,ergonomics	Add an indicator for Read-Only and User Verification modes
+2346	2026-01-03	2026-01-04	1	feature	Feature: alternate custom User Verification
+2340	2026-01-03	2026-04-24	4	feature,out of scope	Magic Keyboard Blocked by app
+2337	2026-01-01	2026-10-10	12	bug	Setting per-app language to English uses partially system's default language
+2336	2025-12-31	2026-01-02	1	bug	Accessibility: Can't access text fields with TalkBack screen reader.
+2335	2025-12-31	2026-01-01	1	bug	Password form not getting auto fill detecting in Router login page
+2332	2025-12-30	2026-01-20	2	feature	FIDO Certification
+2327	2025-12-28	2025-12-29	1	feature	Require UV in copying the "notes" section
+2323	2025-12-24	2025-12-24	0	feature	Searchable settings
+2320	2025-12-23	2026-07-10	9	bug,out of scope	Passkey prompt not showing in telegram
+2319	2025-12-22	2026-01-31	12	bug,out of scope	PASSKEY_ORIGIN_MISMATCH when trying to add Passkey in Forkgram (Telegram fork)
+2318	2025-12-22	2025-12-24	3	feature	select the database in the paskey selecrion menu
+2312	2025-12-16	2025-12-16	0	feature	Block an Autofill package from the remote view
+2311	2025-12-16	2025-12-16	0	feature	Configure Magikeyboard to support inline autofill
+2310	2025-12-15	2026-10-07	6	feature	Optionally fallback to device passkeys/offer selection for where passkeys should be stored/retrieved
+2308	2025-12-15	2025-12-15	1	feature	Select data during merge to select which option to choose
+2307	2025-12-15	2025-12-15	1	feature	Compare databases in detail, and export the results as files. ^ / U \\ ^
+2306	2025-12-12	2025-12-19	4	bug,out of scope	Biometric authentication, again
+2304	2025-12-10	2025-12-15	1	bug,feature	Autofill totp not working on gosuslugi.ru
+2300	2025-12-03	2026-01-21	10	bug,out of scope	No longer able to access on-device passkeys when KeePassDX is set as sign-in service
+2297	2025-12-01	2025-12-01	0	feature	pin groups / note taking
+2296	2025-11-29	2025-12-11	3	bug,out of scope	Passkey not working for some sites when created from desktop.
+2294	2025-11-26	2025-11-26	0	feature	allow KeePassDX to run in the lock screen
+2293	2025-11-24	2025-11-25	2	bug,ergonomics	Fingerprint unlock icon ugly in Android 16.1 (was fine in 16 before the Material Expressive change)
+2284	2025-11-20	2025-11-21	0	feature	Warning message if a Passkey exists
+2274	2025-11-12	2026-03-19	6	feature	Consider storing Passkey credentials in the device Secure Element
+2267	2025-11-08	2026-06-16	7	bug,out of scope	Samsung Account Website The selected passkey provider (KeePassDX) isn"t supported.
+2266	2025-11-08	2025-11-17	5	bug,out of scope	KeePassDX is not recognized by Passkey clients
+2258	2025-11-01	2025-11-15	7	bug	[bug] database randomly gets locked all the time
+2257	2025-11-01	2025-11-01	0	feature	Add an option to move the totp higer (above the notes entry)
+2252	2025-10-29	2025-10-29	2	feature	add permanent notification even database locked
+2248	2025-10-28	2025-10-28	0	feature	Perform text searches within individual entries
+2247	2025-10-28	2025-12-19	3	feature	Automatically fill in single-credential entries
+2242	2025-10-25	2025-11-26	3	bug,out of scope	Autofill domains with only http
+2225	2025-10-18	2025-10-20	3	feature	Display save status indicator for database changes (saved/unsaved changes)
+2222	2025-10-16	2025-10-16	0	feature	Support for tel:-Uri in Url field
+2219	2025-10-16	2026-04-05	3	feature	Material 3 Expressive Theme
+2216	2025-10-14	2026-09-04	5	feature	Ability to preview or open attachments in internal viewer (e.g. YAML files)
+2207	2025-10-10	2025-12-02	6	feature	Password display with character position number beneath/show selected chars only
+2202	2025-10-07	2025-10-07	0	feature	Dialog for the battery saver
+2186	2025-09-28	2026-06-23	25	feature	Experimental feature implemented: KeePassDX + USB HID dongle for password entry
+2179	2025-09-22	2025-09-24	3	feature	wildcard for url/domain
+2177	2025-09-22	2025-09-22	0	feature	Make Password Generator available within Database Creation Flow
+2173	2025-09-19	2025-10-27	5	feature	Cascade Encryption Algorithm
+2170	2025-09-17	2025-09-17	0	feature	Merge Passkey and Autofill settings
+2169	2025-09-17	2025-12-21	1	feature	Improve date fields
+2158	2025-09-11	2025-09-11	0	feature	Minimum SDK required 21
+2148	2025-09-08	2025-09-08	0	feature	Pattern for password generator
+2147	2025-09-08	2025-09-08	0	feature	Improve view Signature field
+2143	2025-09-03	2025-09-17	0	bug,ergonomics	[regression] I can't see my own password in the horizontal orientation
+2137	2025-09-01	2025-09-01	0	feature	Add the entry history to Magikeyboard
+2131	2025-08-28	2025-09-20	7	feature	Aegis OTP importing
+2129	2025-08-25	2026-01-18	11	bug,out of scope	Keyboard freeze on entering master password (LineageOS)
+2125	2025-08-23	2026-01-30	6	feature	Custom Display of Credit Card
+2123	2025-08-22	2025-08-22	0	feature	Setting for passkey default group
+2121	2025-08-21	2025-08-21	0	enhancement	Better management of database elements
+2120	2025-08-20	2025-09-04	3	feature	IPv6 URL highlighting
+2109	2025-08-05	2025-10-16	2	feature	Add custom separators and defines characters' groups in password generator
+2102	2025-07-28	2026-08-25	7	feature	Add option to use random numbers as the word separator in passphrase generator
+2069	2025-07-06	2025-07-06	0	enhancement	Update screenshots
+2058	2025-06-25	2025-06-25	0	feature	Add a live timer countdown to the notification for when it'll auto-lock
+2050	2025-06-14	2025-07-01	1	feature	Add a setting to disable TapJacking prevention
+2046	2025-06-04	2025-06-04	0	feature	Timeout issues/improvements
+2042	2025-05-27	2025-05-27	0	feature	Unlocking with keyfile (key file) improvements
+2038	2025-05-22	2025-06-30	0	feature,ergonomics	Have different colours for uppercase and lowercase password characters
+2036	2025-05-19	2025-05-19	0	feature	password generation in the fill field
+2034	2025-05-15	2025-05-15	0	feature	Support multiple passwords
+2031	2025-05-09	2025-05-09	0	feature	Decrypt file selected with `Merge from ...` with biometric authentication/saved credential
+2026	2025-04-27	2025-06-30	5	question	Request for clarification: when using YubiKey's chalresp, are there individual challenges for every stored password?
+2010	2025-03-22	2025-05-29	2		Empty database
+2006	2025-03-13	2025-03-13	0	feature	[Feature]: Add `Generate Password` button in Autofill
+2001	2025-03-07	2025-03-12	0	feature	Name of a Stringfield not searchable
+1999	2025-03-03	2025-03-03	0	feature	Tineout with alternate file
+1985	2025-01-22	2025-01-22	0		Question - Possible To Keep Standard Icons All Black?
+1977	2024-12-30	2024-12-30	0	feature	Add support for KeeLink - send passwords to devices without KeePass through QR code
+1975	2024-12-27	2024-12-27	0	feature	⚠️ Random user name generator 🎲
+1974	2024-12-27	2025-01-03	2	feature,out of scope,FileSync	Can You Load & Save Database to Samsung Secure Folder?
+1971	2024-12-25	2025-01-03	1	enhancement	QUERY_ALL_PACKAGES not really needed 
+1969	2024-12-23	2025-01-03	0	feature	Search text in custom fields
+1964	2024-12-16	2024-12-16	0	feature	File viewer 
+1963	2024-12-15	2025-01-03	0	feature	Consider using `getAutofillHints()` to determine whether we need to do autofill
+1958	2024-12-09	2026-04-01	2	feature	Add support for loyalty cards
+1957	2024-12-09	2025-01-21	3	feature	Option to see TOTP Authenticator app mode only 
+1937	2024-11-24	2024-11-24	0	feature	Recent Databases list order
+1935	2024-11-21	2024-11-25	4	feature,FileSync	Indicate file access to the File Provider
+1932	2024-11-19	2025-09-09	2	feature	Change/remove or add Key File to existing database
+1930	2024-11-16	2024-11-16	0	feature	Permanent Email address field in Standard template
+1927	2024-11-11	2024-11-11	0	feature	Show expired entries on database launch
+1926	2024-11-10	2024-11-10	0	feature	Sync the database first when switch to the auto-fill keyboard
+1924	2024-10-31	2026-01-02	3	feature	Shortcut to quickly close and switch to other databases
+1923	2024-10-31	2024-10-31	0	feature	Allow use system monospace font for field typeface
+1922	2024-10-28	2024-10-28	0	feature	Option to display all entries with OTP token on one page
+1916	2024-10-21	2024-10-21	0	feature	Exclude URL and AndroidApp from Magikeyboard
+1915	2024-10-21	2025-05-24	1	feature	Title
+1913	2024-10-19	2025-05-24	0	feature	Title
+1910	2024-10-07	2024-12-24	1	feature	Link entries together 
+1908	2024-10-02	2025-07-26	3	bug	Autofill service NOT working in field "Versichertennummer" in TK-App
+1903	2024-09-27	2024-10-03	2	question	[Question] is there option to open main database by default instead auto-search?
+1900	2024-09-19	2025-10-01	4	wiki	[Wiki] Add Safe Space to the list
+1887	2024-08-18	2024-11-13	1	feature	Ask for the password regularly
+1880	2024-08-02	2026-05-10	7	feature	SVG icon support
+1879	2024-07-23	2024-07-23	0	feature	Expand all folders/groups
+1877	2024-07-22	2024-07-22	0	feature	Transfer field definitions from standard templates to own templates
+1875	2024-07-18	2024-08-14	1	feature	file date update when saving file
+1874	2024-07-12	2025-06-30	1	feature,ergonomics	Android: pinch zoom to enlarge fonts
+1860	2024-06-23	2024-06-24	4	feature	Integrate random email for new entry
+1852	2024-06-19	2026-10-05	3	feature	tel: URL scheme for the URL field (and others?)
+1836	2024-05-28	2024-06-02	1	feature	Login and Password in same field - not saving
+1833	2024-05-19	2024-06-07	0	feature	Option to ask before saving a search data after autocomplete
+1815	2024-05-02	2024-05-02	0	feature	Change keyboard behaviour when entering usernames
+1811	2024-04-22	2024-04-22	0	feature	Add option to show other field as subtitle in password list And add a option for field types
+1809	2024-04-19	2024-04-19	0	feature	Filter browsers when registering an autofill
+1806	2024-04-10	2024-04-10	0	feature	Search by attachment
+1803	2024-04-07	2024-04-07	0	feature	Research history
+1800	2024-04-04	2024-04-04	0	feature	Merge with a different database using the current password
+1798	2024-04-02	2025-01-29	2	feature	export 2fa
+1793	2024-03-22	2026-05-20	4	bug	Credit Card autofill and change template Expiry Date of Credit Card
+1792	2024-03-22	2025-07-24	4	bug	App freeze on "decode database content"
+1789	2024-03-16	2025-01-03	1	feature	Make Magikeyboard work under Samsung Dex (like it was done for KeePassDX in #1114)
+1787	2024-03-14	2024-03-14	0	feature	Suggestions on default file names for "New Password Vault" and "Export Application Settings"
+1786	2024-03-14	2024-03-14	0	feature	When unlocking, show only "fingerprint unlocking" button if "Biometric Unlocking" option is enabled
+1779	2024-03-06	2025-01-15	5	feature	Painful process of  sign-up with keepass into any website/app, should be enhanced
+1778	2024-03-05	2024-05-08	5	feature	Make compatible with Yahoo TOTP
+1775	2024-03-02	2026-09-24	6	feature	Search by group name
+1764	2024-02-08	2024-02-08	0	feature	Randomizer for name and birthdate
+1750	2024-01-24	2024-02-04	2	feature	New entry button in search results view
+1749	2024-01-22	2024-10-12	3	feature	OnlyKey Support
+1748	2024-01-22	2024-01-22	0	feature	Manually Remember Databases
+1734	2024-01-10	2024-01-22	1	feature	Search results should include group names
+1733	2024-01-06	2026-01-05	9	bug,out of scope	Autofill scotiabank Peru document number form
+1731	2024-01-02	2024-01-22	1	feature	Update dependencies and keep them up to date 
+1729	2024-01-02	2024-01-16	2	feature	Use android:isolatedProcess to improve security
+1727	2023-12-31	2026-09-27	3	feature	Optionally back up the DB before saving 
+1725	2023-12-29	2026-12-06	1	feature	Auto fill suggestions not taking port numbers into account
+1720	2023-12-22	2023-12-22	0	feature	sync use of db entries between keyboard and autofill
+1716	2023-12-08	2026-01-06	11	enhancement,security	[Security] AutoSpill (AutoFill Vunerability in WebView)
+1715	2023-12-07	2023-12-07	0		TOTP algorithms should be shown as HMAC-X
+1705	2023-11-23	2024-01-02	1	feature,ergonomics	KeePassDX old green square theme
+1703	2023-11-22	2023-11-22	0	feature	Detect new credentials in Apps and offer to store them
+1693	2023-11-12	2023-11-13	1	bug,feature	Automatically opening Updated Nextcloud database
+1691	2023-11-12	2023-11-12	0	feature	Show Spaces in Passwords
+1689	2023-11-09	2023-11-09	0	feature	Support token-only otp field?
+1678	2023-11-06	2023-11-06	2	bug,ergonomics	Lock FAB Covers Database Settings Text
+1673	2023-11-05	2026-11-21	3	feature,security	Opt-in in MTE 
+1669	2023-10-22	2025-06-04	5	feature	Show password length
+1661	2023-10-10	2023-10-28	1	feature	More monochrome icons
+1657	2023-10-02	2026-04-25	4	feature	Sort by title by default
+1652	2023-09-27	2024-11-30	2	feature,ergonomics	UI features: margins
+1651	2023-09-25	2026-02-11	3	feature	[Feature Request] Extract icon from installed apps.
+1642	2023-09-14	2023-10-13	1		Make the donation process easier (to support development)
+1632	2023-09-09	2023-09-09	0	enhancement	Recommend magikeyboard in clipboard popup
+1627	2023-09-08	2024-05-12	2	feature	Suggest custom field names
+1623	2023-08-25	2023-09-14	0	feature	extra donation button in the keepass unlock
+1619	2023-08-22	2025-04-06	11	feature	Scroll button 
+1618	2023-08-22	2023-08-22	1	feature	Allow setting an interval to refresh database when saved in cloud
+1608	2023-08-03	2025-07-27	5	bug	clipboard clears when editing entry
+1601	2023-07-28	2023-07-28	0	enhancement,ergonomics	Add search button / edit button as FAB
+1598	2023-07-22	2023-07-22	0	feature	Use CTRL-F to focus the search box
+1595	2023-07-19	2024-11-17	7	bug	Card expiration field is not see
+1581	2023-06-19	2023-06-27	1	question	[QUESTION] Is it technically possible to remove finger print after too many tries??
+1573	2023-06-06	2023-06-27	0	feature	More than two fields completion
+1571	2023-05-26	2023-05-26	0	feature	Implementing Divider Titles/Text from KPEntryTemplates.
+1570	2023-05-25	2023-06-08	2	question	keyfile question, not a bug
+1569	2023-05-25	2023-07-09	4	question	Intent to trigger a merge
+1566	2023-05-15	2026-03-17	16	feature	Add KeepassDX to Accrescent
+1565	2023-05-10	2023-05-11	3	feature	Implement Intune App SDK
+1562	2023-05-07	2023-05-08	8	feature	Retrieve the database file before unlocking
+1547	2023-03-30	2023-11-04	1	bug,feature	HOTP doesn't step forward itself after press the button
+1546	2023-03-30	2023-03-30	0	feature	New TOTP filter option
+1535	2023-03-14	2023-03-17	0	feature	Autofill WhatsApp 2FA Code
+1530	2023-02-27	2026-05-24	2	feature	Support for Keyboard shortcut
+1522	2023-02-19	2023-02-20	3	feature	Display  first field (instead of username) in entry lists
+1514	2023-02-14	2023-03-16	1	feature	Passphrase generator - use custom word list and calculate entropy according to the words entries in the list
+1513	2023-02-13	2023-02-17	1	question,feature	It's unclear what the key icon on the Magikeyboard represents
+1511	2023-02-12	2023-02-12	0	feature	Re-use existing custom field names
+1507	2023-02-11	2023-02-12	6	feature	Add to blocklist from autofill prompt
+1505	2023-02-10	2023-02-11	4	question	Database auto-close, not just auto-lock
+1503	2023-02-09	2023-02-10	2	feature	Entry Field Placeholders
+1502	2023-02-09	2023-02-11	9	feature	Autolocking database when app loses focus
+1501	2023-02-08	2026-08-04	18	feature	Advanced unlocking doesn't replace hardware key authentication
+1497	2023-01-31	2023-01-31	1	question	CVE-2023-24055 - Keepass disputed exploit - is it mitigated on KeePass DX?
+1495	2023-01-30	2023-01-31	1	feature	Option to change the order of the fields inside a template
+1494	2023-01-30	2023-07-08	1	feature	Create a group-level template for inheritance
+1493	2023-01-30	2023-02-09	1	feature	{generator:true} in all template fields
+1490	2023-01-25	2023-11-09	3	bug,ergonomics	Newly typed characters not colored in generator
+1483	2023-01-14	2023-01-15	0	feature	Allow setting biometric advanced unlock after database has been unlocked
+1468	2022-12-27	2022-12-27	0	feature	KeePass DX Lite
+1464	2022-12-18	2022-12-19	1	question	Keepro unlocker
+1462	2022-12-18	2022-12-18	0	feature	Custom unlock screen (with some automations)
+1461	2022-12-17	2023-06-15	4	out of scope,FileSync	App defaults to invalid database
+1460	2022-12-13	2022-12-18	4	question	Password entropy score doesn't match with other generators
+1456	2022-12-08	2022-12-08	0	feature	read only by database, or override at opening
+1454	2022-12-03	2023-07-09	5	feature	Recommendations for creating custom fields
+1444	2022-11-17	2024-01-08	7	out of scope,FileSync	Nextcloud : second modification to database fails
+1443	2022-11-17	2026-06-20	16	feature	Secure QRcode generation to copy/transfer a password offline and across different devices
+1440	2022-11-07	2026-10-21	8	enhancement,feature	Setup OpenCollective Account
+1437	2022-11-03	2022-11-14	4	feature	A kdbx vault acts as a key
+1435	2022-10-29	2022-11-06	1	feature	The lock button shows the remaining time
+1434	2022-10-28	2022-11-06	4	feature	Unlock DB by using Challenge-Response authentication
+1433	2022-10-28	2022-10-28	0	feature	Open button autoclick
+1432	2022-10-28	2022-12-20	1	feature	Unlock database by scanning a QR code
+1431	2022-10-26	2025-01-06	1	feature	"Favorites" group by adding a star to items
+1430	2022-10-26	2026-03-10	8	feature	4~12 digits PIN to unlock app (not database)
+1429	2022-10-26	2022-10-26	0	feature	Two keyfiles to unlock database
+1406	2022-09-22	2022-09-22	0	feature	Support word completion in the database's password entry field
+1396	2022-09-03	2022-09-03	0	enhancement	Unit tests key file / password / hardware key
+1389	2022-08-24	2026-09-04	11	feature	Auto merge and save
+1374	2022-08-05	2022-08-08	2	feature,out of scope,FileSync	Mega.nz cloud integration
+1366	2022-07-25	2025-10-19	4	bug,enhancement	Database locks when writing a note
+1364	2022-07-17	2022-11-11	1	feature	Color highlighting for all fields
+1356	2022-06-21	2022-06-21	0	feature	Password audit such as weak or reused passwords
+1334	2022-05-19	2025-12-20	26	enhancement,feature	Allow the app to continue in background even when swiped away.
+1331	2022-05-13	2022-05-13	0	feature	Option to create new folder while pasting entry
+1329	2022-05-13	2022-05-20	6	question	Desktop app compatible with templates?
+1328	2022-05-12	2022-05-13	1	bug	File chooser doesn't show files on ChromeOS
+1325	2022-05-11	2022-05-13	1	question	Unable to store data.
+1323	2022-05-07	2022-05-10	4	feature	Otp compatible keeypas 2.51
+1320	2022-05-02	2022-05-02	0	feature	option to enlarge the source of the app
+1319	2022-05-02	2022-05-02	0	feature	Add different colors for each indistinguishable letter and number.
+1315	2022-04-27	2023-07-21	1	feature	Enable advanced unlock binding with a key file or hardware key
+1313	2022-04-24	2025-01-06	1	enhancement	TOTP token is not generated if spaces in secret
+1311	2022-04-23	2022-04-23	0	feature	Date formats
+1306	2022-04-19	2022-04-19	0	feature	Long press a group to view its properties window
+1305	2022-04-19	2024-11-13	1	feature	Show UUID and icon serial number in the advanced tab
+1288	2022-04-09	2022-07-05	4	feature	Unlock a database with a key from an NFC dongle.
+1287	2022-04-09	2022-04-09	1	feature	Pseudo form description language for Autofill
+1284	2022-03-28	2022-04-12	3	bug	Autofil does not read correctly the applicationId of chrome plugin
+1276	2022-03-19	2022-03-20	0	feature	App preview in app switcher (Low priority)
+1272	2022-03-11	2022-05-28	11	bug,feature	Autofill on two-screen forms
+1266	2022-03-07	2022-03-14	9	feature	Remove Advanced Unlock keys after N attemps
+1256	2022-03-02	2022-03-03	2	feature	Save when database is locked
+1252	2022-02-26	2022-04-07	1	feature	Auto-Type - Customized keystroke management
+1251	2022-02-26	2025-02-07	7	feature	Have i been pwned?
+1243	2022-02-23	2022-04-13	3	feature	Open a database when changing keyboard
+1237	2022-02-13	2022-02-13	0	feature	Use UCA to sort entry names
+1234	2022-02-09	2025-09-22	23	feature	Password generator icon in launcher
+1233	2022-02-07	2026-08-18	35	question	Access to file revoked constantly
+1231	2022-02-06	2022-03-26	1	feature	allow to switch between read only and edit mode
+1230	2022-02-03	2026-08-26	9	feature	Manual sort of custom fields
+1226	2022-02-02	2022-02-02	0	feature	Manage special "Favorite" tag
+1225	2022-02-01	2024-12-09	2	feature,ergonomics	add a better and usable UI for cards
+1220	2022-01-28	2023-04-09	1	feature	credit/debit card improvement
+1202	2022-01-18	2026-05-12	7	feature	Unlocking the wallet adds ssh keys in the ssh agent
+1199	2022-01-16	2022-04-09	1	bug,feature	Autofill popup on 2nd password field
+1188	2021-12-29	2025-07-08	11	bug,out of scope	image key file hmac mismatch on Android 12
+1186	2021-12-29	2022-01-02	1	feature	Adapt app to Wear OS
+1185	2021-12-27	2021-12-27	0	feature	Remember previously-selected group/entry on unlock
+1167	2021-11-24	2021-12-09	1	enhancement	Autofill to Auto-Type
+1163	2021-11-20	2021-11-20	1	feature	Alternate list background color for Notes section
+1161	2021-11-18	2022-03-02	1	feature	Allow printing database for offline preservation
+1157	2021-11-13	2025-10-20	27	question	Why not use the internal file storage?
+1151	2021-11-01	2022-04-14	3	question	Pricing
+1149	2021-10-31	2021-11-20	1	feature	Hide icons
+1148	2021-10-30	2021-10-30	0	feature	improve group management - show group path, allow to move to another group
+1139	2021-10-16	2025-07-08	5	feature	Custom entry data types
+1136	2021-10-11	2021-12-11	1	feature	show notifications at the bottom of the screen
+1134	2021-10-10	2021-10-16	2	feature	Default Template per folder
+1123	2021-09-30	2021-10-02	2	feature	Capture confidential photos (e.g. recovery codes, confidential white boards) directly in Keepass DX without traces in the system?
+1122	2021-09-29	2022-01-21	4	out of scope	Unable to using magikeyboard with Livin' by Mandiri
+1108	2021-09-14	2021-10-07	2	feature	Pop-ups (e.g. Save Database) can fade away so quickly that you can't read it. Use a fast but usable minimum fade-out time for it.
+1104	2021-09-13	2021-09-15	2	feature	Add more user id & passwords
+1102	2021-09-12	2021-09-15	5	question	Can't select/open database file on OxygenOS
+1097	2021-09-11	2021-09-12	3	feature	Fake the length for values in non-editable password fields when masked/hidden
+1086	2021-09-08	2021-09-08	3	question	Independent sorting for main tree
+1084	2021-09-07	2021-09-12	3	feature	Password statistics (unique passwords, compromised passwords)
+1081	2021-09-06	2022-01-21	1	question	No way to choose a different database when launching KeePassDX via Magickeyboard
+1056	2021-08-23	2025-06-19	2	feature,ergonomics	Quickly open entry search by pulling/swiping down
+1054	2021-08-21	2021-08-21	1	feature	Copy entry between databases
+1049	2021-08-16	2021-08-16	0	feature	Generate password before registration
+1047	2021-08-01	2022-01-09	2	feature	Hide folders
+1038	2021-07-07	2023-07-21	2	feature	Advanced unlocking/biometrix unlocking with multiple fingers
+1037	2021-07-06	2021-07-06	1	question	Question: Opening DB file on LAN source
+1036	2021-06-28	2021-06-30	2	question	Why it shows this (~)
+1033	2021-06-23	2026-06-20	7	feature	Barcode generation/display from field value
+1032	2021-06-21	2021-06-21	0	feature,ergonomics	Custom color for assent or folder color
+1026	2021-06-14	2021-06-14	0	feature	 smart watches on WearOS
+1024	2021-06-11	2021-06-11	0	feature	Open Amazon S3 File
+1017	2021-06-08	2021-06-09	2	enhancement,feature	Select Database from MagiKeyboard
+1009	2021-05-31	2021-06-04	2	feature	Auto save database when time out.
+1004	2021-05-29	2023-01-15	7	question	Android autofill compatibility
+999	2021-05-25	2026-10-23	4	feature,ergonomics	Modernize UI / starting page on mobile
+994	2021-05-16	2021-06-01	3	question	"Add Entry/Group" button periodically absent
+993	2021-05-15	2021-05-17	2	question	[QUESTION] Unable to open my existing database.
+991	2021-05-12	2026-08-23	2	feature	Speed dial
+978	2021-04-30	2021-04-30	0	feature	Manage previous parent group (Database 4.1)
+973	2021-04-29	2021-04-29	1	question	Cannot Change Database Name 
+969	2021-04-25	2025-12-02	4	feature	Autofill, password popup missing entries
+968	2021-04-24	2021-04-27	3	question	How to backup?
+958	2021-04-10	2022-05-25	3	feature,ergonomics	Add an option for a tree hierarchy view
+952	2021-04-05	2021-04-05	0	feature	FR: Support for Certificate-protected keys (CertKeyProvider plugin)
+947	2021-04-01	2021-04-01	1	feature	ask confirmation before remoing entries or groups.
+945	2021-03-31	2022-04-14	4	feature	Ignore accents in the search box
+940	2021-03-27	2021-03-29	0	enhancement	Use the Android App Bundle
+939	2021-03-26	2021-08-28	1	feature	Status bar immersive mode
+938	2021-03-26	2021-03-26	0	feature	Optimize the scroll bar on the right
+933	2021-03-20	2021-11-09	10	enhancement,help wanted	Improve opening performance
+915	2021-03-08	2022-06-05	2	feature	Add support for AutoOpen / child database
+912	2021-03-04	2022-04-09	3	enhancement	One-Time Password usage with Autofill
+911	2021-03-01	2026-04-27	5	feature	Unlock screen: Ask for confirmation after tapping "Delete advanced unlock key"
+910	2021-02-28	2021-02-28	0	feature	FR: Support for client certificate
+899	2021-02-22	2022-04-12	2	enhancement	The "The database file has been modified outside the app" dialog is non-actionable
+896	2021-02-20	2021-02-20	0	feature	Enhanced search function
+886	2021-02-04	2021-02-05	7	enhancement,feature	Choose the TOTP format to be generated
+881	2021-01-31	2021-11-20	2	feature	Report specific message for wrong password 
+880	2021-01-30	2021-02-02	11	feature	Add access time to entry and main view when selecting database
+871	2021-01-23	2021-01-23	0	enhancement	Select bytes memory unit in settings
+867	2021-01-21	2021-01-21	0	feature	Folder information when searching
+858	2021-01-15	2021-01-15	0	enhancement	Refactor exceptions
+850	2021-01-14	2021-05-08	3	feature	{TIMEOTP} placeholder
+826	2020-12-28	2020-12-28	2	help wanted	Play Store Feedback
+825	2020-12-27	2020-12-28	8	enhancement	Attachments want to open with KeePassDX for all file extensions
+818	2020-12-13	2023-11-28	2	feature	Do You Support Plugins?
+815	2020-12-11	2024-10-08	2	feature	Feature request: add CrossProfileApps support
+808	2020-12-09	2024-01-12	8	bug	Could not save database on chromebook/gdrive
+801	2020-11-28	2025-12-04	6	feature	Binding one or more one-way write URIs for a database and auto overwrite those URIs
+799	2020-11-26	2021-01-02	2	feature	Add open Keychain symmetric key to encrypt & decrypt database
+797	2020-11-23	2020-11-23	0	feature	search inside a note
+785	2020-11-11	2025-12-21	6	question,feature	how to add a yandex.key OTP?
+775	2020-11-02	2022-01-21	5	bug	Magikeyboard wont come up in Chrome OS
+764	2020-10-27	2020-10-27	1	feature	Save Edit form on DB lock
+762	2020-10-25	2020-10-25	2	enhancement	Script to generate images in stores
+760	2020-10-24	2020-10-24	0	feature	Hide Selected Files
+758	2020-10-19	2020-10-20	1	feature	File encryptions tool
+747	2020-10-10	2022-04-06	5	feature	Select database on key selection in Magickeyboard
+746	2020-10-08	2020-11-15	3	feature	Disable and or hide input options on main screen
+744	2020-10-07	2020-10-07	0	feature	Autocomplete username
+730	2020-09-29	2021-01-02	4	feature	Protect the entire app by credentials
+729	2020-09-29	2026-11-09	9	feature	Add ability to generate QR code of username and password fields
+727	2020-09-29	2025-12-02	1	feature	Automatic search in Autofill for wifi passwords
+721	2020-09-25	2020-09-25	0	feature	Show custom data
+706	2020-09-17	2020-09-17	0	wiki	Add a wiki page on encryption
+701	2020-09-14	2024-12-27	3	feature	add generate username engine
+690	2020-09-07	2020-09-09	0	feature	References to custom fields don't appear to be working
+687	2020-09-05	2026-11-26	19	feature	biometric + pin unlock
+683	2020-09-03	2020-09-03	0	feature	sort by usage count to quickly search, find and open the items/entries because of often search
+672	2020-08-27	2020-08-27	0	feature	Setting to remove unlinked attachments
+664	2020-08-23	2020-08-23	0	feature	Rename the "Recycle Bin" group like any other group
+663	2020-08-23	2021-09-03	0	feature	Delete the "Recycle Bin" group like any other group
+661	2020-08-22	2021-02-11	0	ergonomics	Themes for virtual keyboard
+652	2020-08-05	2020-08-05	4	feature	Allow changing the creation time and modified time of entries
+649	2020-08-01	2022-01-21	5	bug	Unable to enable magikeyboard on Pixelbook
+645	2020-07-29	2020-07-29	0	enhancement	Use View Binding
+641	2020-07-24	2020-12-16	0	feature	Replace "Extended ASCII" with the specific encoding name
+635	2020-07-20	2020-07-20	0	feature	Feature request: generate Base 32 keys for OTP
+634	2020-07-19	2020-07-19	1	feature,ergonomics	Add an option to move down every tabs.
+632	2020-07-17	2022-09-28	3	feature	Feature request: KeepassDX as a share target for Termux-share
+630	2020-07-17	2025-07-28	2	feature	Feature request: Option to use physical source of (entropy e.g. dice) for password generation
+623	2020-07-14	2020-10-15	2	feature,ergonomics	Add icons from KeePassXC
+620	2020-07-08	2025-12-21	6	ergonomics	Dark theme with white text
+617	2020-07-04	2021-08-07	3	feature	Database entry title: limit the max length and / or do automatic line break
+599	2020-06-21	2020-06-21	0	feature	Display documents from the application cache.
+596	2020-06-19	2026-10-11	2	feature	Feature: Auto-download and assign website's icons
+577	2020-05-30	2022-05-05	1	feature	Long-tap to display Magikeyboard information
+575	2020-05-29	2020-05-29	0	ergonomics	Improve UI for one-handed use
+574	2020-05-29	2020-05-29	0	ergonomics	Display the nodes of a group as a grid
+569	2020-05-26	2020-05-26	1	feature	Trust clipboard with an optional timeout (for instance, till next app start)
+565	2020-05-23	2020-05-23	0	feature	Manage entry reference {S:<Name>}
+561	2020-05-20	2023-04-22	6	enhancement,help wanted	(Crowd)fund security audit
+558	2020-05-16	2020-07-22	7	feature	KeePass-OTP plugin request
+553	2020-05-11	2026-07-28	84	feature	Autofill OTP forms
+549	2020-05-08	2026-11-16	26	feature	KeeShare support
+548	2020-05-08	2022-03-07	1	feature	Setting to remove Advanced Unlock key after a recognition failure
+541	2020-05-02	2021-11-26	3	feature	handle schema unlocking
+531	2020-04-20	2023-11-04	6	enhancement,question	Requirements for File Manager compatibility
+508	2020-04-05	2025-12-04	0	feature,ergonomics	Symmetry of user interface views
+505	2020-03-30	2023-04-04	5	feature	Add import from CSV option
+496	2020-03-25	2020-03-25	0	feature	Select encryption when creating the database
+475	2020-02-27	2020-03-27	3	feature	Add support for Ripple panic button
+464	2020-02-12	2020-02-13	0	feature	Support Password Generation Profiles
+445	2020-01-27	2020-01-27	0	feature	Auto add a new password into a new entry
+440	2020-01-25	2020-01-25	0	feature	saving a container .kdbx inside a protected folder
+439	2020-01-23	2025-12-04	2	feature,ergonomics	Folder structure as a tree
+434	2020-01-18	2026-07-02	2	feature	[Feature Request] QR code generator For secure sharing
+433	2020-01-18	2020-01-18	0	feature	Auto open attachment when download is finished
+427	2020-01-07	2022-09-23	9	feature	Support KeePassXC compatible hmac sha1 challenge-response using Android keystore
+419	2019-12-29	2019-12-29	0	feature	titles of the entries copy-able
+405	2019-12-08	2023-08-10	8	feature	Delete Entry from the details or edit page
+383	2019-11-13	2020-01-18	0	feature	The entries/groups from the other keepass database to other database
+371	2019-10-16	2019-10-18	0	feature	Functionality suggest: Icon ordering and auto search databases
+361	2019-10-07	2020-03-28	0	enhancement,help wanted,translation	Multilingual Wiki
+336	2019-09-18	2022-04-10	1	feature	Cancel database loading
+335	2019-09-18	2020-02-07	0	feature	Actions for entry history
+329	2019-09-11	2025-06-30	1	feature	Force change master key / Password reminder
+321	2019-09-03	2019-12-02	4	feature	Clear master password entry upon switching app
+310	2019-08-23	2025-12-27	25	feature	Support Inputstick
+309	2019-08-22	2022-04-20	3	feature	Alternate ways to set and measure password length and attributes
+307	2019-08-21	2019-08-22	1	feature	Share entries between different users
+304	2019-08-21	2026-03-02	37	feature	Add support for hmac-secret FIDO2 extension
+301	2019-08-19	2019-08-19	0	feature	Generate automatically a new password
+294	2019-08-17	2022-12-03	1	feature	Manually reordering additional fields
+289	2019-08-15	2019-08-15	0	enhancement	Verify / Create Unit Tests
+283	2019-08-02	2019-08-02	0	feature	Precise custom theme
+266	2019-06-15	2026-06-21	4	feature	Feature request: Enable "share with" for username and password fields value
+261	2019-05-25	2019-08-21	2	feature	Manually sort elements
+222	2018-12-30	2019-05-23	2	feature	Data File Management Enhancements
+209	2018-11-14	2025-02-23	12	feature	Feature request: multiple databases simultaneously or easy switch 
+206	2018-11-10	2021-12-06	3	enhancement,ergonomics	Add more custom icon themes
+188	2018-09-22	2026-10-12	1	feature	Alphabetical scrollbar on the righthand
+184	2018-09-16	2019-08-21	2	enhancement	Is there a Code Style Guide
+178	2018-09-02	2022-03-06	2	feature	Open database via intent
+174	2018-08-27	2018-08-27	0	feature	Hide Notes
+173	2018-08-27	2020-01-27	0	feature	Setting to add a unique password (no repetition)
+165	2018-08-07	2020-03-28	0	feature	Audit password functions
+160	2018-07-31	2020-03-28	0	feature	Add copy settings
+151	2018-07-19	2021-04-28	1	feature	changelog link
+136	2018-07-09	2021-02-02	2	feature	feature request : add serpent 256, threefish and the ability to Cascade.
+129	2018-06-06	2018-06-06	3	feature	Allow "panic button" apps to lock KeePass DX
+112	2018-05-09	2019-08-21	0	enhancement	Create a dev flavor and a notice for pull request
+106	2018-05-06	2020-05-07	4	feature	Fingerprint for second authentication factor, not just convenience
+95	2018-04-29	2019-09-09	0	feature	Entry reference manager
+91	2018-04-20	2026-01-07	1	feature,ergonomics	Navigation drawer
+80	2018-04-08	2024-06-07	27	feature	Device as external keyboard
+76	2018-04-05	2018-04-05	0	feature,ergonomics	Adding fragments for tablets
+75	2018-04-05	2018-04-06	6	feature,ergonomics	Presentation of features when launching the application

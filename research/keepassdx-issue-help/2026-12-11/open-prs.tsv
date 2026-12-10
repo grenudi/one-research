@@ -1,0 +1,10 @@
+2845	2026-12-10	2026-12-10	1	Dio77799	false	develop	Update Bouncy Castle to 1.85
+2823	2026-11-29	2026-11-29	0	ordanexa	false	develop	Improve Google Drive database refresh and safe reload via SAF
+2806	2026-11-20	2026-12-09	0	JonMusker	false	develop	Keep access to a synced database through a permission on its folder #2573
+2670	2026-08-30	2026-11-20	0	tlercher	false	master	Argon2 perf: use persistent threads instead of one per segment
+2612	2026-07-15	2026-07-29	4	denisps	false	master	Feature: CSV import
+2572	2026-06-14	2026-08-06	6	empratyush	false	master	Handle revoked database file access with reselect flow
+2546	2026-05-24	2026-05-24	0	dbankmann	true	develop	Add KeeShare write/export to container file
+2086	2025-07-17	2025-07-22	1	CrazyCraftix	true	master	Show Spaces in Passwords
+1449	2022-11-27	2025-05-28	4	brudaswen	false	develop	Add a custom content provider that can download icons
+1359	2022-07-05	2024-12-10	3	plamenjm	false	master	Unlock DB using NFC tag. Select entry using NFC tag. Use secure NFC tags.
