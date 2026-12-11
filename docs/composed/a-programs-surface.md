@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-programs-surface`, 2026-12-10) - 62 surfaces, 45 systems, 152 sources, each read on the day it names. It builds on [what a script needs](needs.md), [the OS described as data](os-data.md) and [every program an actor](actors.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-programs-surface`, 2026-12-11) - 62 surfaces, 45 systems, 152 sources, each read on the day it names. It builds on [what a script needs](needs.md), [the OS described as data](os-data.md) and [every program an actor](actors.md).*
 
 ## 1. The thesis, and what survives of it
 

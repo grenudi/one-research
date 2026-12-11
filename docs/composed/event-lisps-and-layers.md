@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q event-lisps-and-layers`, 2026-12-10) - 14 Lisps by event model and by layer, 8 of them compiled on the author's desktop with every layer printed, 16 paths to the missing hardware, 52 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) (no Lisp for logic; Steel inside crius' shell the one opening), [a program's composition](a-program-composition.md) (the layers, measured for Rust) and [the event-based model](event-based-model.md) (a change told by whoever writes it, sharing chosen from a view of all actors).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q event-lisps-and-layers`, 2026-12-11) - 14 Lisps by event model and by layer, 8 of them compiled on the author's desktop with every layer printed, 16 paths to the missing hardware, 52 sources each read on the day it names. It builds on [a Lisp for one](lisp.md) (no Lisp for logic; Steel inside crius' shell the one opening), [a program's composition](a-program-composition.md) (the layers, measured for Rust) and [the event-based model](event-based-model.md) (a change told by whoever writes it, sharing chosen from a view of all actors).*
 
 ## 1. Two questions, one picture
 

@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q needs`, 2026-12-10) - 136 tools in 6 groups, 45 sources each read on the day it names. It grew out of [a Lisp for one](lisp.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q needs`, 2026-12-11) - 136 tools in 6 groups, 45 sources each read on the day it names. It grew out of [a Lisp for one](lisp.md).*
 
 ## 1. Who makes a need true
 

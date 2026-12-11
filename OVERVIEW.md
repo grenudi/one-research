@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 1325 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-10).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 1325 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-11).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -2691,7 +2691,7 @@ The steps, in order:
 39. Measure give-back as the rhizome makes it default: of the topics carried in our forks, how many are sent and how many landed, each month, beside Debian's 9% forwarded
 40. Propose to ideal-knowledge-base the idea parts its standing tables lack - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - sized by the encoding measure
 41. Encode two real decisions whole as idea parts and relations - this subject's and a-programs-surface's - and count what the 20 parts and the base's tables leave over
-42. KeePassDX: the author reads the comment drafts and posts the ones he keeps
+42. Read comment-watch's feedback on the KeePassDX comments, then go on, adjust or stop the direction
 43. rust-ide-one: show one function at a chosen layer - HIR, THIR, MIR, LLVM IR, assembly - asked of rustc on demand (-Z unpretty, --emit) and never stored
 44. rust-analyzer's analysis host holds the editor's own tree: its parse query takes the editor's Parse (or the edit), not the file's whole text, in a patch carried in a fork of rust-analyzer's base-db until upstream has it
 45. Ask rust-analyzer whether its database could take a tree (or an edit) as input beside a file's text, so an editor linking ra_ap_ide in-process shares one shape with it - our measure and test attached
@@ -2836,7 +2836,7 @@ flowchart TD
 | 39 | **Measure give-back as the rhizome makes it default: of the topics carried in our forks, how many are sent and how many landed, each month, beside Debian's 9% forwarded** (`give-back-measured-against-debian`) |  |  |
 | 40 | **Propose to ideal-knowledge-base the idea parts its standing tables lack - assumption, consequence, objection as rows; assumes, uses, is-a-kind-of as links - sized by the encoding measure** (`idea-gaps-proposed-to-idealkb`) | a proposal row with its changes, approved or refused by the author | the author's word on the proposal, and idealkb's owner Blocked by: ideas-encoded-measured |
 | 41 | **Encode two real decisions whole as idea parts and relations - this subject's and a-programs-surface's - and count what the 20 parts and the base's tables leave over** (`ideas-encoded-measured`) | a research row with the counts: parts used, relations used, what no part or relation could hold |  |
-| 42 | **KeePassDX: the author reads the comment drafts and posts the ones he keeps** (`keepassdx-issue-help`) |  | the author |
+| 42 | **Read comment-watch's feedback on the KeePassDX comments, then go on, adjust or stop the direction** (`keepassdx-comment-watch`) |  | comment-watch's daily reports (07:00, read-only gh) |
 | 43 | **rust-ide-one: show one function at a chosen layer - HIR, THIR, MIR, LLVM IR, assembly - asked of rustc on demand (-Z unpretty, --emit) and never stored** (`layer-views-asked-of-rustc`) | asking rust-ide-one for sum_of_squares at MIR and at LLVM IR gives what rustc -Z unpretty=mir and --emit=llvm-ir give for it |  Blocked by: skin-round-trip-measured |
 | 44 | **rust-analyzer's analysis host holds the editor's own tree: its parse query takes the editor's Parse (or the edit), not the file's whole text, in a patch carried in a fork of rust-analyzer's base-db until upstream has it** (`lens-host-takes-the-tree`) | research/lens-into-lowering-chain/2026-12-08/lens/tests/analysis.rs: the_analysis_host_holds_the_editors_tree passes (fails 2026-12-08: 32592 bytes handed per 3-byte keystroke, 0 of 16181 elements shared) |  Blocked by: lens-tree-asked-upstream |
 | 45 | **Ask rust-analyzer whether its database could take a tree (or an edit) as input beside a file's text, so an editor linking ra_ap_ide in-process shares one shape with it - our measure and test attached** (`lens-tree-asked-upstream`) |  | the author's go: it is a message on his behalf |

@@ -10,7 +10,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-10) - 13 symptoms, each with the cause its evidence points to, 145 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q idea-koyaanisqatsi`, 2026-12-11) - 13 symptoms, each with the cause its evidence points to, 145 sources each read on the day it names, and measures taken on one machine. It joins [what a script needs](needs.md), [every program an actor](actors.md), [a program's surface](a-programs-surface.md), [the OS described as data](os-data.md) and [a program's composition](a-program-composition.md).*
 
 ## 1. The split, drawn
 
