@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q there-is-no-one-offs`, 2026-12-11) - 27 one-offs read off our own records, 21 sources each read on the day it names. It leans on [what a script needs](needs.md): a program that declares its needs leaves no setup script behind.*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q there-is-no-one-offs`, 2026-12-10) - 27 one-offs read off our own records, 21 sources each read on the day it names. It leans on [what a script needs](needs.md): a program that declares its needs leaves no setup script behind.*
 
 ## 1. A one-off, from "just this once" to its cost
 
