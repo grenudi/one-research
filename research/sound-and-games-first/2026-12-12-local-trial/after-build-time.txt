@@ -1,0 +1,1 @@
+190 s wall, clean cargo build --release -p rust-analyzer (c8e2fba) on 12 threads
