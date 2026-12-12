@@ -1,0 +1,243 @@
+R   75    256  48000  44,8us  14,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  15,0us  12,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,3us  13,2us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  24,7us   7,7us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   7,7us   5,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 434,5us   4,9us  0,08  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  51,8us  18,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  17,0us  14,8us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  16,2us   6,6us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  44,6us  14,5us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,7us  12,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  21,2us   9,2us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  44,6us  15,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,5us  11,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,0us  10,3us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  40,2us  18,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,8us   9,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  29,3us  13,5us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  43,1us  19,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,5us  10,8us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  34,6us   6,5us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  25,8us   9,8us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   7,8us   5,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  16,6us   5,1us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  42,7us  13,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,5us  11,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  50,3us  10,6us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  38,5us  14,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,2us   9,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,4us   9,4us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  24,5us   9,0us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   6,7us   5,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  17,1us   7,9us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  38,4us  13,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,4us   9,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  18,0us   8,5us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  40,2us  14,1us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,7us  10,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  24,3us  11,1us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,8us  15,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,1us   9,5us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  20,5us   8,0us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,8us  16,1us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,4us  10,3us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  27,1us  11,6us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  52,0us  27,1us  0,01  0,01    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,0us  15,5us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  31,2us  15,0us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  38,4us  20,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,2us   9,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,0us   8,6us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  35,2us  12,5us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,8us   7,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  27,9us  10,1us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  36,6us  12,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,7us   9,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  23,1us   8,8us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  32,6us  11,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  10,9us   7,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  27,8us  11,3us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  32,9us  11,3us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,1us   7,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  18,3us   7,7us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  29,0us   9,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   8,4us   6,3us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  19,0us   9,2us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  37,4us  13,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  10,6us   9,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  18,5us   7,8us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,2us  17,3us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,9us   9,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  23,4us  10,0us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,2us  19,0us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,3us  10,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  20,4us   9,6us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  40,0us  13,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,1us   9,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 628,0us  11,0us  0,12  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  23,2us   8,5us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   5,9us   4,8us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  13,9us   6,2us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  49,7us  15,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  17,6us  13,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  24,4us  10,3us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  35,3us  12,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,0us   9,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,5us  10,5us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  36,4us  13,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,8us   7,3us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,8us  10,3us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  48,7us  19,1us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,2us  12,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  23,7us  11,7us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  43,2us  16,1us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,2us  10,3us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  20,5us   8,9us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  40,4us  22,1us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,5us   8,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000   3,1ms  17,8us  0,58  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  30,5us  15,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  10,2us   6,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  21,8us   7,7us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  27,9us  18,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   8,1us   5,8us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  21,2us  10,5us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  41,0us  18,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,1us  10,1us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  22,2us  10,1us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  24,5us  11,5us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   7,8us   5,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  37,9us   7,1us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  30,0us  10,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   7,8us   6,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  63,7us   9,0us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  21,1us   9,1us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   6,7us   4,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  16,5us   4,9us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  37,7us  12,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,0us   9,5us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  16,8us   7,0us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  48,3us  18,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  16,0us  13,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  78,3us  12,0us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  49,7us  21,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  16,8us  11,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  33,5us  13,2us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  32,8us  12,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,9us   8,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  48,3us   7,9us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  32,5us  11,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  10,1us   7,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  33,4us  13,1us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  36,5us  15,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,4us   9,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  29,6us  11,7us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  34,9us  13,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,3us   7,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  48,5us  10,8us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  35,8us  15,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,5us   9,5us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  35,4us   7,7us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  19,0us   8,6us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   5,6us   3,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  13,5us   4,7us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,9us  16,0us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,5us  10,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  33,5us   7,4us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  37,8us  16,3us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,0us   9,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  37,2us  11,2us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  49,1us  16,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,7us  13,1us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 277,6us  11,2us  0,05  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  40,9us  13,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  13,2us   9,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 775,8us  11,6us  0,15  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  36,7us  13,5us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,1us   9,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  19,8us   8,8us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  17,2us   4,7us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   5,8us   2,8us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000   1,2ms   4,0us  0,22  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  33,0us  13,5us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  10,7us   8,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  18,7us   7,9us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  29,8us  11,0us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,2us   7,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  34,1us   6,5us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  38,7us  13,8us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,3us  10,5us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  48,9us  12,4us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  52,2us  22,0us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  15,9us  15,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  20,3us   9,1us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  32,2us  11,5us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,9us   8,1us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 667,5us  11,3us  0,13  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  35,5us  14,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  11,1us   9,0us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  17,7us   7,5us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  49,1us  16,6us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  15,3us  12,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  32,9us   7,1us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  19,7us   6,4us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   5,9us   3,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  13,9us   5,7us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  50,6us  16,3us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  16,7us  13,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  19,6us   7,9us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  25,9us  10,4us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   8,8us   5,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  18,9us   8,4us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  49,4us  16,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  15,2us  13,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 432,3us  12,6us  0,08  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  23,5us   8,1us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   7,8us   4,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  76,9us   7,0us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  22,7us   8,1us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   6,7us   4,9us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  18,6us   7,0us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  45,3us  19,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,4us  12,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  44,4us   7,8us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  50,0us  21,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  14,8us  13,6us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  24,9us   8,6us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  15,5us   4,6us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   4,9us   2,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  26,6us   3,6us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  26,6us  10,0us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,1us   5,1us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 985,0us  12,3us  0,18  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  28,7us   9,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,2us   6,3us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  16,4us   6,8us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  18,1us   4,3us  0,00  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   6,0us   3,1us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  31,9us   4,4us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  33,2us  12,0us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,8us   8,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  55,5us   9,6us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  29,1us  11,9us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   8,3us   6,8us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  16,7us   7,6us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  45,9us  15,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  16,3us  11,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  17,6us   6,9us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,5us  16,0us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,2us  11,4us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 520,9us  10,4us  0,10  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  30,5us  12,7us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000   9,6us   7,5us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  69,0us  15,3us  0,01  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  46,9us  16,2us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,8us  13,7us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000  17,7us   7,3us  0,00  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  39,4us  18,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  12,8us   9,2us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000   1,7ms  11,2us  0,32  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
+R   75    256  48000  33,7us  13,4us  0,01  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R  109    480  48000  10,0us   8,3us  0,00  0,00    0    F32LE 2 48000  + HELLDIVERS™ 2
+R  100    240  24000 135,2us  12,4us  0,03  0,00    2    F32LE 1 24000  = HELLDIVERS™ 2
