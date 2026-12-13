@@ -1,0 +1,450 @@
+R   45    256  48000 423,7us   9,7us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  15,1us  14,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59      0      0   0,0us   0,0us  ???   ???     0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   0,0us   0,0us  ???   ???     0     F32P 2 48000 easyeffects_source
+R  250      0      0   0,0us   0,0us  ???   ???     0    F32LE 1 24000 HELLDIVERS™ 2
+R   45    256  48000 423,7us   9,7us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  15,1us  14,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 311,4us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   7,4us   8,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  17,9us  15,7us  0,00  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 305,8us   7,5us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   6,7us   9,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 220,8us   0,9us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   7,0us   7,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  18,1us  12,9us  0,00  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 241,6us   5,8us  0,05  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   6,0us   6,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 140,7us   0,9us  0,03  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   5,9us   4,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  80,8us  11,0us  0,02  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 351,5us   8,5us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,8us   7,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 256,9us   0,8us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  17,4us   5,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  96,3us  15,9us  0,02  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 409,5us   8,9us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,1us   9,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 306,1us   1,1us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,5us   6,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   3,1ms  19,5us  0,58  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 357,7us   9,5us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,8us  12,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 248,4us   1,3us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,8us   9,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  67,9us   8,3us  0,01  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 426,0us   9,4us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,4us   6,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 310,2us   0,8us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,9us   5,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  69,0us   8,8us  0,01  0,00   13    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 577,6us  12,4us  0,11  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  16,1us  17,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 508,6us   1,1us  0,10  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  14,8us  11,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,3ms  13,9us  0,25  0,00   15    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 518,2us  10,0us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,5us  13,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 434,1us   1,1us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,6us  10,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 117,2us  10,8us  0,02  0,00   15    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 531,1us  11,8us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  17,2us  15,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 445,8us   1,5us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,8us   9,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 241,2us  14,6us  0,05  0,00   16    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 499,9us  17,0us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,9us  18,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 471,9us   1,1us  0,09  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,7us   9,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 356,5us  11,7us  0,07  0,00   16    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 373,8us   8,5us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,9us  12,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 286,4us   0,9us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,1us   6,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,4ms  13,2us  0,25  0,00   17    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 311,7us  10,6us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,4us  13,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 213,2us   1,2us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  13,6us   7,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 218,9us  11,5us  0,04  0,00   17    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 448,4us  10,1us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,4us  17,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 376,8us   1,3us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,3us   9,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 520,4us  12,6us  0,10  0,00   18    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 319,6us   8,8us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,0us  11,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 215,3us   1,0us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,4us   6,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  29,9us  14,5us  0,01  0,00   19    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 367,8us   9,9us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,7us  13,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 259,0us   1,0us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,2us   7,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 671,6us  13,0us  0,13  0,00   19    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 430,8us   8,9us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  14,1us   5,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 344,6us   0,7us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,1us   5,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  23,0us  10,9us  0,00  0,00   19    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 434,8us   9,6us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,6us  12,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 349,3us   0,9us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,2us   7,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 577,7us  14,8us  0,11  0,00   19    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 371,0us   7,9us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,9us  11,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 249,6us   0,9us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,1us   6,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   2,5ms  13,7us  0,47  0,00   19    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 473,8us  11,8us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,4us  14,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 376,8us   1,0us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,7us   8,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 879,8us  12,1us  0,16  0,00   20    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 389,1us  10,5us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,8us  11,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 288,2us   1,0us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,4us   8,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 108,8us  12,3us  0,02  0,00   20    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 503,0us  10,0us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  13,0us  12,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 362,0us   1,4us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,1us   7,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 926,5us  14,4us  0,17  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 415,5us  12,0us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  13,1us  15,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 304,3us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,9us   7,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,3ms  15,5us  0,24  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 163,9us  16,6us  0,03  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,6us  11,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000  82,3us   0,9us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,2us   5,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 224,3us  12,5us  0,04  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 219,4us  15,7us  0,04  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  13,1us  13,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 117,8us   0,8us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  12,2us   7,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 592,8us  11,8us  0,11  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 525,6us  12,2us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,4us  14,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 440,8us   1,5us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,0us  10,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 105,2us  12,5us  0,02  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 401,3us   8,4us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,3us  15,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 324,0us   1,1us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,7us   7,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  39,5us  11,8us  0,01  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 527,7us  11,0us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,3us  14,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 432,3us   1,0us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,1us   8,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 323,1us  13,1us  0,06  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 426,8us  12,0us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,6us  13,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 325,4us   1,1us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,4us   8,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 408,3us  11,4us  0,08  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 217,3us   8,6us  0,04  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,6us  14,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 109,3us   0,9us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,3us   6,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  60,6us   8,8us  0,01  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 435,7us   8,7us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,2us  12,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 338,9us   1,1us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  12,9us   7,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  21,3us  15,1us  0,00  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 559,1us  12,6us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,2us  14,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 480,3us   1,4us  0,09  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  13,1us  10,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  76,1us  10,1us  0,01  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 353,1us  10,3us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  15,2us  11,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 261,5us   1,6us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  16,4us  15,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  94,8us  10,1us  0,02  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 493,2us   9,3us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,3us   6,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 404,2us   0,8us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,6us   7,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   3,2ms   8,4us  0,59  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 560,0us  12,6us  0,11  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,7us  16,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 511,2us   1,2us  0,10  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,3us  11,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  63,1us   6,4us  0,01  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 704,4us  17,4us  0,13  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  14,7us  26,8us  0,00  0,01    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 665,2us   1,6us  0,12  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,9us  11,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 482,7us   9,8us  0,09  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 508,2us  11,3us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,2us  20,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 405,7us   1,1us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,1us   9,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 105,3us   9,0us  0,02  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 429,4us  10,6us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,4us  13,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 340,7us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,0us   8,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  42,8us  11,3us  0,01  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 505,0us  10,9us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  14,1us  19,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 398,1us   1,3us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,6us  14,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   2,1ms  17,6us  0,39  0,00   22    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 281,3us   8,4us  0,05  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,5us   8,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 158,8us   0,9us  0,03  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,9us   4,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 834,7us  14,6us  0,16  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 184,0us   9,9us  0,03  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,4us  13,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000  93,6us   1,1us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,8us   6,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 243,4us   8,6us  0,05  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 156,6us  11,6us  0,03  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,1us  13,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000  87,3us   1,1us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,5us   9,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 181,2us  13,7us  0,03  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 340,7us  10,9us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,6us  14,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 211,5us   1,0us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,5us   9,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 177,5us  14,0us  0,03  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 411,0us  12,2us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,8us  12,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 329,9us   1,1us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,8us   9,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 413,1us  17,2us  0,08  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 389,5us  25,3us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,9us  14,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 303,8us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,8us   8,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 354,4us  13,8us  0,07  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 402,4us  12,0us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  16,7us  11,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 286,9us   1,1us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,5us   7,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,1ms  15,2us  0,21  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 372,6us   5,2us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,8us   5,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 236,1us   0,7us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  15,2us   3,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 442,5us  10,4us  0,08  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 536,5us  24,7us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  22,5us  18,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 449,5us   1,4us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,1us  11,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,3ms  13,4us  0,25  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 427,4us  13,2us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,3us  13,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 326,4us   1,3us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  13,2us  10,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  49,6us  14,2us  0,01  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 465,3us  26,8us  0,09  0,01    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  21,9us  16,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 257,8us   1,6us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,7us   7,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 602,3us  13,8us  0,11  0,00   24    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 423,0us   8,0us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  14,9us   7,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 277,6us   0,7us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,3us   5,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   2,9ms  12,9us  0,54  0,00   27    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 450,6us   4,8us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,4us   4,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 335,3us   0,7us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,8us   2,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 100,3us  10,7us  0,02  0,00   28    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 299,3us  10,9us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,4us  13,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 226,8us   1,4us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,6us   9,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 221,7us  18,6us  0,04  0,00   28    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 182,8us  10,5us  0,03  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  17,0us  11,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 113,4us   1,5us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  17,3us  10,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,4ms  13,6us  0,25  0,00   32    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 412,7us  12,8us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,0us  14,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 320,7us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,1us   9,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 764,8us 116,5us  0,14  0,02   32    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 416,3us   9,7us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,8us  17,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 303,1us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,4us   7,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,1ms  15,1us  0,21  0,00   32    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 172,9us   8,9us  0,03  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,6us  12,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000  84,6us   1,2us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,8us   6,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  42,9us  11,1us  0,01  0,00   32    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 442,6us   9,5us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  13,5us  20,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 297,7us   0,9us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,3us   7,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  58,9us  11,8us  0,01  0,00   33    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 444,4us  10,5us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,0us  16,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 329,5us   1,2us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,8us   8,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 316,7us  15,2us  0,06  0,00   34    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 415,7us   8,6us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,4us  10,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 275,5us   0,8us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,6us   6,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   4,1ms  20,1us  0,77  0,00   35    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 438,8us   9,9us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,8us  19,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 352,2us   1,0us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,6us   9,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,0ms  13,9us  0,20  0,00   35    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 717,1us  20,5us  0,13  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  13,9us  19,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 400,9us   1,3us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  13,5us  10,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 365,7us  10,3us  0,07  0,00   35    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 445,9us  10,5us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,1us  13,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 332,2us   1,2us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,7us   8,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  61,1us  12,9us  0,01  0,00   35    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 435,7us  10,5us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,6us  14,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 348,6us   1,0us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,7us   9,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 171,3us  14,6us  0,03  0,00   35    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 189,4us   8,8us  0,04  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,2us  11,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000  89,5us   0,9us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,5us   5,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 541,1us  12,7us  0,10  0,00   37    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 371,3us   7,3us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,9us   7,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 229,5us   1,0us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,4us   5,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  89,9us  11,7us  0,02  0,00   38    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 407,4us   8,0us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,9us   9,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 292,7us   1,0us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,1us   7,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 184,3us  13,6us  0,03  0,00   38    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 423,8us  10,8us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,4us  16,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 315,4us   1,3us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,3us   9,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  34,5us  16,2us  0,01  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 355,2us   9,6us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,4us  12,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 251,7us   0,9us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,0us   7,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  51,8us   9,4us  0,01  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 397,2us  12,4us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,6us  14,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 305,8us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,6us  11,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 132,0us  13,7us  0,02  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 425,5us   7,2us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,5us   7,3us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 316,1us   1,1us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,0us   5,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 289,6us  21,1us  0,05  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 539,4us  25,3us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,2us  20,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 434,5us   1,1us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,4us   9,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,8ms  17,2us  0,33  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 501,4us  11,6us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  13,3us  13,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 452,3us   1,1us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,5us   9,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   3,0ms  22,2us  0,56  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 206,2us  10,5us  0,04  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  22,2us  17,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 104,5us   1,2us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,6us  10,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 219,4us   8,6us  0,04  0,00   39    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 384,1us   6,9us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,5us   5,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 283,3us   0,8us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,7us   4,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 946,4us  13,0us  0,18  0,00   41    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 419,7us   9,9us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,0us  12,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 335,1us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,9us   8,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 372,6us  12,3us  0,07  0,00   41    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 414,1us  10,6us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,3us  11,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 291,3us   1,0us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,3us   9,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 176,4us  11,5us  0,03  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 241,4us   9,1us  0,05  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,9us  11,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 120,6us   1,5us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,3us   6,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 697,0us  17,0us  0,13  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 507,4us  10,8us  0,10  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,5us  18,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 416,3us   1,8us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,6us   9,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 389,2us  12,3us  0,07  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 340,8us   9,0us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,9us   9,2us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 239,4us   1,0us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  12,0us   6,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 184,9us  15,8us  0,03  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 414,4us  10,2us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,4us  15,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 320,8us   1,0us  0,06  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,7us   8,1us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   2,2ms  18,4us  0,41  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000   5,3ms  64,7us  1,00  0,01    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,7us  11,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 377,7us   1,6us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  11,8us   9,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   2,0ms  19,2us  0,38  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 165,9us  13,0us  0,03  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,0us  13,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000  86,0us   0,9us  0,02  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,7us   8,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  57,6us   8,4us  0,01  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 476,0us  11,3us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  10,2us  13,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 359,2us   1,0us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   9,9us   8,0us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  24,2us  11,0us  0,00  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 370,4us   9,4us  0,07  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,4us  11,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 261,1us   0,9us  0,05  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,6us   7,4us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 112,1us  15,1us  0,02  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 332,1us   8,2us  0,06  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0   9,8us   7,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 230,9us   0,8us  0,04  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0   8,8us   4,7us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000   1,2ms  14,8us  0,22  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 504,5us  12,6us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,9us  13,6us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 450,1us   1,6us  0,08  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  13,2us  10,5us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  23,4us  11,1us  0,00  0,00   44    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 448,6us  11,7us  0,08  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  11,4us  17,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 364,7us   1,0us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,7us   9,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000 249,7us  11,1us  0,05  0,00   46    F32LE 1 24000  = HELLDIVERS™ 2
+R   45    256  48000 467,9us  10,3us  0,09  0,00    0    S24LE 2 48000 alsa_output.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.analog-stereo
+R   78      0      0  12,1us  15,8us  0,00  0,00    0     F32P 2 48000  + easyeffects_sink
+R   59    256  48000 365,1us   1,0us  0,07  0,00    0    S24LE 1 48000 alsa_input.usb-Apple__Inc._EarPods_RKWHNGQ5FW-00.mono-fallback
+R   79      0      0  10,4us   8,9us  0,00  0,00    0     F32P 2 48000  + easyeffects_source
+R  250    240  24000  30,7us  13,1us  0,01  0,00   46    F32LE 1 24000  = HELLDIVERS™ 2
