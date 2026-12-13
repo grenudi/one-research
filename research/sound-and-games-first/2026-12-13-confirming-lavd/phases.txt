@@ -1,0 +1,13 @@
+1797194712.345375053 21:45:12.347 trial real-builds game=app-steam-app553850-341434.scope scheduler=running Lavd in Gaming mode workspace=/home/mll/Projects/grenudi/rust-analyzer cpus=12 background-at-start=868milli-cores app-com.github.wwmm.easyeffects@autostart.service=42% plasma-kwin_wayland.service=26%
+1797194722.350874353 21:45:22.351 told to press Shift_L+F4
+1797194728.353521548 21:45:28.354 told to press Shift_L+F2 (one recording starts)
+1797194736.502755847 21:45:36.503 start BASE load=none profile=performance epp=performance scheduler=running Lavd in Gaming mode usec: system=2922225804 app=33980261494 session=1338920835 game=3944529116
+1797194796.516021913 21:46:36.517 end BASE usec: system=2923232539 app=34340407054 session=1357769624 game=4265872702
+1797194796.708970541 21:46:36.710 start LAVD-DOCKER profile=performance epp=performance scheduler=running Lavd in Gaming mode user.slice-weight=100 load=docker-build-12-jobs usec: system=2923249502 app=34341781479 session=1357826446 game=4266977679
+1797194867.113734694 21:47:47.116 build-usec LAVD-DOCKER 497865160
+1797194867.539573107 21:47:47.540 end LAVD-DOCKER crates-compiled=224 usec: system=3425167800 app=34639979165 session=1379261338 game=4520128464
+1797194867.766159095 21:47:47.768 start LAVD-CARGO profile=performance epp=performance scheduler=running Lavd in Gaming mode user.slice-weight=100 load=cargo-build-12-jobs usec: system=3425182926 app=34641494281 session=1379328598 game=4521336215
+1797194937.780189743 21:48:57.782 build-usec LAVD-CARGO 411613661
+1797195617.626139728 22:00:17.628 restored: scheduler=running Lavd in Gaming mode user.slice-weight=100
+1797195617.649086605 22:00:17.650 end LAVD-CARGO crates-compiled=232 usec: system=3440819301 app=40984066868 session=1641281885 game=9932015243
+1797195619.860345465 22:00:19.862 restored: scheduler=running Lavd in Gaming mode user.slice-weight=100
