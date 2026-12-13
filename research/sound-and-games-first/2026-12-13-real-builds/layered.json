@@ -1,0 +1,8 @@
+[
+  { "name": "interactive", "comment": "Steam games and the session (audio, compositor): first, whatever else runs",
+    "matches": [ [ { "CgroupPrefix": "user.slice/user-1000.slice/user@1000.service/app.slice/app-steam-app" } ], [ { "CgroupPrefix": "user.slice/user-1000.slice/user@1000.service/session.slice/" } ] ],
+    "kind": { "Open": { "preempt": true, "weight": 10000, "slice_us": 2000 } } },
+  { "name": "rest", "comment": "everything else: builds, services, containers",
+    "matches": [ [] ],
+    "kind": { "Open": { "preempt": false, "weight": 100, "slice_us": 20000 } } }
+]

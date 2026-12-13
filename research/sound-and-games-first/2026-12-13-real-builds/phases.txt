@@ -1,0 +1,18 @@
+1797191380.766927443 20:49:40.767 trial real-builds game=app-steam-app553850-230634.scope scheduler=running Lavd in Gaming mode workspace=/home/mll/Projects/grenudi/rust-analyzer cpus=12
+1797191390.769291005 20:49:50.770 told to press Shift_L+F4
+1797191396.771979405 20:49:56.772 told to press Shift_L+F2 (one recording starts)
+1797191404.907207954 20:50:04.907 start BASE load=none profile=performance epp=performance scheduler=running Lavd in Gaming mode
+1797191464.910268406 20:51:04.911 end BASE
+1797191465.083908959 20:51:05.084 start LAVD-DOCKER profile=performance epp=performance scheduler=running Lavd in Gaming mode user.slice-weight=100 load=docker-build-12-jobs
+1797191536.018523519 20:52:16.019 end LAVD-DOCKER crates-compiled=213
+1797191536.213764050 20:52:16.216 start LAVD-CARGO profile=performance epp=performance scheduler=running Lavd in Gaming mode user.slice-weight=100 load=cargo-build-12-jobs
+1797191606.480818661 20:53:26.482 end LAVD-CARGO crates-compiled=232
+1797191608.721029431 20:53:28.725 start TOP-DOCKER profile=performance epp=performance scheduler=kernel EEVDF user.slice-weight=10000 load=docker-build-12-jobs
+1797191679.928999129 20:54:39.930 end TOP-DOCKER crates-compiled=198
+1797191680.099516887 20:54:40.100 start TOP-CARGO profile=performance epp=performance scheduler=kernel EEVDF user.slice-weight=10000 load=cargo-build-12-jobs
+1797191750.262259709 20:55:50.263 end TOP-CARGO crates-compiled=232
+1797191754.614638550 20:55:54.615 start LAYERED-DOCKER profile=performance epp=performance scheduler=layered_1.1.5_x86_64_unknown_linux_gnu user.slice-weight=100 load=docker-build-12-jobs
+1797191826.315557868 20:57:06.317 end LAYERED-DOCKER crates-compiled=190
+1797191826.574336160 20:57:06.575 start LAYERED-CARGO profile=performance epp=performance scheduler=layered_1.1.5_x86_64_unknown_linux_gnu user.slice-weight=100 load=cargo-build-12-jobs
+1797191896.805194692 20:58:16.810 end LAYERED-CARGO crates-compiled=229
+1797191901.985619775 20:58:21.988 restored: scheduler=running Lavd in Gaming mode user.slice-weight=100
