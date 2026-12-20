@@ -1,0 +1,15 @@
+identifier: #<syntax:add.rkt:3:9 add>
+#hasheq((bindings
+         .
+         (#hasheq((context . (#(1392 module) #(2787/2 module add)))
+                  (match? . #t)
+                  (module . #(add #<module-path-index='|expanded module|> 0))
+                  (name . add)
+                  (via . 2787/2))))
+        (context . (#(1392 module) #(2787/2 module add)))
+        (name . add))
+identifier-binding: (#<module-path-index='|expanded module|> add #<module-path-index='|expanded module|> add 0 0 0)
++ binding: (#<module-path-index:'#%runtime> + #<module-path-index:racket/base> + 0 0 0)
+module-compiled-imports: ((0 #<module-path-index:racket/base>))
+module-compiled-exports: (((0 (add ()))) ())
+module-compiled-submodules: ()

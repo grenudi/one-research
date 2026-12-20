@@ -1,0 +1,28 @@
+REGION                    MSECS  +GC     MEMK   COUNT
+  eval                    29.12   10   26,931       0
+    module                10.10    1    8,568      75
+    instantiate            9.24    9   12,000     206
+    resolver               6.94    0    3,734     548
+    requires               2.82    0    2,628     749
+
+  read                     4.15    0    4,618     136
+
+  compile                  2.66    0    2,947       0
+    module                 2.66    0    2,947       2
+      linklet              2.56    0    2,899       6
+
+  expand                   1.29    2      633       0
+    require                0.49    0      218       5
+    form-in-module/1       0.22    2       52       8
+      macro                0.03    0       22       3
+    module-begin           0.22    0      108       4
+      macro                0.06    0       28       2
+    local-expand           0.16    0      107       3
+      macro                0.04    0       22       3
+    top                    0.05    0       29       3
+    module                 0.04    0       25       1
+      scopes               0.01    0        8       4
+    form-in-module/2       0.04    0       16       2
+      macro                0.00    0        2       1
+    provide                0.02    0       75       2
+      macro                0.00    0        4       1

@@ -1,0 +1,8 @@
+linklet? #t  directory? #f
+add 2 3 via linklet instance: 5
+exports: (add)
+Chez says: 5
+vm-primitive inspect/object: #<procedure:inspect/object>
+Chez expand/optimize of (lambda (a b) (+ a b)):
+(lambda (a b) (($primitive 2 +) a b))
+(lambda (a b) (($primitive 3 +) a b))

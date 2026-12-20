@@ -1,0 +1,20 @@
+#lang racket/base
+(require syntax/modresolve)
+(dynamic-require "add.rkt" #f)
+(define p (string->path "/tmp/claude-1000/s/300139434453/scratchpad/racket-chain/add.rkt"))
+(printf "module->imports: ~s\n" (module->imports p))
+(printf "module->exports: ~s\n" (call-with-values (lambda () (module->exports p)) list))
+(printf "current-module-name-resolver: ~s\n" (current-module-name-resolver))
+(define (->mp r) (cond [(symbol? r) (list 'quote r)]
+                       [(and (pair? r) (symbol? (cadr r))) (list* 'submod (list 'quote (cadr r)) (cddr r))]
+                       [else r]))
+(define (->rel r) (cond [(symbol? r) #f] [(pair? r) (cadr r)] [else r]))
+(define seen (make-hash)) (define edges 0)
+(define (walk r)
+  (unless (hash-ref seen r #f)
+    (hash-set! seen r #t)
+    (for* ([ph (module->imports (->mp r))] [m (cdr ph)])
+      (set! edges (add1 edges))
+      (walk (resolve-module-path-index m (or (->rel r) p))))))
+(walk p)
+(printf "module graph from add.rkt (all phases): ~a modules, ~a import edges\n" (hash-count seen) edges)

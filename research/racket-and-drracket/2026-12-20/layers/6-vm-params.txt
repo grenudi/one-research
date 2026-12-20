@@ -1,0 +1,11 @@
+Chez Scheme Version 10.5.0
+(0 #t 1 #f #t ta6le 4 4 4 #f #t)
+#<procedure>
+processor-count: undefined;
+ cannot reference an identifier before its definition
+  in module: top-level
+  context...:
+   body of top-level
+(ta6le Linux HOST 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000 x86_64 12 #t #t)
+(8388608 4 #f)
+#<void>

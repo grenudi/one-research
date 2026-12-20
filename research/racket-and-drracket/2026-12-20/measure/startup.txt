@@ -1,0 +1,24 @@
+racket -n (core only) run 1: 0,05s elapsed, 65468 KB max RSS
+racket -n (core only) run 2: 0,05s elapsed, 66196 KB max RSS
+racket -n (core only) run 3: 0,05s elapsed, 65712 KB max RSS
+racket -l racket/base run 1: 0,07s elapsed, 67852 KB max RSS
+racket -l racket/base run 2: 0,07s elapsed, 67896 KB max RSS
+racket -l racket/base run 3: 0,07s elapsed, 68060 KB max RSS
+racket -l racket run 1: 0,19s elapsed, 105424 KB max RSS
+racket -l racket run 2: 0,19s elapsed, 105504 KB max RSS
+racket -l racket run 3: 0,19s elapsed, 104920 KB max RSS
+racket -l racket/gui/base run 1: Gtk-Message: 21:01:06.809: Failed to load module "appmenu-gtk-module"
+0,56s elapsed, 208768 KB max RSS
+racket -l racket/gui/base run 2: Gtk-Message: 21:01:07.354: Failed to load module "appmenu-gtk-module"
+0,54s elapsed, 207780 KB max RSS
+racket -l racket/gui/base run 3: Gtk-Message: 21:01:07.893: Failed to load module "appmenu-gtk-module"
+0,54s elapsed, 208500 KB max RSS
+racket -l typed/racket run 1: 0,36s elapsed, 144440 KB max RSS
+racket -l typed/racket run 2: 0,36s elapsed, 144792 KB max RSS
+racket -l typed/racket run 3: 0,36s elapsed, 144156 KB max RSS
+racket -l scribble/manual run 1: 0,36s elapsed, 146988 KB max RSS
+racket -l scribble/manual run 2: 0,35s elapsed, 147224 KB max RSS
+racket -l scribble/manual run 3: 0,35s elapsed, 146836 KB max RSS
+racket -l drracket/check-syntax run 1: 0,38s elapsed, 155832 KB max RSS
+racket -l drracket/check-syntax run 2: 0,39s elapsed, 156528 KB max RSS
+racket -l drracket/check-syntax run 3: 0,39s elapsed, 156068 KB max RSS

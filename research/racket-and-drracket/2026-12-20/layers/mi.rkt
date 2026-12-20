@@ -1,0 +1,11 @@
+#lang racket/base
+(require compiler/zo-parse racket/pretty)
+(define ns (make-base-namespace))
+(define stx (parameterize ([read-accept-reader #t]) (with-input-from-file "add.rkt" (lambda () (read-syntax "add.rkt")))))
+(define c (parameterize ([current-namespace ns] [current-compile-target-machine #f]) (compile stx)))
+(define bs (let ([o (open-output-bytes)]) (write c o) (get-output-bytes o)))
+(printf "machine-independent compiled bytes: ~a\n" (bytes-length bs))
+(pretty-write (zo-parse (open-input-bytes bs)))
+(define c2 (parameterize ([current-namespace ns]) (compile stx)))
+(define bs2 (let ([o (open-output-bytes)]) (write c2 o) (get-output-bytes o)))
+(printf "ta6le compiled bytes: ~a\n" (bytes-length bs2))

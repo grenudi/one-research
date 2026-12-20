@@ -1,0 +1,7 @@
+warning: tool "scribble" registered twice: "scribble" and #<path:/usr/share/racket/pkgs/scribble-lib/scribble>
+(module add racket/base
+  (#%module-begin
+   (module configure-runtime '#%kernel
+     (#%module-begin (#%require racket/runtime-config) (#%app configure '#f)))
+   (#%provide add)
+   (define-values (add) (lambda (a b) (#%app + a b)))))

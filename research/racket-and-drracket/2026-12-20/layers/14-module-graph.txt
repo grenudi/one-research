@@ -1,0 +1,4 @@
+module->imports: ((0 #<module-path-index:racket/base>))
+module->exports: (((0 (add ()))) ())
+current-module-name-resolver: #<procedure:standard-module-name-resolver>
+module graph from add.rkt (all phases): 125 modules, 608 import edges

@@ -1,0 +1,5 @@
+/usr/share/racket/collects/racket/private/list.rkt	446 lines	read 2 ms	expand 33 ms	check-syntax 169 ms	arrows 1294	tooltips 971	unused-require 2	annotations 3863
+/usr/share/racket/collects/racket/private/for.rkt	2824 lines	read 10 ms	expand 597 ms	check-syntax 1206 ms	arrows 7454	tooltips 6484	unused-require 2	annotations 20802
+/usr/share/racket/pkgs/drracket-core-lib/drracket/private/syncheck/gui.rkt	3170 lines	read 14 ms	expand 2121 ms	check-syntax 2410 ms	arrows 7824	tooltips 6299	unused-require 5	annotations 28130
+/usr/share/racket/pkgs/drracket-core-lib/drracket/private/unit.rkt	6005 lines	read 26 ms	expand 3892 ms	check-syntax 4458 ms	arrows 13732	tooltips 10947	unused-require 155	annotations 51500
+/usr/share/racket/pkgs/typed-racket-lib/typed-racket/base-env/base-env.rkt	3769 lines	read 27 ms	expand 1103 ms	check-syntax 4185 ms	arrows 20280	tooltips 18955	unused-require 0	annotations 69030

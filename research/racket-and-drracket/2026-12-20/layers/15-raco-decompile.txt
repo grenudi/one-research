@@ -1,0 +1,18 @@
+warning: tool "scribble" registered twice: "scribble" and #<path:/usr/share/racket/pkgs/scribble-lib/scribble>
+(module add ....
+  (require (lib "racket/base.rkt"))
+  '(recurs: (lib "racket/base.rkt"))
+  (provide add)
+  (define add
+    (lambda (a0 a1)
+      "/tmp/claude-1000/s/300139434453/scratchpad/racket-chain/add.rkt:3:1"
+      (#%machine-code
+       #"H\203\375\2uiH\211\371L\t\301\366\301\au\fL\211\305H\1\375p\4A\377e\0I\203nh\1u?M\211E\bI\211}\20I\203\305\30H\215\r \0\0\0I\211M\0\351p\236\3\373\17\37\200\0\0\0\0\210\0\0\0\0\0\0\0\215\1\0\0\0\0\0\0I\203\355\30M\213E\bI\213}\20\351\b\364\2\373\17\37\200\0\0\0\0\351\314_\1\373\17\37\200\0\0\0\0")))
+  (#%machine-code
+   #"I\203nh\1tEH\203\375\4u3M\213E\bH\277},-D\0\0\0\0H\276[g\221A\0\0\0\0I\274;Z\221A\0\0\0\0M\213|$\5H\307\305\3\0\0\0A\377d$\r\351\233`\1\373\17\37\200\0\0\0\0\351\277\204\1\373\17\37\200\0\0\0\0")
+  (module (add configure-runtime) ....
+    (require '#%kernel (lib "racket/runtime-config.rkt"))
+    '(recurs: (lib "racket/runtime-config.rkt"))
+    (provide)
+    (#%machine-code
+     #"I\203nh\1tvH\203\375\4udM9nHvPI\307\300\16\0\0\0I\203\305\bI\274kH\211A\0\0\0\0M\213|$\5H\215\r \0\0\0I\211M\0H\307\305\1\0\0\0A\377d$\r\205\0\0\0\0\0\0\0\5\0\0\0\0\0\0\0I\203\355\bH\307\305.\0\0\0A\377e\0\350\30G\1\373\17\37\200\0\0\0\0\353\242\351zP\1\373\17\37\200\0\0\0\0\351\236t\1\373\17\37\200\0\0\0\0")))

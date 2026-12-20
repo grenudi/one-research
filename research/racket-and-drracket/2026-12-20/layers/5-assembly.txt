@@ -1,0 +1,1842 @@
+;; compile-linklet: phase: 0
+;; compile-linklet: module: #f
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.top-level-bind! .top-level-require!) (.mpi-vector .syntax-literals)
+    (.namespace .phase .self .inspector .bulk-binding-registry
+      .set-transformer!)
+    (make-base-namespace) (compile) (read-accept-reader)
+    (read-syntax current-namespace)
+    (with-input-from-file.1.unreadable:with-input-from-file.1
+      with-input-from-file47.1.unreadable:with-input-from-file47.1))
+  ()
+  (with-continuation-mark
+    parameterization-key
+    (extend-parameterization
+      (continuation-mark-set-first #f parameterization-key)
+      current-namespace
+      (make-base-namespace))
+    (let-values ()
+      (void
+        (compile
+          (let-values ([(temp1_1) "add.rkt"]
+                       [(temp2_2)
+                        (lambda ()
+                          (begin
+                            (read-accept-reader #t)
+                            (read-syntax "add.rkt")))])
+            (if (variable-reference-constant?
+                  (#%variable-reference
+                    with-input-from-file47.1.unreadable:with-input-from-file47.1))
+                (with-input-from-file.1.unreadable:with-input-from-file.1
+                  'binary
+                  temp1_1
+                  temp2_2)
+                (with-input-from-file47.1.unreadable:with-input-from-file47.1
+                  temp1_1
+                  temp2_2))))))))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .top-level-bind!1
+         .top-level-require!2 .mpi-vector3 .syntax-literals4
+         .namespace5 .phase6 .self7 .inspector8
+         .bulk-binding-registry9 .set-transformer!10
+         make-base-namespace11 compile12 read-accept-reader13
+         read-syntax14 current-namespace15 with-input-from-file.116
+         with-input-from-file47.117)
+  (with-continuation-mark*
+    authentic
+    parameterization-key
+    (let ([app_18 (continuation-mark-set-first
+                    #f
+                    parameterization-key)])
+      (extend-parameterization
+        app_18
+        current-namespace15
+        (#%app/value make-base-namespace11)))
+    (void
+      (let ([app_19 (variable-ref/no-check compile12)])
+        (#%app
+          app_19
+          (let ([temp1_1 "add.rkt"])
+            (let ([temp2_2 (#%name
+                             \x5B;
+                             (lambda ()
+                               (begin
+                                 (#%app
+                                   (variable-ref/no-check
+                                     read-accept-reader13)
+                                   #t)
+                                 (read-syntax14 "add.rkt"))))])
+              (with-input-from-file.116 'binary temp1_1 temp2_2))))))))
+;; compile-linklet: passes: assembly
+;; ---------------------
+output of np-generate-code (assembly):
+
+entry.24:
+0:       cmpi           (imm 18), %ac0
+4:       bne            lf.17(962)
+dcl.25:
+10:      mov            (disp 72 %sfp), %cp
+14:      cmp            %sfp, $esp
+18:      bls            overflowed.16(931)
+post-overflow-check.0:
+24:      subi           (imm 1), $trap
+29:      beq            lt.15(860)
+ej.1:
+35:      movi           (imm 6), %r8
+42:      movi           (literal 0 (object parameterization.n1kcvqw4c9hh8t3fi3659ci94-1)), %rdi
+52:      movi           (imm 6), %rsi
+59:      mov            %cp, (disp 72 %sfp)
+63:      addi           (imm 120), %sfp
+docall.26:
+67:      movi           (literal 0 (object continuation-mark-set-first.rkt-rumble.sls-continuation-mark-set-first-0)), %xp
+77:      mov            (disp 5 %xp), %cp
+82:      lea            (riprel 32), %rcx
+89:      mov            %rcx, (disp 0 %sfp)
+93:      movi           (imm 3), %ac0
+100:     jmp            (disp 13 %xp)
+rpl.27:
+105:     code-top-link  
+113:     mrv pt:        (16128 15 error)
+121:     subi           (imm 120), %sfp
+125:     mov            (disp 72 %sfp), %cp
+129:     mov            %ac0, %r8
+132:     mov            %r8, (disp 8 %sfp)
+136:     addi           (imm 120), %sfp
+docall.28:
+140:     lea            (riprel 27), %rcx
+147:     mov            %rcx, (disp 0 %sfp)
+151:     xor            %ac0, %ac0
+154:     jmp            (disp 3 %cp)
+rpl.29:
+158:     code-top-link  
+166:     mrv pt:        (15873 15 error)
+174:     subi           (imm 120), %sfp
+178:     mov            (disp 8 %sfp), %r8
+182:     mov            %ac0, %rsi
+185:     mov            (disp 104 %sfp), %rdi
+189:     addi           (imm 120), %sfp
+docall.30:
+193:     movi           (literal 0 (object extend-parameterization.rkt-rumble.sls-extend-parameterization-0)), %xp
+203:     mov            (disp 5 %xp), %cp
+208:     lea            (riprel 32), %rcx
+215:     mov            %rcx, (disp 0 %sfp)
+219:     movi           (imm 3), %ac0
+226:     jmp            (disp 13 %xp)
+rpl.31:
+231:     code-top-link  
+239:     mrv pt:        (11776 15 error)
+247:     subi           (imm 120), %sfp
+251:     mov            %ac0, %rsi
+254:     movi           (literal 97 (library-code #(libspec dounderflow 164))), %rcx
+264:     cmp            %rcx, (disp 0 %sfp)
+268:     bne            lf.14(597)
+lt.32:
+274:     mov            $stack-link, %rcx
+281:     mov            $attachments, %rdx
+288:     cmp            %rdx, (disp 59 %rcx)
+292:     bne            lf.13(522)
+lt.33:
+298:     movi           (imm 6), %r8
+ej.2:
+305:     cmpi           (imm 6), %r8
+309:     bne            lt.12(428)
+lf.34:
+315:     lea            (disp -7 %ap), %xp
+319:     addi           (imm 16), %ap
+323:     cmp            %ap, $eap
+327:     bcs            Lget-room.11(392)
+ej.5:
+333:     mov            %xp, %ac0
+336:     movi           (literal 0 (object parameterization.n1kcvqw4c9hh8t3fi3659ci94-1)), %rcx
+346:     mov            %rcx, (disp 7 %ac0)
+350:     mov            %rsi, (disp 15 %ac0)
+ej.4:
+354:     mov            $attachments, %rcx
+361:     lea            (disp -7 %ap), %xp
+365:     addi           (imm 16), %ap
+369:     cmp            %ap, $eap
+373:     bcs            Lget-room.10(328)
+ej.6:
+379:     mov            %ac0, (disp 7 %xp)
+384:     mov            %rcx, (disp 15 %xp)
+389:     mov            %xp, $attachments
+396:     mov            (disp 80 %sfp), %rcx
+400:     mov            (disp 9 %rcx), %cp
+404:     lea            (disp -3 %ap), %xp
+408:     addi           (imm 32), %ap
+412:     cmp            %ap, $eap
+416:     bcs            Lget-room.9(267)
+ej.7:
+422:     mov            %xp, %rsi
+425:     movi           (literal 65 (code #($c-func (...) #f #f #f) 0 2 "[" ...)), %rcx
+435:     mov            %rcx, (disp 3 %rsi)
+439:     mov            (disp 96 %sfp), %rcx
+443:     mov            %rcx, (disp 11 %rsi)
+447:     mov            (disp 88 %sfp), %rcx
+451:     mov            %rcx, (disp 19 %rsi)
+455:     movi           (literal 0 (object binary)), %r8
+465:     movi           (literal 0 (object "add.rkt")), %rdi
+475:     mov            %cp, (disp 8 %sfp)
+479:     addi           (imm 16), %sfp
+docall.35:
+483:     mov            (disp 96 %sfp), %cp
+487:     lea            (riprel 31), %rcx
+494:     mov            %rcx, (disp 0 %sfp)
+498:     movi           (imm 3), %ac0
+505:     jmp            (disp 3 %cp)
+rpl.36:
+509:     code-top-link  
+517:     mrv pt:        (1 2 error)
+525:     subi           (imm 16), %sfp
+529:     mov            (disp 8 %sfp), %cp
+533:     mov            %cp, %rcx
+536:     andi           (imm 7), %rcx
+540:     cmpi           (imm 5), %rcx
+544:     beq            ej.8(83)
+lf.37:
+546:     mov            %cp, %r8
+549:     movi           (imm 8), %rdi
+556:     mov            %ac0, (disp 16 %sfp)
+560:     addi           (imm 24), %sfp
+docall.38:
+564:     movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+574:     mov            (disp 5 %xp), %cp
+579:     lea            (riprel 32), %rcx
+586:     mov            %rcx, (disp 0 %sfp)
+590:     movi           (imm 2), %ac0
+597:     jmp            (disp 13 %xp)
+rpl.39:
+602:     code-top-link  
+610:     mrv pt:        (2 3 error)
+618:     subi           (imm 24), %sfp
+622:     mov            %ac0, %cp
+625:     mov            (disp 16 %sfp), %ac0
+ej.8:
+629:     mov            %ac0, %r8
+632:     addi           (imm 8), %sfp
+docall.40:
+636:     lea            (riprel 31), %rcx
+643:     mov            %rcx, (disp 0 %sfp)
+647:     movi           (imm 1), %ac0
+654:     jmp            (disp 3 %cp)
+rpl.41:
+658:     code-top-link  
+666:     mrv pt:        (0 1 error)
+674:     subi           (imm 8), %sfp
+678:     movi           (imm 46), %ac0
+685:     jmp            (disp 0 %sfp)
+Lget-room.9:
+689:     movi           (imm 4294967295), %xp
+699:     call           %xp
+702:     relocation:    (x86_64-call 65 (library-code #(libspec get-room 178)))
+702:     bra            ej.7(-285)
+Lget-room.10:
+707:     movi           (imm 4294967295), %xp
+717:     call           %xp
+720:     relocation:    (x86_64-call 65 (library-code #(libspec get-room 178)))
+720:     bra            ej.6(-346)
+Lget-room.11:
+725:     movi           (imm 4294967295), %xp
+735:     call           %xp
+738:     relocation:    (x86_64-call 65 (library-code #(libspec get-room 178)))
+738:     bra            ej.5(-410)
+lt.12:
+743:     movi           (literal 0 (object parameterization.n1kcvqw4c9hh8t3fi3659ci94-1)), %rdi
+753:     addi           (imm 120), %sfp
+docall.42:
+757:     movi           (literal 0 (object mark-frame-update.rkt-rumble.sls-mark-frame-update-0)), %xp
+767:     mov            (disp 5 %xp), %cp
+772:     lea            (riprel 32), %rcx
+779:     mov            %rcx, (disp 0 %sfp)
+783:     movi           (imm 3), %ac0
+790:     jmp            (disp 13 %xp)
+rpl.43:
+795:     code-top-link  
+803:     mrv pt:        (11776 15 error)
+811:     subi           (imm 120), %sfp
+815:     bra            ej.4(-466)
+lf.13:
+820:     cmpi           (imm 6), (disp 59 %rcx)
+825:     bne            lf.3(24)
+lt.44:
+827:     movi           (imm 6), %r8
+834:     movi           (imm 4294967295), %td
+844:     call           %td
+846:     relocation:    (x86_64-call 65 (library-code #(libspec reify-1cc 542)))
+846:     bra            ej.2(-546)
+lf.3:
+851:     mov            (disp 15 %rdx), %rcx
+855:     mov            %rcx, $attachments
+862:     mov            (disp 7 %rdx), %r8
+866:     bra            ej.2(-566)
+lf.14:
+871:     movi           (imm 6), %r8
+878:     movi           (imm 4294967295), %td
+888:     call           %td
+890:     relocation:    (x86_64-call 65 (library-code #(libspec reify-1cc 542)))
+890:     bra            ej.2(-590)
+lt.15:
+895:     mov            %cp, (disp 72 %sfp)
+899:     addi           (imm 120), %sfp
+docall.45:
+903:     lea            (riprel 32), %rcx
+910:     mov            %rcx, (disp 0 %sfp)
+914:     movi           (imm 4294967295), %ts
+924:     jmp            %ts
+926:     relocation:    (x86_64-jump 65 (library-code #(libspec event 32816)))
+rpl.46:
+926:     code-top-link  
+934:     mrv pt:        (16128 15 continue)
+mrvl.47:
+942:     subi           (imm 120), %sfp
+946:     mov            (disp 72 %sfp), %cp
+950:     bra            ej.1(-920)
+overflowed.16:
+955:     movi           (imm 4294967295), %ts
+965:     call           %ts
+967:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+967:     bra            post-overflow-check.0(-948)
+lf.17:
+972:     movi           (imm 4294967295), %ts
+982:     jmp            %ts
+984:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+984:     <end>
+
+[: 
+entry.48:
+0:       subi           (imm 1), $trap
+5:       beq            lt.23(240)
+ej.49:
+11:      cmpi           (imm 0), %ac0
+15:      bne            lf.22(218)
+dcl.50:
+21:      mov            %cp, (disp 8 %sfp)
+25:      cmp            %sfp, $esp
+29:      bls            overflowed.21(187)
+post-overflow-check.18:
+35:      mov            (disp 8 %sfp), %rcx
+39:      mov            (disp 19 %rcx), %rcx
+43:      mov            (disp 9 %rcx), %r8
+47:      mov            %r8, %rcx
+50:      andi           (imm 7), %rcx
+54:      cmpi           (imm 5), %rcx
+58:      bne            lf.20(85)
+lt.51:
+60:      mov            %r8, %cp
+ej.19:
+63:      movi           (imm 14), %r8
+70:      addi           (imm 16), %sfp
+docall.52:
+74:      lea            (riprel 31), %rcx
+81:      mov            %rcx, (disp 0 %sfp)
+85:      movi           (imm 1), %ac0
+92:      jmp            (disp 3 %cp)
+rpl.53:
+96:      code-top-link  
+104:     mrv pt:        (1 2 continue)
+mrvl.54:
+112:     subi           (imm 16), %sfp
+116:     movi           (literal 0 (object "add.rkt")), %r8
+126:     mov            (disp 8 %sfp), %rcx
+130:     mov            (disp 11 %rcx), %cp
+134:     movi           (imm 1), %ac0
+141:     jmp            (disp 3 %cp)
+lf.20:
+145:     movi           (imm 8), %rdi
+152:     addi           (imm 16), %sfp
+docall.55:
+156:     movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+166:     mov            (disp 5 %xp), %cp
+171:     lea            (riprel 32), %rcx
+178:     mov            %rcx, (disp 0 %sfp)
+182:     movi           (imm 2), %ac0
+189:     jmp            (disp 13 %xp)
+rpl.56:
+194:     code-top-link  
+202:     mrv pt:        (1 2 error)
+210:     subi           (imm 16), %sfp
+214:     mov            %ac0, %cp
+217:     bra            ej.19(-159)
+overflowed.21:
+222:     movi           (imm 4294967295), %ts
+232:     call           %ts
+234:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+234:     bra            post-overflow-check.18(-204)
+lf.22:
+239:     movi           (imm 4294967295), %ts
+249:     jmp            %ts
+251:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+lt.23:
+251:     movi           (imm 4294967295), %ts
+261:     jmp            %ts
+263:     relocation:    (x86_64-jump 65 (library-code #(libspec event-detour 180)))
+263:     <end [>
+
+dcl.57:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.get-syntax-literal!) (.set-transformer!) (configure)) ()
+  (void) (configure #f) (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 configure3)
+  (print-as-expression #t)
+  '#<void>)
+;; compile-linklet: passes: assembly
+;; ---------------------
+
+;; expression #1
+($lambda/lift-barrier
+  (instance-variable-reference
+    \x2E;get-syntax-literal!1
+    \x2E;set-transformer!2
+    configure3)
+  (print-as-expression #t)
+  '#<void>)
+output of np-generate-code (assembly):
+
+entry.62:
+0:       subi           (imm 1), $trap
+5:       beq            lt.61(118)
+ej.63:
+7:       cmpi           (imm 4), %ac0
+11:      bne            lf.60(100)
+dcl.64:
+13:      cmp            %sfp, $esp
+17:      bls            overflowed.59(80)
+post-overflow-check.58:
+19:      movi           (imm 14), %r8
+26:      addi           (imm 8), %sfp
+docall.65:
+30:      movi           (literal 0 (object \x31;/print-as-expression.rkt-io.sls-1/print-as-expression-0)), %xp
+40:      mov            (disp 5 %xp), %cp
+45:      lea            (riprel 32), %rcx
+52:      mov            %rcx, (disp 0 %sfp)
+56:      movi           (imm 1), %ac0
+63:      jmp            (disp 13 %xp)
+rpl.66:
+68:      code-top-link  
+76:      mrv pt:        (0 1 continue)
+mrvl.67:
+84:      subi           (imm 8), %sfp
+88:      movi           (imm 46), %ac0
+95:      jmp            (disp 0 %sfp)
+overflowed.59:
+99:      movi           (imm 4294967295), %ts
+109:     call           %ts
+111:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+111:     bra            post-overflow-check.58(-94)
+lf.60:
+113:     movi           (imm 4294967295), %ts
+123:     jmp            %ts
+125:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+lt.61:
+125:     movi           (imm 4294967295), %ts
+135:     jmp            %ts
+137:     relocation:    (x86_64-jump 65 (library-code #(libspec event-detour 180)))
+137:     <end>
+
+dcl.68:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: decl
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize)
+    (.mpi-vector))
+  (self-mpi requires recur-requires flattened-requires
+    provides phase-to-link-modules portal-stxes)
+  (define-values (self-mpi)
+    (unsafe-vector*-ref .mpi-vector 1))
+  (define-values (requires)
+    (let-values ([(data)
+                  '#(#() #() #()
+                     #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 3 0
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 2
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 ()))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (recur-requires) '((#f #t)))
+  (define-values (flattened-requires) '#f)
+  (define-values (provides)
+    (let-values ([(data) '#(#() #() #() #(#1vs(1)))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (phase-to-link-modules)
+    (hasheqv
+      0
+      (list (module-use (unsafe-vector*-ref .mpi-vector 0) 0))))
+  (define-values (portal-stxes) '#1vs(0)))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7
+         self-mpi8 requires9 recur-requires10 flattened-requires11
+         provides12 phase-to-link-modules13 portal-stxes14)
+  (define self-mpi
+    (unsafe-vector*-ref (variable-ref/no-check .mpi-vector7) 1))
+  (define effect20
+    (begin
+      (variable-set!/define self-mpi8 self-mpi 'constant)
+      (void)))
+  (define requires
+    (let ([data '#(#() #() #()
+                   #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 3 0
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 2
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 ()))])
+      (let ([app_15 (variable-ref/no-check deserialize6)])
+        (let ([app_16 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_17 (unsafe-vector*-ref data 0)])
+            (let ([app_18 (unsafe-vector*-ref data 1)])
+              (let ([app_19 (unsafe-vector*-ref data 2)])
+                (#%app app_15 app_16 #f #f '0 app_17 '0 app_18 app_19
+                  (unsafe-vector*-ref data 3)))))))))
+  (define recur-requires '((#f #t)))
+  (define flattened-requires '#f)
+  (define effect26
+    (begin
+      (variable-set!/define requires9 requires 'constant)
+      (void)))
+  (define effect27
+    (begin
+      (variable-set!/define
+        recur-requires10
+        recur-requires
+        'constant)
+      (void)))
+  (define effect28
+    (begin
+      (variable-set!/define
+        flattened-requires11
+        flattened-requires
+        'constant)
+      (void)))
+  (define provides
+    (let ([data '#(#() #() #() #(#1vs(1)))])
+      (let ([app_21 (variable-ref/no-check deserialize6)])
+        (let ([app_22 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_23 (unsafe-vector*-ref data 0)])
+            (let ([app_24 (unsafe-vector*-ref data 1)])
+              (let ([app_25 (unsafe-vector*-ref data 2)])
+                (#%app app_21 app_22 #f #f '0 app_23 '0 app_24 app_25
+                  (unsafe-vector*-ref data 3)))))))))
+  (define effect30
+    (begin
+      (variable-set!/define provides12 provides 'constant)
+      (void)))
+  (define phase-to-link-modules
+    (hasheqv
+      0
+      (list
+        (let ([app_29 (variable-ref/no-check module-use5)])
+          (#%app
+            app_29
+            (unsafe-vector*-ref (variable-ref/no-check .mpi-vector7) 0)
+            0)))))
+  (define portal-stxes '#1vs(0))
+  (variable-set!/define
+    phase-to-link-modules13
+    phase-to-link-modules
+    'constant)
+  (variable-set!/define
+    portal-stxes14
+    portal-stxes
+    'constant))
+;; compile-linklet: passes: assembly
+;; ---------------------
+
+;; expression #1
+($lambda/lift-barrier
+  (instance-variable-reference deserialize-module-path-indexes1
+    syntax-module-path-index-shift2 syntax-shift-phase-level3
+    force-syntax-object4 module-use5 deserialize6
+    \x2E;mpi-vector7 self-mpi8 requires9 recur-requires10
+    flattened-requires11 provides12 phase-to-link-modules13
+    portal-stxes14)
+  (define self-mpi
+    (unsafe-vector*-ref
+      (variable-ref/no-check \x2E;mpi-vector7)
+      1))
+  (define effect20
+    (begin
+      (variable-set!/define self-mpi8 self-mpi 'constant)
+      .
+      #0=((void))))
+  (define requires
+    (let ([data '#(#1=#() #1# #1#
+                   #(#[#{keyword dhghafpy3v03qbye1a9lwf-0} cons]
+                     #[#{keyword dhghafpy3v03qbye1a9lwf-0} list] 3 0
+                     #2=#[#{keyword dhghafpy3v03qbye1a9lwf-0} mpi] 2 #2# 0
+                     ()))])
+      (let ([app_15 (variable-ref/no-check deserialize6)])
+        (let ([app_16 (variable-ref/no-check \x2E;mpi-vector7)])
+          (let ([app_17 (unsafe-vector*-ref data 0)])
+            (let ([app_18 (unsafe-vector*-ref data 1)])
+              (let ([app_19 (unsafe-vector*-ref data 2)])
+                (\x23;%app app_15 app_16 #f #f '0 app_17 '0 app_18 app_19
+                  (unsafe-vector*-ref data 3)))))))))
+  (define recur-requires '((#f #t)))
+  (define flattened-requires '#f)
+  (define effect26
+    (begin
+      (variable-set!/define requires9 requires 'constant)
+      .
+      #0#))
+  (define effect27
+    (begin
+      (variable-set!/define
+        recur-requires10
+        recur-requires
+        'constant)
+      .
+      #0#))
+  (define effect28
+    (begin
+      (variable-set!/define
+        flattened-requires11
+        flattened-requires
+        'constant)
+      .
+      #0#))
+  (define provides
+    (let ([data '#(#1# #1# #1# #(#1vs(1)))])
+      (let ([app_21 (variable-ref/no-check deserialize6)])
+        (let ([app_22 (variable-ref/no-check \x2E;mpi-vector7)])
+          (let ([app_23 (unsafe-vector*-ref data 0)])
+            (let ([app_24 (unsafe-vector*-ref data 1)])
+              (let ([app_25 (unsafe-vector*-ref data 2)])
+                (\x23;%app app_21 app_22 #f #f '0 app_23 '0 app_24 app_25
+                  (unsafe-vector*-ref data 3)))))))))
+  (define effect30
+    (begin
+      (variable-set!/define provides12 provides 'constant)
+      .
+      #0#))
+  (define phase-to-link-modules
+    (hasheqv
+      0
+      (list
+        (let ([app_29 (variable-ref/no-check module-use5)])
+          (\x23;%app
+            app_29
+            (unsafe-vector*-ref
+              (variable-ref/no-check \x2E;mpi-vector7)
+              0)
+            0)))))
+  (define portal-stxes '#1vs(0))
+  (variable-set!/define
+    phase-to-link-modules13
+    phase-to-link-modules
+    'constant)
+  (variable-set!/define
+    portal-stxes14
+    portal-stxes
+    'constant))
+output of np-generate-code (assembly):
+
+entry.82:
+0:       cmpi           (imm 15), %ac0
+4:       bne            lf.81(1461)
+dcl.83:
+10:      mov            (disp 48 %sfp), %r8
+14:      cmp            %sfp, $esp
+18:      bls            overflowed.80(1430)
+post-overflow-check.69:
+24:      subi           (imm 1), $trap
+29:      beq            lt.79(1359)
+ej.70:
+35:      mov            (disp 40 %sfp), %rcx
+39:      mov            (disp 9 %rcx), %rcx
+43:      mov            (disp 17 %rcx), %rdi
+47:      movi           (literal 0 (object constant)), %rsi
+57:      addi           (imm 104), %sfp
+docall.84:
+61:      movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+71:      mov            (disp 5 %xp), %cp
+76:      lea            (riprel 32), %rcx
+83:      mov            %rcx, (disp 0 %sfp)
+87:      movi           (imm 3), %ac0
+94:      jmp            (disp 13 %xp)
+rpl.85:
+99:      code-top-link  
+107:     mrv pt:        (4060 13 continue)
+mrvl.86:
+115:     subi           (imm 104), %sfp
+119:     mov            (disp 32 %sfp), %rcx
+123:     mov            (disp 9 %rcx), %r8
+127:     mov            (disp 40 %sfp), %rcx
+131:     mov            (disp 9 %rcx), %rcx
+135:     mov            %r8, %rdx
+138:     andi           (imm 7), %rdx
+142:     cmpi           (imm 5), %rdx
+146:     bne            lf.78(1157)
+lt.87:
+152:     mov            %r8, %cp
+ej.71:
+155:     movi           (imm 0), (disp 112 %sfp)
+163:     movi           (literal 0 (object #())), %rdx
+173:     mov            %rdx, (disp 120 %sfp)
+177:     movi           (imm 0), (disp 128 %sfp)
+188:     movi           (literal 0 (object #())), %rdx
+198:     mov            %rdx, (disp 136 %sfp)
+205:     movi           (literal 0 (object #())), %rdx
+215:     mov            %rdx, (disp 144 %sfp)
+222:     movi           (literal 0 (object #(#[...] #[...] 3 0 #[...] ...))), %rdx
+232:     mov            %rdx, (disp 152 %sfp)
+239:     mov            %rcx, %r8
+242:     movi           (imm 6), %rdi
+249:     movi           (imm 6), %rsi
+256:     addi           (imm 104), %sfp
+docall.88:
+260:     lea            (riprel 31), %rcx
+267:     mov            %rcx, (disp 0 %sfp)
+271:     movi           (imm 9), %ac0
+278:     jmp            (disp 3 %cp)
+rpl.89:
+282:     code-top-link  
+290:     mrv pt:        (4060 13 error)
+298:     subi           (imm 104), %sfp
+302:     mov            %ac0, %rdi
+305:     mov            (disp 56 %sfp), %r8
+309:     movi           (literal 0 (object constant)), %rsi
+319:     addi           (imm 104), %sfp
+docall.90:
+323:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+333:     mov            (disp 5 %xp), %cp
+338:     lea            (riprel 32), %rcx
+345:     mov            %rcx, (disp 0 %sfp)
+349:     movi           (imm 3), %ac0
+356:     jmp            (disp 13 %xp)
+rpl.91:
+361:     code-top-link  
+369:     mrv pt:        (3996 13 continue)
+mrvl.92:
+377:     subi           (imm 104), %sfp
+381:     mov            (disp 64 %sfp), %r8
+385:     movi           (literal 0 (object ((...)))), %rdi
+395:     movi           (literal 0 (object constant)), %rsi
+405:     addi           (imm 104), %sfp
+docall.93:
+409:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+419:     mov            (disp 5 %xp), %cp
+424:     lea            (riprel 32), %rcx
+431:     mov            %rcx, (disp 0 %sfp)
+435:     movi           (imm 3), %ac0
+442:     jmp            (disp 13 %xp)
+rpl.94:
+447:     code-top-link  
+455:     mrv pt:        (3868 13 continue)
+mrvl.95:
+463:     subi           (imm 104), %sfp
+467:     mov            (disp 72 %sfp), %r8
+471:     movi           (imm 6), %rdi
+478:     movi           (literal 0 (object constant)), %rsi
+488:     addi           (imm 104), %sfp
+docall.96:
+492:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+502:     mov            (disp 5 %xp), %cp
+507:     lea            (riprel 32), %rcx
+514:     mov            %rcx, (disp 0 %sfp)
+518:     movi           (imm 3), %ac0
+525:     jmp            (disp 13 %xp)
+rpl.97:
+530:     code-top-link  
+538:     mrv pt:        (3612 13 continue)
+mrvl.98:
+546:     subi           (imm 104), %sfp
+550:     mov            (disp 32 %sfp), %rcx
+554:     mov            (disp 9 %rcx), %r8
+558:     mov            (disp 40 %sfp), %rcx
+562:     mov            (disp 9 %rcx), %rcx
+566:     mov            %r8, %rdx
+569:     andi           (imm 7), %rdx
+573:     cmpi           (imm 5), %rdx
+577:     bne            lf.77(641)
+lt.99:
+583:     mov            %r8, %cp
+ej.72:
+586:     movi           (imm 0), (disp 112 %sfp)
+594:     movi           (literal 0 (object #())), %rdx
+604:     mov            %rdx, (disp 120 %sfp)
+608:     movi           (imm 0), (disp 128 %sfp)
+619:     movi           (literal 0 (object #())), %rdx
+629:     mov            %rdx, (disp 136 %sfp)
+636:     movi           (literal 0 (object #())), %rdx
+646:     mov            %rdx, (disp 144 %sfp)
+653:     movi           (literal 0 (object #(#1vs(...)))), %rdx
+663:     mov            %rdx, (disp 152 %sfp)
+670:     mov            %rcx, %r8
+673:     movi           (imm 6), %rdi
+680:     movi           (imm 6), %rsi
+687:     addi           (imm 104), %sfp
+docall.100:
+691:     lea            (riprel 31), %rcx
+698:     mov            %rcx, (disp 0 %sfp)
+702:     movi           (imm 9), %ac0
+709:     jmp            (disp 3 %cp)
+rpl.101:
+713:     code-top-link  
+721:     mrv pt:        (3604 13 error)
+729:     subi           (imm 104), %sfp
+733:     mov            %ac0, %rdi
+736:     mov            (disp 80 %sfp), %r8
+740:     movi           (literal 0 (object constant)), %rsi
+750:     addi           (imm 104), %sfp
+docall.102:
+754:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+764:     mov            (disp 5 %xp), %cp
+769:     lea            (riprel 32), %rcx
+776:     mov            %rcx, (disp 0 %sfp)
+780:     movi           (imm 3), %ac0
+787:     jmp            (disp 13 %xp)
+rpl.103:
+792:     code-top-link  
+800:     mrv pt:        (3092 13 continue)
+mrvl.104:
+808:     subi           (imm 104), %sfp
+812:     mov            (disp 24 %sfp), %rcx
+816:     mov            (disp 9 %rcx), %r8
+820:     mov            %r8, %rcx
+823:     andi           (imm 7), %rcx
+827:     cmpi           (imm 5), %rcx
+831:     bne            lf.76(310)
+lt.105:
+837:     mov            %r8, %cp
+ej.73:
+840:     mov            (disp 40 %sfp), %rcx
+844:     mov            (disp 9 %rcx), %rcx
+848:     mov            (disp 9 %rcx), %r8
+852:     xor            %rdi, %rdi
+855:     addi           (imm 104), %sfp
+docall.106:
+859:     lea            (riprel 31), %rcx
+866:     mov            %rcx, (disp 0 %sfp)
+870:     movi           (imm 2), %ac0
+877:     jmp            (disp 3 %cp)
+rpl.107:
+881:     code-top-link  
+889:     mrv pt:        (3072 13 error)
+897:     subi           (imm 104), %sfp
+901:     lea            (disp -7 %ap), %xp
+905:     addi           (imm 16), %ap
+909:     cmp            %ap, $eap
+913:     bcs            Lget-room.75(210)
+ej.74:
+919:     mov            %xp, %rdi
+922:     mov            %ac0, (disp 7 %rdi)
+926:     movi           (imm 38), (disp 15 %rdi)
+934:     xor            %r8, %r8
+937:     addi           (imm 104), %sfp
+docall.108:
+941:     movi           (literal 0 (object hasheqv.rkt-rumble.sls-hasheqv-0)), %xp
+951:     mov            (disp 5 %xp), %cp
+956:     lea            (riprel 32), %rcx
+963:     mov            %rcx, (disp 0 %sfp)
+967:     movi           (imm 2), %ac0
+974:     jmp            (disp 13 %xp)
+rpl.109:
+979:     code-top-link  
+987:     mrv pt:        (3072 13 error)
+995:     subi           (imm 104), %sfp
+999:     mov            %ac0, %rdi
+1002:    mov            (disp 88 %sfp), %r8
+1006:    movi           (literal 0 (object constant)), %rsi
+1016:    addi           (imm 104), %sfp
+docall.110:
+1020:    movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+1030:    mov            (disp 5 %xp), %cp
+1035:    lea            (riprel 32), %rcx
+1042:    mov            %rcx, (disp 0 %sfp)
+1046:    movi           (imm 3), %ac0
+1053:    jmp            (disp 13 %xp)
+rpl.111:
+1058:    code-top-link  
+1066:    mrv pt:        (2048 13 continue)
+mrvl.112:
+1074:    subi           (imm 104), %sfp
+1078:    mov            (disp 96 %sfp), %r8
+1082:    movi           (literal 0 (object #1vs(0))), %rdi
+1092:    movi           (literal 0 (object constant)), %rsi
+1102:    movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+1112:    mov            (disp 5 %xp), %cp
+1117:    movi           (imm 3), %ac0
+1124:    jmp            (disp 13 %xp)
+Lget-room.75:
+1129:    movi           (imm 4294967295), %xp
+1139:    call           %xp
+1142:    relocation:    (x86_64-call 65 (library-code #(libspec get-room 178)))
+1142:    bra            ej.74(-228)
+lf.76:
+1147:    movi           (imm 16), %rdi
+1154:    addi           (imm 104), %sfp
+docall.113:
+1158:    movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+1168:    mov            (disp 5 %xp), %cp
+1173:    lea            (riprel 32), %rcx
+1180:    mov            %rcx, (disp 0 %sfp)
+1184:    movi           (imm 2), %ac0
+1191:    jmp            (disp 13 %xp)
+rpl.114:
+1196:    code-top-link  
+1204:    mrv pt:        (3088 13 error)
+1212:    subi           (imm 104), %sfp
+1216:    mov            %ac0, %cp
+1219:    bra            ej.73(-384)
+lf.77:
+1224:    movi           (imm 72), %rdi
+1231:    mov            %rcx, (disp 8 %sfp)
+1235:    addi           (imm 104), %sfp
+docall.115:
+1239:    movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+1249:    mov            (disp 5 %xp), %cp
+1254:    lea            (riprel 32), %rcx
+1261:    mov            %rcx, (disp 0 %sfp)
+1265:    movi           (imm 2), %ac0
+1272:    jmp            (disp 13 %xp)
+rpl.116:
+1277:    code-top-link  
+1285:    mrv pt:        (3605 13 error)
+1293:    subi           (imm 104), %sfp
+1297:    mov            %ac0, %cp
+1300:    mov            (disp 8 %sfp), %rcx
+1304:    bra            ej.72(-723)
+lf.78:
+1309:    movi           (imm 72), %rdi
+1316:    mov            %rcx, (disp 8 %sfp)
+1320:    addi           (imm 104), %sfp
+docall.117:
+1324:    movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+1334:    mov            (disp 5 %xp), %cp
+1339:    lea            (riprel 32), %rcx
+1346:    mov            %rcx, (disp 0 %sfp)
+1350:    movi           (imm 2), %ac0
+1357:    jmp            (disp 13 %xp)
+rpl.118:
+1362:    code-top-link  
+1370:    mrv pt:        (4061 13 error)
+1378:    subi           (imm 104), %sfp
+1382:    mov            %ac0, %cp
+1385:    mov            (disp 8 %sfp), %rcx
+1389:    bra            ej.71(-1239)
+lt.79:
+1394:    mov            %r8, (disp 48 %sfp)
+1398:    addi           (imm 104), %sfp
+docall.119:
+1402:    lea            (riprel 32), %rcx
+1409:    mov            %rcx, (disp 0 %sfp)
+1413:    movi           (imm 4294967295), %ts
+1423:    jmp            %ts
+1425:    relocation:    (x86_64-jump 65 (library-code #(libspec event 32816)))
+rpl.120:
+1425:    code-top-link  
+1433:    mrv pt:        (4092 13 continue)
+mrvl.121:
+1441:    subi           (imm 104), %sfp
+1445:    mov            (disp 48 %sfp), %r8
+1449:    bra            ej.70(-1419)
+overflowed.80:
+1454:    movi           (imm 4294967295), %ts
+1464:    call           %ts
+1466:    relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+1466:    bra            post-overflow-check.69(-1447)
+lf.81:
+1471:    movi           (imm 4294967295), %ts
+1481:    jmp            %ts
+1483:    relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+1483:    <end>
+
+dcl.122:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: data
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize))
+  (.mpi-vector)
+  (define-values (.inspector) (current-code-inspector))
+  (define-values (.mpi-vector)
+    (deserialize-module-path-indexes
+      '#(#(racket/runtime-config) #&(add configure-runtime)
+         #('#%kernel))
+      '#(0 1 2))))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7)
+  (define .inspector (current-code-inspector))
+  (define .mpi-vector
+    (#%app
+      (variable-ref/no-check deserialize-module-path-indexes1)
+      '#(#(racket/runtime-config) #&(add configure-runtime)
+         #('#%kernel))
+      '#(0 1 2)))
+  (variable-set!/define .mpi-vector7 .mpi-vector 'constant))
+;; compile-linklet: passes: assembly
+;; ---------------------
+
+;; expression #1
+($lambda/lift-barrier
+  (instance-variable-reference deserialize-module-path-indexes1
+    syntax-module-path-index-shift2 syntax-shift-phase-level3
+    force-syntax-object4 module-use5 deserialize6
+    \x2E;mpi-vector7)
+  (define \x2E;inspector (current-code-inspector))
+  (define \x2E;mpi-vector
+    (\x23;%app
+      (variable-ref/no-check deserialize-module-path-indexes1)
+      '#(#(racket/runtime-config) #&(add configure-runtime)
+         #('\x23;%kernel))
+      '#(0 1 2)))
+  (variable-set!/define
+    \x2E;mpi-vector7
+    \x2E;mpi-vector
+    'constant))
+output of np-generate-code (assembly):
+
+entry.130:
+0:       cmpi           (imm 8), %ac0
+4:       bne            lf.129(371)
+dcl.131:
+10:      cmp            %sfp, $esp
+14:      bls            overflowed.128(344)
+post-overflow-check.123:
+20:      subi           (imm 1), $trap
+25:      beq            lt.127(273)
+ej.124:
+31:      mov            %rdi, (disp 8 %sfp)
+35:      addi           (imm 48), %sfp
+docall.132:
+39:      movi           (literal 0 (object current-code-inspector.rkt-rumble.sls-current-code-inspector-0)), %xp
+49:      mov            (disp 5 %xp), %cp
+54:      lea            (riprel 28), %rcx
+61:      mov            %rcx, (disp 0 %sfp)
+65:      xor            %ac0, %ac0
+68:      jmp            (disp 13 %xp)
+rpl.133:
+73:      code-top-link  
+81:      mrv pt:        (17 6 error)
+89:      subi           (imm 48), %sfp
+93:      mov            (disp 8 %sfp), %rdi
+97:      mov            (disp 9 %rdi), %r8
+101:     mov            %r8, %rcx
+104:     andi           (imm 7), %rcx
+108:     cmpi           (imm 5), %rcx
+112:     bne            lf.126(113)
+lt.134:
+114:     mov            %r8, %cp
+ej.125:
+117:     movi           (literal 0 (object #(#(...) #&... #(...)))), %r8
+127:     movi           (literal 0 (object #(0 1 2))), %rdi
+137:     addi           (imm 48), %sfp
+docall.135:
+141:     lea            (riprel 31), %rcx
+148:     mov            %rcx, (disp 0 %sfp)
+152:     movi           (imm 2), %ac0
+159:     jmp            (disp 3 %cp)
+rpl.136:
+163:     code-top-link  
+171:     mrv pt:        (16 6 error)
+179:     subi           (imm 48), %sfp
+183:     mov            %ac0, %rdi
+186:     mov            (disp 40 %sfp), %r8
+190:     movi           (literal 0 (object constant)), %rsi
+200:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+210:     mov            (disp 5 %xp), %cp
+215:     movi           (imm 3), %ac0
+222:     jmp            (disp 13 %xp)
+lf.126:
+227:     movi           (imm 16), %rdi
+234:     addi           (imm 48), %sfp
+docall.137:
+238:     movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+248:     mov            (disp 5 %xp), %cp
+253:     lea            (riprel 32), %rcx
+260:     mov            %rcx, (disp 0 %sfp)
+264:     movi           (imm 2), %ac0
+271:     jmp            (disp 13 %xp)
+rpl.138:
+276:     code-top-link  
+284:     mrv pt:        (16 6 error)
+292:     subi           (imm 48), %sfp
+296:     mov            %ac0, %cp
+299:     bra            ej.125(-187)
+lt.127:
+304:     mov            %rdi, (disp 8 %sfp)
+308:     addi           (imm 48), %sfp
+docall.139:
+312:     lea            (riprel 32), %rcx
+319:     mov            %rcx, (disp 0 %sfp)
+323:     movi           (imm 4294967295), %ts
+333:     jmp            %ts
+335:     relocation:    (x86_64-jump 65 (library-code #(libspec event 32816)))
+rpl.140:
+335:     code-top-link  
+343:     mrv pt:        (17 6 continue)
+mrvl.141:
+351:     subi           (imm 48), %sfp
+355:     mov            (disp 8 %sfp), %rdi
+359:     bra            ej.124(-333)
+overflowed.128:
+364:     movi           (imm 4294967295), %ts
+374:     call           %ts
+376:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+376:     bra            post-overflow-check.123(-361)
+lf.129:
+381:     movi           (imm 4294967295), %ts
+391:     jmp            %ts
+393:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+393:     <end>
+
+dcl.142:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: add
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet ((.get-syntax-literal!) (.set-transformer!)) (add) (void)
+  (define-values (add)
+    (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 add3)
+  (define add (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (variable-set!/define add3 add 'consistent))
+;; compile-linklet: passes: assembly
+;; ---------------------
+
+;; expression #1
+($lambda/lift-barrier
+  (instance-variable-reference
+    \x2E;get-syntax-literal!1
+    \x2E;set-transformer!2
+    add3)
+  #<annotation add.rkt[32:58] (define add (\x23;%name add (lambda (a_1 b_2) (+ a_1 b_2))))>
+  (variable-set!/define add3 add 'consistent))
+output of np-generate-code (assembly):
+
+entry.148:
+0:       subi           (imm 1), $trap
+5:       beq            lt.144(69)
+ej.149:
+7:       cmpi           (imm 4), %ac0
+11:      bne            lf.143(51)
+dcl.150:
+13:      mov            (disp 8 %sfp), %r8
+17:      movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %rdi
+27:      movi           (literal 0 (object consistent)), %rsi
+37:      movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+47:      mov            (disp 5 %xp), %cp
+52:      movi           (imm 3), %ac0
+59:      jmp            (disp 13 %xp)
+lf.143:
+64:      movi           (imm 4294967295), %ts
+74:      jmp            %ts
+76:      relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+lt.144:
+76:      movi           (imm 4294967295), %ts
+86:      jmp            %ts
+88:      relocation:    (x86_64-jump 65 (library-code #(libspec event-detour 180)))
+88:      <end>
+
+add: 
+entry.151:
+0:       cmpi           (imm 2), %ac0
+4:       bne            lf.147(105)
+dcl.152:
+6:       mov            %rdi, %rcx
+9:       or             %r8, %rcx
+12:      testib         (imm 7), %rcx
+15:      bne            Lfail.146(12)
+lt.153:
+17:      mov            %r8, %ac0
+20:      add            %rdi, %ac0
+23:      bvs            Lfail.146(4)
+lf.154:
+25:      jmp            (disp 0 %sfp)
+Lfail.146:
+29:      subi           (imm 1), $trap
+34:      bne            ej.145(63)
+lt.155:
+36:      mov            %r8, (disp 8 %sfp)
+40:      mov            %rdi, (disp 16 %sfp)
+44:      addi           (imm 24), %sfp
+docall.156:
+48:      lea            (riprel 32), %rcx
+55:      mov            %rcx, (disp 0 %sfp)
+59:      movi           (imm 4294967295), %ts
+69:      jmp            %ts
+71:      relocation:    (x86_64-jump 65 (library-code #(libspec event 32817)))
+rpl.157:
+71:      code-top-link  
+79:      mrv pt:        (3 3 continue)
+mrvl.158:
+87:      subi           (imm 24), %sfp
+91:      mov            (disp 8 %sfp), %r8
+95:      mov            (disp 16 %sfp), %rdi
+ej.145:
+99:      movi           (imm 4294967295), %ts
+109:     jmp            %ts
+111:     relocation:    (x86_64-jump 65 (library-code #(libspec + 34838)))
+lf.147:
+111:     movi           (imm 4294967295), %ts
+121:     jmp            %ts
+123:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+123:     <end add>
+
+dcl.159:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: add
+;; compile-linklet: name: decl
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize)
+    (.mpi-vector))
+  (self-mpi requires recur-requires flattened-requires
+    provides phase-to-link-modules portal-stxes)
+  (define-values (self-mpi)
+    (unsafe-vector*-ref .mpi-vector 0))
+  (define-values (requires)
+    (let-values ([(data)
+                  '#(#() #() #()
+                     #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 2 0
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 1 ()))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (recur-requires) '((#t)))
+  (define-values (flattened-requires) '#f)
+  (define-values (provides)
+    (let-values ([(data)
+                  '#(#() #() #()
+                     #(#[keyword.dhghafpy3v03qbye1a9lwf-0 hasheqv/phase+space]
+                       1 0 #[keyword.dhghafpy3v03qbye1a9lwf-0 hasheq] 1 add
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 simple-module-binding]
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 add 0
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (phase-to-link-modules) (hasheqv 0 (list)))
+  (define-values (portal-stxes) '#1vs(0)))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7
+         self-mpi8 requires9 recur-requires10 flattened-requires11
+         provides12 phase-to-link-modules13 portal-stxes14)
+  (define self-mpi
+    (unsafe-vector*-ref (variable-ref/no-check .mpi-vector7) 0))
+  (define effect20
+    (begin
+      (variable-set!/define self-mpi8 self-mpi 'constant)
+      (void)))
+  (define requires
+    (let ([data '#(#() #() #()
+                   #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 2 0
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 1 ()))])
+      (let ([app_15 (variable-ref/no-check deserialize6)])
+        (let ([app_16 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_17 (unsafe-vector*-ref data 0)])
+            (let ([app_18 (unsafe-vector*-ref data 1)])
+              (let ([app_19 (unsafe-vector*-ref data 2)])
+                (#%app app_15 app_16 #f #f '0 app_17 '0 app_18 app_19
+                  (unsafe-vector*-ref data 3)))))))))
+  (define recur-requires '((#t)))
+  (define flattened-requires '#f)
+  (define effect26
+    (begin
+      (variable-set!/define requires9 requires 'constant)
+      (void)))
+  (define effect27
+    (begin
+      (variable-set!/define
+        recur-requires10
+        recur-requires
+        'constant)
+      (void)))
+  (define effect28
+    (begin
+      (variable-set!/define
+        flattened-requires11
+        flattened-requires
+        'constant)
+      (void)))
+  (define provides
+    (let ([data '#(#() #() #()
+                   #(#[keyword.dhghafpy3v03qbye1a9lwf-0 hasheqv/phase+space]
+                     1 0 #[keyword.dhghafpy3v03qbye1a9lwf-0 hasheq] 1 add
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 simple-module-binding]
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 add 0
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0))])
+      (let ([app_21 (variable-ref/no-check deserialize6)])
+        (let ([app_22 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_23 (unsafe-vector*-ref data 0)])
+            (let ([app_24 (unsafe-vector*-ref data 1)])
+              (let ([app_25 (unsafe-vector*-ref data 2)])
+                (#%app app_21 app_22 #f #f '0 app_23 '0 app_24 app_25
+                  (unsafe-vector*-ref data 3)))))))))
+  (define phase-to-link-modules (hasheqv 0 (list)))
+  (define portal-stxes '#1vs(0))
+  (variable-set!/define provides12 provides 'constant)
+  (variable-set!/define
+    phase-to-link-modules13
+    phase-to-link-modules
+    'constant)
+  (variable-set!/define
+    portal-stxes14
+    portal-stxes
+    'constant))
+;; compile-linklet: passes: assembly
+;; ---------------------
+
+;; expression #1
+($lambda/lift-barrier
+  (instance-variable-reference deserialize-module-path-indexes1
+    syntax-module-path-index-shift2 syntax-shift-phase-level3
+    force-syntax-object4 module-use5 deserialize6
+    \x2E;mpi-vector7 self-mpi8 requires9 recur-requires10
+    flattened-requires11 provides12 phase-to-link-modules13
+    portal-stxes14)
+  (define self-mpi
+    (unsafe-vector*-ref
+      (variable-ref/no-check \x2E;mpi-vector7)
+      0))
+  (define effect20
+    (begin
+      (variable-set!/define self-mpi8 self-mpi 'constant)
+      .
+      #0=((void))))
+  (define requires
+    (let ([data '#(#1=#() #1# #1#
+                   #(#[#{keyword dhghafpy3v03qbye1a9lwf-0} cons]
+                     #[#{keyword dhghafpy3v03qbye1a9lwf-0} list] 2 0
+                     #2=#[#{keyword dhghafpy3v03qbye1a9lwf-0} mpi] 1 ()))])
+      (let ([app_15 (variable-ref/no-check deserialize6)])
+        (let ([app_16 (variable-ref/no-check \x2E;mpi-vector7)])
+          (let ([app_17 (unsafe-vector*-ref data 0)])
+            (let ([app_18 (unsafe-vector*-ref data 1)])
+              (let ([app_19 (unsafe-vector*-ref data 2)])
+                (\x23;%app app_15 app_16 #f #f '0 app_17 '0 app_18 app_19
+                  (unsafe-vector*-ref data 3)))))))))
+  (define recur-requires '((#t)))
+  (define flattened-requires '#f)
+  (define effect26
+    (begin
+      (variable-set!/define requires9 requires 'constant)
+      .
+      #0#))
+  (define effect27
+    (begin
+      (variable-set!/define
+        recur-requires10
+        recur-requires
+        'constant)
+      .
+      #0#))
+  (define effect28
+    (begin
+      (variable-set!/define
+        flattened-requires11
+        flattened-requires
+        'constant)
+      .
+      #0#))
+  (define provides
+    (let ([data '#(#1# #1# #1#
+                   #(#[#{keyword dhghafpy3v03qbye1a9lwf-0} hasheqv/phase+space]
+                     1 0 #[#{keyword dhghafpy3v03qbye1a9lwf-0} hasheq] 1
+                     add
+                     #[#{keyword dhghafpy3v03qbye1a9lwf-0} simple-module-binding]
+                     #2# 0 add 0 #2# 0))])
+      (let ([app_21 (variable-ref/no-check deserialize6)])
+        (let ([app_22 (variable-ref/no-check \x2E;mpi-vector7)])
+          (let ([app_23 (unsafe-vector*-ref data 0)])
+            (let ([app_24 (unsafe-vector*-ref data 1)])
+              (let ([app_25 (unsafe-vector*-ref data 2)])
+                (\x23;%app app_21 app_22 #f #f '0 app_23 '0 app_24 app_25
+                  (unsafe-vector*-ref data 3)))))))))
+  (define phase-to-link-modules (hasheqv 0 (list)))
+  (define portal-stxes '#1vs(0))
+  (variable-set!/define provides12 provides 'constant)
+  (variable-set!/define
+    phase-to-link-modules13
+    phase-to-link-modules
+    'constant)
+  (variable-set!/define
+    portal-stxes14
+    portal-stxes
+    'constant))
+output of np-generate-code (assembly):
+
+entry.169:
+0:       cmpi           (imm 15), %ac0
+4:       bne            lf.168(1270)
+dcl.170:
+10:      mov            (disp 48 %sfp), %r8
+14:      cmp            %sfp, $esp
+18:      bls            overflowed.167(1239)
+post-overflow-check.160:
+24:      subi           (imm 1), $trap
+29:      beq            lt.166(1168)
+ej.161:
+35:      mov            (disp 40 %sfp), %rcx
+39:      mov            (disp 9 %rcx), %rcx
+43:      mov            (disp 9 %rcx), %rdi
+47:      movi           (literal 0 (object constant)), %rsi
+57:      addi           (imm 104), %sfp
+docall.171:
+61:      movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+71:      mov            (disp 5 %xp), %cp
+76:      lea            (riprel 32), %rcx
+83:      mov            %rcx, (disp 0 %sfp)
+87:      movi           (imm 3), %ac0
+94:      jmp            (disp 13 %xp)
+rpl.172:
+99:      code-top-link  
+107:     mrv pt:        (4056 13 continue)
+mrvl.173:
+115:     subi           (imm 104), %sfp
+119:     mov            (disp 32 %sfp), %rcx
+123:     mov            (disp 9 %rcx), %r8
+127:     mov            (disp 40 %sfp), %rcx
+131:     mov            (disp 9 %rcx), %rcx
+135:     mov            %r8, %rdx
+138:     andi           (imm 7), %rdx
+142:     cmpi           (imm 5), %rdx
+146:     bne            lf.165(966)
+lt.174:
+152:     mov            %r8, %cp
+ej.162:
+155:     movi           (imm 0), (disp 112 %sfp)
+163:     movi           (literal 0 (object #())), %rdx
+173:     mov            %rdx, (disp 120 %sfp)
+177:     movi           (imm 0), (disp 128 %sfp)
+188:     movi           (literal 0 (object #())), %rdx
+198:     mov            %rdx, (disp 136 %sfp)
+205:     movi           (literal 0 (object #())), %rdx
+215:     mov            %rdx, (disp 144 %sfp)
+222:     movi           (literal 0 (object #(#[...] #[...] 2 0 #[...] ...))), %rdx
+232:     mov            %rdx, (disp 152 %sfp)
+239:     mov            %rcx, %r8
+242:     movi           (imm 6), %rdi
+249:     movi           (imm 6), %rsi
+256:     addi           (imm 104), %sfp
+docall.175:
+260:     lea            (riprel 31), %rcx
+267:     mov            %rcx, (disp 0 %sfp)
+271:     movi           (imm 9), %ac0
+278:     jmp            (disp 3 %cp)
+rpl.176:
+282:     code-top-link  
+290:     mrv pt:        (4056 13 error)
+298:     subi           (imm 104), %sfp
+302:     mov            %ac0, %rdi
+305:     mov            (disp 56 %sfp), %r8
+309:     movi           (literal 0 (object constant)), %rsi
+319:     addi           (imm 104), %sfp
+docall.177:
+323:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+333:     mov            (disp 5 %xp), %cp
+338:     lea            (riprel 32), %rcx
+345:     mov            %rcx, (disp 0 %sfp)
+349:     movi           (imm 3), %ac0
+356:     jmp            (disp 13 %xp)
+rpl.178:
+361:     code-top-link  
+369:     mrv pt:        (3992 13 continue)
+mrvl.179:
+377:     subi           (imm 104), %sfp
+381:     mov            (disp 64 %sfp), %r8
+385:     movi           (literal 0 (object ((...)))), %rdi
+395:     movi           (literal 0 (object constant)), %rsi
+405:     addi           (imm 104), %sfp
+docall.180:
+409:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+419:     mov            (disp 5 %xp), %cp
+424:     lea            (riprel 32), %rcx
+431:     mov            %rcx, (disp 0 %sfp)
+435:     movi           (imm 3), %ac0
+442:     jmp            (disp 13 %xp)
+rpl.181:
+447:     code-top-link  
+455:     mrv pt:        (3864 13 continue)
+mrvl.182:
+463:     subi           (imm 104), %sfp
+467:     mov            (disp 72 %sfp), %r8
+471:     movi           (imm 6), %rdi
+478:     movi           (literal 0 (object constant)), %rsi
+488:     addi           (imm 104), %sfp
+docall.183:
+492:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+502:     mov            (disp 5 %xp), %cp
+507:     lea            (riprel 32), %rcx
+514:     mov            %rcx, (disp 0 %sfp)
+518:     movi           (imm 3), %ac0
+525:     jmp            (disp 13 %xp)
+rpl.184:
+530:     code-top-link  
+538:     mrv pt:        (3608 13 continue)
+mrvl.185:
+546:     subi           (imm 104), %sfp
+550:     mov            (disp 32 %sfp), %rcx
+554:     mov            (disp 9 %rcx), %r8
+558:     mov            (disp 40 %sfp), %rcx
+562:     mov            (disp 9 %rcx), %rcx
+566:     mov            %r8, %rdx
+569:     andi           (imm 7), %rdx
+573:     cmpi           (imm 5), %rdx
+577:     bne            lf.164(450)
+lt.186:
+583:     mov            %r8, %cp
+ej.163:
+586:     movi           (imm 0), (disp 112 %sfp)
+594:     movi           (literal 0 (object #())), %rdx
+604:     mov            %rdx, (disp 120 %sfp)
+608:     movi           (imm 0), (disp 128 %sfp)
+619:     movi           (literal 0 (object #())), %rdx
+629:     mov            %rdx, (disp 136 %sfp)
+636:     movi           (literal 0 (object #())), %rdx
+646:     mov            %rdx, (disp 144 %sfp)
+653:     movi           (literal 0 (object #(#[...] 1 0 #[...] 1 ...))), %rdx
+663:     mov            %rdx, (disp 152 %sfp)
+670:     mov            %rcx, %r8
+673:     movi           (imm 6), %rdi
+680:     movi           (imm 6), %rsi
+687:     addi           (imm 104), %sfp
+docall.187:
+691:     lea            (riprel 31), %rcx
+698:     mov            %rcx, (disp 0 %sfp)
+702:     movi           (imm 9), %ac0
+709:     jmp            (disp 3 %cp)
+rpl.188:
+713:     code-top-link  
+721:     mrv pt:        (3584 13 error)
+729:     subi           (imm 104), %sfp
+733:     mov            %ac0, %rcx
+736:     xor            %r8, %r8
+739:     movi           (imm 38), %rdi
+746:     mov            %rcx, (disp 8 %sfp)
+750:     addi           (imm 104), %sfp
+docall.189:
+754:     movi           (literal 0 (object hasheqv.rkt-rumble.sls-hasheqv-0)), %xp
+764:     mov            (disp 5 %xp), %cp
+769:     lea            (riprel 32), %rcx
+776:     mov            %rcx, (disp 0 %sfp)
+780:     movi           (imm 2), %ac0
+787:     jmp            (disp 13 %xp)
+rpl.190:
+792:     code-top-link  
+800:     mrv pt:        (3585 13 error)
+808:     subi           (imm 104), %sfp
+812:     mov            (disp 8 %sfp), %rcx
+816:     mov            (disp 80 %sfp), %r8
+820:     mov            %rcx, %rdi
+823:     movi           (literal 0 (object constant)), %rsi
+833:     mov            %ac0, (disp 16 %sfp)
+837:     addi           (imm 104), %sfp
+docall.191:
+841:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+851:     mov            (disp 5 %xp), %cp
+856:     lea            (riprel 32), %rcx
+863:     mov            %rcx, (disp 0 %sfp)
+867:     movi           (imm 3), %ac0
+874:     jmp            (disp 13 %xp)
+rpl.192:
+879:     code-top-link  
+887:     mrv pt:        (3074 13 continue)
+mrvl.193:
+895:     subi           (imm 104), %sfp
+899:     mov            (disp 16 %sfp), %ac0
+903:     mov            (disp 88 %sfp), %r8
+907:     mov            %ac0, %rdi
+910:     movi           (literal 0 (object constant)), %rsi
+920:     addi           (imm 104), %sfp
+docall.194:
+924:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+934:     mov            (disp 5 %xp), %cp
+939:     lea            (riprel 32), %rcx
+946:     mov            %rcx, (disp 0 %sfp)
+950:     movi           (imm 3), %ac0
+957:     jmp            (disp 13 %xp)
+rpl.195:
+962:     code-top-link  
+970:     mrv pt:        (2048 13 continue)
+mrvl.196:
+978:     subi           (imm 104), %sfp
+982:     mov            (disp 96 %sfp), %r8
+986:     movi           (literal 0 (object #1vs(0))), %rdi
+996:     movi           (literal 0 (object constant)), %rsi
+1006:    movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+1016:    mov            (disp 5 %xp), %cp
+1021:    movi           (imm 3), %ac0
+1028:    jmp            (disp 13 %xp)
+lf.164:
+1033:    movi           (imm 72), %rdi
+1040:    mov            %rcx, (disp 8 %sfp)
+1044:    addi           (imm 104), %sfp
+docall.197:
+1048:    movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+1058:    mov            (disp 5 %xp), %cp
+1063:    lea            (riprel 32), %rcx
+1070:    mov            %rcx, (disp 0 %sfp)
+1074:    movi           (imm 2), %ac0
+1081:    jmp            (disp 13 %xp)
+rpl.198:
+1086:    code-top-link  
+1094:    mrv pt:        (3585 13 error)
+1102:    subi           (imm 104), %sfp
+1106:    mov            %ac0, %cp
+1109:    mov            (disp 8 %sfp), %rcx
+1113:    bra            ej.163(-532)
+lf.165:
+1118:    movi           (imm 72), %rdi
+1125:    mov            %rcx, (disp 8 %sfp)
+1129:    addi           (imm 104), %sfp
+docall.199:
+1133:    movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+1143:    mov            (disp 5 %xp), %cp
+1148:    lea            (riprel 32), %rcx
+1155:    mov            %rcx, (disp 0 %sfp)
+1159:    movi           (imm 2), %ac0
+1166:    jmp            (disp 13 %xp)
+rpl.200:
+1171:    code-top-link  
+1179:    mrv pt:        (4057 13 error)
+1187:    subi           (imm 104), %sfp
+1191:    mov            %ac0, %cp
+1194:    mov            (disp 8 %sfp), %rcx
+1198:    bra            ej.162(-1048)
+lt.166:
+1203:    mov            %r8, (disp 48 %sfp)
+1207:    addi           (imm 104), %sfp
+docall.201:
+1211:    lea            (riprel 32), %rcx
+1218:    mov            %rcx, (disp 0 %sfp)
+1222:    movi           (imm 4294967295), %ts
+1232:    jmp            %ts
+1234:    relocation:    (x86_64-jump 65 (library-code #(libspec event 32816)))
+rpl.202:
+1234:    code-top-link  
+1242:    mrv pt:        (4088 13 continue)
+mrvl.203:
+1250:    subi           (imm 104), %sfp
+1254:    mov            (disp 48 %sfp), %r8
+1258:    bra            ej.161(-1228)
+overflowed.167:
+1263:    movi           (imm 4294967295), %ts
+1273:    call           %ts
+1275:    relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+1275:    bra            post-overflow-check.160(-1256)
+lf.168:
+1280:    movi           (imm 4294967295), %ts
+1290:    jmp            %ts
+1292:    relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+1292:    <end>
+
+dcl.204:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: add
+;; compile-linklet: name: data
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize))
+  (.mpi-vector)
+  (define-values (.inspector) (current-code-inspector))
+  (define-values (.mpi-vector)
+    (deserialize-module-path-indexes
+      '#(#&add #(racket/base))
+      '#(0 1))))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7)
+  (define .inspector (current-code-inspector))
+  (define .mpi-vector
+    (#%app
+      (variable-ref/no-check deserialize-module-path-indexes1)
+      '#(#&add #(racket/base))
+      '#(0 1)))
+  (variable-set!/define .mpi-vector7 .mpi-vector 'constant))
+;; compile-linklet: passes: assembly
+;; ---------------------
+
+;; expression #1
+($lambda/lift-barrier
+  (instance-variable-reference deserialize-module-path-indexes1
+    syntax-module-path-index-shift2 syntax-shift-phase-level3
+    force-syntax-object4 module-use5 deserialize6
+    \x2E;mpi-vector7)
+  (define \x2E;inspector (current-code-inspector))
+  (define \x2E;mpi-vector
+    (\x23;%app
+      (variable-ref/no-check deserialize-module-path-indexes1)
+      '#(#&add #(racket/base))
+      '#(0 1)))
+  (variable-set!/define
+    \x2E;mpi-vector7
+    \x2E;mpi-vector
+    'constant))
+output of np-generate-code (assembly):
+
+entry.212:
+0:       cmpi           (imm 8), %ac0
+4:       bne            lf.211(371)
+dcl.213:
+10:      cmp            %sfp, $esp
+14:      bls            overflowed.210(344)
+post-overflow-check.205:
+20:      subi           (imm 1), $trap
+25:      beq            lt.209(273)
+ej.206:
+31:      mov            %rdi, (disp 8 %sfp)
+35:      addi           (imm 48), %sfp
+docall.214:
+39:      movi           (literal 0 (object current-code-inspector.rkt-rumble.sls-current-code-inspector-0)), %xp
+49:      mov            (disp 5 %xp), %cp
+54:      lea            (riprel 28), %rcx
+61:      mov            %rcx, (disp 0 %sfp)
+65:      xor            %ac0, %ac0
+68:      jmp            (disp 13 %xp)
+rpl.215:
+73:      code-top-link  
+81:      mrv pt:        (17 6 error)
+89:      subi           (imm 48), %sfp
+93:      mov            (disp 8 %sfp), %rdi
+97:      mov            (disp 9 %rdi), %r8
+101:     mov            %r8, %rcx
+104:     andi           (imm 7), %rcx
+108:     cmpi           (imm 5), %rcx
+112:     bne            lf.208(113)
+lt.216:
+114:     mov            %r8, %cp
+ej.207:
+117:     movi           (literal 0 (object #(#&... #(...)))), %r8
+127:     movi           (literal 0 (object #(0 1))), %rdi
+137:     addi           (imm 48), %sfp
+docall.217:
+141:     lea            (riprel 31), %rcx
+148:     mov            %rcx, (disp 0 %sfp)
+152:     movi           (imm 2), %ac0
+159:     jmp            (disp 3 %cp)
+rpl.218:
+163:     code-top-link  
+171:     mrv pt:        (16 6 error)
+179:     subi           (imm 48), %sfp
+183:     mov            %ac0, %rdi
+186:     mov            (disp 40 %sfp), %r8
+190:     movi           (literal 0 (object constant)), %rsi
+200:     movi           (literal 0 (object variable-set!/define.rkt-linklet.sls-variable-set!/define-0)), %xp
+210:     mov            (disp 5 %xp), %cp
+215:     movi           (imm 3), %ac0
+222:     jmp            (disp 13 %xp)
+lf.208:
+227:     movi           (imm 16), %rdi
+234:     addi           (imm 48), %sfp
+docall.219:
+238:     movi           (literal 0 (object slow-extract-procedure.rkt-rumble.sls-slow-extract-procedure-0)), %xp
+248:     mov            (disp 5 %xp), %cp
+253:     lea            (riprel 32), %rcx
+260:     mov            %rcx, (disp 0 %sfp)
+264:     movi           (imm 2), %ac0
+271:     jmp            (disp 13 %xp)
+rpl.220:
+276:     code-top-link  
+284:     mrv pt:        (16 6 error)
+292:     subi           (imm 48), %sfp
+296:     mov            %ac0, %cp
+299:     bra            ej.207(-187)
+lt.209:
+304:     mov            %rdi, (disp 8 %sfp)
+308:     addi           (imm 48), %sfp
+docall.221:
+312:     lea            (riprel 32), %rcx
+319:     mov            %rcx, (disp 0 %sfp)
+323:     movi           (imm 4294967295), %ts
+333:     jmp            %ts
+335:     relocation:    (x86_64-jump 65 (library-code #(libspec event 32816)))
+rpl.222:
+335:     code-top-link  
+343:     mrv pt:        (17 6 continue)
+mrvl.223:
+351:     subi           (imm 48), %sfp
+355:     mov            (disp 8 %sfp), %rdi
+359:     bra            ej.206(-333)
+overflowed.210:
+364:     movi           (imm 4294967295), %ts
+374:     call           %ts
+376:     relocation:    (x86_64-call 65 (library-code #(libspec dooverflow 158)))
+376:     bra            post-overflow-check.205(-361)
+lf.211:
+381:     movi           (imm 4294967295), %ts
+391:     jmp            %ts
+393:     relocation:    (x86_64-jump 65 (library-code #(libspec doargerr 176)))
+393:     <end>
+
+dcl.224:
+0:       movi           (literal 0 (closure . #($c-func (...) #f (...) #f))), %ac0
+10:      jmp            (disp 0 %sfp)
+14:      <end>
+;; compile-linklet: step: compiled
+;; ---------------------
+done

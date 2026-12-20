@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-13) - 23 layers, 18 languages, 27 entries of systems that made syntax a view (some name a family), 128 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
+*How to read this. Nothing here is written by hand: the page is printed from the research database (`tad q a-program-composition`, 2026-12-20) - 23 layers, 19 languages, 27 entries of systems that made syntax a view (some name a family), 131 sources, each read on the day it names; every code block is the real output of a run kept in [the material](../../research/a-program-composition/2026-12-07/). It is the pair of [a program's surface](a-programs-surface.md) - how a program meets others, where this is how it is made - and builds on [a Lisp for one](lisp.md).*
 
 ## 1. The thesis, and what survives of it
 
@@ -1265,7 +1265,7 @@ main.main STEXT size=82 align=0x0 args=0x0 locals=0x30 funcid=0x0
 
 ## 5. Languages by the layer where they join a shared one
 
-Every language keeps its own front layers; the question is where it hands over, and to what. 18 languages and backends, each to the first layer it shares.
+Every language keeps its own front layers; the question is where it hands over, and to what. 19 languages and backends, each to the first layer it shares.
 
 ```mermaid
 flowchart LR
@@ -1291,6 +1291,7 @@ flowchart LR
     ghc["Haskell (GHC)"] --> j_none
     go["Go (gc)"] --> j_none
     ocaml["OCaml"] --> j_none
+    racket_cs["Racket CS (and every #lang over it: Typed Racket, Rhombus, Scribble, the teaching languages)"] --> j_none
     rust_cranelift["Rust through Cranelift"] --> j_none
     wasm["WebAssembly"] --> j_wasm
     j_mlir --> j_llvm_ir
@@ -1353,13 +1354,14 @@ Ask: `tad q languages` (`--joins-at J`)
 
 </details>
 
-<details><summary><b>Its own backend</b> (4) - no shared layer below the language</summary>
+<details><summary><b>Its own backend</b> (5) - no shared layer below the language</summary>
 
 | Language | Its own layers | Backends | Why | Gains | Loses | State |
 |---|---|---|---|---|---|---|
 | **Go (gc)** | syntax tree, types2, IR (Unified IR), generic SSA, architecture SSA (26 phases seen in GOSSAFUNC) | its own assembler and linker; gccgo through GCC | compile speed, cross-compilation, control of goroutine stacks and of the GC's stack maps | fast builds, static binaries | optimisation depth: the same loop was one scalar imull per element on 2026-12-07, no vectorising | go 1.27.4, run 2026-12-07 |
 | **Haskell (GHC)** | Core (System FC), STG, Cmm | its native code generator; LLVM IR with -fllvm; JS and Wasm backends | lazy evaluation, tail calls, its own stack and GC do not map onto LLVM's model | optimisation at the Core level, where purity and laziness are still visible | -fllvm compiles slower and seldom gains | native code generator the default (from the known record) |
 | **OCaml** | Parsetree, Typedtree, Lambda, Flambda, Clambda, Cmm, Mach | its own native backend; bytecode | a uniform value layout for its GC; a fast compiler | fast builds, predictable code | fewer vectorising optimisations | OCaml 5 (from the known record) |
+| **Racket CS (and every #lang over it: Typed Racket, Rhombus, Scribble, the teaching languages)** | text with #lang, syntax objects, fully expanded kernel forms, linklets, schemified Chez lambdas | Chez Scheme (10.5, kept inside the racket repository): cp0 and cptypes, about 40 nanopass passes, its own x86-64, AArch64, RISC-V, PowerPC and portable-bytecode back ends; BC's JIT still in racket/src/bc | Racket's many languages meet above the machine, at the fully expanded program and at its bindings; below that every one is Racket, so a shared back end with other languages was never needed. Chez was taken whole as the back end in 2019 to replace Racket's own C runtime and JIT | every language over Racket shares one meaning, its bindings, its modules and its tools (Check Syntax, the macro stepper, Scribble's cross-references); interop between them is a require | no shared layer with languages outside Racket: Chez's IR is reached only by debug variables or vm-eval; Idris 2 and Chez programs compile to Chez Scheme source, not to Racket's layers | Racket 9.3 (2026-08) on Chez Scheme 10.5.0, seen 2026-12-20 |
 | **Rust through Cranelift** | rustc's own, to MIR | Cranelift | debug builds faster than LLVM can make them | faster code generation | deeper optimisation; debug info (missing in 2025H2) | nightly component, not stable; 2026 goal aims at 2x faster incremental codegen |
 
 </details>
@@ -1919,7 +1921,7 @@ The failing tests: [skin_round_trip.rs](../../research/a-program-composition/202
 
 *The author, 2026-12-07T14:43:53+00:00:* "continuation of a-program-composition. after discoverying layers we can add even higher layers above them - idea-layers . where we structure them most appropriate way after research where idea layer is connections between prose(where prose is just one rendering of idea, and idea-layer isnt tied to a text format, idea can be depicted as a 2d diagram, infografics, 3d interactive animation and so on, where the point is not to use speciffic words but for a person/an agent to grasp the notion of a moment of idea and idea as a whole. idea--reasonings,purposes,concepts,algorithms(and so on, need to actually research and discover complete set of what makes an idea and relations between them) and maybe one big diagram could be made depicting all layers from idea to bites showing relations between all of them" (`tad q row --id 2026-12-07-144353`)
 
-<details><summary>The 128 sources, each with what was taken and the day it was read</summary>
+<details><summary>The 131 sources, each with what was taken and the day it was read</summary>
 
 - [Argument Interchange Format](https://en.wikipedia.org/wiki/Argument_Interchange_Format) - Read 2026-12-07 (by a researcher): information nodes (statements) and scheme nodes - RA (inference), CA (conflict), PA (preference); no edge goes from one statement to another except through a typed scheme node, so every relation is itself a node
 - [Alexandrian form](https://c2.com/ppr/wiki/WikiPagesAboutWhatArePatterns/AlexandrianForm.html) - Read 2026-12-07 (by a researcher): a pattern is context, problem, forces, solution, resulting context
@@ -1979,6 +1981,7 @@ The failing tests: [skin_round_trip.rs](../../research/a-program-composition/202
 - [Literate Programming](https://www.cs.tufts.edu/~nr/cs257/archive/don-knuth/literate.pdf) - From the known record (not opened 2026-12-07): WEB weaves prose and code chunks into a document and tangles them into a program - the code inside the idea's text, in one reading order
 - [Kotlin compiler structure](https://pigweed.googlesource.com/third_party/github/JetBrains/kotlin/+/a94a6dc085d3d1f1010ea8bbc9d8754c3aa02b35/docs/compiler/structure.md) - Read 2026-12-07 (by a researcher): K2 FIR, FIR2IR, backend IR lowerings, then the JVM, JS, Wasm or Native (LLVM bitcode) backend
 - [lamdu/lamdu on ecosyste.ms](https://awesome.ecosyste.ms/projects/github.com%2Flamdu%2Flamdu) - Read 2026-12-07 (by a researcher): last push 2025-10-26
+- [Languages as Libraries](https://doi.org/10.1145/1993498.1993514) - PLDI 2011: a language is a library of macros over Racket's core; Typed Racket built that way, its type checker run inside the expansion (not opened)
 - [Beyond Notations: Hygienic Macro Expansion for Theorem Proving Languages](https://arxiv.org/abs/2001.10490) - Read 2026-12-07 (by a researcher): Lean 4 notation is itself a hygienic macro; the delaborator prints terms back through notations, best-effort
 - [Lean FRO roadmap, year 4](https://lean-lang.org/fro/roadmap/y4-1) - Read 2026-12-07 (by a researcher): Verso Blueprints are to move from prototype to maturity and adoption
 - [LeanArchitect: blueprints worked out from Lean code](https://arxiv.org/html/2601.22554v1) - Read 2026-12-07 (by a researcher): 30 January 2026; an @[blueprint] attribute works out dependencies and sorry status from the code, because writing the LaTeX and the Lean twice risks divergence
@@ -2009,6 +2012,8 @@ The failing tests: [skin_round_trip.rs](../../research/a-program-composition/202
 - [r7rs-benchmarks (ecraven)](https://github.com/ecraven/r7rs-benchmarks) - Read 2026-12-07 (last push 2026-02-03): the Scheme implementations benchmarked
 - [rust-analyzer: syntax (rowan lossless trees)](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/contributing/syntax.md) - From the known record (not opened 2026-12-07): rust-analyzer parses Rust into a lossless rowan tree - every token, whitespace and comment kept - and builds its semantic model (HIR, types, names) over it; published as ra_ap_syntax and ra_ap_hir
 - [Racket and Coalton repositories](https://github.com/coalton-lang/coalton) - Read 2026-12-07: Racket v9.3 2026-08-13 on Chez Scheme; Coalton, Hindley-Milner types with type classes on Common Lisp, commits through 2026-12-03, no main release
+- [Rebuilding Racket on Chez Scheme (Experience Report)](https://doi.org/10.1145/3341642) - read 2026-12-09: Racket's C core replaced by Chez Scheme, the expander and I/O rewritten in Racket; it 'works well - as long as we're allowed a few patches to Chez Scheme'
+- [racket/racket at tag v9.3: racket/src](https://github.com/racket/racket/tree/v9.3/racket/src) - read 2026-12-20: expander/ (read/, expand/, syntax/scope.rkt, compile/, extract/), schemify/ (known.rkt, inline.rkt, struct-convert.rkt, lift.rkt, jitify.rkt, interpret.rkt), cs/ (linklet.sls, rumble/, README.txt with the PLT_LINKLET_SHOW variables), thread/, io/, ChezScheme/ (Chez 10.5.0: s/cp0.ss, cptypes.ss, cpnanopass.ss 10,912 lines and 57 define-pass, cpprim.ss, np-languages.ss with 28 languages), bc/ (the old bytecode and JIT path, lightning/)
 - [ReqIF 1.2](https://www.omg.org/spec/ReqIF) - Read 2026-12-07 (by a researcher): requirements exchange as XML: SpecObjects, typed SpecRelations; no standard for trace links into models or code
 - [rescript-lang/rescript PR 5683: remove refmt and Reason syntax](https://github.com/rescript-lang/rescript/pull/5683) - Read 2026-12-07 (by a researcher): ReScript removed refmt and the Reason syntax; dropped in v11 - the skin became its own language
 - [BuckleScript and Reason rebrand to ReScript](https://rescript-lang.org/bucklescript-rebranding) - Read 2026-12-07 (by a researcher): August 2020, ReScript reimplements Reason's syntax for JS; Reason stays for native OCaml

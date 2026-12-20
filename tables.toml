@@ -330,7 +330,8 @@ enum = ["first", "rendered", "beside", "none"]
 # shows it; keeps and loses: what of the program survives the step into it and what is gone; reverse: whether the
 # layer above can be had back from it - yes (exactly), partly (a readable program, not the one written), no;
 # toolchain: whose layer it is - rustc-llvm, rustc-cranelift, rustc-gcc, linux, or clojure (Clojure's own, text to
-# bytecode) and hotspot (the JVM's, bytecode to the CPU); observed: on what it was seen (the tool versions and the machine), and checked_on
+# bytecode) and hotspot (the JVM's, bytecode to the CPU), or racket (Racket CS's own, text to the schemified
+# linklet) and chez-scheme (Chez Scheme's, the schemified lambda to the CPU: question racket-and-drracket); observed: on what it was seen (the tool versions and the machine), and checked_on
 # the day.
 [tables.layers]
 key = ["id"]
@@ -399,7 +400,7 @@ enum = ["yes", "partly", "no"]
 name = "toolchain"
 type = "string"
 required = true
-enum = ["rustc-llvm", "rustc-cranelift", "rustc-gcc", "linux", "clojure", "hotspot"]
+enum = ["rustc-llvm", "rustc-cranelift", "rustc-gcc", "linux", "clojure", "hotspot", "racket", "chez-scheme"]
 
 [[tables.layers.fields]]
 name = "observed"
@@ -2668,7 +2669,8 @@ required = true
 # nightly (rustc_private, -Z flags), none (no way for a program). users: who already does it. A layer of another
 # toolchain (clojure, hotspot: question clojure-lowering-chain) is reached the same way by a program of that toolchain -
 # a Clojure program on Clojure's and the JVM's layers; unstable-api there is an internal class reached by reflection or
-# a flag marked experimental, nightly does not occur.
+# a flag marked experimental, nightly does not occur. Racket's and Chez Scheme's (question racket-and-drracket) are
+# reached by a Racket program: unstable-api there is an undocumented debug variable or an internal module.
 [tables.layer_reach]
 key = ["layer"]
 
@@ -3394,3 +3396,288 @@ to = ["thing_questions"]
 [[rules.references]]
 field = "frame_parts.decided_by"
 to = ["decisions"]
+
+# The racket-and-drracket research's own rows (question racket-and-drracket): an IDE's features, each run and shot;
+# a system of theirs set beside one of ours by nature, aspect by aspect; the causes of a program's slowness, each
+# inherent or fixable; and the timings our own runs counted. Each is filled at once from JSON Lines a research's
+# material holds (records *-surveyed); the composed page docs/composed/racket-and-drracket.md reads them.
+
+# A feature of an IDE (ide: drracket), as run on this machine: what it does in plain words, which of our notions it
+# touches and how (touches; notion names the notion's row when there is one), the screenshot that shows it (shot: a
+# path in the research's material, or empty when it was not shot), its documentation, and shown: shot (run and shot
+# here), run (run here, not shot), read (known only from its documentation).
+[tables.ide_features]
+key = ["id"]
+
+[[tables.ide_features.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.ide_features.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.ide_features.fields]]
+name = "ide"
+type = "string"
+required = true
+
+[[tables.ide_features.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.ide_features.fields]]
+name = "feature"
+type = "string"
+required = true
+
+[[tables.ide_features.fields]]
+name = "what"
+type = "string"
+required = true
+
+[[tables.ide_features.fields]]
+name = "touches"
+type = "string"
+required = true
+
+[[tables.ide_features.fields]]
+name = "notion"
+type = "string"
+
+[[tables.ide_features.fields]]
+name = "shot"
+type = "string"
+
+[[tables.ide_features.fields]]
+name = "docs_url"
+type = "string"
+pattern = "^https://"
+
+[[tables.ide_features.fields]]
+name = "shown"
+type = "string"
+required = true
+enum = ["shot", "run", "read"]
+
+[[tables.ide_features.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.ide_features.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "ide_features.about"
+to = ["questions"]
+
+[[rules.references]]
+field = "ide_features.notion"
+to = ["notions"]
+
+# A system of theirs set beside one of ours by their natures, one aspect a row (question racket-and-drracket: Scribble
+# beside tad and ikb): theirs_is and ours_is name the two; theirs and ours say how each answers the aspect; better:
+# theirs, ours, both (each does it well), neither, or differ (not better or worse, of another kind); take: what one
+# could take from the other, and which way.
+[tables.nature_comparisons]
+key = ["id"]
+
+[[tables.nature_comparisons.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.nature_comparisons.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "theirs_is"
+type = "string"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "ours_is"
+type = "string"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "aspect"
+type = "string"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "theirs"
+type = "string"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "ours"
+type = "string"
+required = true
+
+[[tables.nature_comparisons.fields]]
+name = "better"
+type = "string"
+required = true
+enum = ["theirs", "ours", "both", "neither", "differ"]
+
+[[tables.nature_comparisons.fields]]
+name = "take"
+type = "string"
+
+[[tables.nature_comparisons.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[tables.nature_comparisons.fields]]
+name = "checked_on"
+type = "date"
+required = true
+
+[[rules.references]]
+field = "nature_comparisons.about"
+to = ["questions"]
+
+# A cause of a program's slowness (question racket-and-drracket: Racket and DrRacket): where it sits (part), what it
+# costs and how that is known (evidence: an issue, a paper, our own measure), and its nature: inherent (it comes with
+# the design and stays while the design does), fixable (a defect the design allows to be fixed), fixed (it was, and
+# a change named in evidence fixed it). measured is what our own run counted, on the day and from what observed_on and
+# observed_from name; null is not measured here.
+[tables.slowness_causes]
+key = ["id"]
+
+[[tables.slowness_causes.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.slowness_causes.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.slowness_causes.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.slowness_causes.fields]]
+name = "part"
+type = "string"
+required = true
+
+[[tables.slowness_causes.fields]]
+name = "cause"
+type = "string"
+required = true
+
+[[tables.slowness_causes.fields]]
+name = "nature"
+type = "string"
+required = true
+enum = ["inherent", "fixable", "fixed"]
+
+[[tables.slowness_causes.fields]]
+name = "evidence"
+type = "string"
+required = true
+
+[[tables.slowness_causes.fields]]
+name = "measured"
+type = "string"
+
+[[tables.slowness_causes.fields]]
+name = "observed_on"
+type = "date"
+
+[[tables.slowness_causes.fields]]
+name = "observed_from"
+type = "string"
+
+[[tables.slowness_causes.fields]]
+name = "sources"
+type = "string"
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*(, ?[a-z0-9]+(-[a-z0-9]+)*)*$"
+
+[[rules.references]]
+field = "slowness_causes.about"
+to = ["questions"]
+
+# A timing our own run counted (question racket-and-drracket): what was run (what), its wall time in milliseconds
+# and its peak resident memory in kilobytes when counted, the command (how) so it can be counted again, the day and
+# what it was observed from (tool versions, the machine). series gathers the timings drawn together.
+[tables.timings]
+key = ["id"]
+
+[[tables.timings.fields]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9]+(-[a-z0-9]+)*$"
+
+[[tables.timings.fields]]
+name = "about"
+type = "string"
+required = true
+
+[[tables.timings.fields]]
+name = "series"
+type = "string"
+required = true
+
+[[tables.timings.fields]]
+name = "pos"
+type = "integer"
+required = true
+
+[[tables.timings.fields]]
+name = "what"
+type = "string"
+required = true
+
+[[tables.timings.fields]]
+name = "ms"
+type = "integer"
+
+[[tables.timings.fields]]
+name = "rss_kb"
+type = "integer"
+
+[[tables.timings.fields]]
+name = "note"
+type = "string"
+
+[[tables.timings.fields]]
+name = "how"
+type = "string"
+required = true
+
+[[tables.timings.fields]]
+name = "observed_on"
+type = "date"
+required = true
+
+[[tables.timings.fields]]
+name = "observed_from"
+type = "string"
+required = true
+
+[[rules.references]]
+field = "timings.about"
+to = ["questions"]

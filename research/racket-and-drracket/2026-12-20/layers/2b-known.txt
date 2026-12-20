@@ -1,0 +1,427 @@
+;; compile-linklet: phase: 0
+;; compile-linklet: module: #f
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.top-level-bind! .top-level-require!) (.mpi-vector .syntax-literals)
+    (.namespace .phase .self .inspector .bulk-binding-registry
+      .set-transformer!)
+    (make-base-namespace) (compile) (read-accept-reader)
+    (read-syntax current-namespace)
+    (with-input-from-file.1.unreadable:with-input-from-file.1
+      with-input-from-file47.1.unreadable:with-input-from-file47.1))
+  ()
+  (with-continuation-mark
+    parameterization-key
+    (extend-parameterization
+      (continuation-mark-set-first #f parameterization-key)
+      current-namespace
+      (make-base-namespace))
+    (let-values ()
+      (void
+        (compile
+          (let-values ([(temp1_1) "add.rkt"]
+                       [(temp2_2)
+                        (lambda ()
+                          (begin
+                            (read-accept-reader #t)
+                            (read-syntax "add.rkt")))])
+            (if (variable-reference-constant?
+                  (#%variable-reference
+                    with-input-from-file47.1.unreadable:with-input-from-file47.1))
+                (with-input-from-file.1.unreadable:with-input-from-file.1
+                  'binary
+                  temp1_1
+                  temp2_2)
+                (with-input-from-file47.1.unreadable:with-input-from-file47.1
+                  temp1_1
+                  temp2_2))))))))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .top-level-bind!1
+         .top-level-require!2 .mpi-vector3 .syntax-literals4
+         .namespace5 .phase6 .self7 .inspector8
+         .bulk-binding-registry9 .set-transformer!10
+         make-base-namespace11 compile12 read-accept-reader13
+         read-syntax14 current-namespace15 with-input-from-file.116
+         with-input-from-file47.117)
+  (with-continuation-mark*
+    authentic
+    parameterization-key
+    (let ([app_18 (continuation-mark-set-first
+                    #f
+                    parameterization-key)])
+      (extend-parameterization
+        app_18
+        current-namespace15
+        (#%app/value make-base-namespace11)))
+    (void
+      (let ([app_19 (variable-ref/no-check compile12)])
+        (#%app
+          app_19
+          (let ([temp1_1 "add.rkt"])
+            (let ([temp2_2 (#%name
+                             \x5B;
+                             (lambda ()
+                               (begin
+                                 (#%app
+                                   (variable-ref/no-check
+                                     read-accept-reader13)
+                                   #t)
+                                 (read-syntax14 "add.rkt"))))])
+              (with-input-from-file.116 'binary temp1_1 temp2_2))))))))
+;; compile-linklet: step: known
+;; ---------------------
+()
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((.get-syntax-literal!) (.set-transformer!) (configure)) ()
+  (void) (configure #f) (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 configure3)
+  (print-as-expression #t)
+  '#<void>)
+;; compile-linklet: step: known
+;; ---------------------
+()
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: decl
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize)
+    (.mpi-vector))
+  (self-mpi requires recur-requires flattened-requires
+    provides phase-to-link-modules portal-stxes)
+  (define-values (self-mpi)
+    (unsafe-vector*-ref .mpi-vector 1))
+  (define-values (requires)
+    (let-values ([(data)
+                  '#(#() #() #()
+                     #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 3 0
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 2
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 ()))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (recur-requires) '((#f #t)))
+  (define-values (flattened-requires) '#f)
+  (define-values (provides)
+    (let-values ([(data) '#(#() #() #() #(#1vs(1)))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (phase-to-link-modules)
+    (hasheqv
+      0
+      (list (module-use (unsafe-vector*-ref .mpi-vector 0) 0))))
+  (define-values (portal-stxes) '#1vs(0)))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7
+         self-mpi8 requires9 recur-requires10 flattened-requires11
+         provides12 phase-to-link-modules13 portal-stxes14)
+  (define self-mpi
+    (unsafe-vector*-ref (variable-ref/no-check .mpi-vector7) 1))
+  (define effect20
+    (begin
+      (variable-set!/define self-mpi8 self-mpi 'constant)
+      (void)))
+  (define requires
+    (let ([data '#(#() #() #()
+                   #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 3 0
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 2
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 ()))])
+      (let ([app_15 (variable-ref/no-check deserialize6)])
+        (let ([app_16 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_17 (unsafe-vector*-ref data 0)])
+            (let ([app_18 (unsafe-vector*-ref data 1)])
+              (let ([app_19 (unsafe-vector*-ref data 2)])
+                (#%app app_15 app_16 #f #f '0 app_17 '0 app_18 app_19
+                  (unsafe-vector*-ref data 3)))))))))
+  (define recur-requires '((#f #t)))
+  (define flattened-requires '#f)
+  (define effect26
+    (begin
+      (variable-set!/define requires9 requires 'constant)
+      (void)))
+  (define effect27
+    (begin
+      (variable-set!/define
+        recur-requires10
+        recur-requires
+        'constant)
+      (void)))
+  (define effect28
+    (begin
+      (variable-set!/define
+        flattened-requires11
+        flattened-requires
+        'constant)
+      (void)))
+  (define provides
+    (let ([data '#(#() #() #() #(#1vs(1)))])
+      (let ([app_21 (variable-ref/no-check deserialize6)])
+        (let ([app_22 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_23 (unsafe-vector*-ref data 0)])
+            (let ([app_24 (unsafe-vector*-ref data 1)])
+              (let ([app_25 (unsafe-vector*-ref data 2)])
+                (#%app app_21 app_22 #f #f '0 app_23 '0 app_24 app_25
+                  (unsafe-vector*-ref data 3)))))))))
+  (define effect30
+    (begin
+      (variable-set!/define provides12 provides 'constant)
+      (void)))
+  (define phase-to-link-modules
+    (hasheqv
+      0
+      (list
+        (let ([app_29 (variable-ref/no-check module-use5)])
+          (#%app
+            app_29
+            (unsafe-vector*-ref (variable-ref/no-check .mpi-vector7) 0)
+            0)))))
+  (define portal-stxes '#1vs(0))
+  (variable-set!/define
+    phase-to-link-modules13
+    phase-to-link-modules
+    'constant)
+  (variable-set!/define
+    portal-stxes14
+    portal-stxes
+    'constant))
+;; compile-linklet: step: known
+;; ---------------------
+((requires #[\x28;known-constant\x20;.\x20;0\x29;])
+  (phase-to-link-modules
+    #[\x28;known-constant\x20;.\x20;0\x29;])
+  (provides #[\x28;known-constant\x20;.\x20;0\x29;])
+  (portal-stxes #[\x28;known-constant\x20;.\x20;0\x29;])
+  (flattened-requires #[\x28;known-constant\x20;.\x20;0\x29;])
+  (self-mpi #[\x28;known-constant\x20;.\x20;0\x29;])
+  (recur-requires #[\x28;known-constant\x20;.\x20;0\x29;]))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: (add configure-runtime)
+;; compile-linklet: name: data
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize))
+  (.mpi-vector)
+  (define-values (.inspector) (current-code-inspector))
+  (define-values (.mpi-vector)
+    (deserialize-module-path-indexes
+      '#(#(racket/runtime-config) #&(add configure-runtime)
+         #('#%kernel))
+      '#(0 1 2))))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7)
+  (define .inspector (current-code-inspector))
+  (define .mpi-vector
+    (#%app
+      (variable-ref/no-check deserialize-module-path-indexes1)
+      '#(#(racket/runtime-config) #&(add configure-runtime)
+         #('#%kernel))
+      '#(0 1 2)))
+  (variable-set!/define .mpi-vector7 .mpi-vector 'constant))
+;; compile-linklet: step: known
+;; ---------------------
+((.mpi-vector #[\x28;known-constant\x20;.\x20;0\x29;]))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: phase: 0
+;; compile-linklet: module: add
+;; compile-linklet: name: module
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet ((.get-syntax-literal!) (.set-transformer!)) (add) (void)
+  (define-values (add)
+    (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (void))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference .get-syntax-literal!1
+         .set-transformer!2 add3)
+  (define add (#%name add (lambda (a_1 b_2) (+ a_1 b_2))))
+  (variable-set!/define add3 add 'consistent))
+;; compile-linklet: step: known
+;; ---------------------
+((add #[\x28;\x28;known-procedure/can-inline\x20;known-procedure\x20;1\x20;known-consistent\x20;0\x20;known-constant\x20;0\x29;\x20;.\x20;2\x29; 4 #[correlated.rkt-rumble.sls-correlated-0 (lambda (a_1 b_2) (+ a_1 b_2)) #[srcloc.rkt-rumble.sls-srcloc-0 "add.rkt" #f #f 33 26] #34360262657vs(4 inferred-name add)]]))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: add
+;; compile-linklet: name: decl
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize)
+    (.mpi-vector))
+  (self-mpi requires recur-requires flattened-requires
+    provides phase-to-link-modules portal-stxes)
+  (define-values (self-mpi)
+    (unsafe-vector*-ref .mpi-vector 0))
+  (define-values (requires)
+    (let-values ([(data)
+                  '#(#() #() #()
+                     #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 2 0
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 1 ()))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (recur-requires) '((#t)))
+  (define-values (flattened-requires) '#f)
+  (define-values (provides)
+    (let-values ([(data)
+                  '#(#() #() #()
+                     #(#[keyword.dhghafpy3v03qbye1a9lwf-0 hasheqv/phase+space]
+                       1 0 #[keyword.dhghafpy3v03qbye1a9lwf-0 hasheq] 1 add
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 simple-module-binding]
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 add 0
+                       #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0))])
+      (deserialize .mpi-vector #f #f '0 (unsafe-vector*-ref data 0) '0
+        (unsafe-vector*-ref data 1) (unsafe-vector*-ref data 2)
+        (unsafe-vector*-ref data 3))))
+  (define-values (phase-to-link-modules) (hasheqv 0 (list)))
+  (define-values (portal-stxes) '#1vs(0)))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7
+         self-mpi8 requires9 recur-requires10 flattened-requires11
+         provides12 phase-to-link-modules13 portal-stxes14)
+  (define self-mpi
+    (unsafe-vector*-ref (variable-ref/no-check .mpi-vector7) 0))
+  (define effect20
+    (begin
+      (variable-set!/define self-mpi8 self-mpi 'constant)
+      (void)))
+  (define requires
+    (let ([data '#(#() #() #()
+                   #(#[keyword.dhghafpy3v03qbye1a9lwf-0 cons]
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 list] 2 0
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 1 ()))])
+      (let ([app_15 (variable-ref/no-check deserialize6)])
+        (let ([app_16 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_17 (unsafe-vector*-ref data 0)])
+            (let ([app_18 (unsafe-vector*-ref data 1)])
+              (let ([app_19 (unsafe-vector*-ref data 2)])
+                (#%app app_15 app_16 #f #f '0 app_17 '0 app_18 app_19
+                  (unsafe-vector*-ref data 3)))))))))
+  (define recur-requires '((#t)))
+  (define flattened-requires '#f)
+  (define effect26
+    (begin
+      (variable-set!/define requires9 requires 'constant)
+      (void)))
+  (define effect27
+    (begin
+      (variable-set!/define
+        recur-requires10
+        recur-requires
+        'constant)
+      (void)))
+  (define effect28
+    (begin
+      (variable-set!/define
+        flattened-requires11
+        flattened-requires
+        'constant)
+      (void)))
+  (define provides
+    (let ([data '#(#() #() #()
+                   #(#[keyword.dhghafpy3v03qbye1a9lwf-0 hasheqv/phase+space]
+                     1 0 #[keyword.dhghafpy3v03qbye1a9lwf-0 hasheq] 1 add
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 simple-module-binding]
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0 add 0
+                     #[keyword.dhghafpy3v03qbye1a9lwf-0 mpi] 0))])
+      (let ([app_21 (variable-ref/no-check deserialize6)])
+        (let ([app_22 (variable-ref/no-check .mpi-vector7)])
+          (let ([app_23 (unsafe-vector*-ref data 0)])
+            (let ([app_24 (unsafe-vector*-ref data 1)])
+              (let ([app_25 (unsafe-vector*-ref data 2)])
+                (#%app app_21 app_22 #f #f '0 app_23 '0 app_24 app_25
+                  (unsafe-vector*-ref data 3)))))))))
+  (define phase-to-link-modules (hasheqv 0 (list)))
+  (define portal-stxes '#1vs(0))
+  (variable-set!/define provides12 provides 'constant)
+  (variable-set!/define
+    phase-to-link-modules13
+    phase-to-link-modules
+    'constant)
+  (variable-set!/define
+    portal-stxes14
+    portal-stxes
+    'constant))
+;; compile-linklet: step: known
+;; ---------------------
+((requires #[\x28;known-constant\x20;.\x20;0\x29;])
+  (phase-to-link-modules
+    #[\x28;known-constant\x20;.\x20;0\x29;])
+  (provides #[\x28;known-constant\x20;.\x20;0\x29;])
+  (portal-stxes #[\x28;known-constant\x20;.\x20;0\x29;])
+  (flattened-requires #[\x28;known-constant\x20;.\x20;0\x29;])
+  (self-mpi #[\x28;known-constant\x20;.\x20;0\x29;])
+  (recur-requires #[\x28;known-constant\x20;.\x20;0\x29;]))
+;; compile-linklet: step: compiled
+;; ---------------------
+done
+;; compile-linklet: module: add
+;; compile-linklet: name: data
+;; compile-linklet: step: linklet
+;; ---------------------
+(linklet
+  ((deserialize-module-path-indexes syntax-module-path-index-shift syntax-shift-phase-level
+     force-syntax-object module-use deserialize))
+  (.mpi-vector)
+  (define-values (.inspector) (current-code-inspector))
+  (define-values (.mpi-vector)
+    (deserialize-module-path-indexes
+      '#(#&add #(racket/base))
+      '#(0 1))))
+;; compile-linklet: step: schemified
+;; ---------------------
+(lambda (instance-variable-reference deserialize-module-path-indexes1
+         syntax-module-path-index-shift2 syntax-shift-phase-level3
+         force-syntax-object4 module-use5 deserialize6 .mpi-vector7)
+  (define .inspector (current-code-inspector))
+  (define .mpi-vector
+    (#%app
+      (variable-ref/no-check deserialize-module-path-indexes1)
+      '#(#&add #(racket/base))
+      '#(0 1)))
+  (variable-set!/define .mpi-vector7 .mpi-vector 'constant))
+;; compile-linklet: step: known
+;; ---------------------
+((.mpi-vector #[\x28;known-constant\x20;.\x20;0\x29;]))
+;; compile-linklet: step: compiled
+;; ---------------------
+done

@@ -1,0 +1,2 @@
+(module add racket/base (#%module-begin (provide add) (define (add a b) (+ a b))))
+#<syntax:add.rkt::7 (module add racket/base (#%module-begin (provide add) (define (add a b) (+ a b))))>

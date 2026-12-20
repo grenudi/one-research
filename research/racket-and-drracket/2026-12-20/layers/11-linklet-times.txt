@@ -1,0 +1,18 @@
+;; on-demand               0 [+0] ms ; 4 times
+;; schemify                0 [+0] ms ; 6 times
+;; compile-pass            1 [+1] ms
+;;   other                 0 [+0] ms ; 13 times
+;;   regalloc              1 [+1] ms ; 13 times
+;; compile                 4 [+1] ms
+;;   compile-nested        0 [+0] ms
+;;   compile-linklet       4 [+1] ms ; 6 times
+;; read                    8 [+0] ms
+;;   faslin-literals       0 [+0] ms ; 372 times
+;;   read-bundle           1 [+0] ms ; 74 times
+;;   faslin-code           7 [+0] ms ; 372 times
+;; run                    13 [+7] ms
+;;   instantiate          13 [+7] ms ; 591 times
+;; boot                   41 [+0] ms
+;; total                  67 [+9] ms
+;;
+;; faslin-code             1 MB

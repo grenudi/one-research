@@ -1,0 +1,16 @@
+# DrRacket's binding arrows, asked of rust-analyzer for a Rust file (research racket-and-drracket, 2026-12-20): the
+# failing test of decision 2026-12-20-take-check-syntaxs-arrows-not-racket. It builds on the lens crate of
+# lens-into-lowering-chain (its in-process analysis host), linked by path.
+[package]
+name = "arrows"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+description = "Check Syntax's arrows for Rust: from each binding to its uses, asked in-process, held across an edit"
+
+[workspace]
+
+[dependencies]
+lens = { path = "../../../lens-into-lowering-chain/2026-12-08/lens" }
+ra_ap_ide = "=0.0.370"

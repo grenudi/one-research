@@ -1,0 +1,5 @@
+racket -n -e ''	(eval):1: no such file or directory: /usr/bin/time
+racket -l racket/base -e ''	(eval):1: no such file or directory: /usr/bin/time
+racket -l racket -e ''	(eval):1: no such file or directory: /usr/bin/time
+racket -l racket/gui/base -e ''	(eval):1: no such file or directory: /usr/bin/time
+racket -l typed/racket -e ''	(eval):1: no such file or directory: /usr/bin/time

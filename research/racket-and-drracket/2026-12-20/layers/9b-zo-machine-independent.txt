@@ -1,0 +1,237 @@
+machine-independent compiled bytes: 2303
+#s((linkl-directory zo 0)
+   #hash((()
+          .
+          #s((linkl-bundle zo 0)
+             #hasheq((0
+                      .
+                      #s(faslable-correlated-linklet
+                         (linklet
+                          ((.get-syntax-literal!) (.set-transformer!))
+                          (add)
+                          (void)
+                          #s(faslable-correlated
+                             (define-values
+                              (add)
+                              #s(faslable-correlated
+                                 (lambda (arg_1 arg_2) (+ arg_1 arg_2))
+                                 "add.rkt"
+                                 33
+                                 #f
+                                 #f
+                                 26
+                                 #hasheq((inferred-name . add))))
+                             "add.rkt"
+                             33
+                             #f
+                             #f
+                             26
+                             #f)
+                          (void))
+                         module))
+                     (data
+                      .
+                      #s(faslable-correlated-linklet
+                         (linklet
+                          ((deserialize-module-path-indexes
+                            syntax-module-path-index-shift
+                            syntax-shift-phase-level
+                            force-syntax-object
+                            module-use
+                            deserialize))
+                          (.mpi-vector)
+                          (define-values (.inspector) (current-code-inspector))
+                          (define-values
+                           (.mpi-vector)
+                           (deserialize-module-path-indexes
+                            '#(#&add #(racket/base))
+                            '#(0 1))))
+                         data))
+                     (decl
+                      .
+                      #s(faslable-correlated-linklet
+                         (linklet
+                          ((deserialize-module-path-indexes
+                            syntax-module-path-index-shift
+                            syntax-shift-phase-level
+                            force-syntax-object
+                            module-use
+                            deserialize)
+                           (.mpi-vector))
+                          (self-mpi
+                           requires
+                           recur-requires
+                           flattened-requires
+                           provides
+                           phase-to-link-modules
+                           portal-stxes)
+                          (define-values
+                           (self-mpi)
+                           (unsafe-vector*-ref .mpi-vector 0))
+                          (define-values
+                           (requires)
+                           (let-values (((data)
+                                         '#(#()
+                                            #()
+                                            #()
+                                            #(#:cons #:list 2 0 #:mpi 1 ()))))
+                             (deserialize
+                              .mpi-vector
+                              #f
+                              #f
+                              '0
+                              (unsafe-vector*-ref data 0)
+                              '0
+                              (unsafe-vector*-ref data 1)
+                              (unsafe-vector*-ref data 2)
+                              (unsafe-vector*-ref data 3))))
+                          (define-values (recur-requires) '((#t)))
+                          (define-values (flattened-requires) '#f)
+                          (define-values
+                           (provides)
+                           (let-values (((data)
+                                         '#(#()
+                                            #()
+                                            #()
+                                            #(#:hasheqv/phase+space
+                                              1
+                                              0
+                                              #:hasheq
+                                              1
+                                              add
+                                              #:simple-module-binding
+                                              #:mpi
+                                              0
+                                              add
+                                              0
+                                              #:mpi
+                                              0))))
+                             (deserialize
+                              .mpi-vector
+                              #f
+                              #f
+                              '0
+                              (unsafe-vector*-ref data 0)
+                              '0
+                              (unsafe-vector*-ref data 1)
+                              (unsafe-vector*-ref data 2)
+                              (unsafe-vector*-ref data 3))))
+                          (define-values
+                           (phase-to-link-modules)
+                           (hasheqv 0 (list)))
+                          (define-values (portal-stxes) '#hasheq()))
+                         decl))
+                     (name . add)
+                     (pre . (configure-runtime))
+                     (side-effects . ())
+                     (vm . #"linklet"))))
+         ((configure-runtime)
+          .
+          #s((linkl-bundle zo 0)
+             #hasheq((0
+                      .
+                      #s(faslable-correlated-linklet
+                         (linklet
+                          ((.get-syntax-literal!)
+                           (.set-transformer!)
+                           (configure))
+                          ()
+                          (void)
+                          (configure #f)
+                          (void))
+                         module))
+                     (data
+                      .
+                      #s(faslable-correlated-linklet
+                         (linklet
+                          ((deserialize-module-path-indexes
+                            syntax-module-path-index-shift
+                            syntax-shift-phase-level
+                            force-syntax-object
+                            module-use
+                            deserialize))
+                          (.mpi-vector)
+                          (define-values (.inspector) (current-code-inspector))
+                          (define-values
+                           (.mpi-vector)
+                           (deserialize-module-path-indexes
+                            '#(#(racket/runtime-config)
+                               #&(add configure-runtime)
+                               #('#%kernel))
+                            '#(0 1 2))))
+                         data))
+                     (decl
+                      .
+                      #s(faslable-correlated-linklet
+                         (linklet
+                          ((deserialize-module-path-indexes
+                            syntax-module-path-index-shift
+                            syntax-shift-phase-level
+                            force-syntax-object
+                            module-use
+                            deserialize)
+                           (.mpi-vector))
+                          (self-mpi
+                           requires
+                           recur-requires
+                           flattened-requires
+                           provides
+                           phase-to-link-modules
+                           portal-stxes)
+                          (define-values
+                           (self-mpi)
+                           (unsafe-vector*-ref .mpi-vector 1))
+                          (define-values
+                           (requires)
+                           (let-values (((data)
+                                         '#(#()
+                                            #()
+                                            #()
+                                            #(#:cons
+                                              #:list
+                                              3
+                                              0
+                                              #:mpi
+                                              2
+                                              #:mpi
+                                              0
+                                              ()))))
+                             (deserialize
+                              .mpi-vector
+                              #f
+                              #f
+                              '0
+                              (unsafe-vector*-ref data 0)
+                              '0
+                              (unsafe-vector*-ref data 1)
+                              (unsafe-vector*-ref data 2)
+                              (unsafe-vector*-ref data 3))))
+                          (define-values (recur-requires) '((#f #t)))
+                          (define-values (flattened-requires) '#f)
+                          (define-values
+                           (provides)
+                           (let-values (((data) '#(#() #() #() #(#hasheqv()))))
+                             (deserialize
+                              .mpi-vector
+                              #f
+                              #f
+                              '0
+                              (unsafe-vector*-ref data 0)
+                              '0
+                              (unsafe-vector*-ref data 1)
+                              (unsafe-vector*-ref data 2)
+                              (unsafe-vector*-ref data 3))))
+                          (define-values
+                           (phase-to-link-modules)
+                           (hasheqv
+                            0
+                            (list
+                             (module-use
+                              (unsafe-vector*-ref .mpi-vector 0)
+                              0))))
+                          (define-values (portal-stxes) '#hasheq()))
+                         decl))
+                     (name . (add configure-runtime))
+                     (side-effects . (0))
+                     (vm . #"linklet"))))))
+ta6le compiled bytes: 5713
