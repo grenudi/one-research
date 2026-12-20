@@ -1,102 +1,13 @@
 #lang racket/base
-;; Drives DrRacket 9.3 from inside its own process and shoots each feature as a PNG.
+;; Drives DrRacket 9.3 from inside its own process and shoots each feature of the demo as a PNG.
 ;; Run with a fresh profile so the author's preferences stay untouched:
 ;;   PLTUSERHOME=$(mktemp -d) GDK_BACKEND=x11 racket drive.rkt DEMO-DIR OUT-DIR
-;; Each shot is `import -window LABEL` (ImageMagick) of the X11 window through XWayland.
-(require racket/gui/base racket/class racket/system racket/file racket/list
-         racket/promise framework framework/test)
+(require racket/gui/base racket/class racket/file "drive-lib.rkt")
 
 (define args (current-command-line-arguments))
 (define demo (simplify-path (path->complete-path (vector-ref args 0))))
-(define out (simplify-path (path->complete-path (vector-ref args 1))))
-(make-directory* out)
-
-(define (on-gui thunk)
-  (define ch (make-channel))
-  ;; an error on the GUI thread comes back to the caller, rather than leaving it waiting
-  (queue-callback (lambda () (channel-put ch (with-handlers ([exn:fail? values]) (thunk)))))
-  (define v (channel-get ch))
-  (if (exn:fail? v) (raise v) v))
-
-(define (wait-until what pred #:secs [secs 60])
-  (let loop ([n 0])
-    (cond [(on-gui pred) => values]
-          [(> n (* secs 10)) (error 'drive "timed out waiting for ~a" what)]
-          [else (sleep 0.1) (loop (add1 n))])))
-
-(define (shot name label #:delay [delay 1.0])
-  (sleep delay)
-  (define f (build-path out (format "~a.png" name)))
-  (unless (system* (find-executable-path "import") "-window" label (path->string f))
-    (error 'drive "import failed for ~a" label))
-  (printf "shot ~a (~a)\n" name label))
-
-(define (frame) (wait-until "a DrRacket frame"
-                            (lambda () (for/first ([w (get-top-level-windows)]
-                                                   ;; a DrRacket frame's label is the file's name; the window manager's title
-                                                   ;; adds " - DrRacket"
-                                                   #:when (object-method-arity-includes? w 'get-definitions-text 0))
-                                         w))))
-
-;; Pushes a button of a window by its label, without needing the keyboard focus
-;; (framework/test's test:button-push wants the window focused).
-(define (push win label)
-  (on-gui
-   (lambda ()
-     (define (label-of b)
-       (define l (send b get-label))
-       (cond [(string? l) l]
-             [(list? l) (for/first ([x l] #:when (string? x)) x)]
-             [else #f]))
-     (define b
-       (let walk ([w win])
-         (cond [(and (is-a? w button%) (equal? (label-of w) label)) w]
-               ;; DrRacket's toolbar buttons are mrlib's switchable-button%, a canvas
-               [(and (object-method-arity-includes? w 'get-button-label 0)
-                     (equal? (send w get-button-label) label)) w]
-               [(is-a? w area-container<%>) (for/or ([c (send w get-children)]) (walk c))]
-               [else #f])))
-     (unless b (error 'push "no button ~s" label))
-     (if (is-a? b button%)
-         (send b command (new control-event% [event-type 'button]))
-         (send b command)))))
-
-;; Chooses a menu item of a frame by the labels of its menu and item (mnemonic & ignored).
-(define (choose win menu-label item-label)
-  (on-gui
-   (lambda ()
-     (define (plain s) (regexp-replace* #rx"&" s ""))
-     (define m (for/first ([m (send (send win get-menu-bar) get-items)]
-                           #:when (equal? (plain (send m get-label)) menu-label))
-                 m))
-     (unless m (error 'choose "no menu ~s" menu-label))
-     (send m on-demand)
-     (define i (for/first ([i (send m get-items)]
-                           #:when (and (is-a? i labelled-menu-item<%>)
-                                       (equal? (plain (send i get-label)) item-label)))
-                 i))
-     (unless i (error 'choose "no item ~s in ~s: ~s" item-label menu-label
-                      (for/list ([i (send m get-items)] #:when (is-a? i labelled-menu-item<%>))
-                        (send i get-label))))
-     (send i command (new control-event% [event-type 'menu])))))
-
-;; Check Syntax's own methods on the definitions text are local member names
-;; (drracket/private/syncheck/local-member-names). Requiring that module before DrRacket
-;; starts breaks DrRacket's load order, so their keys are taken by eval once it is up, in
-;; the namespace DrRacket was loaded into.
-(define cs-ns (current-namespace))
-(define cs-methods
-  (delay
-    (parameterize ([current-namespace cs-ns])
-      (namespace-require 'racket/base)
-      (eval '(require racket/class drracket/private/syncheck/local-member-names))
-      (hash 'arrows-visible? (eval '(lambda (t) (send t syncheck:arrows-visible?)))
-            'tack (eval '(lambda (t) (send t syncheck:tack/untack-arrows t)))))))
-(define (cs-method name) (hash-ref (force cs-methods) name))
-
-(define (pos-of defs str [nth 0])
-  (define all (regexp-match-positions* (regexp-quote str) (send defs get-text)))
-  (car (list-ref all nth)))
+(shots-dir (simplify-path (path->complete-path (vector-ref args 1))))
+(make-directory* (shots-dir))
 
 (define (drive)
   (define fr (frame))
@@ -171,10 +82,4 @@
   (printf "windows: ~a\n" (on-gui (lambda () (map (lambda (w) (send w get-label)) (get-top-level-windows)))))
   (exit 0))
 
-(void (thread (lambda ()
-                (with-handlers ([(lambda (e) #t) (lambda (e) (eprintf "drive failed: ~a\n" (if (exn? e) (exn-message e) e)) (exit 1))])
-                  (drive)))))
-;; DrRacket opens its command line's arguments as files, and reads them after this module's
-;; body has returned: clear them for good, not inside a parameterize
-(current-command-line-arguments (vector))
-(dynamic-require 'drracket #f)
+(start-drracket! drive)

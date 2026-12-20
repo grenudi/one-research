@@ -1,0 +1,5 @@
+scribble-lib/scribble/private/manual-proc.rkt	1318 lines	read 6 ms	expand 352 ms	check-syntax 769 ms	arrows 4078	tooltips 3507	unused-require 1	annotations 15669
+scribble-lib/scribble/html-render.rkt	2279 lines	read 10 ms	expand 437 ms	check-syntax 1009 ms	arrows 6670	tooltips 5259	unused-require 2	annotations 24000
+scribble-lib/scribble/racket.rkt	1460 lines	read 7 ms	expand 348 ms	check-syntax 759 ms	arrows 5742	tooltips 4519	unused-require 0	annotations 22013
+scribble-doc/scribblings/scribble/bnf.scrbl	110 lines	read 7 ms	expand 179 ms	check-syntax 155 ms	arrows 218	tooltips 229	unused-require 1	annotations 1026
+scribble-doc/scribblings/scribble/manual.scrbl	2654 lines	read 55 ms	expand 735 ms	check-syntax 1637 ms	arrows 6100	tooltips 6749	unused-require 0	annotations 29752

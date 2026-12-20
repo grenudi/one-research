@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q racket-and-drracket`, 2026-12-20) - 5 layers of Racket's and 5 of Chez Scheme's, printed for one function on the author's desktop; 16 timings; 16 features of DrRacket, 10 of them shot; 13 aspects of Scribble beside tad; 7 findings; 30 sources, each read on the day it names. It builds on [how Rust compiles](how-is/compilation-lowering-pipeline.md), [Clojure and the JVM](clojure-lowering-chain.md) (the JVM open at bytecode, closed at its JIT), [altering the lowering chain](altering-lowering-chain.md) (Rust open at its ends), [the lens](concepts/lens.md) (join where a shape is made), [a program's composition](a-program-composition.md) (a dialect is a notation over one meaning), [event Lisps](event-lisps-and-layers.md) and [a Lisp for one](lisp.md) (not yet). Everything was run on Racket 9.3 [cs] as Arch packages it, with nothing installed; the material - printouts, scripts, screenshots - is in [research/racket-and-drracket/2026-12-20](../../research/racket-and-drracket/2026-12-20/).*
+*How to read this. Nothing here is written by hand: the page is composed from the research database (`tad q racket-and-drracket`, 2026-12-20) - 5 layers of Racket's and 5 of Chez Scheme's, printed for one function on the author's desktop; 21 timings; 19 features of DrRacket, 13 of them shot; 13 aspects of Scribble beside tad; 7 findings; 30 sources, each read on the day it names. It builds on [how Rust compiles](how-is/compilation-lowering-pipeline.md), [Clojure and the JVM](clojure-lowering-chain.md) (the JVM open at bytecode, closed at its JIT), [altering the lowering chain](altering-lowering-chain.md) (Rust open at its ends), [the lens](concepts/lens.md) (join where a shape is made), [a program's composition](a-program-composition.md) (a dialect is a notation over one meaning), [event Lisps](event-lisps-and-layers.md) and [a Lisp for one](lisp.md) (not yet). Everything was run on Racket 9.3 [cs] as Arch packages it, with nothing installed; the material - printouts, scripts, screenshots - is in [research/racket-and-drracket/2026-12-20](../../research/racket-and-drracket/2026-12-20/).*
 
 ## 1. Three chains, and where a program enters its own
 
@@ -181,8 +181,8 @@ Check Syntax, which DrRacket runs again in the background after every edit, time
 ```mermaid
 xychart-beta
     title "Check Syntax on one module (ms), by its lines"
-    x-axis ["446", "2,824", "3,170", "3,769", "6,005"]
-    bar [169, 1206, 2410, 4185, 4458]
+    x-axis ["446", "2,824", "3,170", "3,769", "6,005", "1,318", "2,279", "1,460", "110", "2,654"]
+    bar [169, 1206, 2410, 4185, 4458, 769, 1009, 759, 155, 1637]
 ```
 
 | Module | Check Syntax | What it found |
@@ -192,6 +192,11 @@ xychart-beta
 | drracket/private/syncheck/gui.rkt, 3,170 lines (Check Syntax's own GUI) | 2410 ms | read 14 ms, expand 2,121 ms; 7,824 arrows, 28,130 annotations |
 | typed-racket/base-env/base-env.rkt, 3,769 lines | 4185 ms | read 27 ms, expand 1,103 ms; 20,280 arrows, 18,955 tooltips, 69,030 annotations: the walk, not the expansion, is most of it |
 | drracket/private/unit.rkt, 6,005 lines (DrRacket's main window) | 4458 ms | read 26 ms, expand 3,892 ms; 13,732 arrows, 155 unused requires, 51,500 annotations |
+| Scribble's scribble/private/manual-proc.rkt, 1,318 lines (defproc and its kin) | 769 ms | read 6 ms, expand 352 ms; 4,078 arrows, 3,507 tooltips, 15,669 annotations |
+| Scribble's scribble/html-render.rkt, 2,279 lines | 1009 ms | read 10 ms, expand 437 ms; 6,670 arrows, 24,000 annotations |
+| Scribble's scribble/racket.rkt, 1,460 lines (typesetting Racket code) | 759 ms | read 7 ms, expand 348 ms; 5,742 arrows, 22,013 annotations |
+| Scribble's own document bnf.scrbl, 110 lines | 155 ms | a document: read 7 ms, expand 179 ms; 218 arrows, 229 tooltips |
+| Scribble's own document manual.scrbl, 2,654 lines (the manual of scribble/manual) | 1637 ms | a document: read 55 ms, expand 735 ms; 6,100 arrows, 6,749 tooltips, 29,752 annotations |
 
 The causes, each inherent (it comes with the design), fixable (a defect the design allows to be fixed) or fixed:
 
@@ -207,11 +212,11 @@ The causes, each inherent (it comes with the design), fixable (a defect the desi
 | the documentation index | The first blue box loaded the whole documentation cache, stopping DrRacket for 2-3 s. | **fixed** | #376 (closed 2020), fixed by Findler. | - |
 | compiled code on disk | A collection whose compiled .zo files are missing or stale is expanded from source when loaded, which makes start-up take tens of seconds. Here a user-scope link to a scribble checkout (~/build/scribble) shadows the distribution's and makes every racket run warn that the tool scribble is registered twice. | **fixable** | racket-users threads on slow GUI start-up from missing .zo files; this machine's raco pkg show -u lists scribble, scribble-lib and four more linked from /home/mll/build/scribble. | the warning on every racket and raco run here; scribble/manual loads from the checkout at 7d6a114b (2026-12-10), which is compiled, so it costs no time |
 
-*Observed on:* DrRacket 9.3 [cs], CachyOS, KDE Plasma (Wayland, XWayland); OpenJDK 27.0.1.1, CachyOS; Racket v9.3 [cs] (Arch package racket 9.3-1.1), CachyOS, 12 cores, 31 GB; measure/startup.txt; Racket v9.3 [cs] with Scribble from the user-scope checkout ~/build/scribble at 7d6a114b, CachyOS; measure/startup.txt; Racket v9.3 [cs], CachyOS; measure/startup.txt; Racket v9.3 [cs], CachyOS; measure/syncheck-time.txt; Racket v9.3 [cs], GTK 3 through XWayland, KDE Plasma, CachyOS; measure/startup.txt; SBCL 2.6.11, CachyOS; ripgrep (Arch package), CachyOS (2026-12-20).
+*Observed on:* DrRacket 9.3 [cs], CachyOS, KDE Plasma (Wayland, XWayland); OpenJDK 27.0.1.1, CachyOS; Racket v9.3 [cs] (Arch package racket 9.3-1.1), CachyOS, 12 cores, 31 GB; measure/startup.txt; Racket v9.3 [cs] with Scribble from the user-scope checkout ~/build/scribble at 7d6a114b, CachyOS; measure/startup.txt; Racket v9.3 [cs], CachyOS; measure/startup.txt; Racket v9.3 [cs], CachyOS; measure/syncheck-time.txt; Racket v9.3 [cs], GTK 3 through XWayland, KDE Plasma, CachyOS; measure/startup.txt; Racket v9.3 [cs], racket/scribble checkout at 7d6a114b (2026-12-10) in ~/build/scribble, read only; measure/syncheck-time-scribble.txt; SBCL 2.6.11, CachyOS; ripgrep (Arch package), CachyOS (2026-12-20).
 
 ## 5. DrRacket's features, run and shot
 
-Each feature was run in DrRacket 9.3 on the author's desktop, under a fresh profile, by [drive.rkt](../../research/racket-and-drracket/2026-12-20/shots/drive.rkt) - a program that starts DrRacket in its own process and presses its buttons - on a [small demo](../../research/racket-and-drracket/2026-12-20/demo/). Shown: shot (run and shot here), run (run here, not shot), read (from its documentation).
+Each feature was run in DrRacket 9.3 on the author's desktop, under a fresh profile, by [drive.rkt](../../research/racket-and-drracket/2026-12-20/shots/drive.rkt) - a program that starts DrRacket in its own process and presses its buttons - on a [small demo](../../research/racket-and-drracket/2026-12-20/demo/), and by [drive-scribble.rkt](../../research/racket-and-drracket/2026-12-20/shots/drive-scribble.rkt) on the Racket authors' own code: a read-only checkout of [racket/scribble](https://github.com/racket/scribble) at 7d6a114b, left unchanged. Shown: shot (run and shot here), run (run here, not shot), read (from its documentation).
 
 | Feature | What it does | What it touches of ours | Shown |
 |---|---|---|---|
@@ -219,7 +224,7 @@ Each feature was run in DrRacket 9.3 on the author's desktop, under a fresh prof
 | 2. **Check Syntax: an arrow from every binding to its uses, drawn in the code** | Check Syntax expands the module and draws, over the text, an arrow from each binding to each use; blue where certain, purple with a question mark where a macro may have made it. Here the arrows from circles (line 10) reach its use inside for/sum (line 13); arrows tacked with Ctrl-x a stay. It also runs by itself in the background as you type (online check syntax), in a separate place. | This is the rhizome's graph of definitions and references, held for one module and drawn on its text: the relation is the program's own, made by the expander's sets of scopes, not by a search for the name. It is lost when the window closes and rebuilt by a whole expansion after each edit. (notion `lens`) | [shot](https://docs.racket-lang.org/drracket/buttons.html) |
 | 3. **Arrows into another module: a use points at the require that brought it** | A name imported from another module gets an arrow to the require form that brought it in (area and scale point at (require "shapes.rkt") on line 4); the mouse-over says which module it was imported from, and right-click opens that module at the definition. | A reference crosses a module's edge by its binding and names where it was provided - provided and required made visible. The arrow stops at the require line; the definition in the other file is one more jump, not one graph. (notion `provided-and-required`) | [shot](https://docs.racket-lang.org/drracket/buttons.html) |
 | 4. **Tooltips and the status line: what the expander knows of a name** | Over an identifier, a tooltip says how many bound occurrences it has, whether it is imported and from where, and for a contracted export the contract; the status line repeats it. On list.rkt Check Syntax produced 971 tooltips beside 1,294 arrows. | The expander's answer to 'what are you' for each name, asked live rather than re-derived by grep. (notion `asking-nearer-than-deriving`) | [run](https://docs.racket-lang.org/drracket/buttons.html) |
-| 5. **Rename by binding (alpha-rename)** | Right-click on a name: Rename renames every occurrence bound by the same binding and no other - two variables of the same name in different scopes stay apart. Jump to binding, to next occurrence and to definition use the same table (Ctrl-x b, n, d). | The name is not the thing: a rename changes the name of one binding, found by identity, never by text. It reaches only the open module; another module's uses of an export are not renamed. (notion `nini`) | [read](https://docs.racket-lang.org/drracket/buttons.html) |
+| 5. **Rename by binding (alpha-rename)** | Right-click on a name: Rename renames every occurrence bound by the same binding and no other - two variables of the same name in different scopes stay apart. Jump to binding, to next occurrence and to definition use the same table (Ctrl-x b, n, d). Driven on Scribble's manual-proc.rkt, the dialog ('Rename "stx-id" to:') opened in one of four runs and was cancelled; in the others no binding was found at the cursor and no dialog came, and the arrows of that part of the module were not drawn though Check Syntax had them headless - each run also logged 'open-input-text-editor: starting index is out of range' (why: not known yet). | The name is not the thing: a rename changes the name of one binding, found by identity, never by text. It reaches only the open module; another module's uses of an export are not renamed. (notion `nini`) | [run](https://docs.racket-lang.org/drracket/buttons.html) |
 | 6. **Unused requires shown as unbound** | A require whose bindings nothing uses is coloured like an unbound name. On drracket/private/unit.rkt Check Syntax reported 155 unused requires. | A relation with no other end shows on the text itself. | [run](https://docs.racket-lang.org/drracket/buttons.html) |
 | 7. **Blue boxes: the documentation of the name under the cursor** | With the cursor on a library name, a box in the upper right shows its documented signature and contract ((map proc lst ...+) -> list?), with read more to the manual; Ctrl-/ unfolds it. It is found through Scribble's cross-reference index by the name's binding, so a local map of the same spelling would show none. | Documentation reached by binding, not by name: the docs are a node joined to the definition, the same relation Check Syntax draws. (notion `reference-by-identity`) | [shot](https://docs.racket-lang.org/drracket/Keyboard_Shortcuts.html) |
 | 8. **Run: the REPL is the module, reset on every Run** | Run evaluates the definitions window as one module and puts the interactions window inside it: its definitions (swap-pair, circles) are in scope at the prompt. Each Run throws the old state away and starts again, so the REPL never holds a state the text does not explain. | The running program is a view of the text kept true by starting over, not by patching a live image: the opposite of a Lisp image or a long-lived REPL. (notion `views-kept-true`) | [shot](https://docs.racket-lang.org/drracket/interactions-window.html) |
@@ -231,6 +236,9 @@ Each feature was run in DrRacket 9.3 on the author's desktop, under a fresh prof
 | 14. **Check Syntax as a library: drracket/check-syntax** | The arrows, tooltips, unused requires and rename sets are a library without the GUI: show-content returns them as vectors (syncheck:add-arrow/name-dup/pxpy and the rest), make-traversal gives the walker. racket-langserver serves them over LSP; Greg Hendershott's pdb keeps them for many files. | The graph is askable by a program, not only drawn: the nearest thing in Racket to the rhizome's graph as an interface. It is still remade by a whole expansion and handed over as a list, not held live. (notion `typed-interface-askable`) | [run](https://docs.racket-lang.org/drracket-tools/Accessing_Check_Syntax_Programmatically.html) |
 | 15. **Plug-ins (tools) and the online expansion API** | A package may add a tool: menus, buttons, keymaps, and handlers run on each background expansion (drracket:module-language-tools add-online-expansion-handler). A language may tell DrRacket which buttons and colours it wants through its reader's get-info. | The IDE is a program over the expansion's result, extended by the languages it edits. (notion `programs-are-views`) | [read](https://docs.racket-lang.org/tools/index.html) |
 | 16. **Search, tabs, the log follower, the memory meter** | Find and replace over the open text; tabs for several files in one window; a log window following Racket's loggers (GC, expansion); the status bar's memory meter (421 MB with nothing open, about 560 MB after Check Syntax on the demo) with a click to collect. | Ordinary editor features; the memory meter shows the cost discussed under why it is slow. | [shot](https://docs.racket-lang.org/drracket/follow-log.html) |
+| 17. **On the Racket authors' code: a require's arrows to every name it brings** | In Scribble's scribble/private/manual-proc.rkt, Check Syntax with the cursor on the require of "manual-utils.rkt" draws one arrow from that line to every use of a name it imports, down the whole visible module. Headless, Check Syntax gives this module 4,078 arrows in 0.77 s. | A module's edge as a bundle of relations: which names cross it, from where, to where - the provided-and-required graph at name grain, drawn on real code. (notion `provided-and-required`) | [shot](https://docs.racket-lang.org/drracket/buttons.html) |
+| 18. **On the Racket authors' code: arrows inside a Scribble document** | In Scribble's own document bnf.scrbl (#lang scribble/doc), the names in @-expressions (BNF, nonterm, BNF-seq) are bindings: Check Syntax draws arrows from the require of scribble/bnf to each, as in a program. The bar below shows the background expansion failing: under the fresh profile DrRacket sees only the installation's Scribble 9.3, whose scribble/typst-properties this newer document's utils.rkt requires and which does not exist there; the user-scope checkout is seen only under the author's own profile. | A document is a program: its references are bindings, the same graph as the code's - what tad's pages lack for code. (notion `reference-by-identity`) | [shot](https://docs.racket-lang.org/scribble/index.html) |
+| 19. **On the Racket authors' code: the module browser of manual-proc.rkt** | The module browser draws manual-proc.rkt's require graph: about 30 of Scribble's modules, each a box named by its abbreviation, arrows for each require. On scribble/manual (which requires the whole manual library) the driven run reached its 500 s bound before anything was shot. | The program's graph at module grain, drawn from real code; and its cost: computed on demand, not held, slow on a large library. (notion `provided-and-required`) | [shot](https://docs.racket-lang.org/drracket/module-browser.html) |
 
 <details><summary>No file tree: a file is reached by its name or by a require</summary>
 
@@ -292,6 +300,24 @@ Each feature was run in DrRacket 9.3 on the author's desktop, under a fresh prof
 
 </details>
 
+<details><summary>On the Racket authors' code: a require's arrows to every name it brings</summary>
+
+![On the Racket authors' code: a require's arrows to every name it brings](../../research/racket-and-drracket/2026-12-20/shots/12-scribble-arrows-of-a-require.png)
+
+</details>
+
+<details><summary>On the Racket authors' code: arrows inside a Scribble document</summary>
+
+![On the Racket authors' code: arrows inside a Scribble document](../../research/racket-and-drracket/2026-12-20/shots/14-scribble-document-arrows.png)
+
+</details>
+
+<details><summary>On the Racket authors' code: the module browser of manual-proc.rkt</summary>
+
+![On the Racket authors' code: the module browser of manual-proc.rkt](../../research/racket-and-drracket/2026-12-20/shots/15-scribble-module-browser.png)
+
+</details>
+
 ## 6. Scribble beside tad and ikb
 
 A small [Scribble document](../../research/racket-and-drracket/2026-12-20/scribble/circles.scrbl) was built here to check the claims ([its output](../../research/racket-and-drracket/2026-12-20/scribble/out/circles.html)). Better: which does the aspect better - theirs (Scribble), ours (tad and ikb), both, neither, or differ (another kind, not better or worse).
@@ -318,7 +344,7 @@ A small [Scribble document](../../research/racket-and-drracket/2026-12-20/scribb
 2. **A Racket program writes its top - reader, macros, expansion - and linklets by hand; schemify and Chez's passes it only watches; its runtime it chooses: the JVM's openness reversed**
 3. **No VM: Chez compiles ahead of time to native code, no profile, no deoptimization; a generational collector, stop-the-world but parallel; green threads preempted in every function**
 4. **Racket starts fast (racket/base 70 ms); DrRacket takes 3 s and 578 MB, and re-expands the whole module per edit (4.5 s on 6,005 lines): its design, plus fixable GUI defects**
-5. **16 DrRacket features, 10 run and shot here: each a view of the expander's bindings and module graph, not of text - the lens's way - but remade per edit and dropped**
+5. **19 DrRacket features, 13 shot here, 3 on Scribble's own code: each a view of the expander's bindings and module graph, not of text - the lens's way - but remade per edit and dropped**
 6. **Scribble makes a document a program, tad a page a query's answer: ours better for facts (typed, askable, checked, dated), Scribble for code docs, abstraction and one index**
 7. **Racket is already one of our notions: bindings as the compiler's graph every tool asks, many notations over one meaning; it is not one holding that graph live across a program**
 
@@ -386,13 +412,15 @@ Ask: `tad q row --id racket-slowness-measured`
 
 </details>
 
-<details><summary>16 DrRacket features, 10 run and shot here: each a view of the expander's bindings and module graph, not of text - the lens's way - but remade per edit and dropped</summary>
+<details><summary>19 DrRacket features, 13 shot here, 3 on Scribble's own code: each a view of the expander's bindings and module graph, not of text - the lens's way - but remade per edit and dropped</summary>
 
 *Asked:* Which DrRacket features touch our notions - binding arrows, module graph, no file navigation and the rest - shown on this machine?
 
 Sixteen features of DrRacket 9.3 (ide_features), ten run and shot on this machine by a driver inside DrRacket's own process (shots/drive.rkt, a fresh profile): no file tree (a file comes by Open or by a require); Check Syntax's arrows from each binding to its uses, drawn on the text, including into another module's require; tooltips and the status line; rename by binding; unused requires; blue boxes (documentation reached by the name's binding); Run, where the REPL is the module and is reset each time; the module browser (the require graph drawn); the macro stepper (each expansion step); teaching languages and #lang per file; the algebraic stepper; debugger, profiler and coverage over errortrace; Check Syntax as a library (show-content) that racket-langserver serves over LSP; plug-ins and the online expansion API; search, tabs, the log follower and the memory meter.
 
 What they share: each is a view of the expander's result - the bindings and the module graph the compiler made - not of the text searched. That is the lens's way: join where the shape is made, draw it where someone looks. What they lack: the graph is remade from the whole text after each edit and dropped when the window closes; an arrow stops at the require line instead of crossing into one graph of the whole program; a rename reaches one module.
+
+On the Racket authors' own code (the author's note, turn 2026-12-20 after 205700): DrRacket driven on a checkout of racket/scribble (7d6a114b, read only, left unchanged) by shots/drive-scribble.rkt. A require's arrows reach every name it brings into manual-proc.rkt; a Scribble document's names are bindings with arrows like a program's; the module browser draws manual-proc.rkt's graph of about 30 modules but had drawn nothing for scribble/manual when the run's 500 s bound came. Headless, Check Syntax takes 0.16-1.6 s on Scribble's modules and documents (4,078 arrows in manual-proc.rkt). Driven, the arrows of one part of manual-proc.rkt were never drawn and the rename dialog opened in one of four runs, each run logging an editor index error - why is not known yet.
 
 *Material:* [research/racket-and-drracket/2026-12-20/](../../research/racket-and-drracket/2026-12-20/)
 
@@ -475,6 +503,8 @@ The failing test is [arrows](../../research/racket-and-drracket/2026-12-20/arrow
 ## 10. Where it came from
 
 *The author, 2026-12-20T20:57:00+01:00:* "ok, i want to probe, research lookaround another stack/pl , the racket and its ide drracket and its modules like scribble and others, to make a research in one-research, composed properly with out latest advancments on composition. the research should touch and compare it with the rest of point that we touched for other languages , its own lowering pipeline and comparison with others (with proper names and references) , vm, gc, and so on, comparison of its scribble in comparison to tad/ikb upsides and downsides from perspective of their natures, where they overlap, where's gaps, whichone does something better and which one worse. why the racket is so slow, at least its ide, yet what features it has that make it very similar to notions that we are discoverying for THE ONE/rhizome, where the drracket doesnt have files navigation, it draws dependency graphs it has arrows drawn in the code area (and the rest of all the features need to be explored and demonstrated) . research lead can find and advance everything that is needed to touch the racket, drracket in the flash localy on machine, installing , setting it up, and using properly (i have already installed some with pacman, but havent looked on all this fully, like we are trying to do with this research) . do you understand the direction, have i missed something ?" (`tad q row --id 2026-12-20-205700`)
+
+*The author, 2026-12-20T21:46:35+01:00:* "if some codebase to look at, to checkout ide features and so on is needed we can use canon of the authors /home/mll/build/scribble/ or any other of their canons. just a note" (`tad q row --id 2026-12-20-214635`)
 
 <details><summary>The 30 sources, each with what was taken and the day it was read</summary>
 
