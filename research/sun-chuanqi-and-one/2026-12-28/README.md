@@ -1,3 +1,5 @@
+discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it
+
 # What was read of Sun Chuanqi's work, and where each claim rests
 
 Read on 2026-12-28, never run here; the two demos were opened in a browser. Nothing of theirs is copied into this

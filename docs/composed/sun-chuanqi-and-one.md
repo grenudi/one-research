@@ -1,17 +1,19 @@
+**discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it.**
+
 # Sun Chuánqí's projects beside ours
 
 **The question.** Sun Chuánqí is a designer and researcher at the MIT Media Lab. Their projects are about how a person sees and shapes things together with a computer. How does that meet what we are after: one machine whose facts each have one owner, and programs that are only views over them?
 
-**The answer.** Kin in stance, but not a part for us to adopt. Sun starts from the hand and the eye; we start from the facts underneath. We agree in the middle: the thing itself is typed data, and what one sees or reads is made from it. Sun goes further than we do on how a person sees and takes hold of the whole, where our research has almost nothing. We go further on what is underneath: owners, facts kept true, the join between programs, none of which their projects try to solve.
+**The verdict.** It does not fit our work, and nothing of it is taken up. These works are made for simple material and for how it looks and feels in the hand; what we hold is far more tangled, and we saw nothing there that carries it. For material as simple as theirs a few plain text files would serve us as well, with less effort. We tried it for real: our overview on Continuous UI helped nobody see or do more than our own page does ([view it](https://grenudi.github.io/one-overview/discarded-archived-fruitless-chuanqisun-tryout/)).
 
-**What I would do.** Learn, take no code, need no owner for it. Two ideas are worth keeping, each as an open question below: merging two changes to one row field by field; and a few standing values, first the pace, set in one place instead of said again and again. A third, more detail as one zooms in, was tried on our overview and archived the same day (gilded-lens, under Continuous UI). Look once more when the thesis has its studies, planned for spring 2027.
+**What comes of it.** Nothing more. The questions that came from it are closed; if one is ever needed, it will come up again from our own work. What follows is what was looked at, as it was written before this verdict.
 
 | Work | Licence | For us | Why |
 |---|---|---|---|
-| [Continuous UI](https://github.com/chuanqisun/continuous-ui) | MIT | learn | The whole and the detail in one picture; ours are separate pictures. Tried on our overview, archived: gilded-lens |
-| [Upstream](https://github.com/chuanqisun/upstream) | none given | learn | Its merge by field is the idea to keep; the code cannot be taken, and the board is still kept by hand |
-| [Spaceship](https://github.com/chuanqisun/spaceship) | MIT | learn | One idea only: check that a wish came true. The rest is about writing stories |
-| [Hold That Thought](https://code.chuanqisun.com/master-thesis/) | a text, none given | learn | It asks how a person takes hold of an idea, which we have not asked |
+| [Continuous UI](https://github.com/chuanqisun/continuous-ui) | MIT | leave | discarded-archived-fruitless-chuanqisun-tryout. The whole and the detail in one picture; ours are separate pictures |
+| [Upstream](https://github.com/chuanqisun/upstream) | none given | leave | discarded-archived-fruitless-chuanqisun-tryout. It merges two changes to a row by field; the code cannot be taken, and the board is still kept by hand |
+| [Spaceship](https://github.com/chuanqisun/spaceship) | MIT | leave | discarded-archived-fruitless-chuanqisun-tryout. One idea only: check that a wish came true. The rest is about writing stories |
+| [Hold That Thought](https://code.chuanqisun.com/master-thesis/) | a text, none given | leave | discarded-archived-fruitless-chuanqisun-tryout. It asks how a person takes hold of an idea, which we have not asked |
 
 ## 1. Continuous UI
 
@@ -22,8 +24,6 @@
 **Further.** Whole and detail are one picture. How much a card says follows from how large it is drawn, in nine steps, so nothing is left behind and the place is never lost. Our web has separate pictures instead: the groups, everything, each group; a thing says only its name, and the rest waits for a hover, a click or its own page.
 
 **Elsewhere.** The content is written beforehand for the show, and nothing keeps it true. Our web reads the rows of their owners and refuses a picture that would be untrue. The nine steps are written for this one kind of card, and in two places (`reveal.ts` and `cards.css`), so there is no general part to take.
-
-**Tried by us.** ARCHIVED gilded-lens: an experiment, looks good but of little use; view only, do not change, fix or build on it. On 28 December 2026 our overview was put on it, with our own rows. It worked as intended and was good to look at, but it helped nobody see or do more than our own page does ([view it](https://grenudi.github.io/one-overview/gilded-lens/), [what it is](https://github.com/grenudi/one-overview/tree/main/docs/gilded-lens)).
 
 ## 2. Upstream
 
@@ -71,8 +71,9 @@ Three were asked, each about one concrete thing. Two answer for their own part; 
 
 Composition (osfact) was not asked: nothing found touches it.
 
-## 6. What stays open
+## 6. What it left open, now closed as discarded
 
+- In the overview's web, would a thing's line appearing under its name as one zooms in, with every box staying where it is, help a reader more than opening the thing's own picture? (`detail-by-size`)
 - How often do two branches change the same row of a base, and in different fields? Only that count says whether a merge by field is worth building. (`rows-met-by-two`)
 - Would the pace serve better as one value every agent reads, kept with the author's words that set it, than as a sentence each agent remembers? (`pace-as-one-value`)
 - What are the few general verbs for shaping an idea (join, split, pin, branch, merge ...), and do our relations between the parts of an idea already hold them? (`verbs-for-an-idea`)
@@ -97,12 +98,12 @@ File by file, with the commits: [what was read](../../research/sun-chuanqi-and-o
 
 *The author, 2026-12-28:* "" this guy also has a page with his other projects [wrong link, left out]" its a wrong link, here is right one https://links.chuanqisun.com/"
 
-- [Continuous UI: one spatial canvas from overview to detail](https://github.com/chuanqisun/continuous-ui): 26 example cards, four layouts worked out by one function, detail by the size a card is drawn at; MIT; code read at ca7d51f and the demo opened 2026-12-28
-- [Hold That Thought: A Somatic-Symbolic-Semantic Architecture for Shaping Ideas in Real Time (thesis proposal, MIT)](https://code.chuanqisun.com/master-thesis/): Why talking in turns is indirect, what a handle is, the three parts and who interprets each; its studies are planned for spring 2027; read 2026-12-28
-- [Links: Sun Chuanqi's page of current projects](https://links.chuanqisun.com/): The three projects of late 2026: Continuous UI, Upstream, Spaceship; read 2026-12-28
-- [react-agent-hooks: one typed state, a surface for people and tools for an agent](https://github.com/chuanqisun/react-agent-hooks): The same typed state gives the person's controls and the agent's tools; MIT; readme read 2026-12-28
-- [Spaceship: steering a model's story while it writes](https://github.com/chuanqisun/spaceship): Nine fixed axes, controls that end as lines of a prompt, a check of what the text really did; MIT; code read at 9db0972 on 2026-12-28
-- [Upstream: GitHub Projects mirrored into a database in the browser](https://github.com/chuanqisun/upstream): The local tables, the merge by field against the last agreed state, the queue of writes to send; no licence file; code read at a684645 and the demo opened 2026-12-28
+- [Continuous UI: one spatial canvas from overview to detail](https://github.com/chuanqisun/continuous-ui): discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it. 26 example cards, four layouts worked out by one function, detail by the size a card is drawn at; MIT; code read at ca7d51f and the demo opened 2026-12-28
+- [Hold That Thought: A Somatic-Symbolic-Semantic Architecture for Shaping Ideas in Real Time (thesis proposal, MIT)](https://code.chuanqisun.com/master-thesis/): discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it. Why talking in turns is indirect, what a handle is, the three parts and who interprets each; its studies are planned for spring 2027; read 2026-12-28
+- [Links: Sun Chuanqi's page of current projects](https://links.chuanqisun.com/): discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it. The three projects of late 2026: Continuous UI, Upstream, Spaceship; read 2026-12-28
+- [react-agent-hooks: one typed state, a surface for people and tools for an agent](https://github.com/chuanqisun/react-agent-hooks): discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it. The same typed state gives the person's controls and the agent's tools; MIT; readme read 2026-12-28
+- [Spaceship: steering a model's story while it writes](https://github.com/chuanqisun/spaceship): discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it. Nine fixed axes, controls that end as lines of a prompt, a check of what the text really did; MIT; code read at 9db0972 on 2026-12-28
+- [Upstream: GitHub Projects mirrored into a database in the browser](https://github.com/chuanqisun/upstream): discarded-archived-fruitless-chuanqisun-tryout: tried and found of no use for us; view only, do not change, fix or build on it. The local tables, the merge by field against the last agreed state, the queue of writes to send; no licence file; code read at a684645 and the demo opened 2026-12-28
 
 </details>
 
