@@ -4,11 +4,11 @@
 
 **The answer.** Kin in stance, but not a part for us to adopt. Sun starts from the hand and the eye; we start from the facts underneath. We agree in the middle: the thing itself is typed data, and what one sees or reads is made from it. Sun goes further than we do on how a person sees and takes hold of the whole, where our research has almost nothing. We go further on what is underneath: owners, facts kept true, the join between programs, none of which their projects try to solve.
 
-**What I would do.** Learn, take no code, need no owner for it. Three ideas are worth keeping, each as an open question below: more detail as one zooms in, without losing the place; merging two changes to one row field by field; and a few standing values, first the pace, set in one place instead of said again and again. Look once more when the thesis has its studies, planned for spring 2027.
+**What I would do.** Learn, take no code, need no owner for it. Two ideas are worth keeping, each as an open question below: merging two changes to one row field by field; and a few standing values, first the pace, set in one place instead of said again and again. A third, more detail as one zooms in, was tried on our overview and archived the same day (gilded-lens, under Continuous UI). Look once more when the thesis has its studies, planned for spring 2027.
 
 | Work | Licence | For us | Why |
 |---|---|---|---|
-| [Continuous UI](https://github.com/chuanqisun/continuous-ui) | MIT | learn | The whole and the detail in one picture; ours are separate pictures |
+| [Continuous UI](https://github.com/chuanqisun/continuous-ui) | MIT | learn | The whole and the detail in one picture; ours are separate pictures. Tried on our overview, archived: gilded-lens |
 | [Upstream](https://github.com/chuanqisun/upstream) | none given | learn | Its merge by field is the idea to keep; the code cannot be taken, and the board is still kept by hand |
 | [Spaceship](https://github.com/chuanqisun/spaceship) | MIT | learn | One idea only: check that a wish came true. The rest is about writing stories |
 | [Hold That Thought](https://code.chuanqisun.com/master-thesis/) | a text, none given | learn | It asks how a person takes hold of an idea, which we have not asked |
@@ -22,6 +22,8 @@
 **Further.** Whole and detail are one picture. How much a card says follows from how large it is drawn, in nine steps, so nothing is left behind and the place is never lost. Our web has separate pictures instead: the groups, everything, each group; a thing says only its name, and the rest waits for a hover, a click or its own page.
 
 **Elsewhere.** The content is written beforehand for the show, and nothing keeps it true. Our web reads the rows of their owners and refuses a picture that would be untrue. The nine steps are written for this one kind of card, and in two places (`reveal.ts` and `cards.css`), so there is no general part to take.
+
+**Tried by us.** ARCHIVED gilded-lens: an experiment, looks good but of little use; view only, do not change, fix or build on it. On 28 December 2026 our overview was put on it, with our own rows. It worked as intended and was good to look at, but it helped nobody see or do more than our own page does ([view it](https://grenudi.github.io/one-overview/gilded-lens/), [what it is](https://github.com/grenudi/one-overview/tree/main/docs/gilded-lens)).
 
 ## 2. Upstream
 
@@ -71,7 +73,6 @@ Composition (osfact) was not asked: nothing found touches it.
 
 ## 6. What stays open
 
-- In the overview's web, would a thing's line appearing under its name as one zooms in, with every box staying where it is, help a reader more than opening the thing's own picture? (`detail-by-size`)
 - How often do two branches change the same row of a base, and in different fields? Only that count says whether a merge by field is worth building. (`rows-met-by-two`)
 - Would the pace serve better as one value every agent reads, kept with the author's words that set it, than as a sentence each agent remembers? (`pace-as-one-value`)
 - What are the few general verbs for shaping an idea (join, split, pin, branch, merge ...), and do our relations between the parts of an idea already hold them? (`verbs-for-an-idea`)
