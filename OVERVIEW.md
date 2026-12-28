@@ -8,7 +8,7 @@
 
 ---
 
-*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 429 systems of the world, 1362 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-20).*
+*How to read this. Every part opens in plain words, with the world's experience first and ours as the live example. The evidence follows, folded under a line you can open: 47 troubles of our own, 433 systems of the world, 1368 sources each with the day it was read. Nothing here is written by hand: the page is printed from the research database (`tad q overview`, 2026-12-28).*
 
 [1 The problems](#1-the-problems) - [2 What every thing needs](#2-what-every-thing-needs) - [3 The ideal](#3-the-ideal-one) - [4 A wider view](#4-a-wider-view-not-only-computers) - [5 What the world already has](#5-what-the-world-already-has) - [6 What we already have](#6-what-we-already-have) - [7 The direction](#7-the-direction-and-the-next-steps) - [8 Not now](#8-what-we-will-not-do-now) - [9 Still open](#9-what-is-still-open)
 
@@ -1786,8 +1786,8 @@ Nine ideas come up again and again, invented separately by people who never work
 For every system we looked at: what kind of knowledge it keeps in checked form, whether it could run on phones like ours, and whether we would use it, help it, learn from it or pass. Most are there to learn from. A handful are already on our machines and only need to be asked.
 
 ```mermaid
-pie showData title Our stance on 429 systems
-    "learn" : 240
+pie showData title Our stance on 433 systems
+    "learn" : 244
     "leave" : 137
     "adopt" : 45
     "unknown" : 5
@@ -2180,7 +2180,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: idea-model (8 systems)</summary>
+<details><summary>The map: idea-model (9 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -2188,6 +2188,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Design rationale: QOC, DRL, ADRs (Nygard, MADR)** | questions, options, criteria, assessments; context, options, decision, consequences |  |  | learn |
 | **Explorable explanations and the ladder of abstraction (Bret Victor)** | a running model with its parameters, shown at several levels of abstraction |  |  | learn |
 | **Goal models: KAOS, i*, GRL, GSN** | goals refined AND/OR, obstacles, agents, operations; GSN: goal, strategy, solution (evidence), context, assumption |  |  | learn |
+| **Hold That Thought** | the body, what code interprets, what a model interprets, and the bindings between them |  | a text, none given | learn |
 | **Lean blueprints: leanblueprint, Verso Blueprint, LeanArchitect** | definitions, lemmas and theorems with uses edges (statement apart from proof), each realised by a named Lean declaration; done or not read from the code |  |  | learn |
 | **Meaning as a graph: concept maps, conceptual graphs, OWL/BFO, AMR, FrameNet, RST** | concepts and propositions; classes and properties; a sentence's meaning as a graph of roles; relations between spans of text |  |  | learn |
 | **Requirements traceability: OSLC RM, ReqIF, SysML v2, Sphinx-Needs, StrictDoc** | requirements with typed links - implementedBy, satisfiedBy, validatedBy; markers in code comments |  |  | learn |
@@ -2211,7 +2212,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: interaction-surface (11 systems)</summary>
+<details><summary>The map: interaction-surface (13 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
@@ -2219,9 +2220,11 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **The Unix command line (argv, env, text streams)** | a program's start as strings, its output as text, composed by pipes |  |  | adopt |
 | **Android intents and content providers** | actions with a URI and extras between apps; providers as URI plus rows |  |  | learn |
 | **Apple App Intents** | intents and entities as Swift types, metadata extracted at build time |  |  | learn |
+| **Continuous UI** | cards and links that say what they mean; places from one layout function; detail from the size drawn |  | MIT | learn |
 | **Jupyter kernels and notebooks** | a kernel messaging protocol and a stateful document |  |  | learn |
 | **LSP, DAP and MCP** | a tool's surface as a JSON-RPC protocol for editors and agents, declared by a specification or JSON Schema per tool |  |  | learn |
 | **PowerShell** | cmdlets as .NET types; objects in the pipeline; help and parameters read from metadata |  |  | learn |
+| **Spaceship** | typed controls (scale or choice, position, strength) over a running text |  | MIT | learn |
 | **git porcelain and plumbing** | two outputs per command: for people (may change) and for scripts (--porcelain, -z, stable) |  |  | learn |
 | **AppleScript scripting dictionaries and Apple Events** | an app's object model declared in an sdef XML dictionary, driven by Apple Events |  |  | leave |
 | **Windows COM and OLE automation** | interfaces described by type libraries, driven by any automation client |  |  | leave |
@@ -2421,13 +2424,14 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 
 </details>
 
-<details><summary>The map: local-first (4 systems)</summary>
+<details><summary>The map: local-first (5 systems)</summary>
 
 | System | What it keeps in checked form | Fit for our phones | Licence | Stance |
 |---|---|---|---|---|
 | **Automerge, Loro, Yrs** | JSON-like documents with full change history merged without conflict | Rust crates automerge, loro, yrs | MIT | learn |
 | **Cambria schema lenses** | bidirectional lenses between schema versions in a graph; translate on read; lenses stored with the data | TypeScript prototype; idea portable | MIT | learn |
 | **Malleable software, Patchwork, Riffle** | tools over a shared data substrate; universal version control; app state as a reactive relational database | n/a |  | learn |
+| **Upstream** | a board of GitHub Projects as local tables, with the last agreed state and a queue of writes |  | none given | learn |
 | **Electric, cr-sqlite, Jazz, DXOS, Braid** | synced relational or document state; cr-sqlite adds CRDT columns and explicit alter primitives | cr-sqlite is a SQLite extension; others TypeScript or servers | Electric Apache-2.0; cr-sqlite MIT; Jazz MIT; DXOS FSL-1.1-A | leave |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family local-first`
@@ -2999,6 +3003,10 @@ What we do not know yet. These questions are where the next round of research st
 - When two machines (or two clones synced by git) each add to the same directory's vocabulary, both counters give the same next id: is a level's counter owned by one machine, split by a prefix per machine, or merged by renumbering one side - and what does a merge of nini.edn look like? *(about: nini (name is not identity))*
 - What happens when every abbreviated name in one of our kernel drivers is spelled out in full under a frame like the agents' ABBR--role--domain--purpose (the first part the abbreviation of the rest): does the compiled code stay the same, what changes for its readers, and which frame of groups fits every kind of name in code and describes itself? *(about: nini (name is not identity))*
 - Seen from where one-research stands on composition, the lowering chain and THE ONE / rhizome, what are Racket, DrRacket and Scribble: Racket's lowering chain stage by stage and what a program reaches of it, its runtime (Chez Scheme, GC, places, futures, custodians) against the JVM, rustc's code and the other Lisps, why Racket and above all DrRacket are slow (nature or fixable), which DrRacket features touch our notions (binding arrows, module graph, no file navigation, macro stepper, #lang per file), Scribble against tad/ikb by their natures, and where language-oriented programming already is what we are discovering
+- In the overview's web, would a thing's line appearing under its name as one zooms in, with every box staying where it is, help a reader more than opening the thing's own picture?
+- Would the pace serve better as one value every agent reads, kept with the author's words that set it, than as a sentence each agent remembers?
+- How often do two branches change the same row of a base, and in different fields? Only that count says whether a merge by field is worth building.
+- What are the few general verbs for shaping an idea (join, split, pin, branch, merge ...), and do our relations between the parts of an idea already hold them?
 
 Ask: `tad q questions`
 
