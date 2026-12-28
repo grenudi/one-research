@@ -92,9 +92,9 @@ File by file, with the commits: [what was read](../../research/sun-chuanqi-and-o
 
 <details><summary>The author's words, and the 6 sources</summary>
 
-*The author, 2026-12-28:* "can we have an agent (potential owner of these projects) who will look at these https://youtu.be/e3IhfQi2Y6U?si=OLAiErqEwvaow9vQ&t=688 and communicate with  you, other agents and look at how this synchronizes with everything we were striving towards, and summarise it in a composed research in one-research . this guy also has a page with his other projects https://youtu.be/e3IhfQi2Y6U?si=OLAiErqEwvaow9vQ&t=688"
+*The author, 2026-12-28:* "can we have an agent (potential owner of these projects) who will look at these [wrong link, left out] and communicate with  you, other agents and look at how this synchronizes with everything we were striving towards, and summarise it in a composed research in one-research . this guy also has a page with his other projects [wrong link, left out]"
 
-*The author, 2026-12-28:* "" this guy also has a page with his other projects https://youtu.be/e3IhfQi2Y6U?si=OLAiErqEwvaow9vQ&t=688" its a wrong link, here is right one https://links.chuanqisun.com/"
+*The author, 2026-12-28:* "" this guy also has a page with his other projects [wrong link, left out]" its a wrong link, here is right one https://links.chuanqisun.com/"
 
 - [Continuous UI: one spatial canvas from overview to detail](https://github.com/chuanqisun/continuous-ui): 26 example cards, four layouts worked out by one function, detail by the size a card is drawn at; MIT; code read at ca7d51f and the demo opened 2026-12-28
 - [Hold That Thought: A Somatic-Symbolic-Semantic Architecture for Shaping Ideas in Real Time (thesis proposal, MIT)](https://code.chuanqisun.com/master-thesis/): Why talking in turns is indirect, what a handle is, the three parts and who interprets each; its studies are planned for spring 2027; read 2026-12-28
