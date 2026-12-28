@@ -2191,7 +2191,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Lean blueprints: leanblueprint, Verso Blueprint, LeanArchitect** | definitions, lemmas and theorems with uses edges (statement apart from proof), each realised by a named Lean declaration; done or not read from the code |  |  | learn |
 | **Meaning as a graph: concept maps, conceptual graphs, OWL/BFO, AMR, FrameNet, RST** | concepts and propositions; classes and properties; a sentence's meaning as a graph of roles; relations between spans of text |  |  | learn |
 | **Requirements traceability: OSLC RM, ReqIF, SysML v2, Sphinx-Needs, StrictDoc** | requirements with typed links - implementedBy, satisfiedBy, validatedBy; markers in code comments |  |  | learn |
-| **Hold That Thought** | the body, what code interprets, what a model interprets, and the bindings between them |  | a text, none given | leave |
+| **Hold That Thought** | discarded-archived-fruitless-chuanqisun-tryout: the body, what code interprets, what a model interprets, and the bindings between them |  | a text, none given | leave |
 | **Literate programming: WEB, org-babel; Isabelle's document model** | prose and code chunks woven into a document and tangled into a program; a prover-checked document |  |  | leave |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family idea-model`
@@ -2225,8 +2225,8 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **PowerShell** | cmdlets as .NET types; objects in the pipeline; help and parameters read from metadata |  |  | learn |
 | **git porcelain and plumbing** | two outputs per command: for people (may change) and for scripts (--porcelain, -z, stable) |  |  | learn |
 | **AppleScript scripting dictionaries and Apple Events** | an app's object model declared in an sdef XML dictionary, driven by Apple Events |  |  | leave |
-| **Continuous UI** | cards and links that say what they mean; places from one layout function; detail from the size drawn |  | MIT | leave |
-| **Spaceship** | typed controls (scale or choice, position, strength) over a running text |  | MIT | leave |
+| **Continuous UI** | discarded-archived-fruitless-chuanqisun-tryout: cards and links that say what they mean; places from one layout function; detail from the size drawn |  | MIT | leave |
+| **Spaceship** | discarded-archived-fruitless-chuanqisun-tryout: typed controls (scale or choice, position, strength) over a running text |  | MIT | leave |
 | **Windows COM and OLE automation** | interfaces described by type libraries, driven by any automation client |  |  | leave |
 | **jc and libxo** | structure recovered from text after the fact (jc, ~200 parsers) or emitted by the tool on request (libxo) |  |  | leave |
 
@@ -2432,7 +2432,7 @@ Empty means not read from a source, never guessed. Ask: `tad q candidates --fami
 | **Cambria schema lenses** | bidirectional lenses between schema versions in a graph; translate on read; lenses stored with the data | TypeScript prototype; idea portable | MIT | learn |
 | **Malleable software, Patchwork, Riffle** | tools over a shared data substrate; universal version control; app state as a reactive relational database | n/a |  | learn |
 | **Electric, cr-sqlite, Jazz, DXOS, Braid** | synced relational or document state; cr-sqlite adds CRDT columns and explicit alter primitives | cr-sqlite is a SQLite extension; others TypeScript or servers | Electric Apache-2.0; cr-sqlite MIT; Jazz MIT; DXOS FSL-1.1-A | leave |
-| **Upstream** | a board of GitHub Projects as local tables, with the last agreed state and a queue of writes |  | none given | leave |
+| **Upstream** | discarded-archived-fruitless-chuanqisun-tryout: a board of GitHub Projects as local tables, with the last agreed state and a queue of writes |  | none given | leave |
 
 Empty means not read from a source, never guessed. Ask: `tad q candidates --family local-first`
 
